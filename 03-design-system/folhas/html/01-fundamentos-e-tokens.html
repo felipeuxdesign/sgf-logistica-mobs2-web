@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>01 · Fundamentos e tokens</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../05-recursos/fontes/inter.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#e9eaf3;background:#0f1120;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#8b93f5}a:hover{color:#a6acf8}
+.col{display:flex;flex-direction:column;gap:56px;min-width:0}
+.sec{display:flex;flex-direction:column;gap:20px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gt{margin:0;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.01em;color:#e9eaf3}
+.gd{font-size:13px;line-height:20px;color:#9ba1ba}
+.part{font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8b93f5;padding-bottom:12px;border-bottom:1px solid #2c3150}
+.sw{display:flex;flex-direction:column;background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden}
+.ck{height:56px;border-bottom:1px solid #2c3150}
+.inf{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.nm{font-size:13px;line-height:18px;font-weight:600;color:#e9eaf3;white-space:nowrap}
+.hx{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.hx i{width:12px;height:12px;border-radius:3px;flex:0 0 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14)}
+.hx b{font-weight:500;color:#e9eaf3;text-transform:uppercase}
+.us{font-size:12px;line-height:16px;color:#9ba1ba}
+.ct{align-self:flex-start;font-size:11px;line-height:16px;font-weight:600;padding:1px 6px;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{background:#12301f;color:#8fe8b2}
+.lim{background:#3a2a10;color:#f5c97a}
+.no{background:#3a1715;color:#f79d99}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;font-weight:500;color:#e9eaf3;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:9999px;flex:0 0 8px}
+.card{display:flex;flex-direction:column;gap:12px;padding:16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tri div{height:32px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08)}
+.trl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:11px;line-height:16px;color:#9ba1ba}
+.tbl{background:#191c2e;border:1px solid #2c3150;border-radius:8px;padding:0 20px}
+.row{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid #2c3150}
+.row:last-child{border-bottom:0}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.tk{font-size:13px;line-height:18px;font-weight:600;color:#e9eaf3}
+.lab{font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.sp{display:grid;grid-template-columns:64px 28px minmax(0,1fr);align-items:center;gap:12px;height:28px}
+.bar{height:12px;background:#8b93f5;border-radius:2px}
+.me{display:flex;justify-content:space-between;align-items:center;gap:12px;height:40px;border-bottom:1px solid #2c3150;font-size:13px}
+.me:last-child{border-bottom:0}
+.rd{display:flex;flex-direction:column;gap:8px}
+.rd div{height:56px;background:#23264a;border:1px solid #414870}
+.mv{display:flex;flex-direction:column;gap:4px;padding:16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+</style>
+<style data-peca="mesa-ds">.ds-caixa{display:flex;flex-direction:column;gap:20px;padding:24px;background:#0f1120;border-radius:12px}.sec:not(.ds-caixa .sec)>.gh .gt{color:#f5f5f5}.sec:not(.ds-caixa .sec)>.gh .gd{color:#bdbdbd}.part:not(.ds-caixa .part),.eb:not(.ds-caixa .eb){color:#a6acf8;border-bottom-color:#4d4d4d}</style>
+</helmet>
+<div style="width: 1920px; height: 2926px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 56px; background: #333333">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding-bottom: 32px; border-bottom: 1px solid #4d4d4d">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a6acf8">Folha 01 · SGF Logística web</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; color: #f5f5f5">Fundamentos e tokens</h1>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #bdbdbd; max-width: 760px">Cores do wireframe organizadas por papel, desenhadas no escuro, que é a cara do produto. O claro sai dos mesmos tokens e aparece no quadradinho de cada cor. O selo é o contraste no escuro sobre surface: 4.5:1 pra texto, 3:1 pra ícone, traço e contorno de campo.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1088fr) minmax(0, 640fr); gap: 64px; align-items: start">
+
+<div class="col">
+
+<div class="part">Cor</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Superfícies</h2><span class="gd">onde as coisas ficam</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="sw"><div class="ck" style="background: #0f1120"></div><div class="inf"><span class="nm">background</span><span class="hx"><i style="background: #0f1120"></i><b>#0f1120</b></span><span class="hx"><i style="background: #f5f6f8"></i>claro #F5F6F8</span><span class="us">fundo da aplicação</span></div></div>
+<div class="sw"><div class="ck" style="background: #191c2e"></div><div class="inf"><span class="nm">surface</span><span class="hx"><i style="background: #191c2e"></i><b>#191c2e</b></span><span class="hx"><i style="background: #ffffff"></i>claro #FFFFFF</span><span class="us">cartão, tabela, sidebar, modal</span></div></div>
+<div class="sw"><div class="ck" style="background: #212540"></div><div class="inf"><span class="nm">surface-muted</span><span class="hx"><i style="background: #212540"></i><b>#212540</b></span><span class="hx"><i style="background: #eff0f4"></i>claro #EFF0F4</span><span class="us">hover, cabeçalho de tabela, chip</span></div></div>
+<div class="sw"><div class="ck" style="background: #0a0c17"></div><div class="inf"><span class="nm">surface-sunken</span><span class="hx"><i style="background: #0a0c17"></i><b>#0a0c17</b></span><span class="hx"><i style="background: #e7e9ef"></i>claro #E7E9EF</span><span class="us">pressionado, poço, trilho</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Bordas e tintas</h2><span class="gd">contorno e texto</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<div class="sw"><div class="ck" style="background: #2c3150"></div><div class="inf"><span class="nm">border</span><span class="hx"><i style="background: #2c3150"></i><b>#2c3150</b></span><span class="hx"><i style="background: #e1e3ea"></i>claro #E1E3EA</span><span class="us">divisória, contorno de cartão</span><span class="ct ok">decorativo</span></div></div>
+<div class="sw"><div class="ck" style="background: #414870"></div><div class="inf"><span class="nm">border-strong</span><span class="hx"><i style="background: #414870"></i><b>#414870</b></span><span class="hx"><i style="background: #c5c8d3"></i>claro #C5C8D3</span><span class="us">hover de botão e&nbsp;cartão, balão de ajuda, área de soltar</span><span class="ct ok">decorativo</span></div></div>
+<div class="sw"><div class="ck" style="background: #6c7291"></div><div class="inf"><span class="nm">input</span><span class="hx"><i style="background: #6c7291"></i><b>#6c7291</b></span><span class="hx"><i style="background: #8b91a3"></i>claro #8B91A3</span><span class="us">contorno de campo, caixa de seleção e rádio</span><span class="ct ok">3.6:1 · claro 3.2:1</span></div></div>
+<div class="sw"><div class="ck" style="background: #e9eaf3"></div><div class="inf"><span class="nm">foreground</span><span class="hx"><i style="background: #e9eaf3"></i><b>#e9eaf3</b></span><span class="hx"><i style="background: #1a1c2b"></i>claro #1A1C2B</span><span class="us">texto principal</span><span class="ct ok">14.1:1</span></div></div>
+<div class="sw"><div class="ck" style="background: #9ba1ba"></div><div class="inf"><span class="nm">muted-foreground</span><span class="hx"><i style="background: #9ba1ba"></i><b>#9ba1ba</b></span><span class="hx"><i style="background: #5f6578"></i>claro #5F6578</span><span class="us">texto secundário, rótulo</span><span class="ct ok">6.6:1</span></div></div>
+<div class="sw"><div class="ck" style="background: #6c7291"></div><div class="inf"><span class="nm">subtle-foreground</span><span class="hx"><i style="background: #6c7291"></i><b>#6c7291</b></span><span class="hx"><i style="background: #8b91a3"></i>claro #8B91A3</span><span class="us">ícone apagado, desabilitado</span><span class="ct lim">3.6:1 · nunca texto</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Marca</h2><span class="gd">primary é a ação, o realizado e o mobs2 da logo; accent é só o previsto</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="sw"><div class="ck" style="background: #8b93f5"></div><div class="inf"><span class="nm">primary</span><span class="hx"><i style="background: #8b93f5"></i><b>#8b93f5</b></span><span class="hx"><i style="background: #282894"></i>claro #282894</span><span class="us">botão principal, item ativo, traço realizado</span><span class="ct ok">6.1:1</span></div></div>
+<div class="sw"><div class="ck" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><div style="background: #a6acf8"></div><div style="background: #6e77ec"></div></div><div class="inf"><span class="nm">primary-hover · primary-active</span><span class="hx"><i style="background: #a6acf8"></i><b>#a6acf8</b><i style="background: #6e77ec; margin-left: 6px"></i><b>#6e77ec</b></span><span class="hx"><i style="background: #1f1f7a"></i>claro #1F1F7A · #171760</span><span class="us">hover e pressionado do botão principal</span></div></div>
+<div class="sw"><div class="ck" style="background: #23264a"></div><div class="inf"><span class="nm">primary-soft</span><span class="hx"><i style="background: #23264a"></i><b>#23264a</b></span><span class="hx"><i style="background: #e9e9f8"></i>claro #E9E9F8</span><span class="us">fundo do item ativo e da seleção</span><span class="hx"><i style="background: #b4b9fa"></i>primary-soft-fg #B4B9FA · claro #282894</span><span class="ct ok">5.2:1 com primary</span></div></div>
+<div class="sw"><div class="ck" style="background: #0b0d1a"></div><div class="inf"><span class="nm">primary-foreground</span><span class="hx"><i style="background: #0b0d1a"></i><b>#0b0d1a</b></span><span class="hx"><i style="background: #ffffff"></i>claro #FFFFFF</span><span class="us">texto sobre primary</span><span class="ct ok">7.0:1 sobre primary</span></div></div>
+<div class="sw"><div class="ck" style="background: #c08ce8"></div><div class="inf"><span class="nm">accent</span><span class="hx"><i style="background: #c08ce8"></i><b>#c08ce8</b></span><span class="hx"><i style="background: #4f007d"></i>claro #4F007D</span><span class="us">só traço do previsto</span><span class="ct ok">6.5:1</span></div></div>
+<div class="sw"><div class="ck" style="background: #2a1740"></div><div class="inf"><span class="nm">accent-soft</span><span class="hx"><i style="background: #2a1740"></i><b>#2a1740</b></span><span class="hx"><i style="background: #f4e7fa"></i>claro #F4E7FA</span><span class="us">fundo da etiqueta em accent</span><span class="hx"><i style="background: #d9b6f2"></i>accent-fg #D9B6F2 · claro #4F007D</span><span class="hx"><i style="background: #5b3a78"></i>accent-brd #5B3A78 · claro #CBADDB</span></div></div>
+<div class="sw"><div class="ck" style="background: #8b93f5"></div><div class="inf"><span class="nm">logo-mark</span><span class="hx"><i style="background: #8b93f5"></i><b>#8b93f5</b></span><span class="hx"><i style="background: #282894"></i>claro #282894</span><span class="us">o mobs2 da logo, no azul da ação: o valor do primary</span><span class="ct ok">6.1:1 · claro 11.5:1</span></div></div>
+<div class="sw"><div class="ck" style="background: #9ba1ba"></div><div class="inf"><span class="nm">logo-type</span><span class="hx"><i style="background: #9ba1ba"></i><b>#9ba1ba</b></span><span class="hx"><i style="background: #71706f"></i>claro #71706F</span><span class="us">o LOGISTICS da logo</span><span class="ct ok">6.6:1 · claro 4.9:1</span></div></div>
+<div class="sw"><div class="ck" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><div style="display: flex; align-items: center; justify-content: center; background: #191c2e"><img src="../../../05-recursos/marca/logo-logistica-escuro.svg" alt="mobs2 Logistics no escuro" style="width: 88px; height: auto; display: block"></div><div style="display: flex; align-items: center; justify-content: center; background: #ffffff"><img src="../../../05-recursos/marca/logo-logistica-claro.svg" alt="mobs2 Logistics no claro" style="width: 88px; height: auto; display: block"></div></div><div class="inf"><span class="nm">a logo nos dois temas</span><span class="us">o mesmo desenho e o mobs2 no azul da ação; só a cor troca com o tema, e&nbsp;no&nbsp;papel vale a do claro</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Status</h2><span class="gd">sinal (bolinha, traço, ícone) na cor cheia; texto em -fg sobre -bg</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<div class="card"><span class="st"><span class="dot" style="background: #6c7291"></span>Não iniciado</span><div class="tri"><div style="background: #6c7291"></div><div style="background: #212540"></div><div style="background: #9ba1ba"></div></div><div class="trl"><span>sinal</span><span>fundo</span><span>texto</span></div><div class="trl" style="color: #e9eaf3; font-variant-numeric: tabular-nums"><span>#6C7291</span><span>#212540</span><span>#9BA1BA</span></div><div class="trl" style="margin-top: -8px; font-variant-numeric: tabular-nums"><span>#6C7284</span><span>#EFF0F4</span><span>#5F6578</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span class="hx">sem borda</span><span class="hx">não há aviso neutro</span></div><span class="ct lim">sinal 3.6:1</span></div>
+<div class="card"><span class="st"><span class="dot" style="background: #4fb0ee"></span>Em andamento</span><div class="tri"><div style="background: #4fb0ee"></div><div style="background: #0f2c42"></div><div style="background: #a5d6f5"></div></div><div class="trl"><span>sinal</span><span>fundo</span><span>texto</span></div><div class="trl" style="color: #e9eaf3; font-variant-numeric: tabular-nums"><span>#4FB0EE</span><span>#0F2C42</span><span>#A5D6F5</span></div><div class="trl" style="margin-top: -8px; font-variant-numeric: tabular-nums"><span>#0E7BC4</span><span>#E2F0FA</span><span>#0B4A76</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span class="hx"><i style="background: #1d4a6b"></i><span>borda <b>#1d4a6b</b></span></span><span class="hx"><i style="background: #add3ec"></i>claro #ADD3EC</span></div><span class="ct ok">7.0 · texto 9.3</span></div>
+<div class="card"><span class="st"><span class="dot" style="background: #2fcf74"></span>Concluído</span><div class="tri"><div style="background: #2fcf74"></div><div style="background: #12301f"></div><div style="background: #8fe8b2"></div></div><div class="trl"><span>sinal</span><span>fundo</span><span>texto</span></div><div class="trl" style="color: #e9eaf3; font-variant-numeric: tabular-nums"><span>#2FCF74</span><span>#12301F</span><span>#8FE8B2</span></div><div class="trl" style="margin-top: -8px; font-variant-numeric: tabular-nums"><span>#158448</span><span>#E5F4EB</span><span>#0F5A31</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span class="hx"><i style="background: #1f5236"></i><span>borda <b>#1f5236</b></span></span><span class="hx"><i style="background: #b3dec6"></i>claro #B3DEC6</span></div><span class="ct ok">8.3 · texto 9.8</span></div>
+<div class="card"><span class="st"><span class="dot" style="background: #efae43"></span>Não finalizado</span><div class="tri"><div style="background: #efae43"></div><div style="background: #3a2a10"></div><div style="background: #f5c97a"></div></div><div class="trl"><span>sinal</span><span>fundo</span><span>texto</span></div><div class="trl" style="color: #e9eaf3; font-variant-numeric: tabular-nums"><span>#EFAE43</span><span>#3A2A10</span><span>#F5C97A</span></div><div class="trl" style="margin-top: -8px; font-variant-numeric: tabular-nums"><span>#A36605</span><span>#FAF0DC</span><span>#6A4200</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span class="hx"><i style="background: #5c4419"></i><span>borda <b>#5c4419</b></span></span><span class="hx"><i style="background: #edd3a7"></i>claro #EDD3A7</span></div><span class="ct ok">8.7 · texto 8.9</span></div>
+<div class="card"><span class="st"><span class="dot" style="background: #f0605c"></span>Estourou horário</span><div class="tri"><div style="background: #f0605c"></div><div style="background: #3a1715"></div><div style="background: #f79d99"></div></div><div class="trl"><span>sinal</span><span>fundo</span><span>texto</span></div><div class="trl" style="color: #e9eaf3; font-variant-numeric: tabular-nums"><span>#F0605C</span><span>#3A1715</span><span>#F79D99</span></div><div class="trl" style="margin-top: -8px; font-variant-numeric: tabular-nums"><span>#D32F2B</span><span>#FBE7E6</span><span>#7A1A16</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span class="hx"><i style="background: #5e2725"></i><span>borda <b>#5e2725</b></span></span><span class="hx"><i style="background: #f1b9b7"></i>claro #F1B9B7</span></div><span class="ct ok">5.2 · texto 7.8</span></div>
+</div>
+<span class="us">tokens: neutral-dot · info · success · warning · destructive, cada um com -bg, -fg e -brd (a borda do aviso); em cada cartão, a linha de cima é o escuro e a de baixo o claro. O botão destrutivo usa destructive-hover #F47D7A e destructive-active #D94B47 (claro #AD2723 e #8B1F1C)</span>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Séries e mapa</h2><span class="gd">um tom por ativo no Replay e no Controle de passagem; camadas do mapa</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<div class="sw"><div class="ck" style="background: #60a5fa"></div><div class="inf"><span class="nm">series-1</span><span class="hx"><i style="background: #60a5fa"></i><b>#60a5fa</b></span><span class="hx"><i style="background: #2563eb"></i>claro #2563EB</span></div></div>
+<div class="sw"><div class="ck" style="background: #fbbf24"></div><div class="inf"><span class="nm">series-2</span><span class="hx"><i style="background: #fbbf24"></i><b>#fbbf24</b></span><span class="hx"><i style="background: #b45309"></i>claro #B45309</span></div></div>
+<div class="sw"><div class="ck" style="background: #2dd4bf"></div><div class="inf"><span class="nm">series-3</span><span class="hx"><i style="background: #2dd4bf"></i><b>#2dd4bf</b></span><span class="hx"><i style="background: #0f766e"></i>claro #0F766E</span></div></div>
+<div class="sw"><div class="ck" style="background: #a3e635"></div><div class="inf"><span class="nm">series-4</span><span class="hx"><i style="background: #a3e635"></i><b>#a3e635</b></span><span class="hx"><i style="background: #4d7c0f"></i>claro #4D7C0F</span></div></div>
+<div class="sw"><div class="ck" style="background: #fb7185"></div><div class="inf"><span class="nm">series-5</span><span class="hx"><i style="background: #fb7185"></i><b>#fb7185</b></span><span class="hx"><i style="background: #be123c"></i>claro #BE123C</span></div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<div class="sw"><div class="ck" style="background: #212540"></div><div class="inf"><span class="nm">map-land</span><span class="hx"><i style="background: #212540"></i><b>#212540</b></span><span class="hx"><i style="background: #eff0f4"></i>claro #EFF0F4</span></div></div>
+<div class="sw"><div class="ck" style="background: #171b30"></div><div class="inf"><span class="nm">map-water</span><span class="hx"><i style="background: #171b30"></i><b>#171b30</b></span><span class="hx"><i style="background: #dde2ec"></i>claro #DDE2EC</span></div></div>
+<div class="sw"><div class="ck" style="background: #333a5c"></div><div class="inf"><span class="nm">map-road</span><span class="hx"><i style="background: #333a5c"></i><b>#333a5c</b></span><span class="hx"><i style="background: #ffffff"></i>claro #FFFFFF</span></div></div>
+<div class="sw"><div class="ck" style="background: #212540"><svg viewBox="0 0 202.8 55" width="100%" height="55" style="display: block" aria-hidden="true"><path d="M1 54 V7 A6 6 0 0 1 7 1 H195.8 A6 6 0 0 1 201.8 7 V54 Z" fill="#4fb0ee" fill-opacity="0.14" stroke="#4fb0ee" stroke-width="2" stroke-dasharray="8 5" stroke-linejoin="round"/></svg></div><div class="inf"><span class="nm">área de operação</span><span class="hx"><i style="background: #4fb0ee"></i>info 14% · tracejado 8/5</span><span class="hx">contorno 2 · alerta ao sair</span></div></div>
+<div class="sw"><div class="ck" style="background: #212540"><svg viewBox="0 0 202.8 55" width="100%" height="55" style="display: block" aria-hidden="true"><path d="M1 54 V7 A6 6 0 0 1 7 1 H195.8 A6 6 0 0 1 201.8 7 V54 Z" fill="#f0605c" fill-opacity="0.16" stroke="#f0605c" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="inf"><span class="nm">área proibida</span><span class="hx"><i style="background: #f0605c"></i>destructive 16% · contínuo</span><span class="hx">contorno 2 · alerta ao entrar</span></div></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<div class="col">
+
+<div class="part">Tipo, espaço, forma, movimento</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Escala tipográfica</h2><span class="gd">Inter, sete degraus; o wireframe tinha onze</span></div><div class="ds-caixa">
+<div class="tbl">
+<div class="row"><div class="rh"><span class="tk">numero-destaque</span><span class="lab">26 / 32 · 600 · tabular</span></div><span class="num" style="font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">1.284,6 km · 94,2%</span></div>
+<div class="row"><div class="rh"><span class="tk">titulo-pagina</span><span class="lab">20 / 28 · 600</span></div><span style="font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">Programação do dia</span></div>
+<div class="row"><div class="rh"><span class="tk">titulo-secao</span><span class="lab">16 / 24 · 600</span></div><span style="font-size: 16px; line-height: 24px; font-weight: 600">Entregas da rota R-014</span></div>
+<div class="row"><div class="rh"><span class="tk">corpo-lg</span><span class="lab">14 / 22 · 400 · modal e aviso</span></div><span style="font-size: 14px; line-height: 22px">A viagem foi encerrada às 17:42 com 3 entregas pendentes.</span></div>
+<div class="row"><div class="rh"><span class="tk">corpo</span><span class="lab">13 / 20 · 400 e 500 · tabela, controle</span></div><span class="num" style="font-size: 13px; line-height: 20px">V-014 | MOB-4C21 | VUC 3/4 - 2022 · <span style="font-weight: 500">20418 - Anderson Ribeiro</span></span></div>
+<div class="row"><div class="rh"><span class="tk">meta</span><span class="lab">12 / 16 · 400 · secundário, status</span></div><span class="num" style="font-size: 12px; line-height: 16px; color: #9ba1ba">Atualizado às 11:20 · CD Barreiro</span></div>
+<div class="row"><div class="rh"><span class="tk">eyebrow</span><span class="lab">11 / 16 · 600 · caixa alta · único abaixo de 12</span></div><span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9ba1ba">Monitoramento</span></div>
+</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<section class="sec">
+<div class="gh"><h2 class="gt">Espaço</h2><span class="gd">base 4</span></div><div class="ds-caixa">
+<div style="display: flex; flex-direction: column">
+<div class="sp"><span class="lab">space-1</span><span class="lab">4</span><div class="bar" style="width: 4px"></div></div>
+<div class="sp"><span class="lab">space-2</span><span class="lab">8</span><div class="bar" style="width: 8px"></div></div>
+<div class="sp"><span class="lab">space-3</span><span class="lab">12</span><div class="bar" style="width: 12px"></div></div>
+<div class="sp"><span class="lab">space-4</span><span class="lab">16</span><div class="bar" style="width: 16px"></div></div>
+<div class="sp"><span class="lab">space-5</span><span class="lab">20</span><div class="bar" style="width: 20px"></div></div>
+<div class="sp"><span class="lab">space-6</span><span class="lab">24</span><div class="bar" style="width: 24px"></div></div>
+<div class="sp"><span class="lab">space-8</span><span class="lab">32</span><div class="bar" style="width: 32px"></div></div>
+<div class="sp"><span class="lab">space-10</span><span class="lab">40</span><div class="bar" style="width: 40px"></div></div>
+<div class="sp"><span class="lab">space-14</span><span class="lab">56</span><div class="bar" style="width: 56px"></div></div>
+</div>
+</div>
+</section>
+<section class="sec">
+<div class="gh"><h2 class="gt">Medidas</h2><span class="gd">chrome</span></div><div class="ds-caixa">
+<div class="tbl">
+<div class="me"><span>Sidebar</span><span class="lab">232 larg.</span></div>
+<div class="me"><span>Topo e toolbar</span><span class="lab">56</span></div>
+<div class="me"><span>Linha de tabela</span><span class="lab">40</span></div>
+<div class="me"><span>Linha de duas linhas</span><span class="lab">52</span></div>
+<div class="me"><span>Item da sidebar</span><span class="lab">36</span></div>
+<div class="me"><span>Botão, campo, chip</span><span class="lab">32</span></div>
+<div class="me"><span>Popover de filtro</span><span class="lab">340 larg.</span></div>
+<div class="me"><span>Ícone</span><span class="lab">16 · 1.75</span></div>
+</div>
+</div>
+</section>
+</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Raio</h2></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+<div class="rd"><div style="border-radius: 4px"></div><span class="tk">xs · 4</span><span class="lab">caixa, alternador</span></div>
+<div class="rd"><div style="border-radius: 6px"></div><span class="tk">sm · 6</span><span class="lab">botão, campo</span></div>
+<div class="rd"><div style="border-radius: 8px"></div><span class="tk">md · 8</span><span class="lab">cartão, popover</span></div>
+<div class="rd"><div style="border-radius: 10px"></div><span class="tk">lg · 10</span><span class="lab">painel no mapa</span></div>
+<div class="rd"><div style="border-radius: 14px"></div><span class="tk">xl · 14</span><span class="lab">modal</span></div>
+<div class="rd"><div style="border-radius: 9999px"></div><span class="tk">full</span><span class="lab">chip, avatar</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Sombra</h2><span class="gd">só no que flutua</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 20px; background: #0a0c17; border-radius: 8px">
+<div class="rd"><div style="background: #191c2e; border-color: #2c3150; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.35)"></div><span class="tk">shadow-sm</span><span class="lab">controle no mapa</span></div>
+<div class="rd"><div style="background: #191c2e; border-color: #2c3150; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35)"></div><span class="tk">shadow-md</span><span class="lab">popover, menu</span></div>
+<div class="rd"><div style="background: #191c2e; border-color: #2c3150; border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.4)"></div><span class="tk">shadow-lg</span><span class="lab">modal, drawer</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Vidro</h2><span class="gd">só na camada que flutua sobre o mapa (V7)</span></div><div class="ds-caixa">
+<div style="padding: 20px; border-radius: 8px; background: repeating-linear-gradient(135deg, #212540 0 14px, #333a5c 14px 18px)"><div style="width: 280px; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px; background: rgba(25,28,46,0.78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 1px 2px rgba(0,0,0,0.35)"><span class="tk">glass-bg · surface a 78%</span><span class="lab">glass-blur 18 · glass-brd branco a 8%</span><span class="lab">raio lg · 10 · shadow-sm</span></div></div>
+<span class="us">claro: surface #FFFFFF a 78% e borda foreground a 8%; com transparência reduzida, ou sem backdrop-filter, vira surface sólido com a mesma borda</span>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Movimento</h2><span class="gd">uma curva, sem mola, teto 220 ms</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div class="mv"><span class="tk">dur-fast · 120 ms</span><span class="lab">hover e pressão (press-scale 0.97)</span></div>
+<div class="mv"><span class="tk">dur-base · 180 ms</span><span class="lab">popover, menu, toast</span></div>
+<div class="mv"><span class="tk">dur-slow · 220 ms</span><span class="lab">modal e drawer</span></div>
+<div class="mv"><span class="tk">delay-tip · 300 ms</span><span class="lab">a espera da dica, só com mouse</span></div>
+<div class="mv"><span class="tk">dur-toast · 4 s</span><span class="lab">o toast antes de sair sozinho</span></div>
+<div class="mv"><span class="tk">dur-marker · 600 ms</span><span class="lab">o veículo até a posição nova, linear</span></div>
+<div class="mv"><span class="tk">dur-spin · 800 ms</span><span class="lab">a volta do spinner, linear</span></div>
+<div class="mv"><span class="tk">não anima</span><span class="lab">entrada de tela, número contando, loop</span></div>
+</div>
+<span class="us">curva cubic-bezier(0.16, 1, 0.3, 1); a saída usa a duração de baixo; reduzir movimento zera as durações; dado ao vivo troca no lugar. As leis, as amostras e cada peça estão na 21</span>
+</div>
+</section>
+
+</div>
+
+</div>
+
+</div>
+</x-dc>
+</body>
+</html>

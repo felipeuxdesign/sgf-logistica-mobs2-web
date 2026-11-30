@@ -1,0 +1,56 @@
+<!-- @dsCard group="Dados" height=468 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Rodapé da paginação</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var LOG = M2.mock.log;
+  var VOLUME = M2.mock.volume.casos.find(function (c) { return c.id === 'log-de-90-dias'; });
+  var entre = function (p) { return function (a) { var d = a.data_hora.slice(0, 10); return d >= p.inicio && d <= p.fim; }; };
+  // os 90 dias do Log (193 alterações, 10 páginas) e a semana de 10/09 a 17/09 (27, 2 páginas), como o T13
+  var NOVENTA = LOG.alteracoes.concat(VOLUME.alteracoes_a_mais).filter(entre(VOLUME.periodo));
+  var SEMANA = LOG.alteracoes.filter(entre(LOG.semana.periodo));
+  // a Programação do dia em 17/09: uma página só
+  var ESCALAS = M2.mock.programacao.dias['2026-09-17'].escalas;
+
+  // o rodapé vivo: a página muda pelos números e pelas setas, e os números vêm do paginar
+  function Vivo(props) {
+    var s = useState(props.inicial || 1); var pagina = s[0]; var setPagina = s[1];
+    var pag = M2.paginar(props.linhas, null, pagina);
+    return e(M2.Rodape, { total: pag.total, ini: pag.ini, fim: pag.fim, pagina: pag.pagina, paginas: pag.paginas, nome: props.nome, aoPagina: setPagina });
+  }
+
+  function Linha(props) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', width: props.largura || '100%' } },
+      e('span', { className: 'fh' }, props.legenda), props.children);
+  }
+
+  function Vitrine() {
+    return e('div', { style: { padding: 'var(--space-4)', display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' } },
+      e(Linha, { legenda: 'Vivo: os 90 dias do Log, 193 registros em 10 páginas (clique nos números e nas setas)' },
+        e(Vivo, { linhas: NOVENTA, nome: 'registros' })),
+      e(Linha, { legenda: 'No meio: a página 5, com as reticências dos dois lados' },
+        e(Vivo, { linhas: NOVENTA, nome: 'registros', inicial: 5 })),
+      e(Linha, { legenda: 'Na última: a seta de depois apaga, com a dica' },
+        e(Vivo, { linhas: NOVENTA, nome: 'registros', inicial: 10 })),
+      e(Linha, { legenda: 'A semana de 10/09 a 17/09: 27 registros, a página 2' },
+        e(Vivo, { linhas: SEMANA, nome: 'registros', inicial: 2 })),
+      e(Linha, { legenda: 'Uma página só: só o total, sem botão' },
+        e(Vivo, { linhas: ESCALAS, nome: 'escalas' })),
+      e(Linha, { legenda: 'Em 360: os números saem, ficam as setas', largura: 360 },
+        e(Vivo, { linhas: NOVENTA, nome: 'registros', inicial: 3 })));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

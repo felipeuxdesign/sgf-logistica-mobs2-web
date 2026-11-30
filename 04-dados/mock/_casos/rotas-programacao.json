@@ -1,0 +1,17 @@
+{
+ "_sobre": "Os casos que produzem os estados da T02 (Rotas) e da T03 (Programação do dia). O protótipo abre cada um por ?estado=REFERENCIA. Alimenta os quadros T02-08 e T03-10.",
+ "casos": [
+  {
+   "id": "uc-sem-rota",
+   "referencia": "T02-08",
+   "descricao": "A UC Operação Belo Horizonte antes da primeira rota: a lista de Rotas vira o estado vazio da 07, até o pé do conteúdo, com o cabeçalho da tabela e a Nova rota.",
+   "o_que_muda": "rotas.json: a lista rotas vem vazia (saem a R-014, a R-031, a R-008 e a R-022). Ficam a planilha de exemplo, as opções de roteirização e o porte, pra Nova rota funcionar a partir do vazio. Nenhum outro arquivo muda: o caso só abre na T02."
+  },
+  {
+   "id": "dia-sem-escala-21-09",
+   "referencia": "T03-10",
+   "descricao": "Segunda, 21/09/2026: a véspera ainda não gerou as escalas. A Programação mostra o estado vazio da 07 com Importar e Escala avulsa, sem a barra do dia, porque não tem o que publicar.",
+   "o_que_muda": "A Programação abre com a Data em 21/09/2026. programacao.json: o dia 2026-09-21 tem a lista de escalas vazia, sem publicação e sem pendência; as rotas fixas geram a escala em 2026-09-20T18:00. Nada mais muda."
+  }
+ ]
+}

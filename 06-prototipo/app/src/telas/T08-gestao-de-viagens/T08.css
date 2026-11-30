@@ -1,0 +1,194 @@
+/* T08 · Gestão de viagens. As medidas são as dos quadros (02-telas/T08-gestao-de-viagens/quadros); as cores, os tokens.
+   A raiz não faz caixa: a topbar, a barra e o conteúdo ficam no fluxo da casca, como em toda tela. O que vai pra camada
+   (o menu, os modais, a folha e o toast) mora fora da raiz e leva o prefixo t08- no nome. */
+.t08 { display: contents; }
+
+/* a página rola inteira, com o trilho de 12 na borda da janela (C-211, C-216): o respiro de 20 à direita vira 8 + 12 do
+   trilho; no toque não há trilho desenhado (P12) e o respiro volta inteiro */
+.t08 .t08-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.tela.dmob .t08 .t08-pagina { padding-right: 0; }
+@media (pointer: coarse) {
+  .t08 .t08-pagina { padding-right: var(--space-5); }
+  .tela.dmob .t08 .t08-pagina { padding-right: var(--space-3); }
+}
+
+/* o resumo do dia na barra: a bolinha de cada status com o número (folha 16). Na conta da barra o lado direito vale 186
+   (o resumo de quatro status, 109, e o lugar do Limpar que saiu, 76,75), tenha ou não resumo: assim a barra cede como
+   09-interacao/filtros.md manda pra esta tela (em 1280, Status e Motorista no Mais filtros; em 1200, também a Rota; no
+   tablet deitado, Status e Motorista, como o quadro) e os chips não pulam ao trocar pra um dia sem viagem */
+.t08 .t08-direita { display: inline-flex; align-items: center; }
+.t08 .ytb-medidor .t08-direita { min-width: 186px; }
+/* o Mais filtros com o ícone na frente tem o respiro de 12 dos dois lados, como o quadro (chip lead) */
+.t08 .ytb .chip.more { padding-right: var(--space-3); }
+.t08 .t08-resumo-item { display: inline-flex; align-items: center; gap: var(--space-1); }
+.t08 .t08-resumo-item > i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: var(--radius-full); }
+.t08 .t08-resumo-longo { margin-left: var(--space-1); }
+
+/* a etiqueta corrigido colada no número (folha 15): antes dele, na tabela; no previsto × realizado, ao lado do rótulo */
+.t08 .t08-km-corrigido { display: inline-flex; align-items: center; gap: var(--space-2); }
+.t08 .t08-etq { cursor: default; }
+.t08 .t08-kl-etq { display: flex; align-items: center; gap: var(--space-2); min-height: 22px; }
+
+/* a tabela que rola de lado no tablet: a linha do grupo segue com o fundo dela, mesmo com a 1ª coluna presa */
+.t08 .tw-de-lado .tbl tr.grp td:first-child { background: var(--background); }
+
+/* o estado no lugar da lista e do detalhe, até o pé do conteúdo (T08-08, T08-09, T08-10) */
+.t08 .t08-cheio { flex: 1 1 auto; display: flex; flex-direction: column; }
+.t08 .t08-cheio-corpo { flex: 1 1 auto; display: flex; flex-direction: column; }
+.t08 .t08-cheio > .tbl { flex: 0 0 auto; }
+
+/* o detalhe da viagem: o cartão do mapa à esquerda e o lado de 352 (no tablet, o mapa de 600, C-33); no quadro, 584 */
+/* o detalhe fica com o que sobra até o pé da página, e o mapa e a lista do histórico levam a sobra (o quadro deixa 22 embaixo, 20 do respiro e 2 que sobram na janela de 1024). No computador
+   encolhe até 470 quando isso faz a página caber (a janela do Full HD, 03/12); se ela rola de qualquer jeito, fica com 584 e o histórico inteiro (DetalheDaViagem, P11); no tablet, 584 */
+.t08 .t08-detalhe { display: flex; gap: var(--space-4); flex: 1 1 0; min-height: 470px; margin-bottom: 2px; } .tela.dtab .t08 .t08-detalhe, .t08 .t08-detalhe.t08-detalhe-alto { flex: 1 0 584px; min-height: 584px; }
+/* a lista com rolagem própria em cima do detalhe (C-229): quando ela não cabe inteira com o detalhe em 470, rola dentro do
+   cartão, na altura que o DetalheDaViagem dá (--t08-lista), e a página não rola. O cabeçalho fica preso no topo e a linha
+   do grupo embaixo dele, empurrada pela do grupo seguinte (C-214); a barra começa embaixo do cabeçalho, com a faixa dele em
+   cima (C-211), e a viagem que ganha o foco aparece inteira embaixo dos dois */
+.t08 .t08-pagina[data-arranjo="dividida"] > .t08-lista { flex: 0 0 var(--t08-lista); scroll-padding-top: 72px; }
+/* fora dela, o cartão só recorta, como todo cartão de tabela: a roda do mouse em cima da lista rola a página */
+.t08 .t08-pagina:not([data-arranjo="dividida"]) > .t08-lista { overflow: clip; overscroll-behavior: auto; }
+.t08 .t08-pagina[data-arranjo="dividida"] > .t08-lista:not(:has(tr.grp)) { scroll-padding-top: 36px; }
+.t08 .t08-pagina[data-arranjo="dividida"] > .t08-lista thead th { position: sticky; top: 0; z-index: 2; }
+.t08 .t08-pagina[data-arranjo="dividida"] > .t08-lista tr.grp > td { position: relative; z-index: 1; }
+.t08 .t08-pagina[data-arranjo="dividida"] > .t08-lista::-webkit-scrollbar { background: linear-gradient(var(--background) 0 35px, var(--border) 35px 36px, transparent 36px); }
+.t08 .t08-pagina[data-arranjo="dividida"] > .t08-lista::-webkit-scrollbar-track { margin-top: 36px; }
+.t08 .t08-mapa-cartao { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; isolation: isolate; }
+.t08 .t08-lado { flex: 0 0 352px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.tela.dtab .t08 .t08-mapa-cartao { flex: 0 1 600px; }
+.tela.dtab .t08 .t08-lado { flex: 1 0 352px; }
+.t08 .t08-mapa-moldura { position: relative; flex: 0 1 auto; min-height: 0; overflow: hidden; isolation: isolate; border-radius: 0; }
+.t08 .t08-mapa-moldura.t08-cresce { flex: 1 1 auto; }
+.t08 .t08-mapa-moldura.t08-mapa-solto { border-radius: var(--radius-md); }
+.t08 .t08-mapa-moldura .mapa-atribuicao { bottom: calc(6px + var(--t08-sobra, 0px)); }
+/* o desenho do mapa ocupa só a moldura (a vista de 532 cabe nela cortando a sobra, como o quadro faz com o slice) */
+.t08 .t08-mapa-moldura .map > svg { top: var(--t08-sobra, 0px) !important; height: calc(100% - 2 * var(--t08-sobra, 0px)) !important; }
+/* o cabeçalho do cartão: 52 numa linha; no tablet, 72, com o ativo e o motorista embaixo do título (C-75) */
+.t08 .t08-mapa-cab { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; height: 52px; padding: 1px var(--space-4) 0; border-bottom: 1px solid var(--border); }
+.t08 .t08-mapa-cab > .i16, .t08 .t08-mapa-cab-linha > .i16 { color: var(--muted-foreground); }
+.t08 .t08-mapa-titulo { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.t08 .t08-etiqueta { min-width: 0; max-width: 100%; overflow: hidden; } .t08 .t08-etiqueta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .t08 .t08-etiqueta-medida { position: absolute; left: 0; top: 0; display: flex; visibility: hidden; pointer-events: none; }
+.t08 .t08-mapa-cab .sp, .t08 .t08-mapa-cab-linha .sp { flex: 1; }
+.t08 .t08-mapa-cab-2 { flex-direction: column; justify-content: center; align-items: stretch; gap: var(--space-1); height: 72px; }
+.t08 .t08-mapa-cab-linha { display: flex; align-items: center; gap: 10px; }
+.t08 .t08-mapa-cab-tag { display: flex; padding-left: 26px; min-width: 0; }
+.t08 .t08-mapa-cab-tag > .tgx { min-width: 0; }
+
+/* o player compacto (folha 12): vidro de 44, a 16 das bordas (12 no celular) */
+.t08 .t08-player { position: absolute; display: flex; align-items: center; gap: var(--space-3); height: 44px; padding: 0 14px 0 6px; }
+.t08 .t08-regua { flex: 1; position: relative; height: 4px; border-radius: var(--radius-full); background: var(--track); cursor: pointer; touch-action: none; }
+.t08 .t08-regua::before { content: ""; position: absolute; left: -8px; right: -8px; top: -10px; bottom: -10px; }
+@media (pointer: coarse) { .t08 .t08-regua::before { top: -20px; bottom: -20px; } }
+.t08 .t08-regua:focus-visible { outline-offset: 6px; }
+.t08 .t08-regua-feito { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--radius-full); background: var(--primary); }
+.t08 .t08-bolinha { position: absolute; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: var(--radius-full); background: var(--foreground); box-shadow: var(--shadow-sm); }
+.t08 .t08-hora { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* o cartão da parada no mapa (o card Parada do Replay, folha 11): 288, em cima do ponto, com a seta */
+
+/* o previsto × realizado: seis números em duas colunas */
+.t08 .t08-pr { padding: var(--space-3) 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.t08 .t08-pr-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.t08 .t08-pr-n { gap: 2px; padding: var(--space-2) var(--space-3); }
+.t08 .t08-tv { font-size: 14px; line-height: 20px; }
+
+/* o histórico: Paradas e Eventos e o Fotos das entregas; a lista rola por dentro quando não cabe (C-211) */
+.t08 .t08-hist { flex: 1; min-height: 0; padding: var(--space-3) 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.t08 .t08-hist-solto { flex: 0 0 auto; }
+.t08 .t08-hist-cab { display: flex; align-items: center; gap: var(--space-2); }
+.t08 .t08-hist-cab .sp { flex: 1; }
+.t08 .t08-abas { flex: 0 0 auto; white-space: nowrap; }
+.t08 .t08-hist-lista { min-height: 0; display: flex; flex-direction: column; }
+.t08 .t08-hist-lista.t08-aberta > * { flex-shrink: 0; }
+.t08 .t08-par-cab, .t08 .t08-par { display: grid; grid-template-columns: 20px minmax(0, 1fr) 48px 60px; column-gap: var(--space-2); align-items: center; border-bottom: 1px solid var(--border); }
+.t08 .t08-par-cab { height: 24px; min-height: 22px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted-foreground); }
+.t08 .t08-dir { text-align: right; }
+.t08 .t08-par { height: 28px; min-height: 25px; font-size: 13px; line-height: 20px; }
+@media (hover: hover) { .t08 .t08-par:hover { background: var(--surface-muted); } }
+.t08 .t08-par-clica { cursor: pointer; }
+.t08 .t08-par-n { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: var(--radius-full); font-size: 11px; line-height: 16px; font-weight: 700; }
+.t08 .t08-par-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.t08 .t08-forte { font-weight: 600; }
+.t08 .t08-par-prev { text-align: right; color: var(--muted-foreground); }
+.t08 .t08-par-real { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.t08 .t08-cam { position: relative; display: inline-flex; padding: 0; border: 0; background: none; color: var(--muted-foreground); cursor: pointer; }
+.t08 .t08-cam::after { content: ""; position: absolute; left: -5px; right: -5px; top: -5px; bottom: -5px; }
+@media (pointer: coarse) { .t08 .t08-cam::after { left: -15px; right: -15px; top: -15px; bottom: -15px; } }
+@media (hover: hover) { .t08 .t08-cam:hover { color: var(--foreground); } }
+.t08 .t08-par-dobra { display: flex; align-items: center; gap: var(--space-2); height: 28px; min-height: 25px; border-bottom: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.t08 .t08-par-dobra > .i14 { color: var(--success); }
+.t08 .t08-par-dobra .sp { flex: 1; }
+.t08 .t08-par-nota { margin-top: var(--space-2); }
+.t08 .t08-lk { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+.t08 .t08-tl { min-height: 0; }
+
+/* o celular: a viagem aberta em tela cheia (C-30) e os cartões das viagens (folha 10) */
+.t08 .t08-viagem-topo { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--space-1); }
+.t08 .t08-viagem-lado { display: flex; flex-direction: column; gap: var(--space-2); }
+.t08 .t08-cartao { cursor: pointer; }
+/* os cartões em duas colunas quando cabem dois de 320 (10-responsividade/regras.md: de 480 a 767); o grupo ocupa a linha */
+.t08 .t08-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-2); align-items: start; }
+.t08 .t08-cartoes > .mgh { grid-column: 1 / -1; }
+.t08 .t08-mais-cartao { width: 44px; height: 44px; margin: -10px -12px -10px -4px; }
+
+/* ---------- as camadas (fora da raiz) ---------- */
+/* o menu da viagem: o item com o motivo curto à direita (folha 07) */
+.t08-menu { line-height: 20px; }
+.t08-menu .mi kbd { white-space: nowrap; }
+/* o item da vez fica marcado (o .mi.hv da folha 07; o .mn .mi das peças comuns apaga o fundo, ver o relatório) */
+.t08-menu .mi.hv { background: var(--surface-muted); }
+@media (hover: hover) { .t08-menu .mi:not([aria-disabled="true"]):hover { background: var(--surface-muted); } }
+/* os modais: o texto longo de 72, sem alça; a lista de dados de 136; o link com o ícone */
+.t08-modal .t08-ta { display: block; width: 100%; height: 72px; resize: none; font-family: inherit; overflow: auto; }
+.t08-modal .t08-kvl-136 { grid-template-columns: 136px minmax(0, 1fr); margin: 0; }
+.t08-modal .t08-lk { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+.t08-modal .t08-lk-icone { display: inline-flex; align-items: center; gap: var(--space-1); margin-left: 6px; vertical-align: top; }
+.t08-modal .t08-lk-icone .i14 { color: var(--primary); }
+.t08-modal .t08-apagado { color: var(--muted-foreground); }
+/* as fotos (folha 13): a foto grande de 472 (300 no celular) e a fila de 96 (80), com a imagem cobrindo a caixa */
+/* no tablet, o lg cabe na janela com 16 de cada lado e 24 em cima e embaixo (T08-02 no tablet) */
+.tela.dtab .md.t08-fotos-modal { width: min(1040px, calc(100vw - 2 * var(--space-4))); max-height: calc(100vh - 2 * var(--space-6)) !important; }
+.t08-fotos-modal .t08-fotos-esq { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.t08-fotos-modal .t08-fotos-dir { display: flex; flex-direction: column; gap: var(--space-4); }
+.t08-fotos-modal .phi { touch-action: pan-y; }
+.t08-fotos-modal .phi img { display: block; width: 100%; height: 472px; object-fit: cover; user-select: none; }
+.t08-fotos-modal.fs .phi img { height: 300px; }
+.t08-fotos-modal .t08-seta { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--foreground); cursor: pointer; }
+.t08-fotos-modal .t08-conta { position: absolute; left: var(--space-3); bottom: var(--space-3); background: var(--photo-tag-bg); color: var(--foreground); }
+.t08-fotos-modal .t08-fila { overflow-x: auto; scrollbar-width: none; }
+.t08-fotos-modal .t08-fila::-webkit-scrollbar { display: none; }
+.t08-fotos-modal .phc { padding: 0; border: 0; background: none; text-align: left; font-family: inherit; cursor: pointer; }
+.t08-fotos-modal .phc img { display: block; width: 100%; height: 65px; object-fit: cover; }
+.t08-fotos-modal.fs .phc img { height: 54px; }
+.t08-fotos-modal .t08-fotos-kvl { grid-template-columns: 88px minmax(0, 1fr); margin: 0; font-size: 13px; line-height: 20px; }
+.t08-fotos-modal .t08-fotos-vazio { min-height: 240px; }
+/* a folha de ações do celular: itens de 48, texto 16 e ícone 20 (folha 07); o X de 44, como os quadros */
+.t08-folha .shh > .bt.io { width: 44px; height: 44px; }
+.t08-folha .shb { padding: 0 0 var(--space-3); gap: 0; }
+.t08-folha .t08-folha-itens { display: flex; flex-direction: column; }
+.t08-folha .t08-folha-mi { display: flex; align-items: center; gap: 14px; width: 100%; height: 48px; padding: 0 var(--space-4); border: 0; background: transparent; font-family: inherit; font-size: 16px; line-height: 24px; color: var(--foreground); text-align: left; cursor: pointer; }
+.t08-folha .t08-folha-mi.dng { color: var(--destructive-fg); }
+.t08-folha .t08-folha-mi.ds { color: var(--subtle-foreground); cursor: default; }
+.t08-folha .t08-folha-rot { flex: 1; min-width: 0; }
+.t08-folha .t08-folha-motivo { font-size: 13px; line-height: 20px; }
+.t08-folha .t08-folha-sep { height: 1px; background: var(--border); margin: var(--space-1) 0; }
+/* o toast fica a 24 da borda, como os quadros (o host comum põe a 20; ver o relatório) */
+.tela:not(.dmob):has(.t08) > .toast-pilha { right: var(--space-6); bottom: var(--space-6); }
+
+/* o alvo de 44 com pointer: coarse, sem mudar o desenho (lei 8 do protótipo): a área passa da caixa por um pseudo-elemento */
+@media (pointer: coarse) {
+  .t08 .cab-i, .t08 .t08-resumo { position: relative; }
+  .t08 .cab-i::after { content: ""; position: absolute; inset: -15px; }
+  .t08 .t08-resumo::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -14px; }
+  .t08-fotos-modal .t08-seta::after { content: ""; position: absolute; inset: -6px; }
+  /* a linha da viagem tem 40: o toque passa 2 pra cima e pra baixo (até a linha do grupo e a borda do cartão) */
+  .t08 .tbl tbody tr.clicavel td:not(:first-child):not(.ca) { position: relative; }
+  .t08 .tbl tbody tr.clicavel td:not(:first-child):not(.ca)::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; bottom: -2px; z-index: 1; }
+  /* o campo de 32 do km: o toque passa 7 pra cima e pra baixo, e leva o foco pro campo */
+  .t08-modal .t08-in-km { position: relative; }
+  .t08-modal .t08-in-km::after { content: ""; position: absolute; left: 0; right: 0; top: -7px; bottom: -7px; }
+  .t08-modal .t08-in-km > input { position: relative; z-index: 1; }
+  /* a barra fica por cima do conteúdo, pra a área de toque do resumo passar da borda dela */
+  .t08 .ytb { z-index: 1; }
+}
+.t08 .cartao-mapa { z-index: 20; }

@@ -1,0 +1,29 @@
+{
+ "_sobre": "Os casos das telas de mapa, um por estado: T05-06 e T05-07 (Ao vivo), T06-08 (Replay) e T07-06 (Controle de passagem). O protótipo abre o caso por ?estado=REFERENCIA; o que muda está escrito em cima de aovivo.json, replay.json e passagem.json.",
+ "casos": [
+  {
+   "id": "ao-vivo-abrindo",
+   "referencia": "T05-06",
+   "descricao": "A UC Operação Belo Horizonte abrindo às 11:20: a base do mapa já está e as posições ainda não chegaram.",
+   "o_que_muda": "Vale aovivo.abrindo: nenhum ativo entra no mapa, o painel fica em esqueleto no formato dele (o grupo e as linhas de três linhas, sem número) e a contagem não aparece; no meio do mapa, Carregando posições. Nada marcado, como no T05-00."
+  },
+  {
+   "id": "ao-vivo-sem-atualizacao",
+   "referencia": "T05-07",
+   "descricao": "CD Barreiro marcada; as posições pararam de chegar às 11:18 e o sistema tenta de novo a cada 30 s.",
+   "o_que_muda": "Vale aovivo.sem_atualizacao: a contagem troca o atualiza em 30 s por última às 11:18 e o aviso Sem atualização há 2 min entra embaixo dela até voltar; o mapa fica com a última posição de cada ativo (as de aovivo.ativos) e nada anda."
+  },
+  {
+   "id": "replay-ativo-sem-posicao",
+   "referencia": "T06-08",
+   "descricao": "Com os três ativos de 16/09 no replay, o V-019 entra com 17/09 de 09:00 a 11:00 e não tem posição no período: o último sinal foi às 08:20.",
+   "o_que_muda": "Vale replay.sem_posicao em cima de replay.tres_ativos: o V-019 entra na lista em series-4, com o aviso em âmbar, o olho apagado e o lápis; o rastro 2026-09-17/V-019 não tem traçado no período, então o mapa e o player seguem com os outros três e o contador vai pra 4 de 20."
+  },
+  {
+   "id": "passagem-sem-resultado",
+   "referencia": "T07-06",
+   "descricao": "Consulta no Anel Rodoviário x Av. Amazonas, raio de 900 m, CD Contagem, de 16/09 às 22:00 a 17/09 às 06:00, fora da janela de atividade da CD Contagem: ninguém passou.",
+   "o_que_muda": "Vale passagem.sem_passagem no lugar de passagem.consulta: o resumo mostra o período de dois dias com a data junto da hora, o lugar da lista vira Ninguém passou no raio e o mapa fica só com o ponto e o raio, sem trajeto."
+  }
+ ]
+}

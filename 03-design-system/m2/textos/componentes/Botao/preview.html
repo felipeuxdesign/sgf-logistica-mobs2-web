@@ -1,0 +1,120 @@
+<!-- @dsCard group="Ações" height=684 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Botão</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var useState = React.useState;
+
+  // a espera do carregando, como o código: uma volta do spinner, com piso de 400 (simulacao/baixar.js)
+  function espera() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--dur-spin').trim();
+    var ms = v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+    return Math.max(ms || 0, 400);
+  }
+
+  var TIPOS = [
+    { c: 'p', nome: 'Primário', rot: 'Salvar' },
+    { c: 's', nome: 'Secundário', rot: 'Cancelar' },
+    { c: 'g', nome: 'Fantasma', rot: 'Limpar' },
+    { c: 'dg', nome: 'Destrutivo', rot: 'Inativar área' }
+  ];
+  var ESTADOS = ['Repouso', 'Mouse em cima', 'Pressionado', 'Foco', 'Apagado', 'Carregando'];
+
+  function celula(t, i) {
+    var base = 'bt ' + t.c;
+    if (i === 0) return e('button', { type: 'button', className: base }, t.rot);
+    if (i === 1) return e('button', { type: 'button', className: base + ' hv' }, t.rot);
+    if (i === 2) return e('button', { type: 'button', className: base + ' pr' }, t.rot);
+    if (i === 3) return e('button', { type: 'button', className: base + ' fc' }, t.rot);
+    if (i === 4) return e('button', { type: 'button', className: base + ' ds', 'aria-disabled': 'true' }, t.rot);
+    return e('button', { type: 'button', className: base + ' ld ctr', 'aria-disabled': 'true', 'aria-busy': 'true' },
+      e('span', { className: 'lbl' }, t.rot), e(Icone, { de: I.LoaderCircle, className: 'spin' }));
+  }
+
+  function Matriz() {
+    var filhos = [e('span', { key: 'h' })];
+    ESTADOS.forEach(function (s) { filhos.push(e('span', { key: 'h' + s, className: 'lab' }, s)); });
+    TIPOS.forEach(function (t) {
+      filhos.push(e('span', { key: t.c, className: 'lab' }, t.nome));
+      ESTADOS.forEach(function (s, i) { filhos.push(e('span', { key: t.c + i }, celula(t, i))); });
+    });
+    return e('div', { style: { display: 'grid', gridTemplateColumns: '76px repeat(6, max-content)', columnGap: 'var(--space-2)', rowGap: 'var(--space-3)', alignItems: 'center' } }, filhos);
+  }
+
+  function Formas() {
+    return e('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)', alignItems: 'center' } },
+      e('button', { type: 'button', className: 'bt p sm lead nar' }, e(Icone, { de: I.Plus }), 'Nova rota'),
+      e('button', { type: 'button', className: 'bt g sm lead' }, e(Icone, { de: I.Pencil }), 'Editar'),
+      e('button', { type: 'button', className: 'bt g io sm', 'aria-label': 'Remover lote' }, e(Icone, { de: I.Trash2 })),
+      e('button', { type: 'button', className: 'bt p lead' }, e(Icone, { de: I.History }), 'Abrir no Replay'),
+      e('button', { type: 'button', className: 'bt g io', 'aria-label': 'Fechar' }, e(Icone, { de: I.X })),
+      e('button', { type: 'button', className: 'bt s mbt lead' }, e(Icone, { de: I.MapPinned }), 'Ver registros'),
+      e('button', { type: 'button', className: 'bt s io mio', 'aria-label': 'Mais ações' }, e(Icone, { de: I.Ellipsis, tamanho: 20 }))
+    );
+  }
+
+  // o Publicar o dia apagado (T03-01): a dica diz o que falta, no mouse, no foco, no clique e no toque (P7)
+  function PublicarBloqueado() {
+    var dica = M2.useDica('Resolva as 2 pendências pra publicar');
+    return e('button', Object.assign({ type: 'button', className: 'bt p ds', 'aria-disabled': 'true' }, dica), 'Publicar o dia');
+  }
+
+  // o Exportar dos Relatórios: com ícone, o spinner entra no lugar dele e o texto fica (T12, BotaoExportar)
+  function Exportar() {
+    var s = useState(false); var gerando = s[0]; var setGerando = s[1];
+    if (gerando) return e('button', { type: 'button', className: 'bt p ld', 'aria-busy': 'true', 'aria-disabled': 'true' }, e(Icone, { de: I.LoaderCircle, className: 'spin' }), 'Exportar');
+    return e('button', { type: 'button', className: 'bt p lead', onClick: function () { setGerando(true); setTimeout(function () { setGerando(false); }, espera()); } }, e(Icone, { de: I.Download }), 'Exportar');
+  }
+
+  // o rodapé do Novo motivo (T04): o porquê à vista, antes do Cancelar (.blk), e o botão sem dica; sem ícone, o carregando
+  // fica no meio e guarda a largura (.ld.ctr). Salvar ou Cancelar fecham o modal: aqui, o campo volta vazio
+  function Rodape() {
+    var n = useState(''); var nome = n[0]; var setNome = n[1];
+    var c = useState(false); var carregando = c[0]; var setCarregando = c[1];
+    var bloqueio = nome.trim() ? null : 'Dê um nome ao motivo';
+    var cls = 'bt p' + (bloqueio ? ' ds' : '') + (carregando ? ' ld ctr' : '');
+    return e('div', { style: { border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', overflow: 'hidden', background: 'var(--surface)' } },
+      e('div', { style: { padding: 'var(--space-4) var(--space-6)' } },
+        e(M2.CampoTexto, { rotulo: 'Nome', obrigatorio: true, ajuda: 'Aparece no app do funcionário, na lista de motivos.', valor: nome, aoMudar: setNome, maxLength: 60, largura: '320px' })),
+      e('div', { className: 'mdf' },
+        e('span', { className: 'hl' }, '* obrigatório'),
+        e('span', { className: 'sp' }),
+        bloqueio ? e('span', { className: 'blk', role: 'status' }, e(Icone, { de: I.CircleAlert, t: 14 }), bloqueio) : null,
+        e('button', { type: 'button', className: 'bt s', onClick: function () { setNome(''); } }, 'Cancelar'),
+        e('button', { type: 'button', className: cls, 'aria-disabled': bloqueio || carregando ? 'true' : undefined, 'aria-busy': carregando || undefined,
+          onClick: function () { if (bloqueio || carregando) return; setCarregando(true); setTimeout(function () { setCarregando(false); setNome(''); }, espera()); } },
+          e('span', { className: 'lbl' }, 'Salvar motivo'), carregando ? e(Icone, { de: I.LoaderCircle, className: 'spin' }) : null))
+    );
+  }
+
+  function Vitrine() {
+    return e('div', { style: { padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', background: 'var(--background)', minHeight: '100%', minWidth: 0 } },
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } }, e('span', { className: 'gt' }, 'Quatro tipos, seis estados'),
+        // a matriz é larga: no cartão estreito, rola dentro da caixa dela, e a página não rola de lado (P8)
+        e('div', { style: { overflowX: 'auto', maxWidth: '100%', paddingBottom: 'var(--space-1)' } }, e(Matriz))),
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+        e('span', { className: 'gt' }, 'Tamanhos e forma'),
+        e('span', { className: 'gd' }, '28 (.sm), 32 e 40 (.mbt, .mio) · .lead e .nar com o ícone na frente · .io só com ícone'),
+        e(Formas)),
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+        e('span', { className: 'gt' }, 'Ao vivo'),
+        e('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)', alignItems: 'center' } }, e(PublicarBloqueado), e(Exportar)),
+        e(Rodape))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

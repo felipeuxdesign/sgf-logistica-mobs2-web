@@ -1,0 +1,1339 @@
+{
+ "_sobre": "Violações e ocorrências do dia: os tipos, as contagens, por tipo e por hora, a fila e cada alerta com a regra, onde se configura, a tratativa e o trecho no mapa. Alimenta T09-00 a T09-09; no T05, o selo de alerta sai de quem tem alerta não tratado aqui (C-24); no T10, o botão Ver alerta abre o alerta do registro; no T13, o Registro das tratativas aponta pro id daqui.",
+ "_notas": "Hora \"HH:MM\" e data e hora \"AAAA-MM-DDTHH:MM\"; duração em segundos, contada até 11:20 quando em curso. O id do alerta é o código OC- quando algum quadro mostra (OC-2216 e OC-2207, no T13); os outros 8 não têm código em quadro, ficam com codigo null e o id é dia/ativo/início. Texto (o_que_aconteceu, regra.texto, onde_se_configura.texto, linha_do_tempo, descrição da tratativa) só onde o quadro mostra; o resto é null e está nos achados (_notas/acompanhamento.md). A regra aponta pelo id pro lote da área (areas.json, área e número) e pra linha de modelo (parametros.json); a tolerância e o limite moram lá. Coordenada em [lat, lng], convertida do px da base com LL(x, y) de gen/bh.py; a forma da área mora em areas.json.",
+ "tipos": [
+  {
+   "id": "entrada_area_proibida",
+   "nome": "Entrada em área proibida",
+   "nome_curto": "Entrada em área proibida",
+   "explicacao": null
+  },
+  {
+   "id": "saida_area_operacao",
+   "nome": "Saída de área de operação",
+   "nome_curto": "Saída de área de operação",
+   "explicacao": null
+  },
+  {
+   "id": "parada_nao_prevista",
+   "nome": "Parada não prevista",
+   "nome_curto": "Parada não prevista",
+   "explicacao": {
+    "titulo": "O que conta como parada não prevista",
+    "texto": "Veículo parado, com a ignição desligada ou a velocidade zero, por mais tempo que o limite do modelo, fora de um local previsto: parada da rota, cerca da UO ou local cadastrado. Pausa aberta no app não conta."
+   }
+  },
+  {
+   "id": "desvio_de_rota",
+   "nome": "Desvio de rota",
+   "nome_curto": "Desvio de rota",
+   "explicacao": null
+  },
+  {
+   "id": "fora_do_horario_previsto",
+   "nome": "Operação fora do horário previsto",
+   "nome_curto": "Fora do horário previsto",
+   "explicacao": null
+  },
+  {
+   "id": "entrega_fora_da_janela",
+   "nome": "Entrega fora da janela",
+   "nome_curto": "Entrega fora da janela",
+   "explicacao": null
+  },
+  {
+   "id": "ocorrencia_do_motorista",
+   "nome": "Ocorrência aberta pelo funcionário",
+   "nome_curto": "Ocorrência do funcionário",
+   "explicacao": null
+  }
+ ],
+ "severidades": [
+  {
+   "id": "alta",
+   "nome": "Alta"
+  },
+  {
+   "id": "media",
+   "nome": "Média"
+  },
+  {
+   "id": "baixa",
+   "nome": "Baixa"
+  }
+ ],
+ "tratativas": [
+  {
+   "id": "nao_tratado",
+   "nome": "Não tratado"
+  },
+  {
+   "id": "em_aberto",
+   "nome": "Em aberto"
+  },
+  {
+   "id": "tratado",
+   "nome": "Tratado"
+  }
+ ],
+ "tratativa_padrao_da_fila": [
+  "nao_tratado",
+  "em_aberto"
+ ],
+ "motivos_de_tratativa": [
+  "Justificada pela operação"
+ ],
+ "paginacao": {
+  "por_pagina": 20,
+  "ordem": "inicio_desc"
+ },
+ "dias": [
+  {
+   "data": "2026-09-17",
+   "ate": "11:20",
+   "contagens": {
+    "total": 10,
+    "nao_tratados": 5,
+    "em_aberto": 3,
+    "tratados": 2,
+    "tratados_pct_do_dia": 20
+   },
+   "por_tipo": {
+    "entrada_area_proibida": 4,
+    "saida_area_operacao": 1,
+    "parada_nao_prevista": 2,
+    "desvio_de_rota": 2,
+    "fora_do_horario_previsto": 0,
+    "entrega_fora_da_janela": 0,
+    "ocorrencia_do_motorista": 1
+   },
+   "por_hora": {
+    "06:00": 2,
+    "07:00": 1,
+    "08:00": 1,
+    "09:00": 1,
+    "10:00": 3,
+    "11:00": 2
+   },
+   "fila": {
+    "alertas": [
+     "2026-09-17/V-008/11:05",
+     "2026-09-17/V-008/11:02",
+     "2026-09-17/V-022/10:48",
+     "2026-09-17/V-022/10:42",
+     "2026-09-17/V-008/09:02",
+     "2026-09-17/V-014/08:55",
+     "2026-09-17/V-044/06:58",
+     "2026-09-17/V-008/06:41"
+    ],
+    "quantos": 8,
+    "fora_da_fila": 2,
+    "paginas": 1
+   }
+  },
+  {
+   "data": "2026-09-13",
+   "ate": null,
+   "contagens": {
+    "total": 0,
+    "nao_tratados": 0,
+    "em_aberto": 0,
+    "tratados": 0,
+    "tratados_pct_do_dia": null
+   },
+   "por_tipo": {
+    "entrada_area_proibida": 0,
+    "saida_area_operacao": 0,
+    "parada_nao_prevista": 0,
+    "desvio_de_rota": 0,
+    "fora_do_horario_previsto": 0,
+    "entrega_fora_da_janela": 0,
+    "ocorrencia_do_motorista": 0
+   },
+   "por_hora": {},
+   "fila": {
+    "alertas": [],
+    "quantos": 0,
+    "fora_da_fila": 0,
+    "paginas": 0
+   }
+  }
+ ],
+ "alertas": [
+  {
+   "id": "2026-09-17/V-008/11:05",
+   "codigo": null,
+   "tipo": "parada_nao_prevista",
+   "severidade": "media",
+   "tratativa": "em_aberto",
+   "ativo": "V-008",
+   "motorista": "20445",
+   "rota": "R-008",
+   "viagem": "2026-09-17/R-008",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T11:05",
+   "fim": null,
+   "em_curso": true,
+   "duracao_s": 900,
+   "alerta_em": "2026-09-17T11:15",
+   "area": "A-02",
+   "registro_de_area": null,
+   "o_que_aconteceu": "Parado desde 11:05 dentro da A-02, no Anel Rodoviário; o limite do VUC 3/4 é 10 min",
+   "regra": {
+    "texto": "parado mais de 10 min fora de local previsto · VUC 3/4 · 2022 · Urbana",
+    "linha_de_modelo": "vuc-3-4-2022-urbana"
+   },
+   "onde_se_configura": {
+    "texto": "Parâmetros → Modelos de ativo, coluna Parada não prevista",
+    "link": "Parâmetros → Modelos de ativo",
+    "tela": "T04"
+   },
+   "relato_do_app": null,
+   "responsavel": "thacyo-lima",
+   "em_aberto_desde": "2026-09-17T11:16",
+   "tratamento": null,
+   "linha_do_tempo": [
+    {
+     "hora": "11:02",
+     "titulo": "Entrada na A-02",
+     "detalhe": "área proibida · alerta próprio, não tratado"
+    },
+    {
+     "hora": "11:05",
+     "titulo": "Parou",
+     "detalhe": "ignição desligada, no Anel Rodoviário"
+    },
+    {
+     "hora": "11:15",
+     "titulo": "Alerta",
+     "detalhe": "vencidos os 10 min do modelo"
+    },
+    {
+     "hora": "11:16",
+     "titulo": "Em aberto",
+     "detalhe": "com Thacyo Lima"
+    }
+   ],
+   "mapa": {
+    "quadro": "T09-05",
+    "area": "A-02",
+    "realizado": [
+     [
+      -19.96861,
+      -43.98336
+     ],
+     [
+      -19.96783,
+      -43.98415
+     ],
+     [
+      -19.96701,
+      -43.98494
+     ],
+     [
+      -19.96619,
+      -43.98575
+     ],
+     [
+      -19.96535,
+      -43.98654
+     ],
+     [
+      -19.9645,
+      -43.98733
+     ],
+     [
+      -19.96363,
+      -43.98811
+     ],
+     [
+      -19.96275,
+      -43.98889
+     ],
+     [
+      -19.96185,
+      -43.98962
+     ],
+     [
+      -19.96095,
+      -43.99033
+     ],
+     [
+      -19.96004,
+      -43.99102
+     ],
+     [
+      -19.95913,
+      -43.99168
+     ],
+     [
+      -19.95821,
+      -43.99229
+     ],
+     [
+      -19.95728,
+      -43.99287
+     ],
+     [
+      -19.95632,
+      -43.99342
+     ],
+     [
+      -19.95536,
+      -43.99396
+     ],
+     [
+      -19.95438,
+      -43.99448
+     ],
+     [
+      -19.9534,
+      -43.99498
+     ],
+     [
+      -19.95241,
+      -43.99544
+     ],
+     [
+      -19.95141,
+      -43.99587
+     ],
+     [
+      -19.95039,
+      -43.99628
+     ],
+     [
+      -19.94939,
+      -43.99666
+     ],
+     [
+      -19.94837,
+      -43.99701
+     ],
+     [
+      -19.94737,
+      -43.99734
+     ],
+     [
+      -19.94636,
+      -43.99762
+     ],
+     [
+      -19.94537,
+      -43.99787
+     ],
+     [
+      -19.94437,
+      -43.99807
+     ],
+     [
+      -19.94337,
+      -43.99823
+     ],
+     [
+      -19.94236,
+      -43.99837
+     ],
+     [
+      -19.94135,
+      -43.99847
+     ],
+     [
+      -19.9404,
+      -43.99854
+     ]
+    ],
+    "trecho": null,
+    "ponto_do_alerta": [
+     -19.9404,
+     -43.99854
+    ],
+    "veiculo": [
+     -19.9404,
+     -43.99854
+    ]
+   }
+  },
+  {
+   "id": "2026-09-17/V-008/11:02",
+   "codigo": null,
+   "tipo": "entrada_area_proibida",
+   "severidade": "alta",
+   "tratativa": "nao_tratado",
+   "ativo": "V-008",
+   "motorista": "20445",
+   "rota": "R-008",
+   "viagem": "2026-09-17/R-008",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T11:02",
+   "fim": null,
+   "em_curso": true,
+   "duracao_s": 1080,
+   "alerta_em": "2026-09-17T11:04",
+   "area": "A-02",
+   "registro_de_area": "ZR-3112",
+   "o_que_aconteceu": null,
+   "regra": {
+    "texto": null,
+    "area": "A-02",
+    "lote": 1
+   },
+   "onde_se_configura": {
+    "texto": null,
+    "link": null,
+    "tela": "T01",
+    "area": "A-02",
+    "lote": 1
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": null,
+   "linha_do_tempo": null,
+   "mapa": null
+  },
+  {
+   "id": "2026-09-17/V-022/10:48",
+   "codigo": null,
+   "tipo": "ocorrencia_do_motorista",
+   "severidade": "media",
+   "tratativa": "nao_tratado",
+   "ativo": "V-022",
+   "motorista": "20427",
+   "rota": "R-022",
+   "viagem": "2026-09-17/R-022",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T10:48",
+   "fim": null,
+   "em_curso": true,
+   "duracao_s": null,
+   "alerta_em": "2026-09-17T10:48",
+   "area": null,
+   "registro_de_area": null,
+   "o_que_aconteceu": null,
+   "regra": null,
+   "onde_se_configura": null,
+   "relato_do_app": "pneu furado na Via Expressa",
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": null,
+   "linha_do_tempo": null,
+   "mapa": null
+  },
+  {
+   "id": "2026-09-17/V-022/10:42",
+   "codigo": null,
+   "tipo": "desvio_de_rota",
+   "severidade": "media",
+   "tratativa": "nao_tratado",
+   "ativo": "V-022",
+   "motorista": "20427",
+   "rota": "R-022",
+   "viagem": "2026-09-17/R-022",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T10:42",
+   "fim": "2026-09-17T10:58",
+   "em_curso": false,
+   "duracao_s": 960,
+   "alerta_em": null,
+   "area": null,
+   "registro_de_area": null,
+   "o_que_aconteceu": "Saiu da rota pela Via Expressa e voltou na Av. Amazonas, 16 min depois",
+   "regra": {
+    "texto": "mais de 1,5 km do trajeto previsto",
+    "regra_do_sistema": true,
+    "distancia_km": 1.5
+   },
+   "onde_se_configura": {
+    "texto": "Regra do sistema: 1,5 km pra qualquer modelo",
+    "link": null,
+    "tela": null
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": null,
+   "linha_do_tempo": null,
+   "mapa": {
+    "quadro": "T09-01",
+    "area": null,
+    "previsto": [
+     [
+      -19.9452,
+      -44.02551
+     ],
+     [
+      -19.94486,
+      -44.02416
+     ],
+     [
+      -19.94451,
+      -44.02285
+     ],
+     [
+      -19.94418,
+      -44.02155
+     ],
+     [
+      -19.94385,
+      -44.02028
+     ],
+     [
+      -19.94351,
+      -44.01903
+     ],
+     [
+      -19.94318,
+      -44.01779
+     ],
+     [
+      -19.94286,
+      -44.01655
+     ],
+     [
+      -19.94252,
+      -44.01534
+     ],
+     [
+      -19.9422,
+      -44.01412
+     ],
+     [
+      -19.94186,
+      -44.01291
+     ],
+     [
+      -19.94153,
+      -44.01171
+     ],
+     [
+      -19.94119,
+      -44.0105
+     ],
+     [
+      -19.94087,
+      -44.00929
+     ],
+     [
+      -19.94052,
+      -44.00808
+     ],
+     [
+      -19.94016,
+      -44.00689
+     ],
+     [
+      -19.93983,
+      -44.00571
+     ],
+     [
+      -19.93947,
+      -44.00452
+     ],
+     [
+      -19.93912,
+      -44.00334
+     ],
+     [
+      -19.93878,
+      -44.00217
+     ],
+     [
+      -19.93844,
+      -44.00102
+     ],
+     [
+      -19.9381,
+      -43.99987
+     ],
+     [
+      -19.93779,
+      -43.99874
+     ],
+     [
+      -19.93748,
+      -43.9976
+     ],
+     [
+      -19.9372,
+      -43.9965
+     ],
+     [
+      -19.93692,
+      -43.99541
+     ],
+     [
+      -19.93666,
+      -43.99433
+     ],
+     [
+      -19.93641,
+      -43.99329
+     ],
+     [
+      -19.93616,
+      -43.99226
+     ],
+     [
+      -19.93592,
+      -43.99123
+     ],
+     [
+      -19.93569,
+      -43.99021
+     ],
+     [
+      -19.93548,
+      -43.9892
+     ],
+     [
+      -19.93527,
+      -43.98818
+     ],
+     [
+      -19.93506,
+      -43.98715
+     ],
+     [
+      -19.93486,
+      -43.98612
+     ],
+     [
+      -19.93468,
+      -43.98508
+     ],
+     [
+      -19.93451,
+      -43.984
+     ],
+     [
+      -19.93434,
+      -43.9829
+     ],
+     [
+      -19.93418,
+      -43.98176
+     ],
+     [
+      -19.93404,
+      -43.98061
+     ],
+     [
+      -19.93393,
+      -43.97945
+     ],
+     [
+      -19.9338,
+      -43.97827
+     ],
+     [
+      -19.93369,
+      -43.97709
+     ],
+     [
+      -19.93359,
+      -43.97593
+     ],
+     [
+      -19.93348,
+      -43.97478
+     ],
+     [
+      -19.93336,
+      -43.97366
+     ],
+     [
+      -19.93325,
+      -43.97255
+     ],
+     [
+      -19.93314,
+      -43.97151
+     ],
+     [
+      -19.933,
+      -43.97051
+     ]
+    ],
+    "realizado": [
+     [
+      -19.9452,
+      -44.02551
+     ],
+     [
+      -19.94486,
+      -44.02416
+     ],
+     [
+      -19.94451,
+      -44.02285
+     ],
+     [
+      -19.94418,
+      -44.02155
+     ],
+     [
+      -19.94385,
+      -44.02028
+     ],
+     [
+      -19.94351,
+      -44.01903
+     ],
+     [
+      -19.94318,
+      -44.01779
+     ],
+     [
+      -19.94286,
+      -44.01655
+     ],
+     [
+      -19.94252,
+      -44.01534
+     ],
+     [
+      -19.9422,
+      -44.01412
+     ],
+     [
+      -19.94186,
+      -44.01291
+     ],
+     [
+      -19.94153,
+      -44.01171
+     ],
+     [
+      -19.94139,
+      -44.01119
+     ],
+     [
+      -19.93551,
+      -44.01179
+     ],
+     [
+      -19.92903,
+      -44.01435
+     ],
+     [
+      -19.92902,
+      -44.01431
+     ],
+     [
+      -19.92868,
+      -44.01286
+     ],
+     [
+      -19.92834,
+      -44.01143
+     ],
+     [
+      -19.928,
+      -44.01
+     ],
+     [
+      -19.92766,
+      -44.00859
+     ],
+     [
+      -19.92733,
+      -44.00719
+     ],
+     [
+      -19.92699,
+      -44.00582
+     ],
+     [
+      -19.92665,
+      -44.00444
+     ],
+     [
+      -19.92632,
+      -44.00308
+     ],
+     [
+      -19.92598,
+      -44.00175
+     ],
+     [
+      -19.92566,
+      -44.00043
+     ],
+     [
+      -19.92532,
+      -43.99911
+     ],
+     [
+      -19.925,
+      -43.99781
+     ],
+     [
+      -19.92466,
+      -43.99653
+     ],
+     [
+      -19.92433,
+      -43.99526
+     ],
+     [
+      -19.924,
+      -43.99401
+     ],
+     [
+      -19.92367,
+      -43.99277
+     ],
+     [
+      -19.92333,
+      -43.99156
+     ],
+     [
+      -19.92299,
+      -43.99036
+     ],
+     [
+      -19.92266,
+      -43.98918
+     ],
+     [
+      -19.92232,
+      -43.98802
+     ],
+     [
+      -19.92199,
+      -43.98687
+     ],
+     [
+      -19.92165,
+      -43.98574
+     ],
+     [
+      -19.92131,
+      -43.98459
+     ],
+     [
+      -19.92099,
+      -43.98345
+     ],
+     [
+      -19.92065,
+      -43.98232
+     ],
+     [
+      -19.92043,
+      -43.98151
+     ],
+     [
+      -19.92747,
+      -43.98015
+     ],
+     [
+      -19.93451,
+      -43.977
+     ],
+     [
+      -19.93359,
+      -43.97593
+     ],
+     [
+      -19.93348,
+      -43.97478
+     ],
+     [
+      -19.93336,
+      -43.97366
+     ],
+     [
+      -19.93335,
+      -43.97352
+     ]
+    ],
+    "trecho": [
+     [
+      -19.92903,
+      -44.01435
+     ],
+     [
+      -19.92902,
+      -44.01431
+     ],
+     [
+      -19.92868,
+      -44.01286
+     ],
+     [
+      -19.92834,
+      -44.01143
+     ],
+     [
+      -19.928,
+      -44.01
+     ],
+     [
+      -19.92766,
+      -44.00859
+     ],
+     [
+      -19.92733,
+      -44.00719
+     ],
+     [
+      -19.92699,
+      -44.00582
+     ],
+     [
+      -19.92665,
+      -44.00444
+     ],
+     [
+      -19.92632,
+      -44.00308
+     ],
+     [
+      -19.92598,
+      -44.00175
+     ],
+     [
+      -19.92566,
+      -44.00043
+     ],
+     [
+      -19.92532,
+      -43.99911
+     ],
+     [
+      -19.925,
+      -43.99781
+     ],
+     [
+      -19.92466,
+      -43.99653
+     ],
+     [
+      -19.92433,
+      -43.99526
+     ],
+     [
+      -19.924,
+      -43.99401
+     ],
+     [
+      -19.92367,
+      -43.99277
+     ],
+     [
+      -19.92333,
+      -43.99156
+     ],
+     [
+      -19.92299,
+      -43.99036
+     ],
+     [
+      -19.92266,
+      -43.98918
+     ],
+     [
+      -19.92232,
+      -43.98802
+     ],
+     [
+      -19.92199,
+      -43.98687
+     ],
+     [
+      -19.92165,
+      -43.98574
+     ],
+     [
+      -19.92131,
+      -43.98459
+     ],
+     [
+      -19.92099,
+      -43.98345
+     ],
+     [
+      -19.92065,
+      -43.98232
+     ],
+     [
+      -19.92043,
+      -43.98151
+     ]
+    ],
+    "ponto_do_alerta": [
+     -19.92903,
+     -44.01435
+    ],
+    "volta_ao_previsto": [
+     -19.9345,
+     -43.977
+    ],
+    "veiculo": [
+     -19.93335,
+     -43.97352
+    ]
+   }
+  },
+  {
+   "id": "OC-2216",
+   "codigo": "OC-2216",
+   "tipo": "entrada_area_proibida",
+   "severidade": "alta",
+   "tratativa": "tratado",
+   "ativo": "V-014",
+   "motorista": "20418",
+   "rota": "R-014",
+   "viagem": "2026-09-17/R-014",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T10:16",
+   "fim": "2026-09-17T10:22",
+   "em_curso": false,
+   "duracao_s": 360,
+   "alerta_em": "2026-09-17T10:21",
+   "area": "A-01",
+   "registro_de_area": "ZR-3104",
+   "o_que_aconteceu": "Entrou na A-01 às 10:16 e saiu às 10:22; o alerta saiu às 10:21, vencida a tolerância",
+   "regra": {
+    "texto": "lote 1 · tolerância de 5 min",
+    "area": "A-01",
+    "lote": 1
+   },
+   "onde_se_configura": {
+    "texto": "Áreas → A-01 · lote 1, com os dias, o horário e a tolerância",
+    "link": "Áreas → A-01 · lote 1",
+    "tela": "T01",
+    "area": "A-01",
+    "lote": 1
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": {
+    "motivo": "Justificada pela operação",
+    "descricao": "Entrega autorizada pela prefeitura no Hipercentro, com protocolo da torre.",
+    "por": "thacyo-lima",
+    "em": "2026-09-17T10:40"
+   },
+   "linha_do_tempo": [
+    {
+     "hora": "10:16",
+     "titulo": "Entrada na área",
+     "detalhe": "A-01 · Hipercentro BH"
+    },
+    {
+     "hora": "10:21",
+     "titulo": "Alerta enviado",
+     "detalhe": "WhatsApp pra 3 pessoas · lido por 2"
+    },
+    {
+     "hora": "10:22",
+     "titulo": "Saída da área",
+     "detalhe": "6 min dentro"
+    },
+    {
+     "hora": "10:40",
+     "titulo": "Tratado",
+     "detalhe": "por Thacyo Lima"
+    }
+   ],
+   "mapa": {
+    "quadro": "T09-04",
+    "area": "A-01",
+    "realizado": [
+     [
+      -19.95122,
+      -43.91818
+     ],
+     [
+      -19.93922,
+      -43.92581
+     ],
+     [
+      -19.92838,
+      -43.93269
+     ],
+     [
+      -19.92068,
+      -43.93759
+     ],
+     [
+      -19.9191,
+      -43.9386
+     ],
+     [
+      -19.91368,
+      -43.94205
+     ],
+     [
+      -19.91082,
+      -43.94378
+     ],
+     [
+      -19.9085,
+      -43.9452
+     ],
+     [
+      -19.90802,
+      -43.94543
+     ],
+     [
+      -19.90742,
+      -43.94572
+     ]
+    ],
+    "trecho": [
+     [
+      -19.92068,
+      -43.93759
+     ],
+     [
+      -19.9191,
+      -43.9386
+     ],
+     [
+      -19.91368,
+      -43.94205
+     ],
+     [
+      -19.91082,
+      -43.94378
+     ]
+    ],
+    "entrada": [
+     -19.92068,
+     -43.93759
+    ],
+    "saida": [
+     -19.91082,
+     -43.94378
+    ],
+    "veiculo": [
+     -19.90742,
+     -43.94572
+    ]
+   }
+  },
+  {
+   "id": "2026-09-17/V-008/09:02",
+   "codigo": null,
+   "tipo": "parada_nao_prevista",
+   "severidade": "media",
+   "tratativa": "em_aberto",
+   "ativo": "V-008",
+   "motorista": "20445",
+   "rota": "R-008",
+   "viagem": "2026-09-17/R-008",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T09:02",
+   "fim": "2026-09-17T09:24",
+   "em_curso": false,
+   "duracao_s": 1320,
+   "alerta_em": null,
+   "area": null,
+   "registro_de_area": null,
+   "o_que_aconteceu": null,
+   "regra": {
+    "texto": "parado mais de 10 min fora de local previsto · VUC 3/4 · 2022 · Urbana",
+    "linha_de_modelo": "vuc-3-4-2022-urbana"
+   },
+   "onde_se_configura": {
+    "texto": "Parâmetros → Modelos de ativo, coluna Parada não prevista",
+    "link": "Parâmetros → Modelos de ativo",
+    "tela": "T04"
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": null,
+   "linha_do_tempo": null,
+   "mapa": null
+  },
+  {
+   "id": "2026-09-17/V-014/08:55",
+   "codigo": null,
+   "tipo": "desvio_de_rota",
+   "severidade": "media",
+   "tratativa": "nao_tratado",
+   "ativo": "V-014",
+   "motorista": "20418",
+   "rota": "R-014",
+   "viagem": "2026-09-17/R-014",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T08:55",
+   "fim": "2026-09-17T09:03",
+   "em_curso": false,
+   "duracao_s": 480,
+   "alerta_em": null,
+   "area": null,
+   "registro_de_area": null,
+   "o_que_aconteceu": null,
+   "regra": {
+    "texto": "mais de 1,5 km do trajeto previsto",
+    "regra_do_sistema": true,
+    "distancia_km": 1.5
+   },
+   "onde_se_configura": {
+    "texto": "Regra do sistema: 1,5 km pra qualquer modelo",
+    "link": null,
+    "tela": null
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": null,
+   "linha_do_tempo": null,
+   "mapa": null
+  },
+  {
+   "id": "OC-2207",
+   "codigo": "OC-2207",
+   "tipo": "saida_area_operacao",
+   "severidade": "media",
+   "tratativa": "tratado",
+   "ativo": "V-022",
+   "motorista": "20427",
+   "rota": "R-022",
+   "viagem": "2026-09-17/R-022",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T07:12",
+   "fim": "2026-09-17T07:31",
+   "em_curso": false,
+   "duracao_s": 1140,
+   "alerta_em": "2026-09-17T07:17",
+   "area": "A-03",
+   "registro_de_area": "ZR-3096",
+   "o_que_aconteceu": null,
+   "regra": {
+    "texto": null,
+    "area": "A-03",
+    "lote": 1
+   },
+   "onde_se_configura": {
+    "texto": null,
+    "link": null,
+    "tela": "T01",
+    "area": "A-03",
+    "lote": 1
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": {
+    "motivo": "Justificada pela operação",
+    "descricao": "abastecimento fora do polo, registrado no app",
+    "por": "thacyo-lima",
+    "em": "2026-09-17T07:44"
+   },
+   "linha_do_tempo": null,
+   "mapa": null
+  },
+  {
+   "id": "2026-09-17/V-044/06:58",
+   "codigo": null,
+   "tipo": "entrada_area_proibida",
+   "severidade": "alta",
+   "tratativa": "nao_tratado",
+   "ativo": "V-044",
+   "motorista": "20452",
+   "rota": null,
+   "viagem": null,
+   "fora_de_escala": true,
+   "inicio": "2026-09-17T06:58",
+   "fim": "2026-09-17T07:02",
+   "em_curso": false,
+   "duracao_s": 240,
+   "alerta_em": "2026-09-17T07:00",
+   "area": "A-02",
+   "registro_de_area": "ZR-3093",
+   "o_que_aconteceu": null,
+   "regra": {
+    "texto": null,
+    "area": "A-02",
+    "lote": 1
+   },
+   "onde_se_configura": {
+    "texto": null,
+    "link": null,
+    "tela": "T01",
+    "area": "A-02",
+    "lote": 1
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": null,
+   "linha_do_tempo": null,
+   "mapa": null
+  },
+  {
+   "id": "2026-09-17/V-008/06:41",
+   "codigo": null,
+   "tipo": "entrada_area_proibida",
+   "severidade": "alta",
+   "tratativa": "em_aberto",
+   "ativo": "V-008",
+   "motorista": "20445",
+   "rota": "R-008",
+   "viagem": "2026-09-17/R-008",
+   "fora_de_escala": false,
+   "inicio": "2026-09-17T06:41",
+   "fim": "2026-09-17T06:44",
+   "em_curso": false,
+   "duracao_s": 180,
+   "alerta_em": null,
+   "area": "A-02",
+   "registro_de_area": "2026-09-17/A-02/V-008/06:41",
+   "o_que_aconteceu": null,
+   "regra": {
+    "texto": null,
+    "area": "A-02",
+    "lote": 1
+   },
+   "onde_se_configura": {
+    "texto": null,
+    "link": null,
+    "tela": "T01",
+    "area": "A-02",
+    "lote": 1
+   },
+   "relato_do_app": null,
+   "responsavel": null,
+   "em_aberto_desde": null,
+   "tratamento": null,
+   "linha_do_tempo": null,
+   "mapa": null
+  }
+ ],
+ "momentos": {
+  "T09-01": {
+   "alerta": "2026-09-17/V-022/10:42",
+   "linha_em_hover": "2026-09-17/V-022/10:42"
+  },
+  "T09-02": {
+   "marcados": [
+    "2026-09-17/V-022/10:48",
+    "2026-09-17/V-022/10:42"
+   ]
+  },
+  "T09-03": {
+   "alertas": [
+    "2026-09-17/V-022/10:48",
+    "2026-09-17/V-022/10:42"
+   ],
+   "ativo": "V-022",
+   "motorista": "20427",
+   "motivo": "Justificada pela operação",
+   "descricao": "Pneu furado na Via Expressa; desvio até a borracharia autorizado pela torre."
+  },
+  "T09-04": {
+   "alerta": "OC-2216"
+  },
+  "T09-05": {
+   "alerta": "2026-09-17/V-008/11:05",
+   "linha_em_hover": "2026-09-17/V-008/11:05"
+  }
+ }
+}

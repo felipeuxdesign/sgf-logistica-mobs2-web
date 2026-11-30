@@ -1,0 +1,3114 @@
+{
+ "_sobre": "As viagens de quinta, 17/09/2026, às 11:20 (a R-014 em andamento, a R-031 não iniciada, a R-008 que estourou o horário e a R-022 concluída) e as de quarta, 16/09, que algum documento mostra (a R-014 do boletim e a R-031 da Quilometragem, as duas concluídas). Alimenta a T08 Gestão de viagens: a tabela e o resumo do dia (T08-00 a T08-07), o painel da viagem com o mapa, previsto × realizado, paradas e eventos (T08-00, T08-01), as fotos (T08-02), o menu de ações (T08-05), as ações de exceção (T08-03, T08-04, T08-06, T08-07), por não ter viagem em 21/09 o T08-08, e o dia 16/09 que o Ver viagem de 16/09 (T06-04) abre. As outras telas que mostram viagem apontam pra cá pelo id.",
+ "_notas": "Dado cru, sem cor e sem formatação. Pessoa pela matrícula, ativo pelo código, UO pelo id, usuário pelo slug, motivo pelo id de parametros.json e alerta pelo id de alertas.json. Todas as viagens têm os mesmos campos; o que não tem dado fica null. 16/09 tem só as viagens que algum documento mostra: a R-014, montada do boletim de 16/09 (documentos.json), e a R-031, só com o que a Quilometragem diz (ativo, motorista e km). As do CD Contagem de 16/09 não estão em documento nenhum e não entram. Ocorrências: as de 17/09 moram em alertas.json, que aponta pra viagem; as de 16/09 só existem no boletim e ficam aqui. Os achados e as decisões de modelagem estão em _notas/viagens.md.",
+ "resumo_do_dia": {
+  "2026-09-16": [
+   {
+    "status": "concluida",
+    "viagens": 2
+   }
+  ],
+  "2026-09-17": [
+   {
+    "status": "em_andamento",
+    "viagens": 1
+   },
+   {
+    "status": "concluida",
+    "viagens": 1
+   },
+   {
+    "status": "nao_iniciada",
+    "viagens": 1
+   },
+   {
+    "status": "estourou_horario",
+    "viagens": 1
+   }
+  ]
+ },
+ "menu_de_acoes": [
+  {
+   "acao": "corrigir_km",
+   "permissao": "corrigir viagem",
+   "destrutiva": false,
+   "vale_em": [
+    "concluida"
+   ],
+   "motivo_quando_nao_vale": {
+    "nao_iniciada": "ao concluir",
+    "em_andamento": "ao concluir"
+   }
+  },
+  {
+   "acao": "cancelar_viagem",
+   "permissao": "corrigir viagem",
+   "destrutiva": true,
+   "vale_em": [
+    "nao_iniciada",
+    "em_andamento"
+   ],
+   "motivo_quando_nao_vale": {
+    "concluida": "concluída"
+   }
+  }
+ ],
+ "viagens": [
+  {
+   "id": "2026-09-16/R-014",
+   "dia": "2026-09-16",
+   "rota": "R-014",
+   "uo": "cd-barreiro",
+   "origem": "rota_fixa",
+   "status": "concluida",
+   "veiculo": "V-014",
+   "motorista": "20418",
+   "auxiliar": "30112",
+   "entregas": {
+    "previstas": 18,
+    "feitas": 17,
+    "nao_entregues": 1,
+    "em_atraso": 0
+   },
+   "paradas_previstas": 10,
+   "previsto": {
+    "saida_uo": "06:00",
+    "chegada_uo": "12:40",
+    "pausa": [
+     "10:45",
+     "11:15"
+    ],
+    "km": 142.0,
+    "custo": 411.8
+   },
+   "realizado": {
+    "saida_uo": "06:04",
+    "chegada_uo": "12:27",
+    "encerrada": "12:34",
+    "pausa": [
+     "10:43",
+     "11:12"
+    ],
+    "km": 144.1,
+    "correcao_km": null,
+    "km_ocioso": 19.4,
+    "ocioso_trechos": [
+     "ida",
+     "volta"
+    ],
+    "km_ocioso_ida": 9.1,
+    "km_ocioso_volta": 10.3,
+    "custo": 417.89
+   },
+   "pontualidade": null,
+   "paradas": [
+    {
+     "numero": 1,
+     "local": "Supermercado Boa Vista",
+     "endereco": "R. Boa Vista, 120 · Barreiro",
+     "janela": [
+      "06:30",
+      "10:00"
+     ],
+     "ponto": [
+      -19.9602,
+      -44.0212
+     ],
+     "previsto": "06:20",
+     "espera_prevista_min": 10,
+     "realizado": "06:22",
+     "saida": "06:41",
+     "espera_realizada_min": 8,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "local": "Açougue Prado",
+     "endereco": "Av. Silva Lobo, 350 · Prado",
+     "janela": [
+      "06:30",
+      "11:30"
+     ],
+     "ponto": [
+      -19.9338,
+      -43.9769
+     ],
+     "previsto": "07:02",
+     "espera_prevista_min": 0,
+     "realizado": "07:06",
+     "saida": "07:15",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "local": "Hortifruti Gutierrez",
+     "endereco": "R. Mato Grosso, 99 · Gutierrez",
+     "janela": [
+      "07:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.9372,
+      -43.9612
+     ],
+     "previsto": "07:35",
+     "espera_prevista_min": 0,
+     "realizado": "07:40",
+     "saida": "07:49",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "local": "Padaria Pão de Minas",
+     "endereco": "R. Alagoas, 880 · Savassi",
+     "janela": [
+      "07:00",
+      "11:00"
+     ],
+     "ponto": [
+      -19.941389,
+      -43.938183
+     ],
+     "previsto": "08:08",
+     "espera_prevista_min": 0,
+     "realizado": "08:13",
+     "saida": "08:24",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 5,
+     "local": "Loja Savassi",
+     "endereco": "R. Paraíba, 1000 · Savassi",
+     "janela": [
+      "08:00",
+      "12:30"
+     ],
+     "ponto": [
+      -19.937204,
+      -43.930812
+     ],
+     "previsto": "08:40",
+     "espera_prevista_min": 0,
+     "realizado": "08:43",
+     "saida": "08:52",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 6,
+     "local": "Bar do Léo",
+     "endereco": "R. Aimorés, 77 · Funcionários",
+     "janela": [
+      "09:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.933478,
+      -43.924906
+     ],
+     "previsto": "09:15",
+     "espera_prevista_min": 0,
+     "realizado": "09:17",
+     "saida": "09:24",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 7,
+     "local": "Empório Serra",
+     "endereco": "R. do Ouro, 1200 · Serra",
+     "janela": [
+      "08:00",
+      "14:00"
+     ],
+     "ponto": [
+      -19.943249,
+      -43.916261
+     ],
+     "previsto": "09:50",
+     "espera_prevista_min": 0,
+     "realizado": "09:53",
+     "saida": "10:00",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "nao_entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": "PED-87973",
+       "volumes": 1,
+       "desfecho": "nao_entregue",
+       "motivo": "estabelecimento-fechado",
+       "registro": "09:58",
+       "por": "20418",
+       "justificativa": null,
+       "carga": "voltou pra UO",
+       "carga_conferida": {
+        "por": "expedição",
+        "hora": "12:33"
+       }
+      }
+     ]
+    },
+    {
+     "numero": 8,
+     "local": "Mercado Santa Efigênia",
+     "endereco": "Av. Brasil, 410 · Santa Efigênia",
+     "janela": [
+      "09:00",
+      "13:00"
+     ],
+     "ponto": [
+      -19.924123,
+      -43.92203
+     ],
+     "previsto": "10:25",
+     "espera_prevista_min": 0,
+     "realizado": "10:27",
+     "saida": "10:36",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 9,
+     "local": "Drogaria Centro Sul",
+     "endereco": "Av. Afonso Pena, 1500 · Centro",
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.924402,
+      -43.935229
+     ],
+     "previsto": "11:25",
+     "espera_prevista_min": 0,
+     "realizado": "11:24",
+     "saida": "11:32",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 10,
+     "local": "Conveniência Barro Preto",
+     "endereco": "R. Araguari, 600 · Barro Preto",
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.926621,
+      -43.950944
+     ],
+     "previsto": "11:55",
+     "espera_prevista_min": 0,
+     "realizado": "11:51",
+     "saida": "11:58",
+     "espera_realizada_min": 0,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    }
+   ],
+   "eventos": [
+    {
+     "hora": "06:04",
+     "tipo": "saida_uo",
+     "onde": null
+    },
+    {
+     "hora": "06:30",
+     "tipo": "inicio_entregas",
+     "parada": 1
+    },
+    {
+     "hora": "10:43",
+     "tipo": "pausa",
+     "finalidade": null,
+     "aberta_pelo": "app"
+    },
+    {
+     "hora": "11:12",
+     "tipo": "retomada",
+     "proxima_parada": 9
+    },
+    {
+     "hora": "11:58",
+     "tipo": "fim_entregas",
+     "parada": 10
+    },
+    {
+     "hora": "12:27",
+     "tipo": "chegada_uo"
+    }
+   ],
+   "fotos": [
+    {
+     "parada": 7,
+     "tipo": "situacao",
+     "registro": "2026-09-16T09:58",
+     "pedido": "PED-87973",
+     "ponto": [
+      -19.9409,
+      -43.9262
+     ],
+     "motorista": "20418"
+    },
+    {
+     "parada": 7,
+     "tipo": "fachada",
+     "registro": "2026-09-16T09:58",
+     "pedido": "PED-87973",
+     "ponto": [
+      -19.9409,
+      -43.9262
+     ],
+     "motorista": "20418"
+    }
+   ],
+   "ocorrencias": [
+    {
+     "inicio": "06:47",
+     "fim": "06:55",
+     "tipo": "desvio_de_rota",
+     "onde": "Av. Silva Lobo, a caminho da parada 2",
+     "tratativa": {
+      "status": "tratado",
+      "motivo": "Justificada pela operação",
+      "descricao": "interdição na Av. Silva Lobo",
+      "por": "thacyo-lima",
+      "em": "2026-09-16T07:20"
+     }
+    },
+    {
+     "inicio": "10:12",
+     "fim": "10:26",
+     "tipo": "parada_nao_prevista",
+     "onde": "Av. Brasil, antes da parada 8",
+     "tratativa": {
+      "status": "tratado",
+      "motivo": "Justificada pela operação",
+      "descricao": "fila na doca do Mercado Santa Efigênia",
+      "por": "thacyo-lima",
+      "em": "2026-09-16T10:40"
+     }
+    }
+   ],
+   "mapa": null,
+   "encerramento": {
+    "pelo": "app",
+    "trava": [
+     "toda_parada_com_desfecho",
+     "veiculo_na_cerca_da_uo",
+     "carga_nao_entregue_conferida"
+    ]
+   },
+   "cancelamento": null,
+   "_notas": "Montada do boletim de 16/09 (documentos.json): equipe, horários, paradas com chegada e saída, a não-entrega, as ocorrências, o km e o encerramento. Sem traçado em documento: mapa null. O ponto de cada parada é o do local da R-014 (o mesmo de 17/09 e de rotas.json); o boletim não imprime coordenada. Fotos: só as duas da não-entrega, que o boletim mostra. O boletim não diz se a torre justificou a não-entrega (justificativa null) nem por qual cerca saiu (onde null)."
+  },
+  {
+   "id": "2026-09-16/R-031",
+   "dia": "2026-09-16",
+   "rota": "R-031",
+   "uo": "cd-barreiro",
+   "origem": null,
+   "status": "concluida",
+   "veiculo": "V-031",
+   "motorista": "20433",
+   "auxiliar": null,
+   "entregas": {
+    "previstas": null,
+    "feitas": null,
+    "nao_entregues": null,
+    "em_atraso": null
+   },
+   "paradas_previstas": null,
+   "previsto": {
+    "saida_uo": null,
+    "chegada_uo": null,
+    "pausa": null,
+    "km": 187.0,
+    "custo": null
+   },
+   "realizado": {
+    "saida_uo": null,
+    "chegada_uo": null,
+    "encerrada": null,
+    "pausa": null,
+    "km": 187.9,
+    "correcao_km": null,
+    "km_ocioso": 26.9,
+    "ocioso_trechos": [
+     "ida",
+     "volta"
+    ],
+    "km_ocioso_ida": null,
+    "km_ocioso_volta": null,
+    "custo": null
+   },
+   "pontualidade": null,
+   "paradas": null,
+   "eventos": null,
+   "fotos": null,
+   "ocorrencias": null,
+   "mapa": null,
+   "encerramento": null,
+   "cancelamento": null,
+   "_notas": "Só o que a Quilometragem de 17/08 a 16/09 diz dela: o ativo, o motorista e o km (previsto 187,0, rodado 187,9 e ocioso 26,9, que no documento é ida e volta). O resto não está em documento nenhum e fica null."
+  },
+  {
+   "id": "2026-09-17/R-014",
+   "dia": "2026-09-17",
+   "rota": "R-014",
+   "uo": "cd-barreiro",
+   "origem": "rota_fixa",
+   "status": "em_andamento",
+   "veiculo": "V-014",
+   "motorista": "20418",
+   "auxiliar": "30112",
+   "entregas": {
+    "previstas": 18,
+    "feitas": 14,
+    "nao_entregues": 1,
+    "em_atraso": 0
+   },
+   "paradas_previstas": 10,
+   "previsto": {
+    "saida_uo": "06:00",
+    "chegada_uo": "12:40",
+    "pausa": [
+     "10:45",
+     "11:15"
+    ],
+    "km": 142.0,
+    "custo": 411.8
+   },
+   "realizado": {
+    "saida_uo": "06:42",
+    "chegada_uo": null,
+    "encerrada": null,
+    "pausa": [
+     "10:42",
+     "11:20"
+    ],
+    "km": 128.4,
+    "correcao_km": null,
+    "km_ocioso": 9.2,
+    "ocioso_trechos": [
+     "ida"
+    ],
+    "km_ocioso_ida": 9.2,
+    "km_ocioso_volta": null,
+    "custo": 372.36
+   },
+   "pontualidade": {
+    "atraso_min": 6,
+    "parada": 9
+   },
+   "paradas": [
+    {
+     "numero": 1,
+     "local": "Supermercado Boa Vista",
+     "endereco": "R. Boa Vista, 120 · Barreiro",
+     "janela": [
+      "06:30",
+      "10:00"
+     ],
+     "ponto": [
+      -19.9602,
+      -44.0212
+     ],
+     "previsto": "06:20",
+     "espera_prevista_min": 10,
+     "realizado": "06:50",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "local": "Açougue Prado",
+     "endereco": "Av. Silva Lobo, 350 · Prado",
+     "janela": [
+      "06:30",
+      "11:30"
+     ],
+     "ponto": [
+      -19.9338,
+      -43.9769
+     ],
+     "previsto": "07:02",
+     "espera_prevista_min": 0,
+     "realizado": "07:32",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "local": "Hortifruti Gutierrez",
+     "endereco": "R. Mato Grosso, 99 · Gutierrez",
+     "janela": [
+      "07:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.9372,
+      -43.9612
+     ],
+     "previsto": "07:35",
+     "espera_prevista_min": 0,
+     "realizado": "07:52",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "nao_entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": "PED-88207",
+       "volumes": null,
+       "desfecho": "nao_entregue",
+       "motivo": "cliente-ausente",
+       "registro": "08:09",
+       "por": "20418",
+       "justificativa": {
+        "motivo": "cliente-ausente",
+        "texto": null,
+        "por": "thacyo-lima",
+        "em": "2026-09-17T09:48"
+       },
+       "carga": null,
+       "carga_conferida": null
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "local": "Padaria Pão de Minas",
+     "endereco": "R. Alagoas, 880 · Savassi",
+     "janela": [
+      "07:00",
+      "11:00"
+     ],
+     "ponto": [
+      -19.941389,
+      -43.938183
+     ],
+     "previsto": "08:08",
+     "espera_prevista_min": 0,
+     "realizado": "08:22",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": "PED-88214",
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 5,
+     "local": "Loja Savassi",
+     "endereco": "R. Paraíba, 1000 · Savassi",
+     "janela": [
+      "08:00",
+      "12:30"
+     ],
+     "ponto": [
+      -19.937204,
+      -43.930812
+     ],
+     "previsto": "08:40",
+     "espera_prevista_min": 0,
+     "realizado": "08:40",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 6,
+     "local": "Bar do Léo",
+     "endereco": "R. Aimorés, 77 · Funcionários",
+     "janela": [
+      "09:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.933478,
+      -43.924906
+     ],
+     "previsto": "09:15",
+     "espera_prevista_min": 0,
+     "realizado": "09:31",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 7,
+     "local": "Empório Serra",
+     "endereco": "R. do Ouro, 1200 · Serra",
+     "janela": [
+      "08:00",
+      "14:00"
+     ],
+     "ponto": [
+      -19.943249,
+      -43.916261
+     ],
+     "previsto": "09:50",
+     "espera_prevista_min": 0,
+     "realizado": "10:02",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 8,
+     "local": "Mercado Santa Efigênia",
+     "endereco": "Av. Brasil, 410 · Santa Efigênia",
+     "janela": [
+      "09:00",
+      "13:00"
+     ],
+     "ponto": [
+      -19.924123,
+      -43.92203
+     ],
+     "previsto": "10:25",
+     "espera_prevista_min": 0,
+     "realizado": "10:33",
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 9,
+     "local": "Drogaria Centro Sul",
+     "endereco": "Av. Afonso Pena, 1500 · Centro",
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.924402,
+      -43.935229
+     ],
+     "previsto": "11:25",
+     "espera_prevista_min": 0,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": "11:31",
+     "status": "proxima",
+     "camera": false,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": null
+      },
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": null
+      }
+     ]
+    },
+    {
+     "numero": 10,
+     "local": "Conveniência Barro Preto",
+     "endereco": "R. Araguari, 600 · Barro Preto",
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "ponto": [
+      -19.926621,
+      -43.950944
+     ],
+     "previsto": "11:55",
+     "espera_prevista_min": 0,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "fora_da_janela",
+     "camera": false,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": null
+      }
+     ]
+    }
+   ],
+   "eventos": [
+    {
+     "hora": "06:42",
+     "tipo": "saida_uo",
+     "onde": "cerca da portaria do CD Barreiro"
+    },
+    {
+     "hora": "10:42",
+     "tipo": "pausa",
+     "finalidade": "refeição",
+     "aberta_pelo": "app"
+    },
+    {
+     "hora": "11:20",
+     "tipo": "retomada",
+     "proxima_parada": 9
+    }
+   ],
+   "fotos": [
+    {
+     "parada": 4,
+     "tipo": "canhoto",
+     "registro": "2026-09-17T08:31",
+     "pedido": "PED-88214",
+     "ponto": [
+      -19.9381,
+      -43.9352
+     ],
+     "motorista": "20418"
+    },
+    {
+     "parada": 4,
+     "tipo": "assinatura",
+     "registro": "2026-09-17T08:31",
+     "pedido": null,
+     "ponto": null,
+     "motorista": "20418"
+    },
+    {
+     "parada": 5,
+     "tipo": "canhoto",
+     "registro": "2026-09-17T08:52",
+     "pedido": null,
+     "ponto": null,
+     "motorista": "20418"
+    },
+    {
+     "parada": 3,
+     "tipo": "situacao",
+     "registro": "2026-09-17T08:09",
+     "pedido": "PED-88207",
+     "ponto": null,
+     "motorista": "20418"
+    },
+    {
+     "parada": 3,
+     "tipo": "fachada",
+     "registro": "2026-09-17T08:09",
+     "pedido": "PED-88207",
+     "ponto": null,
+     "motorista": "20418"
+    },
+    {
+     "parada": 6,
+     "tipo": "canhoto",
+     "registro": "2026-09-17T09:14",
+     "pedido": null,
+     "ponto": null,
+     "motorista": "20418"
+    }
+   ],
+   "ocorrencias": null,
+   "mapa": {
+    "ocioso": [
+     [
+      -19.9762,
+      -44.0231
+     ],
+     [
+      -19.975655,
+      -44.023465
+     ],
+     [
+      -19.975118,
+      -44.023782
+     ],
+     [
+      -19.974589,
+      -44.02406
+     ],
+     [
+      -19.974067,
+      -44.024307
+     ],
+     [
+      -19.97355,
+      -44.024532
+     ],
+     [
+      -19.973038,
+      -44.024744
+     ],
+     [
+      -19.972529,
+      -44.02495
+     ],
+     [
+      -19.972022,
+      -44.025159
+     ],
+     [
+      -19.971517,
+      -44.02538
+     ],
+     [
+      -19.971013,
+      -44.025622
+     ],
+     [
+      -19.970507,
+      -44.025892
+     ],
+     [
+      -19.97,
+      -44.0262
+     ],
+     [
+      -19.9655,
+      -44.024
+     ],
+     [
+      -19.9602,
+      -44.0212
+     ]
+    ],
+    "realizado": [
+     [
+      -19.9602,
+      -44.0212
+     ],
+     [
+      -19.9612,
+      -44.0172
+     ],
+     [
+      -19.959979,
+      -44.011021
+     ],
+     [
+      -19.95983,
+      -44.010856
+     ],
+     [
+      -19.959312,
+      -44.010271
+     ],
+     [
+      -19.958801,
+      -44.009683
+     ],
+     [
+      -19.958296,
+      -44.009092
+     ],
+     [
+      -19.9578,
+      -44.0085
+     ],
+     [
+      -19.957295,
+      -44.007879
+     ],
+     [
+      -19.956767,
+      -44.007209
+     ],
+     [
+      -19.956227,
+      -44.006505
+     ],
+     [
+      -19.955681,
+      -44.005781
+     ],
+     [
+      -19.955141,
+      -44.005052
+     ],
+     [
+      -19.954612,
+      -44.004331
+     ],
+     [
+      -19.954106,
+      -44.003634
+     ],
+     [
+      -19.95363,
+      -44.002974
+     ],
+     [
+      -19.953192,
+      -44.002366
+     ],
+     [
+      -19.952802,
+      -44.001825
+     ],
+     [
+      -19.952469,
+      -44.001365
+     ],
+     [
+      -19.9522,
+      -44.001
+     ],
+     [
+      -19.951924,
+      -44.000624
+     ],
+     [
+      -19.951578,
+      -44.000154
+     ],
+     [
+      -19.951171,
+      -43.999603
+     ],
+     [
+      -19.950715,
+      -43.998985
+     ],
+     [
+      -19.950219,
+      -43.998313
+     ],
+     [
+      -19.949694,
+      -43.9976
+     ],
+     [
+      -19.949149,
+      -43.996859
+     ],
+     [
+      -19.948596,
+      -43.996104
+     ],
+     [
+      -19.948045,
+      -43.995347
+     ],
+     [
+      -19.947504,
+      -43.994602
+     ],
+     [
+      -19.946986,
+      -43.993882
+     ],
+     [
+      -19.9465,
+      -43.9932
+     ],
+     [
+      -19.946034,
+      -43.992542
+     ],
+     [
+      -19.945571,
+      -43.991883
+     ],
+     [
+      -19.945109,
+      -43.991223
+     ],
+     [
+      -19.944648,
+      -43.990563
+     ],
+     [
+      -19.944189,
+      -43.989901
+     ],
+     [
+      -19.943731,
+      -43.989238
+     ],
+     [
+      -19.943274,
+      -43.988572
+     ],
+     [
+      -19.942819,
+      -43.987904
+     ],
+     [
+      -19.942363,
+      -43.987233
+     ],
+     [
+      -19.941909,
+      -43.986559
+     ],
+     [
+      -19.941454,
+      -43.985881
+     ],
+     [
+      -19.941,
+      -43.9852
+     ],
+     [
+      -19.940546,
+      -43.984511
+     ],
+     [
+      -19.940094,
+      -43.983814
+     ],
+     [
+      -19.939643,
+      -43.983109
+     ],
+     [
+      -19.939193,
+      -43.9824
+     ],
+     [
+      -19.938743,
+      -43.981688
+     ],
+     [
+      -19.938294,
+      -43.980975
+     ],
+     [
+      -19.937845,
+      -43.980264
+     ],
+     [
+      -19.937396,
+      -43.979556
+     ],
+     [
+      -19.936948,
+      -43.978853
+     ],
+     [
+      -19.936499,
+      -43.978158
+     ],
+     [
+      -19.93605,
+      -43.977473
+     ],
+     [
+      -19.9356,
+      -43.9768
+     ],
+     [
+      -19.9338,
+      -43.9769
+     ],
+     [
+      -19.9372,
+      -43.9612
+     ],
+     [
+      -19.941,
+      -43.9518
+     ],
+     [
+      -19.941556,
+      -43.951018
+     ],
+     [
+      -19.942278,
+      -43.949797
+     ],
+     [
+      -19.943096,
+      -43.948275
+     ],
+     [
+      -19.943941,
+      -43.946591
+     ],
+     [
+      -19.944743,
+      -43.944882
+     ],
+     [
+      -19.945433,
+      -43.943289
+     ],
+     [
+      -19.945942,
+      -43.941948
+     ],
+     [
+      -19.9462,
+      -43.941
+     ],
+     [
+      -19.94624,
+      -43.940022
+     ],
+     [
+      -19.946208,
+      -43.939455
+     ],
+     [
+      -19.941389,
+      -43.938183
+     ],
+     [
+      -19.937204,
+      -43.930812
+     ],
+     [
+      -19.932385,
+      -43.929541
+     ],
+     [
+      -19.933478,
+      -43.924906
+     ],
+     [
+      -19.941217,
+      -43.919985
+     ],
+     [
+      -19.943249,
+      -43.916261
+     ],
+     [
+      -19.9375,
+      -43.9205
+     ],
+     [
+      -19.936688,
+      -43.920126
+     ],
+     [
+      -19.935448,
+      -43.919721
+     ],
+     [
+      -19.933921,
+      -43.91931
+     ],
+     [
+      -19.932244,
+      -43.918916
+     ],
+     [
+      -19.930555,
+      -43.918563
+     ],
+     [
+      -19.928992,
+      -43.918277
+     ],
+     [
+      -19.927695,
+      -43.918081
+     ],
+     [
+      -19.9268,
+      -43.918
+     ],
+     [
+      -19.924123,
+      -43.92203
+     ],
+     [
+      -19.927378,
+      -43.927763
+     ]
+    ],
+    "previsto": [
+     [
+      -19.927378,
+      -43.927763
+     ],
+     [
+      -19.929703,
+      -43.931858
+     ],
+     [
+      -19.924402,
+      -43.935229
+     ],
+     [
+      -19.928587,
+      -43.9426
+     ],
+     [
+      -19.926621,
+      -43.950944
+     ],
+     [
+      -19.9238,
+      -43.9548
+     ],
+     [
+      -19.9205,
+      -43.956
+     ],
+     [
+      -19.920726,
+      -43.956297
+     ],
+     [
+      -19.921008,
+      -43.956665
+     ],
+     [
+      -19.921337,
+      -43.957095
+     ],
+     [
+      -19.921707,
+      -43.957578
+     ],
+     [
+      -19.92211,
+      -43.958103
+     ],
+     [
+      -19.922538,
+      -43.958663
+     ],
+     [
+      -19.922982,
+      -43.959246
+     ],
+     [
+      -19.923437,
+      -43.959844
+     ],
+     [
+      -19.923894,
+      -43.960448
+     ],
+     [
+      -19.924345,
+      -43.961049
+     ],
+     [
+      -19.924783,
+      -43.961636
+     ],
+     [
+      -19.9252,
+      -43.9622
+     ],
+     [
+      -19.925605,
+      -43.962753
+     ],
+     [
+      -19.926011,
+      -43.963313
+     ],
+     [
+      -19.92642,
+      -43.96388
+     ],
+     [
+      -19.92683,
+      -43.964452
+     ],
+     [
+      -19.927242,
+      -43.96503
+     ],
+     [
+      -19.927656,
+      -43.965612
+     ],
+     [
+      -19.928073,
+      -43.9662
+     ],
+     [
+      -19.928493,
+      -43.966793
+     ],
+     [
+      -19.928915,
+      -43.967389
+     ],
+     [
+      -19.92934,
+      -43.967989
+     ],
+     [
+      -19.929768,
+      -43.968593
+     ],
+     [
+      -19.9302,
+      -43.9692
+     ],
+     [
+      -19.930636,
+      -43.96981
+     ],
+     [
+      -19.931077,
+      -43.970423
+     ],
+     [
+      -19.931522,
+      -43.971039
+     ],
+     [
+      -19.93197,
+      -43.971659
+     ],
+     [
+      -19.932422,
+      -43.972284
+     ],
+     [
+      -19.932875,
+      -43.972912
+     ],
+     [
+      -19.93333,
+      -43.973546
+     ],
+     [
+      -19.933785,
+      -43.974185
+     ],
+     [
+      -19.934241,
+      -43.97483
+     ],
+     [
+      -19.934695,
+      -43.97548
+     ],
+     [
+      -19.935149,
+      -43.976137
+     ],
+     [
+      -19.9356,
+      -43.9768
+     ],
+     [
+      -19.93605,
+      -43.977473
+     ],
+     [
+      -19.936499,
+      -43.978158
+     ],
+     [
+      -19.936948,
+      -43.978853
+     ],
+     [
+      -19.937396,
+      -43.979556
+     ],
+     [
+      -19.937845,
+      -43.980264
+     ],
+     [
+      -19.938294,
+      -43.980975
+     ],
+     [
+      -19.938743,
+      -43.981688
+     ],
+     [
+      -19.939193,
+      -43.9824
+     ],
+     [
+      -19.939643,
+      -43.983109
+     ],
+     [
+      -19.940094,
+      -43.983814
+     ],
+     [
+      -19.940546,
+      -43.984511
+     ],
+     [
+      -19.941,
+      -43.9852
+     ],
+     [
+      -19.941454,
+      -43.985881
+     ],
+     [
+      -19.941909,
+      -43.986559
+     ],
+     [
+      -19.942363,
+      -43.987233
+     ],
+     [
+      -19.942819,
+      -43.987904
+     ],
+     [
+      -19.943274,
+      -43.988572
+     ],
+     [
+      -19.943731,
+      -43.989238
+     ],
+     [
+      -19.944189,
+      -43.989901
+     ],
+     [
+      -19.944648,
+      -43.990563
+     ],
+     [
+      -19.945109,
+      -43.991223
+     ],
+     [
+      -19.945571,
+      -43.991883
+     ],
+     [
+      -19.946034,
+      -43.992542
+     ],
+     [
+      -19.9465,
+      -43.9932
+     ],
+     [
+      -19.946986,
+      -43.993882
+     ],
+     [
+      -19.947504,
+      -43.994602
+     ],
+     [
+      -19.948045,
+      -43.995347
+     ],
+     [
+      -19.948596,
+      -43.996104
+     ],
+     [
+      -19.949149,
+      -43.996859
+     ],
+     [
+      -19.949694,
+      -43.9976
+     ],
+     [
+      -19.950219,
+      -43.998313
+     ],
+     [
+      -19.950715,
+      -43.998985
+     ],
+     [
+      -19.951171,
+      -43.999603
+     ],
+     [
+      -19.951578,
+      -44.000154
+     ],
+     [
+      -19.951924,
+      -44.000624
+     ],
+     [
+      -19.9522,
+      -44.001
+     ],
+     [
+      -19.952469,
+      -44.001365
+     ],
+     [
+      -19.952802,
+      -44.001825
+     ],
+     [
+      -19.953192,
+      -44.002366
+     ],
+     [
+      -19.95363,
+      -44.002974
+     ],
+     [
+      -19.954106,
+      -44.003634
+     ],
+     [
+      -19.954612,
+      -44.004331
+     ],
+     [
+      -19.955141,
+      -44.005052
+     ],
+     [
+      -19.955681,
+      -44.005781
+     ],
+     [
+      -19.956227,
+      -44.006505
+     ],
+     [
+      -19.956767,
+      -44.007209
+     ],
+     [
+      -19.957295,
+      -44.007879
+     ],
+     [
+      -19.9578,
+      -44.0085
+     ],
+     [
+      -19.958296,
+      -44.009092
+     ],
+     [
+      -19.958801,
+      -44.009683
+     ],
+     [
+      -19.959312,
+      -44.010271
+     ],
+     [
+      -19.95983,
+      -44.010856
+     ],
+     [
+      -19.960351,
+      -44.011434
+     ],
+     [
+      -19.960875,
+      -44.012006
+     ],
+     [
+      -19.9614,
+      -44.012569
+     ],
+     [
+      -19.961926,
+      -44.013122
+     ],
+     [
+      -19.96245,
+      -44.013663
+     ],
+     [
+      -19.962971,
+      -44.014191
+     ],
+     [
+      -19.963488,
+      -44.014704
+     ],
+     [
+      -19.964,
+      -44.0152
+     ],
+     [
+      -19.964506,
+      -44.015683
+     ],
+     [
+      -19.965009,
+      -44.016156
+     ],
+     [
+      -19.965509,
+      -44.016619
+     ],
+     [
+      -19.966007,
+      -44.01707
+     ],
+     [
+      -19.966504,
+      -44.01751
+     ],
+     [
+      -19.967,
+      -44.017938
+     ],
+     [
+      -19.967496,
+      -44.018352
+     ],
+     [
+      -19.967993,
+      -44.018752
+     ],
+     [
+      -19.968491,
+      -44.019137
+     ],
+     [
+      -19.968991,
+      -44.019508
+     ],
+     [
+      -19.969494,
+      -44.019862
+     ],
+     [
+      -19.97,
+      -44.0202
+     ],
+     [
+      -19.970529,
+      -44.020524
+     ],
+     [
+      -19.971094,
+      -44.020838
+     ],
+     [
+      -19.971681,
+      -44.021141
+     ],
+     [
+      -19.972281,
+      -44.02143
+     ],
+     [
+      -19.972883,
+      -44.021704
+     ],
+     [
+      -19.973475,
+      -44.021963
+     ],
+     [
+      -19.974046,
+      -44.022204
+     ],
+     [
+      -19.974585,
+      -44.022426
+     ],
+     [
+      -19.975081,
+      -44.022628
+     ],
+     [
+      -19.975523,
+      -44.022809
+     ],
+     [
+      -19.9759,
+      -44.022967
+     ],
+     [
+      -19.9762,
+      -44.0231
+     ]
+    ]
+   },
+   "encerramento": null,
+   "cancelamento": null,
+   "_notas": "Às 11:20, ao vivo. Paradas 1 a 5 dobradas na tela (C-11): o realizado delas não aparece em quadro; é de exemplo (direção do Felipe, 30/11: a mesma parada mostra a mesma chegada no Replay, na Gestão de viagens e no Ao vivo), antes das fotos (08:31 na 4, 08:52 na 5) e do registro da não entrega na 3 (08:09), e é o que o rastro de 17/09 do Replay usa. As entregas por parada são a carteira do boletim de 16/09 da mesma rota fixa (2, 2, 2, 3, 2, 1, 1, 2, 2, 1), que fecha os 14 feitos, a não-entrega na 3 e os 3 a fazer nas 9 e 10. No mapa, o previsto aqui é o que faltava às 11:20 (do V-014 à 9, à 10 e de volta à UO) e não é mais desenhado: desde 02/12 a tela desenha a rota inteira do cadastro (rotas.json, plano.tracado r014-plano), a mesma do Replay e do Ao vivo (divergencias.md, decisão 13); o último ponto do realizado é a posição do V-014 às 11:20."
+  },
+  {
+   "id": "2026-09-17/R-031",
+   "dia": "2026-09-17",
+   "rota": "R-031",
+   "uo": "cd-barreiro",
+   "origem": "rota_fixa",
+   "status": "nao_iniciada",
+   "veiculo": "V-031",
+   "motorista": "20433",
+   "auxiliar": "30137",
+   "entregas": {
+    "previstas": 24,
+    "feitas": 0,
+    "nao_entregues": 0,
+    "em_atraso": 0
+   },
+   "paradas_previstas": 14,
+   "previsto": {
+    "saida_uo": "12:00",
+    "chegada_uo": "18:40",
+    "pausa": null,
+    "km": 187.0,
+    "custo": 645.15
+   },
+   "realizado": {
+    "saida_uo": null,
+    "chegada_uo": null,
+    "encerrada": null,
+    "pausa": null,
+    "km": null,
+    "correcao_km": null,
+    "km_ocioso": null,
+    "ocioso_trechos": null,
+    "km_ocioso_ida": null,
+    "km_ocioso_volta": null,
+    "custo": null
+   },
+   "pontualidade": null,
+   "paradas": null,
+   "eventos": [],
+   "fotos": [],
+   "ocorrencias": null,
+   "mapa": null,
+   "encerramento": null,
+   "cancelamento": null,
+   "_notas": "Da tarde, no pátio do CD Barreiro às 11:20. Nenhum quadro desenha o painel desta viagem: sem paradas e sem mapa no mock."
+  },
+  {
+   "id": "2026-09-17/R-008",
+   "dia": "2026-09-17",
+   "rota": "R-008",
+   "uo": "cd-contagem",
+   "origem": "rota_fixa",
+   "status": "estourou_horario",
+   "veiculo": "V-008",
+   "motorista": "20445",
+   "auxiliar": "30148",
+   "entregas": {
+    "previstas": 9,
+    "feitas": 7,
+    "nao_entregues": 0,
+    "em_atraso": 1
+   },
+   "paradas_previstas": 9,
+   "previsto": {
+    "saida_uo": "06:00",
+    "chegada_uo": "12:40",
+    "pausa": null,
+    "km": 64.0,
+    "custo": 185.6
+   },
+   "realizado": {
+    "saida_uo": "06:08",
+    "chegada_uo": null,
+    "encerrada": null,
+    "pausa": null,
+    "km": 71.9,
+    "correcao_km": null,
+    "km_ocioso": 6.9,
+    "ocioso_trechos": null,
+    "km_ocioso_ida": null,
+    "km_ocioso_volta": null,
+    "custo": null
+   },
+   "pontualidade": null,
+   "paradas": null,
+   "eventos": null,
+   "fotos": null,
+   "ocorrencias": null,
+   "mapa": null,
+   "encerramento": null,
+   "cancelamento": null,
+   "_notas": "Nenhum quadro desenha o painel desta viagem. Saída 06:08 e km ocioso 6,9 vêm da T11; escala, locais, auxiliar e custo previsto, da T03; 1 em atraso, do contrato e da T11. Custo realizado não aparece em quadro (null)."
+  },
+  {
+   "id": "2026-09-17/R-022",
+   "dia": "2026-09-17",
+   "rota": "R-022",
+   "uo": "cd-contagem",
+   "origem": "rota_fixa",
+   "status": "concluida",
+   "veiculo": "V-022",
+   "motorista": "20427",
+   "auxiliar": "30163",
+   "entregas": {
+    "previstas": 12,
+    "feitas": 11,
+    "nao_entregues": 1,
+    "em_atraso": 0
+   },
+   "paradas_previstas": 12,
+   "previsto": {
+    "saida_uo": "06:00",
+    "chegada_uo": "12:40",
+    "pausa": null,
+    "km": 96.0,
+    "custo": 225.6
+   },
+   "realizado": {
+    "saida_uo": "06:05",
+    "chegada_uo": "11:12",
+    "encerrada": "11:14",
+    "pausa": null,
+    "km": 103.7,
+    "correcao_km": null,
+    "km_ocioso": 7.4,
+    "ocioso_trechos": [
+     "ida",
+     "volta"
+    ],
+    "km_ocioso_ida": null,
+    "km_ocioso_volta": null,
+    "custo": 243.7
+   },
+   "pontualidade": null,
+   "paradas": [
+    {
+     "numero": 1,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.92355,
+      -44.0516
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.927535,
+      -44.046791
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.931457,
+      -44.041924
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.935344,
+      -44.037026
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 5,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.939345,
+      -44.032232
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 6,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.943435,
+      -44.027523
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 7,
+     "local": "Padaria Eldorado",
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.944292,
+      -44.021986
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "nao_entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": "PED-88731",
+       "volumes": 2,
+       "desfecho": "nao_entregue",
+       "motivo": "estabelecimento-fechado",
+       "registro": "07:48",
+       "por": "20427",
+       "justificativa": null,
+       "carga": null,
+       "carga_conferida": null
+      }
+     ]
+    },
+    {
+     "numero": 8,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.942656,
+      -44.015828
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 9,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.940972,
+      -44.009685
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 10,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.939187,
+      -44.003575
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 11,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.937446,
+      -43.99745
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    },
+    {
+     "numero": 12,
+     "local": null,
+     "endereco": null,
+     "janela": null,
+     "ponto": [
+      -19.936133,
+      -43.992146
+     ],
+     "previsto": null,
+     "espera_prevista_min": null,
+     "realizado": null,
+     "saida": null,
+     "espera_realizada_min": null,
+     "estimativa": null,
+     "status": "entregue",
+     "camera": true,
+     "entregas": [
+      {
+       "pedido": null,
+       "volumes": null,
+       "desfecho": "entregue"
+      }
+     ]
+    }
+   ],
+   "eventos": [
+    {
+     "hora": "05:54",
+     "tipo": "troca",
+     "papel": "auxiliar",
+     "de": "30125",
+     "para": "30163",
+     "onde": "pátio do CD Contagem",
+     "por": "20427"
+    },
+    {
+     "hora": "06:05",
+     "tipo": "saida_uo",
+     "onde": "cerca da portaria do CD Contagem"
+    },
+    {
+     "hora": "10:48",
+     "tipo": "ocorrencia_aberta",
+     "alerta": "2026-09-17/V-022/10:48",
+     "relato": "pneu furado na Via Expressa"
+    },
+    {
+     "hora": "11:12",
+     "tipo": "chegada_uo"
+    }
+   ],
+   "fotos": [
+    {
+     "parada": 7,
+     "tipo": "fachada",
+     "registro": "2026-09-17T07:48",
+     "pedido": "PED-88731",
+     "ponto": null,
+     "motorista": "20427"
+    }
+   ],
+   "ocorrencias": null,
+   "mapa": {
+    "ocioso": null,
+    "realizado": [
+     [
+      -19.9103,
+      -44.0537
+     ],
+     [
+      -19.914533,
+      -44.059672
+     ],
+     [
+      -19.92,
+      -44.056
+     ],
+     [
+      -19.920753,
+      -44.055045
+     ],
+     [
+      -19.921512,
+      -44.054097
+     ],
+     [
+      -19.922273,
+      -44.053156
+     ],
+     [
+      -19.923037,
+      -44.052222
+     ],
+     [
+      -19.923801,
+      -44.051295
+     ],
+     [
+      -19.924563,
+      -44.050375
+     ],
+     [
+      -19.925321,
+      -44.049462
+     ],
+     [
+      -19.926074,
+      -44.048556
+     ],
+     [
+      -19.92682,
+      -44.047656
+     ],
+     [
+      -19.927558,
+      -44.046764
+     ],
+     [
+      -19.928285,
+      -44.045878
+     ],
+     [
+      -19.929,
+      -44.045
+     ],
+     [
+      -19.929701,
+      -44.04413
+     ],
+     [
+      -19.930389,
+      -44.04327
+     ],
+     [
+      -19.931066,
+      -44.042418
+     ],
+     [
+      -19.931733,
+      -44.041574
+     ],
+     [
+      -19.932394,
+      -44.040737
+     ],
+     [
+      -19.93305,
+      -44.039906
+     ],
+     [
+      -19.933703,
+      -44.039081
+     ],
+     [
+      -19.934356,
+      -44.038259
+     ],
+     [
+      -19.935009,
+      -44.037441
+     ],
+     [
+      -19.935667,
+      -44.036626
+     ],
+     [
+      -19.93633,
+      -44.035813
+     ],
+     [
+      -19.937,
+      -44.035
+     ],
+     [
+      -19.937702,
+      -44.034161
+     ],
+     [
+      -19.93845,
+      -44.033278
+     ],
+     [
+      -19.939228,
+      -44.032367
+     ],
+     [
+      -19.940022,
+      -44.031444
+     ],
+     [
+      -19.940818,
+      -44.030525
+     ],
+     [
+      -19.9416,
+      -44.029625
+     ],
+     [
+      -19.942355,
+      -44.02876
+     ],
+     [
+      -19.943067,
+      -44.027944
+     ],
+     [
+      -19.943722,
+      -44.027195
+     ],
+     [
+      -19.944306,
+      -44.026528
+     ],
+     [
+      -19.944803,
+      -44.025957
+     ],
+     [
+      -19.9452,
+      -44.0255
+     ],
+     [
+      -19.944856,
+      -44.024159
+     ],
+     [
+      -19.944516,
+      -44.022844
+     ],
+     [
+      -19.944179,
+      -44.021551
+     ],
+     [
+      -19.943844,
+      -44.020278
+     ],
+     [
+      -19.943512,
+      -44.019022
+     ],
+     [
+      -19.943181,
+      -44.017781
+     ],
+     [
+      -19.942851,
+      -44.016553
+     ],
+     [
+      -19.942522,
+      -44.015333
+     ],
+     [
+      -19.942193,
+      -44.014121
+     ],
+     [
+      -19.941863,
+      -44.012913
+     ],
+     [
+      -19.941532,
+      -44.011707
+     ],
+     [
+      -19.9412,
+      -44.0105
+     ],
+     [
+      -19.940863,
+      -44.009294
+     ],
+     [
+      -19.940518,
+      -44.008091
+     ],
+     [
+      -19.94017,
+      -44.006895
+     ],
+     [
+      -19.939819,
+      -44.005704
+     ],
+     [
+      -19.939468,
+      -44.00452
+     ],
+     [
+      -19.939119,
+      -44.003344
+     ],
+     [
+      -19.938775,
+      -44.002176
+     ],
+     [
+      -19.938437,
+      -44.001019
+     ],
+     [
+      -19.938109,
+      -43.999871
+     ],
+     [
+      -19.937791,
+      -43.998735
+     ],
+     [
+      -19.937488,
+      -43.997611
+     ],
+     [
+      -19.9372,
+      -43.9965
+     ],
+     [
+      -19.936926,
+      -43.995409
+     ],
+     [
+      -19.936661,
+      -43.994341
+     ],
+     [
+      -19.936405,
+      -43.993293
+     ],
+     [
+      -19.936159,
+      -43.992259
+     ],
+     [
+      -19.935922,
+      -43.991236
+     ],
+     [
+      -19.935728,
+      -43.99037
+     ]
+    ],
+    "previsto": [
+     [
+      -19.9103,
+      -44.0537
+     ],
+     [
+      -19.914533,
+      -44.059672
+     ],
+     [
+      -19.92,
+      -44.056
+     ],
+     [
+      -19.920753,
+      -44.055045
+     ],
+     [
+      -19.921512,
+      -44.054097
+     ],
+     [
+      -19.922273,
+      -44.053156
+     ],
+     [
+      -19.923037,
+      -44.052222
+     ],
+     [
+      -19.923801,
+      -44.051295
+     ],
+     [
+      -19.924563,
+      -44.050375
+     ],
+     [
+      -19.925321,
+      -44.049462
+     ],
+     [
+      -19.926074,
+      -44.048556
+     ],
+     [
+      -19.92682,
+      -44.047656
+     ],
+     [
+      -19.927558,
+      -44.046764
+     ],
+     [
+      -19.928285,
+      -44.045878
+     ],
+     [
+      -19.929,
+      -44.045
+     ],
+     [
+      -19.929701,
+      -44.04413
+     ],
+     [
+      -19.930389,
+      -44.04327
+     ],
+     [
+      -19.931066,
+      -44.042418
+     ],
+     [
+      -19.931733,
+      -44.041574
+     ],
+     [
+      -19.932394,
+      -44.040737
+     ],
+     [
+      -19.93305,
+      -44.039906
+     ],
+     [
+      -19.933703,
+      -44.039081
+     ],
+     [
+      -19.934356,
+      -44.038259
+     ],
+     [
+      -19.935009,
+      -44.037441
+     ],
+     [
+      -19.935667,
+      -44.036626
+     ],
+     [
+      -19.93633,
+      -44.035813
+     ],
+     [
+      -19.937,
+      -44.035
+     ],
+     [
+      -19.937702,
+      -44.034161
+     ],
+     [
+      -19.93845,
+      -44.033278
+     ],
+     [
+      -19.939228,
+      -44.032367
+     ],
+     [
+      -19.940022,
+      -44.031444
+     ],
+     [
+      -19.940818,
+      -44.030525
+     ],
+     [
+      -19.9416,
+      -44.029625
+     ],
+     [
+      -19.942355,
+      -44.02876
+     ],
+     [
+      -19.943067,
+      -44.027944
+     ],
+     [
+      -19.943722,
+      -44.027195
+     ],
+     [
+      -19.944306,
+      -44.026528
+     ],
+     [
+      -19.944803,
+      -44.025957
+     ],
+     [
+      -19.9452,
+      -44.0255
+     ],
+     [
+      -19.944856,
+      -44.024159
+     ],
+     [
+      -19.944516,
+      -44.022844
+     ],
+     [
+      -19.944179,
+      -44.021551
+     ],
+     [
+      -19.943844,
+      -44.020278
+     ],
+     [
+      -19.943512,
+      -44.019022
+     ],
+     [
+      -19.943181,
+      -44.017781
+     ],
+     [
+      -19.942851,
+      -44.016553
+     ],
+     [
+      -19.942522,
+      -44.015333
+     ],
+     [
+      -19.942193,
+      -44.014121
+     ],
+     [
+      -19.941863,
+      -44.012913
+     ],
+     [
+      -19.941532,
+      -44.011707
+     ],
+     [
+      -19.9412,
+      -44.0105
+     ],
+     [
+      -19.940863,
+      -44.009294
+     ],
+     [
+      -19.940518,
+      -44.008091
+     ],
+     [
+      -19.94017,
+      -44.006895
+     ],
+     [
+      -19.939819,
+      -44.005704
+     ],
+     [
+      -19.939468,
+      -44.00452
+     ],
+     [
+      -19.939119,
+      -44.003344
+     ],
+     [
+      -19.938775,
+      -44.002176
+     ],
+     [
+      -19.938437,
+      -44.001019
+     ],
+     [
+      -19.938109,
+      -43.999871
+     ],
+     [
+      -19.937791,
+      -43.998735
+     ],
+     [
+      -19.937488,
+      -43.997611
+     ],
+     [
+      -19.9372,
+      -43.9965
+     ],
+     [
+      -19.936926,
+      -43.995409
+     ],
+     [
+      -19.936661,
+      -43.994341
+     ],
+     [
+      -19.936405,
+      -43.993293
+     ],
+     [
+      -19.936159,
+      -43.992259
+     ],
+     [
+      -19.935922,
+      -43.991236
+     ],
+     [
+      -19.935728,
+      -43.99037
+     ]
+    ]
+   },
+   "encerramento": null,
+   "cancelamento": null,
+   "_notas": "Km realizado 103,7 é o da telemetria; a correção do T08-03 entra em realizado.correcao_km. 12 locais e 12 entregas (T03): uma por parada. Só a 7 tem nome e pedido em quadro. No mapa o realizado é desenhado sobre o previsto, só a ida, como no T08-01. A troca de auxiliar foi antes da saída: a escala saiu com 30125 e a viagem roda com 30163."
+  }
+ ],
+ "acoes_de_excecao": [
+  {
+   "id": "corrigir-km-r-022",
+   "acao": "corrigir_km",
+   "quadros": [
+    "T08-03"
+   ],
+   "viagem": "2026-09-17/R-022",
+   "rascunho": {
+    "km": 98.6,
+    "justificativa": "Telemetria somou o desvio pela Via Expressa duas vezes, entre 10:42 e 10:58; km conferido no tacógrafo."
+   },
+   "ao_salvar": {
+    "viagem": {
+     "realizado": {
+      "correcao_km": {
+       "km": 98.6,
+       "justificativa": "Telemetria somou o desvio pela Via Expressa duas vezes, entre 10:42 e 10:58; km conferido no tacógrafo.",
+       "por": "thacyo-lima",
+       "em": "2026-09-17T11:20"
+      }
+     }
+    }
+   },
+   "_notas": "O km da telemetria (103,7) fica em realizado.km e segue consultável; o corrigido entra com quem, quando e por quê."
+  },
+  {
+   "id": "justificar-nao-entrega-r-022-parada-7",
+   "acao": "justificar_nao_entrega",
+   "quadros": [
+    "T08-04"
+   ],
+   "viagem": "2026-09-17/R-022",
+   "alvo": {
+    "parada": 7,
+    "pedido": "PED-88731"
+   },
+   "rascunho": {
+    "motivo": "estabelecimento-fechado",
+    "justificativa": "Cliente avisou pela central que abre só às 09:00; reentrega na escala de 18/09."
+   },
+   "ao_salvar": {
+    "entrega": {
+     "justificativa": {
+      "motivo": "estabelecimento-fechado",
+      "texto": "Cliente avisou pela central que abre só às 09:00; reentrega na escala de 18/09.",
+      "por": "thacyo-lima",
+      "em": "2026-09-17T11:20"
+     }
+    }
+   },
+   "_notas": "O motivo que o motorista escolheu (motivo, 07:48) continua na entrega; o da torre fica em justificativa.motivo."
+  },
+  {
+   "id": "cancelar-r-031",
+   "acao": "cancelar_viagem",
+   "quadros": [
+    "T08-05",
+    "T08-06",
+    "T08-07"
+   ],
+   "viagem": "2026-09-17/R-031",
+   "motivo": "rota-cancelada-pela-torre",
+   "rascunho": {
+    "justificativa": "Interdição da MG-010 pela Defesa Civil desde as 10:30; sem caminho pros locais do norte hoje. As entregas voltam na R-031 de 18/09."
+   },
+   "ao_confirmar": {
+    "viagem": {
+     "status": "cancelada",
+     "entregas": {
+      "previstas": 24,
+      "feitas": 0,
+      "nao_entregues": 24,
+      "em_atraso": 0
+     },
+     "cancelamento": {
+      "em": "2026-09-17T11:20",
+      "por": "thacyo-lima",
+      "motivo": "rota-cancelada-pela-torre",
+      "justificativa": "Interdição da MG-010 pela Defesa Civil desde as 10:30; sem caminho pros locais do norte hoje. As entregas voltam na R-031 de 18/09."
+     }
+    },
+    "resumo_do_dia": {
+     "2026-09-17": [
+      {
+       "status": "em_andamento",
+       "viagens": 1
+      },
+      {
+       "status": "concluida",
+       "viagens": 1
+      },
+      {
+       "status": "cancelada",
+       "viagens": 1
+      },
+      {
+       "status": "estourou_horario",
+       "viagens": 1
+      }
+     ]
+    }
+   },
+   "toast": {
+    "titulo": "R-031 cancelada",
+    "texto": "24 entregas fecharam como não entregue. Ficou no Log.",
+    "desfazer": false
+   },
+   "_notas": "As 24 entregas fecham como não entregue com o motivo Rota cancelada pela torre. O app do motorista recebe a viagem cancelada, sem o motivo; no Log entra a ação Cancelamento."
+  }
+ ]
+}

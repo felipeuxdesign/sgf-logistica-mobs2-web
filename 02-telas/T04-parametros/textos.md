@@ -1,0 +1,2067 @@
+# Textos · T04 Parâmetros
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado). Na das pilotos 39 a 41, os dias da semana começam no domingo.
+
+## T04-00 · tela · Modelos de ativo
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Nova linha
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Por modelo, ano e operação
+- clique na linha pra configurar · o modelo base vale pros anos sem linha própria
+- Modelo
+- Ano
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+- VUC 3/4
+- base
+- 2022
+- Urbana
+- 3
+- 80 km/h
+- ou limite da via +7%
+- 10 min
+- 8 min
+- 120 vol · 3 t
+- 8 h
+- R$ 2,90
+- VUC 3/4
+- 2018
+- Urbana
+- 1
+- 80 km/h
+- ou limite da via +7%
+- 10 min
+- 8 min
+- 110 vol · 3 t
+- 8 h
+- R$ 3,25
+- Van
+- base
+- 2023
+- Urbana
+- 2
+- 90 km/h
+- ou limite da via +7%
+- 10 min
+- 6 min
+- 60 vol · 1,5 t
+- 8 h
+- R$ 2,35
+- Toco
+- base
+- 2021
+- Metropolitana
+- 2
+- 70 km/h
+- ou limite da via +5%
+- 15 min
+- 12 min
+- 220 vol · 6 t
+- 8 h
+- R$ 3,45
+- Truck
+- base
+- 2020
+- Rodoviária
+- 1
+- 60 km/h
+- ou limite da via +5%
+- 15 min
+- 15 min
+- 380 vol · 12 t
+- 8 h
+- R$ 4,10
+- Truck
+- 2016
+- Rodoviária
+- 1
+- 60 km/h
+- ou limite da via +5%
+- 15 min
+- 15 min
+- 350 vol · 12 t
+- 8 h
+- R$ 4,65
+- 6
+- linhas
+
+No celular:
+
+- UC: BH
+- Criar e editar linhas fica no computador
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+
+## T04-01 · momento · configurar uma linha
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Nova linha
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Por modelo, ano e operação
+- clique na linha pra configurar · o modelo base vale pros anos sem linha própria
+- Modelo
+- Ano
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+- VUC 3/4
+- base
+- 2022
+- Urbana
+- 3
+- 80 km/h
+- ou limite da via +7%
+- 10 min
+- 8 min
+- 120 vol · 3 t
+- 8 h
+- R$ 2,90
+- VUC 3/4
+- 2018
+- Urbana
+- 1
+- 80 km/h
+- ou limite da via +7%
+- 10 min
+- 8 min
+- 110 vol · 3 t
+- 8 h
+- R$ 3,25
+- Van
+- base
+- 2023
+- Urbana
+- 2
+- 90 km/h
+- ou limite da via +7%
+- 10 min
+- 6 min
+- 60 vol · 1,5 t
+- 8 h
+- R$ 2,35
+- Toco
+- base
+- 2021
+- Metropolitana
+- 2
+- 70 km/h
+- ou limite da via +5%
+- 15 min
+- 12 min
+- 220 vol · 6 t
+- 8 h
+- R$ 3,45
+- Truck
+- base
+- 2020
+- Rodoviária
+- 1
+- 60 km/h
+- ou limite da via +5%
+- 15 min
+- 15 min
+- 380 vol · 12 t
+- 8 h
+- R$ 4,10
+- Truck
+- 2016
+- Rodoviária
+- 1
+- 60 km/h
+- ou limite da via +5%
+- 15 min
+- 15 min
+- 350 vol · 12 t
+- 8 h
+- R$ 4,65
+- 6
+- linhas
+- VUC 3/4 · 2022 · Urbana
+- Modelo base · 3 ativos
+- Copiar de outra linha
+- Velocidade
+- Velocidade máxima
+- 80
+- km/h
+- Usar limite da via
+- ligado
+- Vale o menor entre a via e o máximo.
+- Tolerância
+- 7
+- %
+- Acima do limite antes de virar violação.
+- Paradas e entregas
+- Parada não prevista depois de
+- 10
+- min
+- Tempo de atendimento padrão
+- 8
+- min
+- Entra no previsto da rota quando a planilha não informa.
+- Carga e jornada
+- Capacidade
+- 120
+- volumes
+- Peso máximo
+- 3.000
+- kg
+- Pausa mínima
+- 60
+- min
+- Jornada máxima
+- 8
+- h
+- Custo
+- Custo por km
+- 2,90
+- R$/km
+- Referência do custo previsto das rotas deste modelo.
+- Vale pros 3 ativos na próxima sincronização do app.
+- Cancelar
+- Salvar
+
+No celular:
+
+- Configurar uma linha
+- Editar parâmetros fica no computador. No celular a aba é consulta.
+
+## T04-02 · momento · nova linha de parâmetros
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Nova linha
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Por modelo, ano e operação
+- clique na linha pra configurar · o modelo base vale pros anos sem linha própria
+- Modelo
+- Ano
+- Operação
+- Ativos
+- Velocidade
+- Parada não prevista
+- Atendimento
+- Capacidade
+- Jornada
+- Custo por km
+- VUC 3/4
+- base
+- 2022
+- Urbana
+- 3
+- 80 km/h
+- ou limite da via +7%
+- 10 min
+- 8 min
+- 120 vol · 3 t
+- 8 h
+- R$ 2,90
+- VUC 3/4
+- 2018
+- Urbana
+- 1
+- 80 km/h
+- ou limite da via +7%
+- 10 min
+- 8 min
+- 110 vol · 3 t
+- 8 h
+- R$ 3,25
+- Van
+- base
+- 2023
+- Urbana
+- 2
+- 90 km/h
+- ou limite da via +7%
+- 10 min
+- 6 min
+- 60 vol · 1,5 t
+- 8 h
+- R$ 2,35
+- Toco
+- base
+- 2021
+- Metropolitana
+- 2
+- 70 km/h
+- ou limite da via +5%
+- 15 min
+- 12 min
+- 220 vol · 6 t
+- 8 h
+- R$ 3,45
+- Truck
+- base
+- 2020
+- Rodoviária
+- 1
+- 60 km/h
+- ou limite da via +5%
+- 15 min
+- 15 min
+- 380 vol · 12 t
+- 8 h
+- R$ 4,10
+- Truck
+- 2016
+- Rodoviária
+- 1
+- 60 km/h
+- ou limite da via +5%
+- 15 min
+- 15 min
+- 350 vol · 12 t
+- 8 h
+- R$ 4,65
+- 6
+- linhas
+- Nova linha de parâmetros
+- Um modelo, um ano e uma operação
+- Modelo *
+- VUC 3/4
+- Ano *
+- 2026
+- Operação
+- Urbana
+- Urbana, metropolitana ou rodoviária.
+- Copiar valores de
+- VUC 3/4 · 2022 · Urbana
+- Depois dá pra ajustar cada valor.
+- * obrigatório
+- Cancelar
+- Criar e configurar
+
+No celular:
+
+- Criar linha fica no computador.
+
+## T04-03 · momento · Motivos
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Grupo
+- Foto
+- Status
+- Novo motivo
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Motivo
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Status
+- Cliente ausente
+- Não-entrega
+- obrigatória
+- funcionário
+- 41
+- Ativo
+- Estabelecimento fechado
+- Não-entrega
+- obrigatória
+- funcionário
+- 28
+- Ativo
+- Recusa · divergência de pedido
+- Não-entrega
+- obrigatória
+- funcionário
+- 24
+- Ativo
+- Recusa · mercadoria avariada
+- Não-entrega
+- obrigatória
+- funcionário
+- 19
+- Ativo
+- Endereço não localizado
+- Não-entrega
+- obrigatória
+- funcionário
+- 16
+- Ativo
+- Local de risco · acesso impedido
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 13
+- Ativo
+- Janela de entrega estourada
+- Não-entrega
+- não pede
+- funcionário
+- 12
+- Ativo
+- Recusa · sem verba pra pagamento
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 11
+- Ativo
+- Cliente pediu reentrega em outra data
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 9
+- Ativo
+- Veículo quebrou
+- Não-entrega
+- não pede
+- funcionário
+- 4
+- Ativo
+- Rota cancelada pela torre
+- Não-entrega
+- não pede
+- torre
+- 3
+- Ativo
+- Carga não conferida na expedição
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 2
+- Ativo
+- Reabastecimento
+- Retorno à UO
+- não pede
+- funcionário
+- 14
+- Ativo
+- Devolução de carga
+- Retorno à UO
+- não pede
+- funcionário
+- 6
+- Ativo
+- Recarga de mercadoria
+- Retorno à UO
+- não pede
+- funcionário
+- 5
+- Ativo
+- Reparo mecânico
+- Retorno à UO
+- obrigatória
+- funcionário
+- 3
+- Ativo
+- SOS ou emergência
+- Retorno à UO
+- não pede
+- funcionário
+- 1
+- Ativo
+- Problema no veículo
+- Ocorrência
+- obrigatória
+- funcionário
+- 7
+- Ativo
+- 18
+- motivos
+
+Campos: `Buscar motivo`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Criar e editar motivos fica no computador
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+
+## T04-04 · momento · novo motivo
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Grupo
+- Foto
+- Status
+- Novo motivo
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Motivo
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Status
+- Cliente ausente
+- Não-entrega
+- obrigatória
+- funcionário
+- 41
+- Ativo
+- Estabelecimento fechado
+- Não-entrega
+- obrigatória
+- funcionário
+- 28
+- Ativo
+- Recusa · divergência de pedido
+- Não-entrega
+- obrigatória
+- funcionário
+- 24
+- Ativo
+- Recusa · mercadoria avariada
+- Não-entrega
+- obrigatória
+- funcionário
+- 19
+- Ativo
+- Endereço não localizado
+- Não-entrega
+- obrigatória
+- funcionário
+- 16
+- Ativo
+- Local de risco · acesso impedido
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 13
+- Ativo
+- Janela de entrega estourada
+- Não-entrega
+- não pede
+- funcionário
+- 12
+- Ativo
+- Recusa · sem verba pra pagamento
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 11
+- Ativo
+- Cliente pediu reentrega em outra data
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 9
+- Ativo
+- Veículo quebrou
+- Não-entrega
+- não pede
+- funcionário
+- 4
+- Ativo
+- Rota cancelada pela torre
+- Não-entrega
+- não pede
+- torre
+- 3
+- Ativo
+- Carga não conferida na expedição
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 2
+- Ativo
+- Reabastecimento
+- Retorno à UO
+- não pede
+- funcionário
+- 14
+- Ativo
+- Devolução de carga
+- Retorno à UO
+- não pede
+- funcionário
+- 6
+- Ativo
+- Recarga de mercadoria
+- Retorno à UO
+- não pede
+- funcionário
+- 5
+- Ativo
+- Reparo mecânico
+- Retorno à UO
+- obrigatória
+- funcionário
+- 3
+- Ativo
+- SOS ou emergência
+- Retorno à UO
+- não pede
+- funcionário
+- 1
+- Ativo
+- Problema no veículo
+- Ocorrência
+- obrigatória
+- funcionário
+- 7
+- Ativo
+- 18
+- motivos
+- Novo motivo
+- Desfecho que o funcionário escolhe no app
+- Nome *
+- Recusa · produto fora da validade
+- Aparece no app do funcionário, na lista de motivos.
+- Grupo *
+- Não-entrega
+- Retorno à UO
+- Ocorrência
+- Quem escolhe
+- funcionário
+- torre
+- Motivo da torre não aparece no app.
+- Exigir foto da situação
+- O app só fecha a não-entrega com a foto.
+- Motivo do cliente
+- Conta à parte no relatório de entregas, sem pesar no funcionário.
+- Ativo no app
+- Desligado, some da lista no próximo sincronismo.
+- * obrigatório
+- Cancelar
+- Salvar motivo
+
+Campos: `Buscar motivo`
+
+No celular:
+
+- Criar motivo fica no computador.
+
+## T04-05 · momento · Janelas de atividade
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Nova janela
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Horário em que a unidade organizacional opera
+- fora da janela, veículo em movimento gera o alerta Operação fora do horário previsto
+- UO · modelo
+- Horário
+- Dias
+- Tolerância
+- Vigência
+- Status
+- CD Barreiro
+- todos os modelos
+- 08:00–18:00
+- seg a sex
+- 10 min
+- desde 01/01/2026
+- Ativa
+- CD Barreiro
+- VUC 3/4
+- 07:00–20:00
+- seg a sáb
+- 10 min
+- desde 01/01/2026
+- Ativa
+- CD Contagem
+- todos os modelos
+- 06:00–22:00
+- seg a sáb
+- 15 min
+- desde 01/01/2026
+- Ativa
+- CD Barreiro
+- todos os modelos
+- 08:00–17:00
+- seg a sex
+- 10 min
+- 01/03/2025 a 31/12/2025
+- Vigência vencida
+- 4
+- janelas
+
+No celular:
+
+- UC: BH
+- Criar e editar janelas fica no computador
+- Fora da janela, veículo em movimento gera o alerta Operação fora do horário previsto.
+- Horário
+- Dias
+- Tolerância
+- Vigência
+- Horário
+- Dias
+- Tolerância
+- Vigência
+- Horário
+- Dias
+- Tolerância
+- Vigência
+
+## T04-06 · momento · nova janela de atividade
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Nova janela
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Horário em que a unidade organizacional opera
+- fora da janela, veículo em movimento gera o alerta Operação fora do horário previsto
+- UO · modelo
+- Horário
+- Dias
+- Tolerância
+- Vigência
+- Status
+- CD Barreiro
+- todos os modelos
+- 08:00–18:00
+- seg a sex
+- 10 min
+- desde 01/01/2026
+- Ativa
+- CD Barreiro
+- VUC 3/4
+- 07:00–20:00
+- seg a sáb
+- 10 min
+- desde 01/01/2026
+- Ativa
+- CD Contagem
+- todos os modelos
+- 06:00–22:00
+- seg a sáb
+- 15 min
+- desde 01/01/2026
+- Ativa
+- CD Barreiro
+- todos os modelos
+- 08:00–17:00
+- seg a sex
+- 10 min
+- 01/03/2025 a 31/12/2025
+- Vigência vencida
+- 4
+- janelas
+- Nova janela de atividade
+- Vale pros ativos do modelo nessa unidade organizacional.
+- UO *
+- CD Contagem
+- Modelo *
+- VUC 3/4
+- Horário *
+- 06:00
+- até
+- 20:00
+- Tolerância
+- 2
+- min
+- Atraso aceito antes de virar alerta.
+- Dias *
+- Dom
+- Seg
+- Ter
+- Qua
+- Qui
+- Sex
+- Sáb
+- Vigência a partir de *
+- 18/09/2026
+- Até
+- Sem data de fim
+- * obrigatório
+- Cancelar
+- Salvar janela
+
+No celular:
+
+- Criar janela fica no computador.
+
+## T04-07 · momento · Notificações
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Configurar o canal é permissão de administrador
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- WhatsApp Business
+- Conectado
+- Número
+- +55 31 4003-2210
+- Nome exibido
+- Log Minas Transportes · verificado
+- Templates
+- alerta_area_v2 e alerta_area_fim_v1 aprovados · alerta_area_esc_v1 em análise
+- Opt-in
+- 10 de 14 contatos
+- Hoje
+- 4 enviados · 2 lidos · 1 bloqueado sem opt-in
+- E-mail
+- Conectado
+- Remetente
+- alertas@mobs2.com.br
+- Domínio
+- SPF e DKIM verificados
+- Modelos
+- abertura de infração, encerramento e escalonamento
+- Reenvio
+- em 5 min, até 3 tentativas
+- Hoje
+- 3 enviados · 1 falha recuperada na 2ª tentativa
+- Listas de destinatários
+- Nova lista
+- Lista
+- Pessoas
+- WhatsApp com opt-in
+- E-mail
+- Usada em
+- Torre BH
+- 4
+- 1 sem opt-in
+- 3
+- 4
+- 4 áreas
+- Torre Oeste
+- 3
+- 3
+- 3
+- 5 áreas
+- Gestores de frota
+- 2
+- 1 sem opt-in
+- 1
+- 2
+- 2 áreas
+- Segurança patrimonial
+- 5
+- 2 sem opt-in
+- 3
+- 5
+- nenhuma área
+- Histórico de envios · 17/09
+- 9 envios hoje
+- Exportar
+- Hora
+- Destinatário
+- Canal
+- Registro
+- Status
+- 11:06
+- 20461 - Josué Martins
+- · Torre Oeste
+- WhatsApp
+- ZR-3112
+- Lido
+- 11:04
+- Torre Oeste · 3 contatos
+- WhatsApp
+- ZR-3112
+- Entregue
+- 10:21
+- Torre BH e Gestores de frota · 6
+- E-mail
+- ZR-3104
+- Entregue
+- 10:21
+- Torre BH · 3 de 4
+- WhatsApp
+- ZR-3104
+- Lido
+- 2 de 3 leram
+- 10:21
+- 20486 - Marcos Leal
+- · Torre BH
+- WhatsApp
+- ZR-3104
+- Sem opt-in
+- foi por e-mail
+- 07:17
+- Torre Oeste e Gestores de frota · 5
+- E-mail
+- ZR-3096
+- Entregue
+- 07:05
+- torre.oeste@logminas.com.br
+- E-mail
+- ZR-3093
+- Entregue
+- na 2ª tentativa
+- 07:00
+- torre.oeste@logminas.com.br
+- E-mail
+- ZR-3093
+- Falhou
+- caixa de entrada cheia
+- 07:00
+- Torre Oeste · 3 contatos
+- WhatsApp
+- ZR-3093
+- Entregue
+
+No celular:
+
+- UC: BH
+- Configurar canais e listas fica no computador
+- Canal
+- Registro
+- Canal
+- Registro
+- Canal
+- Registro
+
+## T04-08 · momento · Identidade e acesso
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Editar
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- É daqui que o app do funcionário se conecta
+- O código da empresa é o primeiro campo do login: o funcionário digita uma vez e o aparelho guarda. Sempre por código digitado, sem QR e sem convite.
+- Parâmetro
+- Valor
+- O que governa no app
+- Código da empresa
+- LOGMINAS-01
+- Primeiro campo do login no app; resolve a base antes de validar a senha.
+- Razão social
+- Log Minas Transportes Ltda.
+- Vem do cadastro da empresa no M2 Configurador; só leitura aqui.
+- UOs no app
+- CD Barreiro e CD Contagem
+- O funcionário só vê rotas das UOs em que tem vínculo.
+- Primeiro acesso
+- senha padrão e código por SMS
+- A senha padrão leva o app pro fluxo de definição de senha.
+- Sessão no aparelho
+- 30 dias
+- Depois disso o app pede a senha de novo; o código da empresa fica gravado.
+- Eventos que o app devolve
+- Saída da UO
+- cruzamento de cerca · alimenta o Controle de passagem
+- Início das entregas
+- fecha o trecho ocioso · alimenta km e custo
+- Pausa e retomada
+- sai do tempo em rota · alimenta o boletim de viagem
+- Entrega e não-entrega
+- motivo e regra de foto vêm de Motivos
+- Retorno à UO no meio do dia
+- motivo obrigatório; depois volta pras entregas
+- Encerramento da rota
+- congela o realizado · libera o boletim
+- Trava de encerramento
+- O app não encerra rota pela metade. Estas são as condições:
+- Toda parada com desfecho
+- entrega, não-entrega ou ocorrência
+- Veículo dentro da cerca da UO
+- vale também pro encerramento automático
+- Carga não entregue conferida
+- na devolução, pela expedição
+
+No celular:
+
+- UC: BH
+- Editar fica no computador
+
+## T04-09 · estado · aba do administrador, sem acesso
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- Sem acesso a esta aba
+- Identidade e acesso é do administrador. Peça acesso a um administrador da Log Minas.
+
+No celular:
+
+- UC: BH
+
+## T04-10 · momento · nova lista de destinatários
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Configurar o canal é permissão de administrador
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- WhatsApp Business
+- Conectado
+- Número
+- +55 31 4003-2210
+- Nome exibido
+- Log Minas Transportes · verificado
+- Templates
+- alerta_area_v2 e alerta_area_fim_v1 aprovados · alerta_area_esc_v1 em análise
+- Opt-in
+- 10 de 14 contatos
+- Hoje
+- 4 enviados · 2 lidos · 1 bloqueado sem opt-in
+- E-mail
+- Conectado
+- Remetente
+- alertas@mobs2.com.br
+- Domínio
+- SPF e DKIM verificados
+- Modelos
+- abertura de infração, encerramento e escalonamento
+- Reenvio
+- em 5 min, até 3 tentativas
+- Hoje
+- 3 enviados · 1 falha recuperada na 2ª tentativa
+- Listas de destinatários
+- Nova lista
+- Lista
+- Pessoas
+- WhatsApp com opt-in
+- E-mail
+- Usada em
+- Torre BH
+- 4
+- 1 sem opt-in
+- 3
+- 4
+- 4 áreas
+- Torre Oeste
+- 3
+- 3
+- 3
+- 5 áreas
+- Gestores de frota
+- 2
+- 1 sem opt-in
+- 1
+- 2
+- 2 áreas
+- Segurança patrimonial
+- 5
+- 2 sem opt-in
+- 3
+- 5
+- nenhuma área
+- Histórico de envios · 17/09
+- 9 envios hoje
+- Exportar
+- Hora
+- Destinatário
+- Canal
+- Registro
+- Status
+- 11:06
+- 20461 - Josué Martins
+- · Torre Oeste
+- WhatsApp
+- ZR-3112
+- Lido
+- 11:04
+- Torre Oeste · 3 contatos
+- WhatsApp
+- ZR-3112
+- Entregue
+- 10:21
+- Torre BH e Gestores de frota · 6
+- E-mail
+- ZR-3104
+- Entregue
+- 10:21
+- Torre BH · 3 de 4
+- WhatsApp
+- ZR-3104
+- Lido
+- 2 de 3 leram
+- 10:21
+- 20486 - Marcos Leal
+- · Torre BH
+- WhatsApp
+- ZR-3104
+- Sem opt-in
+- foi por e-mail
+- 07:17
+- Torre Oeste e Gestores de frota · 5
+- E-mail
+- ZR-3096
+- Entregue
+- 07:05
+- torre.oeste@logminas.com.br
+- E-mail
+- ZR-3093
+- Entregue
+- na 2ª tentativa
+- 07:00
+- torre.oeste@logminas.com.br
+- E-mail
+- ZR-3093
+- Falhou
+- caixa de entrada cheia
+- 07:00
+- Torre Oeste · 3 contatos
+- WhatsApp
+- ZR-3093
+- Entregue
+- Nova lista de destinatários
+- Quem recebe junto o mesmo alerta
+- Nome da lista *
+- Supervisão Contagem
+- Aparece no escalonamento das áreas e no histórico de envios.
+- Pessoas
+- 3
+- Adicionar pessoa
+- TL
+- Thacyo Lima
+- (31) 98877-1234 · thacyo.lima@logminas.com.br
+- ML
+- Marcos Leal
+- (31) 99812-4471 · marcos.leal@logminas.com.br
+- opt-in pendente
+- RA
+- Renata Alves
+- renata.alves@logminas.com.br
+- só e-mail
+- O WhatsApp só chega depois do opt-in, que sai sozinho pra número novo; até lá, a pessoa recebe por e-mail. Criada, a lista entra nas áreas pelo escalonamento, no passo 3 da Nova área.
+- * obrigatório
+- Cancelar
+- Criar lista
+
+No celular:
+
+- Criar lista fica no computador.
+
+## T04-11 · momento · editar identidade e acesso
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Editar
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- É daqui que o app do funcionário se conecta
+- O código da empresa é o primeiro campo do login: o funcionário digita uma vez e o aparelho guarda. Sempre por código digitado, sem QR e sem convite.
+- Parâmetro
+- Valor
+- O que governa no app
+- Código da empresa
+- LOGMINAS-01
+- Primeiro campo do login no app; resolve a base antes de validar a senha.
+- Razão social
+- Log Minas Transportes Ltda.
+- Vem do cadastro da empresa no M2 Configurador; só leitura aqui.
+- UOs no app
+- CD Barreiro e CD Contagem
+- O funcionário só vê rotas das UOs em que tem vínculo.
+- Primeiro acesso
+- senha padrão e código por SMS
+- A senha padrão leva o app pro fluxo de definição de senha.
+- Sessão no aparelho
+- 30 dias
+- Depois disso o app pede a senha de novo; o código da empresa fica gravado.
+- Eventos que o app devolve
+- Saída da UO
+- cruzamento de cerca · alimenta o Controle de passagem
+- Início das entregas
+- fecha o trecho ocioso · alimenta km e custo
+- Pausa e retomada
+- sai do tempo em rota · alimenta o boletim de viagem
+- Entrega e não-entrega
+- motivo e regra de foto vêm de Motivos
+- Retorno à UO no meio do dia
+- motivo obrigatório; depois volta pras entregas
+- Encerramento da rota
+- congela o realizado · libera o boletim
+- Trava de encerramento
+- O app não encerra rota pela metade. Estas são as condições:
+- Toda parada com desfecho
+- entrega, não-entrega ou ocorrência
+- Veículo dentro da cerca da UO
+- vale também pro encerramento automático
+- Carga não entregue conferida
+- na devolução, pela expedição
+- Editar identidade e acesso
+- Como o app do funcionário entra na base
+- Vale no próximo login de cada aparelho
+- Quem já entrou segue com a regra de antes até a sessão vencer.
+- Código da empresa
+- LOGMINAS-01
+- Fixo: cada aparelho guarda desde o primeiro login.
+- Razão social
+- Log Minas Transportes Ltda.
+- Vem do cadastro da empresa no M2 Configurador.
+- UOs no app *
+- CD Barreiro e CD Contagem
+- O funcionário só vê rotas das UOs em que tem vínculo.
+- Primeiro acesso
+- Senha padrão e código por SMS
+- É o fluxo do app: a senha padrão leva pra senha nova.
+- Sessão no aparelho *
+- 30
+- dias
+- Depois disso o app pede a senha de novo.
+- * obrigatório
+- Cancelar
+- Salvar
+
+No celular:
+
+- Editar fica no computador.
+
+## T04-12 · momento · Envio de relatórios, com uma assinatura em falha
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Cada assinatura gera o relatório no horário e manda por e-mail, sem ninguém entrar na plataforma
+- Nova assinatura
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- 1 assinatura não está chegando
+- Histórico de rastreio falhou em 01/09, nas 3 tentativas. O dono da assinatura foi avisado.
+- Ver o histórico
+- Assinaturas
+- 3 relatórios chegam sozinhos
+- Relatório · escopo
+- Frequência
+- Horário
+- Formato
+- Destinatários
+- Último envio
+- Situação
+- Eventos de condução
+- todas as regionais
+- Semanal · segunda
+- 07:00
+- PDF e Excel
+- operacoes@logminas.com.br
+- e Thacyo Lima
+- 14/09 07:00
+- Entregue
+- Histórico
+- Controle de tripulações
+- 5 de 6 UOs
+- Diário
+- 06:30
+- PDF
+- logistica@logminas.com.br
+- e Thacyo Lima
+- 17/09 06:30
+- Entregue
+- Histórico
+- Histórico de rastreio
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Mensal · dia 1
+- 08:00
+- Excel
+- frota@logminas.com.br
+- só este endereço
+- 01/09 08:30
+- 3ª tentativa
+- Envio falhou
+- Histórico
+- 3
+- assinaturas
+- Envio que falha é repetido três vezes, com 15 min entre as tentativas. Depois disso, a assinatura fica em vermelho aqui e o dono dela recebe o aviso.
+
+No tablet:
+
+- O relatório chega por e-mail, no horário, sem ninguém entrar na plataforma
+- Quando
+- Semanal · segunda · 07:00
+- Diário · 06:30
+- V-014 | MOB-4C21
+- Mensal · dia 1 · 08:00
+
+No celular:
+
+- UC: BH
+- Criar e editar assinatura fica no computador
+- Histórico de rastreio falhou em 01/09, nas 3 tentativas.
+- 3ª tentativa · toque pra ver o histórico
+- Quando
+- Mensal · dia 1 · 08:00
+- Quando
+- Diário · 06:30
+- Formato
+- Destinatários
+- logistica@logminas.com.br e Thacyo Lima
+- Último envio
+- Quando
+- Semanal · segunda · 07:00
+- Formato
+- Destinatários
+- operacoes@logminas.com.br e Thacyo Lima
+- Último envio
+
+## T04-13 · momento · nova assinatura
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Cada assinatura gera o relatório no horário e manda por e-mail, sem ninguém entrar na plataforma
+- Nova assinatura
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- 1 assinatura não está chegando
+- Histórico de rastreio falhou em 01/09, nas 3 tentativas. O dono da assinatura foi avisado.
+- Ver o histórico
+- Assinaturas
+- 3 relatórios chegam sozinhos
+- Relatório · escopo
+- Frequência
+- Horário
+- Formato
+- Destinatários
+- Último envio
+- Situação
+- Eventos de condução
+- todas as regionais
+- Semanal · segunda
+- 07:00
+- PDF e Excel
+- operacoes@logminas.com.br
+- e Thacyo Lima
+- 14/09 07:00
+- Entregue
+- Histórico
+- Controle de tripulações
+- 5 de 6 UOs
+- Diário
+- 06:30
+- PDF
+- logistica@logminas.com.br
+- e Thacyo Lima
+- 17/09 06:30
+- Entregue
+- Histórico
+- Histórico de rastreio
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Mensal · dia 1
+- 08:00
+- Excel
+- frota@logminas.com.br
+- só este endereço
+- 01/09 08:30
+- 3ª tentativa
+- Envio falhou
+- Histórico
+- 3
+- assinaturas
+- Envio que falha é repetido três vezes, com 15 min entre as tentativas. Depois disso, a assinatura fica em vermelho aqui e o dono dela recebe o aviso.
+- Nova assinatura de relatório
+- O relatório chega sozinho, por e-mail, no horário marcado
+- Relatório *
+- Eventos de condução
+- Qualquer cartão de Relatórios pode ser assinado.
+- Escopo
+- os mesmos filtros do relatório
+- Regional
+- Todas
+- UO
+- Todas
+- Tipo de evento
+- Todos
+- Funcionário
+- Todos
+- Quando e como
+- Frequência
+- Diário
+- Semanal
+- Mensal
+- Dia
+- Segunda
+- Horário
+- 07:00
+- Formato
+- PDF
+- Excel
+- PDF e Excel
+- Semanal: cada envio traz os 7 dias anteriores, com a variação contra a semana antes deles.
+- Destinatários *
+- 2
+- Adicionar destinatário
+- TL
+- Thacyo Lima
+- thacyo.lima@logminas.com.br
+- operacoes@logminas.com.br
+- endereço avulso, fora do cadastro
+- Cada pessoa só recebe o que o perfil dela pode ver. O e-mail traz o resumo no corpo e o detalhe no anexo, e todo envio fica no histórico, com falha e bloqueio visíveis.
+- * obrigatório
+- Cancelar
+- Criar assinatura
+
+No tablet:
+
+- O relatório chega por e-mail, no horário, sem ninguém entrar na plataforma
+- Quando
+- Semanal · segunda · 07:00
+- Diário · 06:30
+- V-014 | MOB-4C21
+- Mensal · dia 1 · 08:00
+
+No celular:
+
+- Criar e editar assinatura fica no computador. No celular a aba é consulta.
+
+## T04-14 · momento · histórico de envio da assinatura que falhou
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Cada assinatura gera o relatório no horário e manda por e-mail, sem ninguém entrar na plataforma
+- Nova assinatura
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- 1 assinatura não está chegando
+- Histórico de rastreio falhou em 01/09, nas 3 tentativas. O dono da assinatura foi avisado.
+- Ver o histórico
+- Assinaturas
+- 3 relatórios chegam sozinhos
+- Relatório · escopo
+- Frequência
+- Horário
+- Formato
+- Destinatários
+- Último envio
+- Situação
+- Eventos de condução
+- todas as regionais
+- Semanal · segunda
+- 07:00
+- PDF e Excel
+- operacoes@logminas.com.br
+- e Thacyo Lima
+- 14/09 07:00
+- Entregue
+- Histórico
+- Controle de tripulações
+- 5 de 6 UOs
+- Diário
+- 06:30
+- PDF
+- logistica@logminas.com.br
+- e Thacyo Lima
+- 17/09 06:30
+- Entregue
+- Histórico
+- Histórico de rastreio
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Mensal · dia 1
+- 08:00
+- Excel
+- frota@logminas.com.br
+- só este endereço
+- 01/09 08:30
+- 3ª tentativa
+- Envio falhou
+- Histórico
+- 3
+- assinaturas
+- Envio que falha é repetido três vezes, com 15 min entre as tentativas. Depois disso, a assinatura fica em vermelho aqui e o dono dela recebe o aviso.
+- Histórico de envio · Histórico de rastreio
+- Mensal · dia 1 às 08:00 · Excel · V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Não chegou em 01/09
+- A caixa de frota@logminas.com.br estava cheia nas 3 tentativas. Thacyo Lima, dono da assinatura, foi avisado às 08:30.
+- Quando
+- Situação
+- Detalhe
+- 01/09 08:00
+- Falhou
+- caixa cheia em frota@logminas.com.br · 3 tentativas, a última às 08:30
+- 01/08 08:00
+- Entregue
+- 1 destinatário · 2,1 MB
+- 01/07 08:00
+- Entregue
+- 1 destinatário · 2,0 MB
+- 01/06 08:00
+- Bloqueado
+- o endereço recusou a mensagem; o arquivo foi pro e-mail do dono
+- 01/05 08:00
+- Entregue
+- 1 destinatário · 1,9 MB
+- Envio que falha é repetido três vezes, com 15 min entre as tentativas. Reenviar agora gera o relatório de novo, com o escopo da assinatura.
+- Fechar
+- Reenviar agora
+
+No tablet:
+
+- O relatório chega por e-mail, no horário, sem ninguém entrar na plataforma
+- Semanal · segunda · 07:00
+- Diário · 06:30
+- V-014 | MOB-4C21
+- Mensal · dia 1 · 08:00
+- Quando
+
+No celular:
+
+- UC: BH
+- Criar e editar assinatura fica no computador
+- Histórico de rastreio falhou em 01/09, nas 3 tentativas.
+- 3ª tentativa · toque pra ver o histórico
+- Mensal · dia 1 · 08:00
+- Quando
+- Diário · 06:30
+- Formato
+- Destinatários
+- logistica@logminas.com.br e Thacyo Lima
+- Último envio
+- Quando
+- Semanal · segunda · 07:00
+- Formato
+- Destinatários
+- operacoes@logminas.com.br e Thacyo Lima
+- Último envio
+- Histórico de envio
+- Mensal · dia 1 às 08:00 · Excel · V-014 | MOB-4C21
+
+## T04-15 · momento · reenviou · toast
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Cada assinatura gera o relatório no horário e manda por e-mail, sem ninguém entrar na plataforma
+- Nova assinatura
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- Assinaturas
+- 3 relatórios chegam sozinhos
+- Relatório · escopo
+- Frequência
+- Horário
+- Formato
+- Destinatários
+- Último envio
+- Situação
+- Eventos de condução
+- todas as regionais
+- Semanal · segunda
+- 07:00
+- PDF e Excel
+- operacoes@logminas.com.br
+- e Thacyo Lima
+- 14/09 07:00
+- Entregue
+- Histórico
+- Controle de tripulações
+- 5 de 6 UOs
+- Diário
+- 06:30
+- PDF
+- logistica@logminas.com.br
+- e Thacyo Lima
+- 17/09 06:30
+- Entregue
+- Histórico
+- Histórico de rastreio
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Mensal · dia 1
+- 08:00
+- Excel
+- frota@logminas.com.br
+- só este endereço
+- 01/09 08:30
+- agora, reenvio
+- Reenviando
+- Histórico
+- 3
+- assinaturas
+- Envio que falha é repetido três vezes, com 15 min entre as tentativas. Depois disso, a assinatura fica em vermelho aqui e o dono dela recebe o aviso.
+- Reenvio na fila
+- Histórico de rastreio sai de novo em alguns minutos, com o escopo da assinatura.
+
+No tablet:
+
+- O relatório chega por e-mail, no horário, sem ninguém entrar na plataforma
+- Quando
+- Semanal · segunda · 07:00
+- Diário · 06:30
+- V-014 | MOB-4C21
+- Mensal · dia 1 · 08:00
+
+No celular:
+
+- UC: BH
+- Criar e editar assinatura fica no computador
+- Quando
+- Mensal · dia 1 · 08:00
+- Quando
+- Diário · 06:30
+- Formato
+- Destinatários
+- logistica@logminas.com.br e Thacyo Lima
+- Último envio
+- Quando
+- Semanal · segunda · 07:00
+- Formato
+- Destinatários
+- operacoes@logminas.com.br e Thacyo Lima
+- Último envio
+- Histórico de rastreio sai de novo em alguns minutos.
+
+## T04-16 · estado · Envio de relatórios sem assinatura
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Cada assinatura gera o relatório no horário e manda por e-mail, sem ninguém entrar na plataforma
+- Nova assinatura
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: administrador
+- Nenhum relatório chega sozinho ainda
+- Assine um relatório e escolha a frequência, o formato e quem recebe por e-mail.
+- Nova assinatura
+
+No tablet:
+
+- O relatório chega por e-mail, no horário, sem ninguém entrar na plataforma
+
+No celular:
+
+- UC: BH
+- Criar e editar assinatura fica no computador
+- A assinatura se cria no computador: o relatório, a frequência e quem recebe.
+
+## T04-17 · estado · sem UC · a aba pede a UC
+
+- Parâmetros
+- Unidade de controle
+- Nova linha
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Escolha a unidade de controle
+- Os parâmetros valem pra unidade de controle escolhida.
+- Escolher a unidade de controle
+
+## T04-19 · estado · Motivos com 26 · a 1ª página, de 20, rolada até o fim
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Grupo
+- Foto
+- Status
+- Novo motivo
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Motivo
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Status
+- Cliente ausente
+- Não-entrega
+- obrigatória
+- funcionário
+- 41
+- Ativo
+- Estabelecimento fechado
+- Não-entrega
+- obrigatória
+- funcionário
+- 28
+- Ativo
+- Recusa · divergência de pedido
+- Não-entrega
+- obrigatória
+- funcionário
+- 24
+- Ativo
+- Recusa · mercadoria avariada
+- Não-entrega
+- obrigatória
+- funcionário
+- 19
+- Ativo
+- Endereço não localizado
+- Não-entrega
+- obrigatória
+- funcionário
+- 16
+- Ativo
+- Local de risco · acesso impedido
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 13
+- Ativo
+- Janela de entrega estourada
+- Não-entrega
+- não pede
+- funcionário
+- 12
+- Ativo
+- Recusa · sem verba pra pagamento
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 11
+- Ativo
+- Cliente pediu reentrega em outra data
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 9
+- Ativo
+- Recusa · produto fora da validade
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 8
+- Ativo
+- Recusa · pedido em duplicidade
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 7
+- Ativo
+- Falta de nota fiscal
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 6
+- Ativo
+- Cliente sem espaço pra receber
+- do cliente
+- Não-entrega
+- obrigatória
+- funcionário
+- 5
+- Ativo
+- Fila de descarga acima de 1 hora
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 5
+- Ativo
+- Veículo quebrou
+- Não-entrega
+- não pede
+- funcionário
+- 4
+- Ativo
+- Rota cancelada pela torre
+- Não-entrega
+- não pede
+- torre
+- 3
+- Ativo
+- Carga não conferida na expedição
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 2
+- Ativo
+- Cliente em inventário
+- do cliente
+- Não-entrega
+- não pede
+- funcionário
+- 1
+- Ativo
+- Reabastecimento
+- Retorno à UO
+- não pede
+- funcionário
+- 14
+- Ativo
+- Devolução de carga
+- Retorno à UO
+- não pede
+- funcionário
+- 6
+- Ativo
+- 1–20
+- de 26 motivos
+- 1
+- 2
+- Motivo
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Status
+
+Campos: `Buscar motivo`
+
+## T04-20 · estado · Motivos com 26 · a 2ª página, do 21 ao 26
+
+- Parâmetros
+- Unidade de controle: Operação Belo Horizonte
+- Grupo
+- Foto
+- Status
+- Novo motivo
+- Modelos de ativo
+- Motivos
+- Janelas de atividade
+- Notificações
+- Envio de relatórios
+- Identidade e acesso
+- Dono da aba: planejador
+- Motivo
+- Grupo
+- Foto da situação
+- Quem escolhe
+- Usos em 30 dias
+- Status
+- Recarga de mercadoria
+- Retorno à UO
+- não pede
+- funcionário
+- 5
+- Ativo
+- Reparo mecânico
+- Retorno à UO
+- obrigatória
+- funcionário
+- 3
+- Ativo
+- Troca de veículo
+- do cliente
+- Retorno à UO
+- não pede
+- torre
+- 2
+- Ativo
+- SOS ou emergência
+- Retorno à UO
+- não pede
+- funcionário
+- 1
+- Ativo
+- Problema no veículo
+- Ocorrência
+- obrigatória
+- funcionário
+- 7
+- Ativo
+- Trânsito parado
+- do cliente
+- Ocorrência
+- não pede
+- funcionário
+- 4
+- Ativo
+- 21–26
+- de 26 motivos
+- 1
+- 2
+
+Campos: `Buscar motivo`

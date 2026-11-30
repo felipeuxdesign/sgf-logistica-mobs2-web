@@ -1,0 +1,201 @@
+<!-- @dsCard group="Dados" height=893 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Lista de valores</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var F = M2.formatos;
+  var MOCK = M2.mock;
+
+  var juntaE = function (xs) { return xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' e ' + xs[xs.length - 1]; };
+  // a meia-risca do que falta, apagada (a ficha da área, src/telas/T01-areas/pecas/PainelDaArea.jsx:19)
+  var meia = function (v) { return v == null || v === '' ? e('span', { style: { color: 'var(--muted-foreground)' } }, F.MEIA) : v; };
+
+  // a lista: o dt e o dd direto no dl, um par por linha (a última linha perde o fio pela contagem dos filhos, src/ds/pecas.css:371)
+  function Lista(p) {
+    return e('dl', { className: 'kvl', style: p.estilo },
+      p.linhas.map(function (l) { return [e('dt', { key: 't' + l[0] }, l.rotulo || l[0]), e('dd', { key: 'd' + l[0] }, l[1])]; }));
+  }
+
+  // ---------- 1. no cartão (.tw): os canais de envio das Notificações (CartaoDoCanal, src/telas/T04-parametros/abas.jsx:283-295)
+  var CANAIS = MOCK.parametros.notificacoes.canais;
+  var WHATSAPP = CANAIS.whatsapp.estado;
+  // as linhas, como src/telas/T04-parametros/dados.js:116-151 monta
+  function linhasDoWhatsapp(estado) {
+    var w = CANAIS.whatsapp.estados;
+    if (estado === 'nao_ativado') {
+      return [['Situação', 'ainda não ativado na conta'], ['Envio', 'os alertas saem por e-mail, pras mesmas listas'],
+        ['Contatos', 'os ' + w.nao_ativado.contatos_com_email + ' têm e-mail: ninguém fica sem o alerta'],
+        ['Opt-in', 'o pedido sai sozinho pros números quando ativar'], ['Hoje', 'nenhum envio por WhatsApp']];
+    }
+    var c = w.conectado;
+    var aprovados = c.templates.filter(function (t) { return t.status === 'aprovado'; }).map(function (t) { return t.id; });
+    var analise = c.templates.filter(function (t) { return t.status === 'em_analise'; }).map(function (t) { return t.id; });
+    var tpl = [aprovados.length ? juntaE(aprovados) + ' ' + (aprovados.length > 1 ? 'aprovados' : 'aprovado') : null,
+      analise.length ? juntaE(analise) + ' em análise' : null].filter(Boolean).join(' · ');
+    var b = c.hoje.bloqueados_sem_optin;
+    return [
+      ['Número', c.numero],
+      ['Nome exibido', c.nome_exibido + (c.nome_exibido_verificado ? ' · verificado' : '')],
+      ['Templates', tpl],
+      ['Opt-in', c.optin.com_optin + ' de ' + c.optin.contatos + ' contatos'],
+      ['Hoje', F.conta(c.hoje.enviados, 'enviado', 'enviados') + ' · ' + F.conta(c.hoje.lidos, 'lido', 'lidos') + ' · ' + b + ' ' + (b === 1 ? 'bloqueado' : 'bloqueados') + ' sem opt-in']
+    ];
+  }
+  var MODELO_DE_EMAIL = { abertura: 'abertura de infração', encerramento: 'encerramento', escalonamento: 'escalonamento' };
+  function linhasDoEmail(estadoWhatsapp) {
+    var m = CANAIS.email;
+    var hoje = estadoWhatsapp === 'nao_ativado' ? m.hoje.whatsapp_nao_ativado : m.hoje.whatsapp_conectado;
+    var dominio = [m.dominio.spf_verificado ? 'SPF' : null, m.dominio.dkim_verificado ? 'DKIM' : null].filter(Boolean);
+    return [
+      ['Remetente', m.remetente],
+      ['Domínio', dominio.length ? juntaE(dominio) + ' ' + (dominio.length > 1 ? 'verificados' : 'verificado') : F.MEIA],
+      ['Modelos', juntaE(m.modelos.map(function (x) { return MODELO_DE_EMAIL[x] || x; }))],
+      ['Reenvio', 'em ' + F.numero(m.reenvio.intervalo_s / 60) + ' min, até ' + m.reenvio.tentativas + ' tentativas'],
+      ['Hoje', F.conta(hoje.enviados, 'enviado', 'enviados') + ' · ' + F.conta(hoje.falhas_recuperadas, 'falha recuperada', 'falhas recuperadas') + ' na 2ª tentativa']
+    ];
+  }
+  // o cabeçalho de 48 com o título e a etiqueta; a lista com a coluna de 112 (2 × 56)
+  function CartaoDoCanal(p) {
+    return e('div', { className: 'tw', style: { minWidth: 0, padding: 'var(--space-1) var(--space-4) var(--space-2)' } },
+      e('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-2)', height: 'calc(var(--space-10) + var(--space-2))', borderBottom: '1px solid var(--border)' } },
+        e('b', { style: { font: 'var(--text-corpo-lg)', fontWeight: 600 } }, p.titulo),
+        e('span', { style: { flex: 1 } }),
+        p.conectado ? e('span', { className: 'tgx suc' }, e('i'), 'Conectado') : e('span', { className: 'tgx' }, e('i'), 'Não ativado')),
+      e(Lista, { estilo: { margin: 0, gridTemplateColumns: 'calc(var(--space-14) * 2) minmax(0, 1fr)' }, linhas: p.linhas }));
+  }
+
+  // ---------- 2. no painel lateral: a ficha da área (src/telas/T01-areas/pecas/PainelDaArea.jsx:51-64; os textos de src/telas/T01-areas/dados.js:30-85)
+  var A = MOCK.areas.areas.find(function (a) { return a.codigo === 'A-02'; });
+  var NOTIF = MOCK.parametros.notificacoes;
+  var USUARIOS = {};
+  MOCK.base.usuarios.forEach(function (u) { USUARIOS[u.id] = u; });
+  function nomeDoContato(id) {
+    var c = NOTIF.contatos.find(function (x) { return x.id === id; }) || { id: id };
+    var u = c.usuario ? USUARIOS[c.usuario] : USUARIOS[id];
+    return c.nome || (u && u.nome) || id;
+  }
+  function textoVigencia(a) {
+    var v = a.vigencia;
+    if (!v) return null;
+    if (v.inicio && !v.fim) return 'desde ' + F.data(v.inicio);
+    if (v.fim && !v.inicio) return 'até ' + F.data(v.fim);
+    if (v.inicio && v.fim) return F.data(v.inicio) + ' a ' + F.data(v.fim);
+    return null;
+  }
+  function textoLotes(a) {
+    var nl = (a.lotes || []).length;
+    if (!nl) return null;
+    var na = a.lotes.reduce(function (s, l) { return s + (l.ativos ? l.ativos.length : (l.ativos_qtd || 0)); }, 0);
+    return nl + ' ' + (nl === 1 ? 'lote' : 'lotes') + ' · ' + na + ' ' + (na === 1 ? 'ativo' : 'ativos');
+  }
+  function textoCanais(canais) {
+    if (!canais || !canais.length) return null;
+    var n = canais.map(function (c) { return c === 'whatsapp' ? 'WhatsApp' : 'e-mail'; });
+    return n.length === 2 ? n[0] + ' e ' + n[1] : n[0].charAt(0).toUpperCase() + n[0].slice(1);
+  }
+  function destinatarios(a) {
+    var env = a.envio;
+    if (!env) return null;
+    var nomes = [];
+    if (env.pessoas && env.pessoas.length) nomes.push(juntaE(env.pessoas.map(nomeDoContato)));
+    (env.listas || []).forEach(function (l) { var x = NOTIF.listas.find(function (y) { return y.id === l; }); nomes.push(x ? x.nome : l); });
+    return nomes.length ? juntaE(nomes) : null;
+  }
+  var UO = MOCK.base.uos.find(function (u) { return u.id === A.uo; });
+  var PROIBIDA = A.uso !== 'operacao';
+  var FICHA = [
+    ['Gatilho', PROIBIDA ? 'Alerta ao entrar' : 'Alerta ao sair'],
+    ['Forma', A.forma.tipo === 'raio' ? 'Raio · ' + F.numero(A.forma.raio_m, 0) + ' m' : 'Polígono · ' + F.numero(A.forma.area_km2, 1) + ' km²'],
+    ['UO', meia(UO ? UO.nome : '')],
+    ['Vigência', meia(textoVigencia(A))],
+    ['Lotes', meia(textoLotes(A))],
+    ['Canais', meia(textoCanais(A.envio && A.envio.canais))],
+    ['Destinatários', meia(destinatarios(A))]
+  ];
+  // a sigla com a peça Sigla, como o dia do veículo (src/telas/T07-controle-de-passagem/Tripulacoes.jsx:118): a dica e o leitor dão o nome inteiro
+  FICHA[2].rotulo = e(M2.Sigla, { s: 'UO' });
+
+  // o painel de 400 (10 × 40; src/telas/T01-areas/T01.css:66): o cabeçalho com as etiquetas e o nome, e o corpo com a ficha na coluna de 120 (3 × 40)
+  function Painel() {
+    return e('div', { role: 'region', 'aria-label': A.codigo + ' · ' + A.nome, style: { display: 'flex', flexDirection: 'column', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', overflow: 'hidden' } },
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', padding: 'var(--space-4) var(--space-4) var(--space-3)', borderBottom: '1px solid var(--border)' } },
+        e('span', { style: { display: 'flex', gap: 'var(--space-2)' } },
+          e('span', { className: 'tgx ' + (PROIBIDA ? 'dst' : 'op') }, e(Icone, { de: PROIBIDA ? I.Ban : I.Target, t: 14 }), PROIBIDA ? 'Área proibida' : 'Área de operação'),
+          e('span', { className: 'tgx' }, A.codigo)),
+        e('span', { style: { font: 'var(--text-titulo-secao)' } }, A.nome)),
+      e('div', { style: { padding: 'var(--space-4)' } },
+        e(Lista, { estilo: { margin: 0, gridTemplateColumns: 'calc(var(--space-10) * 3) minmax(0, 1fr)' }, linhas: FICHA })));
+  }
+
+  // ---------- 3. no cartão do celular (.mcd): o alerta das 11:05 do V-008 (CartaoDoAlerta, src/telas/T09-violacoes-e-ocorrencias/Fila.jsx:199-216)
+  var AL = MOCK.alertas;
+  var a = AL.alertas.find(function (x) { return x.id === '2026-09-17/V-008/11:05'; });
+  var nomeDe = function (lista, id) { var x = lista.find(function (y) { return y.id === id; }); return x ? x.nome : id; };
+  var CLASSE_TRATATIVA = { nao_tratado: 'dst', em_aberto: 'wrn', tratado: 'suc' };
+  var CLASSE_SEVERIDADE = { alta: 'dst', media: 'wrn', baixa: 'inf' };
+  var ROTA = MOCK.rotas.rotas.find(function (r) { return r.codigo === a.rota; });
+  var ATIVO = MOCK.base.ativos.find(function (x) { return x.codigo === a.ativo; });
+  var PESSOA = MOCK.base.pessoas.find(function (x) { return x.matricula === a.motorista; });
+  // o Fim em curso: a palavra do que ele está fazendo e há quanto tempo (src/telas/T09-violacoes-e-ocorrencias/dados.js:85-92)
+  var PALAVRA_EM_CURSO = { parada_nao_prevista: 'parado', entrada_area_proibida: 'dentro', saida_area_operacao: 'fora', desvio_de_rota: 'fora da rota' };
+  function fim(x) {
+    if (x.em_curso || !x.fim) {
+      var palavra = PALAVRA_EM_CURSO[x.tipo] || 'em curso';
+      return [e('span', { key: 'p', style: { color: 'var(--warning-fg)' } }, palavra), e('small', { key: 's' }, x.duracao_s != null ? palavra + ' há ' + F.duracao(x.duracao_s) : 'sem hora final')];
+    }
+    return [F.hora(x.fim), e('small', { key: 's' }, F.duracao(x.duracao_s))];
+  }
+  function CartaoDoAlerta() {
+    return e('div', { className: 'mcd' },
+      e('div', { className: 'mch' },
+        e('span', { className: 'mct' }, e('span', null, e('b', null, a.rota)), e('small', null, ROTA ? ROTA.nome : 'fora de escala')),
+        e('span', { className: 'tgx ' + CLASSE_SEVERIDADE[a.severidade] }, e('i'), nomeDe(AL.severidades, a.severidade))),
+      e('div', { className: 'mst' }, e('span', { className: 'tgx ' + CLASSE_TRATATIVA[a.tratativa] }, e('i'), nomeDe(AL.tratativas, a.tratativa))),
+      e(Lista, { linhas: [
+        ['Alerta', e('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' } },
+          e(Icone, { de: I.OctagonPause, style: { color: 'var(--muted-foreground)' } }), nomeDe(AL.tipos, a.tipo))],
+        ['Início', F.hora(a.inicio)],
+        ['Fim', fim(a)],
+        // o ativo quebra só antes do modelo e a pessoa só depois da matrícula (P4; src/telas/T09-violacoes-e-ocorrencias/pecas/blocos.jsx:7-17)
+        ['Ativo · funcionário', [
+          e('span', { key: 'a1', className: 'seg' }, ATIVO.codigo + ' | ' + ATIVO.placa + ' |'), ' ',
+          e('span', { key: 'a2', className: 'seg' }, ATIVO.modelo + ' - ' + ATIVO.ano),
+          e('small', { key: 'p' }, e('span', { className: 'seg' }, PESSOA.matricula + ' -'), ' ', e('span', { className: 'seg' }, PESSOA.nome))]]
+      ] }));
+  }
+
+  function Bloco(p) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', minWidth: 0 } },
+      e('span', { className: 'gd' }, p.titulo), p.children);
+  }
+
+  function Vitrine() {
+    return e('div', { style: { minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--space-6)', background: 'var(--background)', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } },
+        e('span', { className: 'gt' }, 'Lista de valores'),
+        e('span', { className: 'gd' }, 'Os pares de rótulo e valor de um registro: o rótulo apagado numa coluna fixa, o valor ao lado, um fio entre as linhas e nenhum na última. A coluna é da tela.')),
+      e(Bloco, { titulo: 'No cartão (.tw): os canais de envio dos Parâmetros, coluna de 112' },
+        e('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-4)', alignItems: 'start' } },
+          e(CartaoDoCanal, { titulo: 'WhatsApp Business', conectado: WHATSAPP === 'conectado', linhas: linhasDoWhatsapp(WHATSAPP) }),
+          e(CartaoDoCanal, { titulo: 'E-mail', conectado: true, linhas: linhasDoEmail(WHATSAPP) }))),
+      // o painel na largura do código (400) e o cartão perto da largura do celular (6 × 56)
+      e('div', { style: { display: 'grid', gridTemplateColumns: 'calc(var(--space-10) * 10) calc(var(--space-14) * 6)', columnGap: 'var(--space-6)', alignItems: 'start' } },
+        e(Bloco, { titulo: 'No painel lateral: a ficha da área, coluna de 120' }, e(Painel)),
+        e(Bloco, { titulo: 'No celular: coluna de 96 e valor em duas linhas' }, e(CartaoDoAlerta))));
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

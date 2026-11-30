@@ -1,0 +1,165 @@
+/* T11 · Indicadores operacionais. As peças são as dos quadros (pecas.css); aqui só o arranjo da tela em cada largura e as
+   medidas que o quadro escreve em linha. Todo seletor começa pela raiz da tela (.t11): o CSS fica carregado nas outras telas. */
+
+/* a raiz da tela não tem caixa: a topbar, a barra, as abas e a página seguem em coluna na casca (.tmain). As camadas
+   (modal, folha, popover) também levam .t11, pro escopo, mas têm caixa */
+.t11.t11-tela { display: contents; }
+
+/* a página rola inteira, com a topbar, a barra e as abas presas (R5, C-211, C-216): o trilho de 12 fica na borda da
+   janela, e o respiro de 20 à direita vira 8 + 12 do trilho; no toque não há trilho (P12) e o respiro volta inteiro */
+.t11 .t11-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.t11.t11-mob .t11-pagina { padding-right: 0; }
+@media (pointer: coarse) {
+  .t11 .t11-pagina { padding-right: var(--space-5); }
+  .t11.t11-mob .t11-pagina { padding-right: var(--space-3); }
+}
+
+/* o conteúdo da aba: a mesma coluna da página; ao trocar de aba, troca no lugar, com opacidade (movimento.md · Abas) */
+.t11 .t11-troca { display: flex; flex-direction: column; gap: var(--space-4); flex: 1 0 auto; min-width: 0; }
+.t11.t11-mob .t11-troca { gap: var(--space-2); }
+.t11 .t11-troca > * { flex-shrink: 0; }
+.t11 .t11-troca.t11-anima { animation: t11-aparece var(--dur-fast) var(--ease); }
+@keyframes t11-aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* a topbar no celular: o título fica com a largura inteira (o espaçador da casca comia metade e cortava o nome; o quadro
+   não tem espaçador). Contorno local; a mudança comum vai no relatório */
+/* as abas no celular: a aba de 44 numa linha de 48, e o traço a 1 da linha de baixo, como o quadro */
+.t11.t11-mob .t11-abas .tabs-faixa > .tab { height: var(--touch); }
+.t11.t11-mob .t11-abas .tabs-traco { bottom: 1px; }
+
+/* a barra dos Eventos: Regional, Tipo de evento e Motorista ficam sempre no Mais filtros (09-interacao/filtros.md); a
+   barra comum decide pela medida, então a medida deles nunca cabe (contorno local; a mudança comum vai no relatório) */
+.t11 .t11-barra-ev .ytb-medidor > [data-m="regional"],
+.t11 .t11-barra-ev .ytb-medidor > [data-m="tipo"],
+.t11 .t11-barra-ev .ytb-medidor > [data-m="motorista"] { flex: 0 0 2600px; }
+/* o Mais filtros com o respiro do quadro (chip more lead: 12 dos dois lados) */
+.t11 .t11-barra .chip.more { padding-right: var(--space-3); }
+/* as duas ações da barra juntas, com o vão da barra entre elas */
+.t11 .t11-acoes { display: inline-flex; align-items: center; gap: var(--space-2); }
+/* no celular, o Filtros da T11 leva o ícone de 14 (o quadro da tela); a barra comum põe 16 */
+.t11.t11-mob .mtb .mfl > .i14 { width: 14px !important; height: 14px !important; flex-basis: 14px !important; }
+
+/* o aviso: o link do Como é calculado é um botão com a cara do link */
+.t11 .t11-lk { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+
+/* o ícone de informação: o tamanho do ícone; no toque, 44 de alvo sem mudar o desenho */
+.t11 .t11-ajuda { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 14px; width: 14px; height: 14px; padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: inherit; cursor: default; }
+/* no toque, a caixa do ícone tem 44, com a margem negativa que deixa o lugar dele em 14 (o desenho não muda) */
+@media (pointer: coarse) { .t11 .t11-ajuda { flex-basis: var(--touch); width: var(--touch); height: var(--touch); margin: -15px; } }
+/* o cabeçalho que ordena, no cartão que rola de lado: a caixa de 44 de altura (a área de fora do cartão a peça comum não
+   alcança, porque o cartão que rola recorta), com a margem que deixa a linha do cabeçalho igual */
+@media (pointer: coarse) { .t11 .tbl .cab-ordena { height: var(--touch); margin-top: -14px; margin-bottom: -14px; } }
+
+/* os números: no computador, uma linha de cinco (o primeiro de 272 na Operação); no tablet, três por linha; no celular,
+   dois por linha, com o primeiro na largura inteira. Depois de 1440 todas as faixas ocupam a largura da página: os cartões
+   dividem a largura na proporção do quadro (272 e 208), crescendo juntos, até o teto de 2560 (pedido do Felipe, 30/11) */
+.t11 .t11-kpis { display: grid; gap: var(--space-4); }
+.t11 .t11-a-desk .t11-kpis-op { grid-template-columns: minmax(0, 272fr) repeat(4, minmax(0, 208fr)); max-width: 2288px; }
+.t11 .t11-a-desk .t11-kpis-ev { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 2288px; }
+.t11 .t11-a-tab .t11-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.t11 .t11-a-mob .t11-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.t11 .t11-a-mob .t11-kpis > .kp:first-child { grid-column: 1 / -1; }
+.t11 .t11-a-mob .t11-kpis-ev > .kp { padding: var(--space-3) 14px; }
+/* antes da primeira entrega e carregando, o desenho fica: a linha dos números com a altura do dia (P6) */
+.t11 .t11-kpis.t11-kpis-fixo { grid-auto-rows: 136px; }
+/* no celular mais estreito (abaixo de 360), a comparação quebra dentro dela e as barras de motivo encolhem, sem vazar */
+@media (max-width: 359.98px) {
+  .t11 .t11-a-mob .kp .kd > span { white-space: normal !important; }
+  .t11 .t11-a-mob .t11-grafico-mot .br { grid-template-columns: minmax(0, 1fr) 64px 24px !important; }
+}
+/* o lugar do marcador "A confirmar · base do EPK" (lei P9: o marcador não entra; o lugar dele fica) */
+.t11 .t11-lugar-marcador { height: 20px; }
+
+/* os turnos: quatro numa linha; no celular, dois a dois */
+.t11 .t11-turnos { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.t11 .t11-a-desk .t11-turnos { max-width: 2288px; }
+.t11 .t11-a-mob .t11-turnos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.t11 .t11-a-tab .t11-trn-h, .t11 .t11-a-mob .t11-trn-h { flex-wrap: wrap; row-gap: var(--space-1); }
+/* no tablet em pé o turno fica estreito: o valor e a etiqueta quebram de linha, sem vazar do cartão */
+.t11 .t11-a-tab .trn-v, .t11 .t11-a-mob .trn-v { flex-wrap: wrap; row-gap: var(--space-1); }
+
+/* os gráficos lado a lado, na proporção do quadro (696 e 456 no computador, 584 e 384 no tablet; os rankings, meio a
+   meio); um embaixo do outro quando a proporção do tablet não cabe (984 de conteúdo) e no celular. O gráfico não é cartão
+   de indicador: depois de 1440 ele cresce com a tabela, na mesma proporção, até o teto de 2560 */
+.t11 .t11-graficos { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.t11 .t11-a-desk .t11-graficos-op { grid-template-columns: minmax(0, 696fr) minmax(0, 456fr); max-width: 2288px; }
+.t11 .t11-a-desk .t11-graficos-ev { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 2288px; }
+.t11 .t11-a-tab.t11-lado .t11-graficos-op { grid-template-columns: minmax(0, 584fr) minmax(0, 384fr); }
+.t11 .t11-a-tab.t11-lado .t11-graficos-ev { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.t11 .t11-a-mob .t11-graficos { gap: var(--space-2); }
+/* no celular, o ranking de motoristas quebra a linha de baixo (os tipos), sem passar da largura do cartão */
+.t11 .t11-a-mob .t11-rank-mot .tbl td.two { white-space: normal; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+
+/* carregando (T11-04): o aviso e cada gráfico são um bloco do tamanho deles, parado (movimento.md · Esqueleto) */
+.t11 .t11-sk-aviso { height: 68px; border-radius: var(--radius-md); }
+.t11.t11-mob .t11-sk-aviso { width: 100%; height: 128px; }
+.t11 .t11-graficos-carregando { height: 261px; }
+.t11.t11-mob .t11-graficos-carregando { height: auto; }
+.t11.t11-mob .t11-graficos-carregando .t11-grafico-ef { height: 283px; }
+.t11.t11-mob .t11-graficos-carregando .t11-grafico-mot { height: 189px; }
+.t11 .t11-sk-grafico { width: 100%; height: 0; flex: 1; border-radius: var(--radius-sm); }
+
+/* os títulos das listas, no celular, com o respiro do quadro */
+.t11.t11-mob .t11-titulo { padding: var(--space-2) var(--space-1) 0; }
+
+/* as tabelas crescem com a janela até o teto de 2560 (o conteúdo de 2288) e ficam à esquerda */
+.t11 .t11-tw, .t11 .t11-ttw, .t11 .t11-sem-ttw { max-width: 2288px; }
+.t11 .t11-sem-ttw > .tw { width: 100%; }
+/* no tablet a tabela rola de lado dentro do cartão, com a 1ª coluna presa (P8, folha 17; a peça comum já prende) e o
+   degradê na borda; a linha do grupo e a linha com o mouse em cima (o momento do quadro) seguem com o fundo delas */
+.t11 .t11-ttw > .tw { width: 100%; }
+.t11 .t11-tw-lado .tbl tr.grp td:first-child { background: var(--background); }
+.t11 .t11-tw-lado .tbl tr.hv td:first-child { background: var(--surface-muted); }
+@media (hover: hover) { .t11 .t11-tw-lado .tbl tbody tr:hover td:first-child { background: var(--surface-muted); } }
+.t11 .t11-ttw .fade { z-index: 2; }
+
+/* as linhas que abrem (a rota, o veículo) e os cartões do celular */
+.t11 .tbl tr.clicavel { cursor: pointer; }
+.t11 .t11-cartao { cursor: pointer; }
+.t11 .t11-cartoes { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.t11 .t11-cartoes > .mgh { grid-column: 1 / -1; }
+
+/* o lugar do bloco "Decisão a confirmar", no fim da aba Eventos (lei P9: o bloco não entra; o lugar dele fica) */
+.t11 .t11-lugar-decisao { height: 62px; }
+.t11.t11-mob .t11-lugar-decisao { height: 122px; }
+
+/* o Como é calculado: o corpo rola por dentro quando a janela é baixa */
+.t11.t11-como .t11-como-corpo { min-height: 0; flex: 0 1 auto; }
+
+/* as folhas de baixo do celular: o X com 44 de alvo (os quadros e a folha 07) */
+.t11.t11-folha .shh > .bt.io { width: var(--touch); height: var(--touch); }
+/* Mais ações no celular (folha 07): itens de 48, texto 16 e ícone 20; o indisponível com o motivo curto à direita */
+.t11.t11-folha-acoes .shh { padding: 0 var(--space-2) var(--space-1) var(--space-5); }
+.t11.t11-folha-acoes .shb { padding: 0 0 var(--space-4); gap: 0; }
+.t11 .t11-acao { display: flex; align-items: center; gap: 14px; width: 100%; height: 48px; padding: 0 var(--space-5); border: 0; background: transparent; color: var(--foreground); font: var(--text-titulo-secao); font-weight: 400; text-align: left; cursor: pointer; }
+.t11 .t11-acao .i16 { color: var(--muted-foreground); }
+.t11 .t11-acao.ds { color: var(--subtle-foreground); cursor: default; }
+.t11 .t11-acao.ds .i16 { color: var(--subtle-foreground); }
+.t11 .t11-acao kbd { margin-left: auto; font: var(--text-meta); color: var(--subtle-foreground); }
+@media (hover: hover) { .t11 .t11-acao:not(.ds):hover { background: var(--surface-muted); } }
+.t11 .t11-acao:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+
+/* o modal dos eventos do veículo: no celular, cada evento numa linha de leitura, com o Replay de 44 à direita */
+.t11.t11-veiculo .t11-evento { display: flex; align-items: center; gap: var(--space-2); padding: 10px 0; border-bottom: 1px solid var(--border); }
+.t11.t11-veiculo .t11-replay-ev { width: var(--touch); height: var(--touch); }
+
+/* o modal de exportar: os campos em duas colunas; no celular, um embaixo do outro (folha 17) */
+.t11.t11-exportar .t11-grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); align-items: start; }
+.t11.t11-exportar.fs .t11-grade-2 { grid-template-columns: minmax(0, 1fr); }
+
+/* o lugar do modal: a peça comum põe o topo no meio arredondado pra baixo; os quadros da T11 (T11-07 no computador e no
+   tablet) põem no meio arredondado pra cima. Um de margem no modal acerta o quadro (contorno local; vai no relatório) */
+.t11.t11-veiculo:not(.fs) { margin-top: 1px; }
+
+/* no toque, a rota do gráfico cresce até encostar na vizinha (36 de linha e 2 de vão: a área vai até o meio do vão) */
+@media (pointer: coarse) {
+  .t11 .efr { position: relative; }
+  .t11 .efr::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; bottom: -1px; }
+}
+
+/* a rota sem número, no celular estreito, quebra a frase em três linhas: a linha do gráfico cresce com ela (36 é o mínimo) */
+.t11 .efr { height: auto; min-height: 36px; }
+
+/* o modal de 880 nunca passa da janela (10-responsividade/regras.md: modal e popover dentro da janela): no tablet em pé e
+   no celular deitado ele encolhe até 16 de cada lado, e a tabela dos eventos rola de lado dentro dele */
+.t11.t11-veiculo:not(.fs) { max-width: calc(100% - var(--space-8)); }

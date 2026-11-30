@@ -1,0 +1,96 @@
+<!-- @dsCard group="Dados" height=376 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Texto cortado</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var mock = M2.mock;
+  var TextoCortado = M2.TextoCortado;
+  var f = M2.formatos;
+
+  var MODULO = {}; mock.log.modulos.forEach(function (m) { MODULO[m.id] = m.nome; });
+  var ACAO = {}; mock.log.acoes.forEach(function (a) { ACAO[a.id] = a.nome; });
+  // o registro da viagem como o Log escreve (T13, textoDoRegistro): a rota e o dia curto
+  function registro(r) { var p = r.id.split('/'); return p[1] + ' · ' + f.dataCurta(p[0]); }
+
+  // os blocos que não quebram no meio (lei P4), como o Log monta o Detalhe (src/dados/blocos.jsx): "matrícula - nome",
+  // o código da rota e do ativo e a placa ficam inteiros, cada um num .seg, e a última palavra não fica sozinha na linha
+  // de baixo
+  var BLOCO = /(\d{5}) - ([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+(?: (?:d[aeo]s? )?[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+)*)|\b((?:R|V)-\d{3}|MOB-\d[A-Z]\d{2})\b/g;
+  function blocos(texto, semViuva) {
+    var partes = []; var ult = 0; var m; BLOCO.lastIndex = 0;
+    while ((m = BLOCO.exec(texto))) {
+      if (m.index > ult) partes.push(texto.slice(ult, m.index));
+      partes.push(m[3] ? e('span', { key: partes.length, className: 'seg' }, m[3])
+        : e(React.Fragment, { key: partes.length }, e('span', { className: 'seg' }, m[1]), ' - ', e('span', { className: 'seg' }, m[2])));
+      ult = m.index + m[0].length;
+    }
+    if (ult < texto.length) partes.push(texto.slice(ult));
+    var i = partes.length - 1; var j = semViuva !== false && typeof partes[i] === 'string' ? partes[i].lastIndexOf(' ') : -1;
+    if (j > 0) partes[i] = partes[i].slice(0, j) + '\u00a0' + partes[i].slice(j + 1);
+    return partes;
+  }
+  // a mudança como o Log mostra (T13.jsx, partesDaMudanca e Detalhe): o campo, o antes apagado e riscado, a seta e o depois
+  // em destaque, cada valor inteiro; embaixo, a nota, apagada. O leitor de tela ouve "de" e "para" no lugar do risco e da
+  // seta. Sem mudança, o texto corrido em blocos. O TextoCortado mostra o texto montado (children) e guarda o corrido pra dica
+  var MUDANCA = /^([^:]+): (.+?) → (.+?)(?: · (.+))?$/;
+  function detalhe(a) {
+    var x = a.mudanca ? a.detalhe.match(MUDANCA) : null;
+    if (!x) return blocos(a.detalhe);
+    return [
+      e('span', { key: 'm' },
+        e('span', null, x[1] + ':'), ' ',
+        e('span', { className: 'ocultar-leitor' }, 'de '),
+        e('s', { style: { color: 'var(--muted-foreground)', whiteSpace: 'nowrap' } }, blocos(x[2], false)),
+        e('span', { style: { color: 'var(--muted-foreground)' }, 'aria-hidden': 'true' }, ' → '),
+        e('span', { className: 'ocultar-leitor' }, ' para '),
+        e('span', { style: { color: 'var(--foreground)', fontWeight: 500, whiteSpace: 'nowrap' } }, blocos(x[3], false))),
+      x[4] ? e(React.Fragment, { key: 'n' }, e('br'), e('small', { style: { color: 'var(--muted-foreground)', font: 'var(--text-meta)' } }, blocos(x[4]))) : null
+    ];
+  }
+
+  // as três alterações de viagem com o detalhe mais longo do mock (log.json)
+  var linhas = mock.log.alteracoes.filter(function (a) { return a.registro.tipo === 'viagem'; })
+    .sort(function (a, b) { return b.detalhe.length - a.detalhe.length; }).slice(0, 3);
+
+  // as colunas do Log de 900 a 1099 (T13, modo cinco): o Registro em uma linha, o Detalhe em duas, cortados com a dica
+  function Log() {
+    var colunas = [
+      { id: 'registro', rotulo: 'Registro', largura: 200, tdClasse: 'two', celula: function (a) {
+        return [e(TextoCortado, { key: 't', texto: registro(a.registro), linhas: 1 }), e('small', { key: 's' }, MODULO[a.modulo])];
+      } },
+      { id: 'acao', rotulo: 'Ação', largura: 112, celula: function (a) { return e('span', { className: 'tgx ' }, ACAO[a.acao]); } },
+      { id: 'detalhe', rotulo: 'Detalhe', tdClasse: 'wrap', celula: function (a) { return e(TextoCortado, { texto: a.detalhe }, detalhe(a)); } }
+    ];
+    return e('div', { style: { width: '640px', maxWidth: '100%', overflowX: 'auto' } }, e(M2.Tabela, { colunas: colunas, linhas: linhas, paginar: false, rotulo: 'Alterações' }));
+  }
+
+  // o mesmo texto em duas larguras: a dica e o foco só existem onde cortou de verdade
+  function DuasLarguras() {
+    var texto = linhas[0].detalhe;
+    function caixa(w) {
+      return e('div', { style: { width: w, maxWidth: '100%', boxSizing: 'border-box', padding: 'var(--space-3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', background: 'var(--surface)', font: 'var(--text-corpo)' } },
+        e(TextoCortado, { texto: texto, linhas: 2 }, detalhe(linhas[0])));
+    }
+    return e('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-4)', alignItems: 'flex-start' } }, caixa('240px'), caixa('480px'));
+  }
+
+  function Vitrine() {
+    return e('div', { style: { padding: 'var(--space-6)', background: 'var(--background)', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' } },
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } }, e('span', { className: 'lab' }, 'Na linha de 52 da tabela (o Log): 1 linha no Registro, 2 no Detalhe'), e(Log)),
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } }, e('span', { className: 'lab' }, 'O mesmo texto, 2 linhas: cortado à esquerda (com dica e foco), inteiro à direita'), e(DuasLarguras))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

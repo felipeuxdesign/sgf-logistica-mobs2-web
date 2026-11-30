@@ -1,0 +1,1188 @@
+# Textos · T03 Programação do dia
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado).
+
+## T03-00 · tela · hoje publicado, em execução
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Importar
+- Escala avulsa
+- 17/09 publicado
+- em 16/09 às 18:36 por Thacyo Lima · 4 escalas nos aparelhos. Mudança depois disso vai direto pro aparelho.
+- Ver no Log
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Em andamento
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 2 escalas
+- R-008
+- Betim industrial
+- Rota fixa
+- 06:00–12:40
+- 9
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 30148 - Paulo Mendes
+- 64,0
+- R$ 185,60
+- Estourou horário
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30163 - Wesley Dias
+- 96,0
+- R$ 225,60
+- Concluída
+- 4
+- escalas
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Publicar, importar e editar escala ficam no computador
+- em 16/09 às 18:36 por Thacyo Lima · 4 escalas nos aparelhos
+- 20418 -
+- Anderson Ribeiro
+- 30112 -
+- Tiago Silva
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20433 -
+- Douglas Pinto
+- 30137 -
+- Leandro Reis
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20445 -
+- Rafael Souza
+- 30148 -
+- Paulo Mendes
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20427 -
+- Carla Menezes
+- 30163 -
+- Wesley Dias
+- Km previsto
+- Custo previsto
+
+## T03-01 · momento · 18/09 com pendências: falta e conflito
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 18/09/2026
+- Importar
+- Escala avulsa
+- 18/09 ainda não fecha
+- 3 escalas · 2 pendências: 1 sem veículo e 1 funcionário em duas escalas no mesmo horário.
+- Ver pendências
+- Publicar o dia
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Não iniciada
+- conflito com R-031
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- sem veículo
+- 20418 - Anderson Ribeiro
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- conflito com R-014
+- CD Contagem · 1 escala
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30125 - Bruno Costa
+- 96,0
+- R$ 225,60
+- Não iniciada
+- 3
+- escalas
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+- Publicar, importar e editar escala ficam no computador
+- 2 pendências: 1 sem veículo e 1 funcionário em duas escalas no mesmo horário.
+- 20418 -
+- Anderson Ribeiro
+- 30112 -
+- Tiago Silva
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20418 -
+- Anderson Ribeiro
+- 30137 -
+- Leandro Reis
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20427 -
+- Carla Menezes
+- 30125 -
+- Bruno Costa
+- Km previsto
+- Custo previsto
+
+## T03-02 · momento · publicar 18/09 · confirmação sm
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 18/09/2026
+- Importar
+- Escala avulsa
+- 18/09 pronto pra publicar
+- 3 escalas, todas com veículo e funcionário, sem conflito.
+- Publicar o dia
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Não iniciada
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-057 | MOB-8K44 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 1 escala
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30125 - Bruno Costa
+- 96,0
+- R$ 225,60
+- Não iniciada
+- 3
+- escalas
+- Publicar a programação de 18/09?
+- 3 escalas vão pros aparelhos de 3 funcionários e 3 auxiliares. Depois disso, mudança em escala que ainda não começou vai direto pro aparelho e fica no Log.
+- Cancelar
+- Publicar o dia
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+- Publicar, importar e editar escala ficam no computador
+- 3 escalas, todas com veículo e funcionário, sem conflito. Publicar o dia fica no computador.
+- 20418 -
+- Anderson Ribeiro
+- 30112 -
+- Tiago Silva
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20433 -
+- Douglas Pinto
+- 30137 -
+- Leandro Reis
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20427 -
+- Carla Menezes
+- 30125 -
+- Bruno Costa
+- Km previsto
+- Custo previsto
+
+## T03-03 · momento · escala R-031 · conflito no campo
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 18/09/2026
+- Importar
+- Escala avulsa
+- 18/09 ainda não fecha
+- 3 escalas · 2 pendências: 1 sem veículo e 1 funcionário em duas escalas no mesmo horário.
+- Ver pendências
+- Publicar o dia
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Não iniciada
+- conflito com R-031
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- sem veículo
+- 20418 - Anderson Ribeiro
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- conflito com R-014
+- CD Contagem · 1 escala
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30125 - Bruno Costa
+- 96,0
+- R$ 225,60
+- Não iniciada
+- 3
+- escalas
+- Escala R-031
+- Grande BH · norte · 18/09 · 12:00–18:40
+- Início *
+- 12:00
+- Fim previsto 18:40 · os horários dos 14 locais andam junto.
+- Veículo *
+- V-057 | MOB-8K44 | Toco - 2021
+- Só aparecem ativos Toco, o tipo previsto na rota.
+- Funcionário *
+- 20418 - Anderson Ribeiro
+- Já está na R-014, das 06:00 às 12:40.
+- Auxiliar
+- 30137 - Leandro Reis
+- Observação
+- Motivo da troca, se houver
+- * obrigatório
+- Resolva o conflito de horário
+- Cancelar
+- Salvar escala
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+- Publicar, importar e editar escala ficam no computador
+- 2 pendências: 1 sem veículo e 1 funcionário em duas escalas no mesmo horário.
+- 20418 -
+- Anderson Ribeiro
+- 30112 -
+- Tiago Silva
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20418 -
+- Anderson Ribeiro
+- 30137 -
+- Leandro Reis
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20427 -
+- Carla Menezes
+- 30125 -
+- Bruno Costa
+- Km previsto
+- Custo previsto
+- Grande BH · norte · 18/09 ·
+- 12:00–18:40
+- Não iniciada
+- Início
+- Fim previsto 18:40.
+- Veículo
+- sem veículo
+- Funcionário
+- 20418 -
+- Anderson Ribeiro
+- 30137 -
+- Leandro Reis
+- Trocar o veículo ou a equipe fica no computador.
+- Fechar
+
+## T03-04 · momento · escala em execução · só leitura
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Importar
+- Escala avulsa
+- 17/09 publicado
+- em 16/09 às 18:36 por Thacyo Lima · 4 escalas nos aparelhos. Mudança depois disso vai direto pro aparelho.
+- Ver no Log
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Em andamento
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 2 escalas
+- R-008
+- Betim industrial
+- Rota fixa
+- 06:00–12:40
+- 9
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 30148 - Paulo Mendes
+- 64,0
+- R$ 185,60
+- Estourou horário
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30163 - Wesley Dias
+- 96,0
+- R$ 225,60
+- Concluída
+- 4
+- escalas
+- Escala R-014
+- BH Sul · carteira A · 17/09 · 06:00–12:40
+- Em andamento
+- Escala em execução desde 06:42
+- A troca de veículo, funcionário ou auxiliar agora é pelo app do funcionário: vale na hora e fica no Log da viagem.
+- Início
+- 06:00
+- Fim previsto
+- 12:40
+- Veículo
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Funcionário
+- 20418 - Anderson Ribeiro
+- Auxiliar
+- 30112 - Tiago Silva
+- Fechar
+- Ver viagem
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Publicar, importar e editar escala ficam no computador
+- em 16/09 às 18:36 por Thacyo Lima · 4 escalas nos aparelhos
+- 20418 -
+- Anderson Ribeiro
+- 30112 -
+- Tiago Silva
+- Início–fim
+- Locais
+- Funcionário · auxiliar
+- 20433 -
+- Douglas Pinto
+- 30137 -
+- Leandro Reis
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20445 -
+- Rafael Souza
+- 30148 -
+- Paulo Mendes
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20427 -
+- Carla Menezes
+- 30163 -
+- Wesley Dias
+- Km previsto
+- Custo previsto
+- BH Sul · carteira A · 17/09 ·
+- 06:00–12:40
+- Veículo
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- 30112 -
+- Tiago Silva
+
+## T03-05 · momento · nova escala avulsa · veículo aberto
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Importar
+- Escala avulsa
+- 17/09 publicado
+- em 16/09 às 18:36 por Thacyo Lima · 4 escalas nos aparelhos. Mudança depois disso vai direto pro aparelho.
+- Ver no Log
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Em andamento
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 2 escalas
+- R-008
+- Betim industrial
+- Rota fixa
+- 06:00–12:40
+- 9
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 30148 - Paulo Mendes
+- 64,0
+- R$ 185,60
+- Estourou horário
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30163 - Wesley Dias
+- 96,0
+- R$ 225,60
+- Concluída
+- 4
+- escalas
+- Nova escala avulsa
+- Operação extra pra uma rota numa data · entra na programação do dia
+- Rota *
+- R-014 · BH Sul · carteira A
+- Data *
+- 17/09/2026
+- Início *
+- 13:00
+- Fim previsto 19:40 · os 10 locais andam junto.
+- Veículo *
+- Escolha o veículo
+- Só aparecem ativos VUC 3/4, o tipo previsto na rota.
+- V-017 | MOB-3D90 | VUC 3/4 - 2022
+- livre no dia
+- V-019 | MOB-2G67 | VUC 3/4 - 2018
+- livre no dia
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- livre depois das 12:40 · na R-014
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- ocupado · na R-008 até 12:40
+- 4 ativos VUC 3/4 · 3 livres às 13:00
+- Funcionário *
+- Escolha o funcionário
+- Auxiliar
+- Sem auxiliar
+- Observação
+- Motivo da escala extra
+- * obrigatório
+- Cancelar
+- Criar escala
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- Criar escala fica no computador. No celular a Programação é consulta.
+
+## T03-06 · momento · importar · envio do arquivo
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Importar
+- Escala avulsa
+- 17/09 publicado
+- em 16/09 às 18:36 por Thacyo Lima · 4 escalas nos aparelhos. Mudança depois disso vai direto pro aparelho.
+- Ver no Log
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Em andamento
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 2 escalas
+- R-008
+- Betim industrial
+- Rota fixa
+- 06:00–12:40
+- 9
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 30148 - Paulo Mendes
+- 64,0
+- R$ 185,60
+- Estourou horário
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30163 - Wesley Dias
+- 96,0
+- R$ 225,60
+- Concluída
+- 4
+- escalas
+- Importar programação
+- Escalas de uma data, de uma planilha
+- Arraste a planilha ou clique pra escolher
+- CSV ou XLSX · uma linha por escala · até 5 MB
+- Data das escalas *
+- 18/09/2026
+- Vale pra todas as linhas da planilha.
+- Colunas aceitas
+- rota, início, veículo (placa), funcionário e auxiliar
+- O veículo precisa ser do tipo previsto na rota; a linha com outro tipo pode ser trocada na validação.
+- Baixar modelo
+- Escolha a planilha
+- Cancelar
+- Validar planilha
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- Importar planilha fica no computador.
+
+## T03-07 · momento · importar · validação
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Importar
+- Escala avulsa
+- 17/09 publicado
+- em 16/09 às 18:36 por Thacyo Lima · 4 escalas nos aparelhos. Mudança depois disso vai direto pro aparelho.
+- Ver no Log
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Em andamento
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 2 escalas
+- R-008
+- Betim industrial
+- Rota fixa
+- 06:00–12:40
+- 9
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 30148 - Paulo Mendes
+- 64,0
+- R$ 185,60
+- Estourou horário
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30163 - Wesley Dias
+- 96,0
+- R$ 225,60
+- Concluída
+- 4
+- escalas
+- Importar programação
+- Escalas de 18/09 · CD Barreiro e CD Contagem
+- programacao-18-09.xlsx · 6 linhas
+- 2 válidas
+- 4 com erro
+- Linha
+- Rota
+- Início
+- Veículo
+- Funcionário · auxiliar
+- Validação
+- 2
+- R-014
+- prevê VUC 3/4
+- 06:00
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- Válida
+- 3
+- R-022
+- prevê Van
+- 06:00
+- V-019 | MOB-2G67 | VUC 3/4 - 2018
+- 20427 - Carla Menezes
+- sem auxiliar
+- Veículo de outro tipo
+- 4
+- R-031
+- prevê Toco
+- 12:00
+- V-057 | MOB-8K44 | Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- Válida
+- 5
+- R-008
+- prevê VUC 3/4
+- 06:00
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 30148 - Paulo Mendes
+- Rota inativa
+- 6
+- R-099
+- não cadastrada
+- 07:30
+- V-017 | MOB-3D90 | VUC 3/4 - 2022
+- 20491 - Everton Cruz
+- sem auxiliar
+- Rota não existe
+- 7
+- R-022
+- prevê Van
+- 13:00
+- V-055 | MOB-1J30 | Van - 2023
+- 20427 - Carla Menezes
+- sem auxiliar
+- Funcionário já está na linha 3
+- Veículo de outro tipo dá pra trocar aqui mesmo: a lista só traz o tipo previsto na rota. O resto se corrige na planilha.
+- Cancelar
+- 4 linhas com erro não entram
+- Trocar arquivo
+- Importar 2 escalas
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- Validação da importação
+- Vem depois do envio, que fica no computador.
+
+## T03-08 · momento · trocar o veículo · custo original × ajustado
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 18/09/2026
+- Importar
+- Escala avulsa
+- 18/09 pronto pra publicar
+- 3 escalas, todas com veículo e funcionário, sem conflito.
+- Publicar o dia
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 411,80
+- Não iniciada
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-057 | MOB-8K44 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 1 escala
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30125 - Bruno Costa
+- 96,0
+- R$ 225,60
+- Não iniciada
+- 3
+- escalas
+- Escala R-014
+- BH Sul · carteira A · 18/09 · 06:00–12:40
+- Início *
+- 06:00
+- Fim previsto 12:40 · os horários dos 10 locais andam junto.
+- Veículo *
+- V-019 | MOB-2G67 | VUC 3/4 - 2018
+- Só aparecem ativos VUC 3/4, o tipo previsto na rota.
+- Custo previsto
+- Original
+- R$ 411,80
+- 142,0 km × R$ 2,90 · VUC 3/4 · 2022
+- Com o V-019
+- R$ 461,50
+- +R$ 49,70
+- 142,0 km × R$ 3,25 · VUC 3/4 · 2018
+- O original fica guardado: a linha da escala mostra os dois, e a troca vai pro Log.
+- Funcionário *
+- 20418 - Anderson Ribeiro
+- Auxiliar
+- 30112 - Tiago Silva
+- Observação
+- V-014 na revisão dos 185 mil km
+- * obrigatório
+- Cancelar
+- Salvar escala
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- Trocar o veículo
+- Editar escala fica no computador. O cartão mostra o custo novo depois de salvo, como no T03-09.
+
+No protótipo, essa frase sai sem `, como no T03-09`: a referência ao quadro é nota de desenho, e a lei P9 não deixa nota de protótipo na tela (desvio nomeado em 29/11, `responsivo.md`).
+
+## T03-09 · momento · custo ajustado na linha
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 18/09/2026
+- Importar
+- Escala avulsa
+- 18/09 pronto pra publicar
+- 3 escalas, todas com veículo e funcionário, sem conflito.
+- Publicar o dia
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 escalas
+- R-014
+- BH Sul · carteira A
+- Rota fixa
+- 06:00–12:40
+- 10
+- V-019 | MOB-2G67 -
+- VUC 3/4 - 2018
+- 20418 - Anderson Ribeiro
+- 30112 - Tiago Silva
+- 142,0
+- R$ 461,50
+- original R$ 411,80
+- Não iniciada
+- R-031
+- Grande BH · norte
+- Rota fixa
+- 12:00–18:40
+- 14
+- V-057 | MOB-8K44 -
+- Toco - 2021
+- 20433 - Douglas Pinto
+- 30137 - Leandro Reis
+- 187,0
+- R$ 645,15
+- Não iniciada
+- CD Contagem · 1 escala
+- R-022
+- Eixo Contagem
+- Rota fixa
+- 06:00–12:40
+- 12
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 - Carla Menezes
+- 30125 - Bruno Costa
+- 96,0
+- R$ 225,60
+- Não iniciada
+- 3
+- escalas
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+- Publicar, importar e editar escala ficam no computador
+- 3 escalas, todas com veículo e funcionário, sem conflito. Publicar o dia fica no computador.
+- 20418 -
+- Anderson Ribeiro
+- 30112 -
+- Tiago Silva
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20433 -
+- Douglas Pinto
+- 30137 -
+- Leandro Reis
+- Km previsto
+- Custo previsto
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- 20427 -
+- Carla Menezes
+- 30125 -
+- Bruno Costa
+- Km previsto
+- Custo previsto
+
+## T03-10 · estado · dia sem escala ainda
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data: 21/09/2026
+- Importar
+- Escala avulsa
+- Rota
+- Origem
+- Início–fim
+- Locais
+- Veículo
+- Funcionário · auxiliar
+- Km previsto
+- Custo previsto
+- Status
+- Nenhuma escala em 21/09
+- As rotas fixas geram a escala na véspera, às 18:00. Pra adiantar, importe a planilha ou crie uma escala avulsa.
+- Importar
+- Escala avulsa
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+- Publicar, importar e editar escala ficam no computador
+- As rotas fixas geram a escala na véspera, às 18:00.
+
+## T03-11 · estado · sem UC · a tela pede a UC
+
+- Programação do dia
+- Unidade de controle
+- Unidade organizacional
+- Data: 17/09/2026
+- Importar
+- Escala avulsa
+- Escolha a unidade de controle
+- A programação mostra as escalas da unidade de controle no dia.
+- Escolher a unidade de controle
+
+Campos: `Buscar rota, ativo ou funcionário`
+
+## T03-12 · estado · sem data · a tela pede o dia
+
+- Programação do dia
+- UC: Operação Belo Horizonte
+- UO
+- Data
+- Importar
+- Escala avulsa
+- Escolha a data
+- A programação mostra as escalas do dia escolhido.
+- Escolher a data
+
+Campos: `Buscar rota, ativo ou funcionário`

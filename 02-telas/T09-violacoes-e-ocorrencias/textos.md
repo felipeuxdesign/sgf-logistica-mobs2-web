@@ -1,0 +1,1478 @@
+# Textos · T09 Violações e ocorrências
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado).
+
+## T09-00 · tela · a fila do dia
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- 10
+- em 17/09/2026
+- Não tratados
+- 5
+- aguardam tratativa
+- Em aberto
+- 3
+- com alguém cuidando
+- Tratados
+- 2
+- 20% do dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 4
+- Saída de área de operação
+- 1
+- Parada não prevista
+- 2
+- Desvio de rota
+- 2
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 1
+- Alertas por hora
+- 17/09 · 10 alertas até 11:20
+- 8 alertas na fila
+- não tratados e em aberto · os 2 tratados saem pela Tratativa
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 11:05
+- parado
+- parado há 15 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Não tratado
+- 11:02
+- dentro
+- dentro há 18 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- R-022
+- Eixo Contagem
+- Ocorrência aberta pelo funcionário
+- Não tratado
+- 10:48
+- em curso
+- sem hora final
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-022
+- Eixo Contagem
+- Desvio de rota
+- Não tratado
+- 10:42
+- 10:58
+- 16 min
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 09:02
+- 09:24
+- 22 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-014
+- BH Sul · carteira A
+- Desvio de rota
+- Não tratado
+- 08:55
+- 09:03
+- 8 min
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- Média
+- sem rota
+- fora de escala
+- Entrada em área proibida
+- Não tratado
+- 06:58
+- 07:02
+- 4 min
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves
+- Alta
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Em aberto
+- 06:41
+- 06:44
+- 3 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- 8
+- alertas
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra a fila
+- não tratados e em aberto
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-044 | MOB-5F77 -
+- Truck - 2020
+- 20452 -
+- Vanda Alves
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+
+## T09-01 · momento · detalhe · não tratado
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- 10
+- em 17/09/2026
+- Não tratados
+- 5
+- aguardam tratativa
+- Em aberto
+- 3
+- com alguém cuidando
+- Tratados
+- 2
+- 20% do dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 4
+- Saída de área de operação
+- 1
+- Parada não prevista
+- 2
+- Desvio de rota
+- 2
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 1
+- Alertas por hora
+- 17/09 · 10 alertas até 11:20
+- 8 alertas na fila
+- não tratados e em aberto · os 2 tratados saem pela Tratativa
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 11:05
+- parado
+- parado há 15 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Não tratado
+- 11:02
+- dentro
+- dentro há 18 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- R-022
+- Eixo Contagem
+- Ocorrência aberta pelo funcionário
+- Não tratado
+- 10:48
+- em curso
+- sem hora final
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-022
+- Eixo Contagem
+- Desvio de rota
+- Não tratado
+- 10:42
+- 10:58
+- 16 min
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 09:02
+- 09:24
+- 22 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-014
+- BH Sul · carteira A
+- Desvio de rota
+- Não tratado
+- 08:55
+- 09:03
+- 8 min
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- Média
+- sem rota
+- fora de escala
+- Entrada em área proibida
+- Não tratado
+- 06:58
+- 07:02
+- 4 min
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves
+- Alta
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Em aberto
+- 06:41
+- 06:44
+- 3 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- 8
+- alertas
+- Desvio de rota · R-022
+- Saiu da rota pela Via Expressa e voltou na Av. Amazonas, 16 min depois
+- Dados do mapa ©2026 Google
+- Não tratado
+- Média
+- Rota
+- R-022 · Eixo Contagem
+- Início
+- 17/09/2026 10:42
+- Fim
+- 10:58 · 16 min fora do previsto
+- Ativo
+- V-022 | MOB-7A08 | Van - 2023
+- Funcionário
+- 20427 - Carla Menezes
+- Regra
+- mais de 1,5 km do trajeto previsto
+- Onde se configura
+- Regra do sistema: 1,5 km pra qualquer modelo
+- Tratativa
+- Motivo *
+- Escolha o motivo
+- Descrição *
+- O que foi apurado e o que foi feito
+- Tratar pede permissão própria e fica no Log, com quem tratou e quando.
+- Abrir no Replay
+- Escolha o motivo e descreva
+- Fechar
+- Salvar tratativa
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra a fila
+- não tratados e em aberto
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-044 | MOB-5F77 -
+- Truck - 2020
+- 20452 -
+- Vanda Alves
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Início
+- Fim
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+
+## T09-02 · momento · dois marcados · barra de lote
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- 10
+- em 17/09/2026
+- Não tratados
+- 5
+- aguardam tratativa
+- Em aberto
+- 3
+- com alguém cuidando
+- Tratados
+- 2
+- 20% do dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 4
+- Saída de área de operação
+- 1
+- Parada não prevista
+- 2
+- Desvio de rota
+- 2
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 1
+- Alertas por hora
+- 17/09 · 10 alertas até 11:20
+- 8 alertas na fila
+- não tratados e em aberto · os 2 tratados saem pela Tratativa
+- 2 selecionados
+- Desmarcar
+- Tratar em lote
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 11:05
+- parado
+- parado há 15 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Não tratado
+- 11:02
+- dentro
+- dentro há 18 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- R-022
+- Eixo Contagem
+- Ocorrência aberta pelo funcionário
+- Não tratado
+- 10:48
+- em curso
+- sem hora final
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-022
+- Eixo Contagem
+- Desvio de rota
+- Não tratado
+- 10:42
+- 10:58
+- 16 min
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 09:02
+- 09:24
+- 22 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-014
+- BH Sul · carteira A
+- Desvio de rota
+- Não tratado
+- 08:55
+- 09:03
+- 8 min
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- Média
+- sem rota
+- fora de escala
+- Entrada em área proibida
+- Não tratado
+- 06:58
+- 07:02
+- 4 min
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves
+- Alta
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Em aberto
+- 06:41
+- 06:44
+- 3 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- 8
+- alertas
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- Seleção em lote
+- Lote é tarefa de mesa (10): no celular cada alerta se trata sozinho, no detalhe.
+
+## T09-03 · momento · tratar em lote
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- 10
+- em 17/09/2026
+- Não tratados
+- 5
+- aguardam tratativa
+- Em aberto
+- 3
+- com alguém cuidando
+- Tratados
+- 2
+- 20% do dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 4
+- Saída de área de operação
+- 1
+- Parada não prevista
+- 2
+- Desvio de rota
+- 2
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 1
+- Alertas por hora
+- 17/09 · 10 alertas até 11:20
+- 8 alertas na fila
+- não tratados e em aberto · os 2 tratados saem pela Tratativa
+- 2 selecionados
+- Desmarcar
+- Tratar em lote
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 11:05
+- parado
+- parado há 15 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Não tratado
+- 11:02
+- dentro
+- dentro há 18 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- R-022
+- Eixo Contagem
+- Ocorrência aberta pelo funcionário
+- Não tratado
+- 10:48
+- em curso
+- sem hora final
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-022
+- Eixo Contagem
+- Desvio de rota
+- Não tratado
+- 10:42
+- 10:58
+- 16 min
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 09:02
+- 09:24
+- 22 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-014
+- BH Sul · carteira A
+- Desvio de rota
+- Não tratado
+- 08:55
+- 09:03
+- 8 min
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- Média
+- sem rota
+- fora de escala
+- Entrada em área proibida
+- Não tratado
+- 06:58
+- 07:02
+- 4 min
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves
+- Alta
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Em aberto
+- 06:41
+- 06:44
+- 3 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- 8
+- alertas
+- Tratar 2 alertas
+- V-022 | MOB-7A08 | Van - 2023 · 20427 - Carla Menezes
+- Ocorrência aberta pelo funcionário · R-022
+- 10:48
+- Média
+- Desvio de rota · R-022
+- 10:42
+- Média
+- Motivo *
+- Justificada pela operação
+- Descrição *
+- Pneu furado na Via Expressa; desvio até a borracharia autorizado pela torre.
+- Vale pros 2 alertas. Fica no Log, com quem tratou e quando.
+- * obrigatório
+- Cancelar
+- Tratar 2 alertas
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- Vem depois da seleção em lote, que fica no computador.
+
+## T09-04 · momento · detalhe · tratado
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- 10
+- em 17/09/2026
+- Não tratados
+- 5
+- aguardam tratativa
+- Em aberto
+- 3
+- com alguém cuidando
+- Tratados
+- 2
+- 20% do dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 4
+- Saída de área de operação
+- 1
+- Parada não prevista
+- 2
+- Desvio de rota
+- 2
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 1
+- Alertas por hora
+- 17/09 · 10 alertas até 11:20
+- 8 alertas na fila
+- não tratados e em aberto · os 2 tratados saem pela Tratativa
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 11:05
+- parado
+- parado há 15 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Não tratado
+- 11:02
+- dentro
+- dentro há 18 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- R-022
+- Eixo Contagem
+- Ocorrência aberta pelo funcionário
+- Não tratado
+- 10:48
+- em curso
+- sem hora final
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-022
+- Eixo Contagem
+- Desvio de rota
+- Não tratado
+- 10:42
+- 10:58
+- 16 min
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 09:02
+- 09:24
+- 22 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-014
+- BH Sul · carteira A
+- Desvio de rota
+- Não tratado
+- 08:55
+- 09:03
+- 8 min
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- Média
+- sem rota
+- fora de escala
+- Entrada em área proibida
+- Não tratado
+- 06:58
+- 07:02
+- 4 min
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves
+- Alta
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Em aberto
+- 06:41
+- 06:44
+- 3 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- 8
+- alertas
+- Entrada em área proibida · R-014
+- Entrou na A-01 às 10:16 e saiu às 10:22; o alerta saiu às 10:21, vencida a tolerância
+- Dados do mapa ©2026 Google
+- 10:16
+- Entrada na área
+- A-01 · Hipercentro BH
+- 10:21
+- Alerta enviado
+- WhatsApp pra 3 pessoas · lido por 2
+- 10:22
+- Saída da área
+- 6 min dentro
+- 10:40
+- Tratado
+- por Thacyo Lima
+- Tratado
+- Alta
+- Rota
+- R-014 · BH Sul · carteira A
+- Área
+- A-01 · Hipercentro BH · proibida
+- Dentro
+- 10:16 a 10:22 · 6 min
+- Ativo
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Funcionário
+- 20418 - Anderson Ribeiro
+- Regra
+- lote 1 · tolerância de 5 min
+- Onde se configura
+- Áreas → A-01 · lote 1
+- , com os dias, o horário e a tolerância
+- Tratativa
+- Motivo
+- Justificada pela operação
+- Descrição
+- Entrega autorizada pela prefeitura no Hipercentro, com protocolo da torre.
+- Por
+- Thacyo Lima às 10:40
+- Abrir no Replay
+- Fechar
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra a fila
+- não tratados e em aberto
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-044 | MOB-5F77 -
+- Truck - 2020
+- 20452 -
+- Vanda Alves
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+
+## T09-05 · momento · detalhe · parada não prevista
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- 10
+- em 17/09/2026
+- Não tratados
+- 5
+- aguardam tratativa
+- Em aberto
+- 3
+- com alguém cuidando
+- Tratados
+- 2
+- 20% do dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 4
+- Saída de área de operação
+- 1
+- Parada não prevista
+- 2
+- Desvio de rota
+- 2
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 1
+- Alertas por hora
+- 17/09 · 10 alertas até 11:20
+- 8 alertas na fila
+- não tratados e em aberto · os 2 tratados saem pela Tratativa
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 11:05
+- parado
+- parado há 15 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Não tratado
+- 11:02
+- dentro
+- dentro há 18 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- R-022
+- Eixo Contagem
+- Ocorrência aberta pelo funcionário
+- Não tratado
+- 10:48
+- em curso
+- sem hora final
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-022
+- Eixo Contagem
+- Desvio de rota
+- Não tratado
+- 10:42
+- 10:58
+- 16 min
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- Média
+- R-008
+- Betim industrial
+- Parada não prevista
+- Em aberto
+- 09:02
+- 09:24
+- 22 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Média
+- R-014
+- BH Sul · carteira A
+- Desvio de rota
+- Não tratado
+- 08:55
+- 09:03
+- 8 min
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- Média
+- sem rota
+- fora de escala
+- Entrada em área proibida
+- Não tratado
+- 06:58
+- 07:02
+- 4 min
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves
+- Alta
+- R-008
+- Betim industrial
+- Entrada em área proibida
+- Em aberto
+- 06:41
+- 06:44
+- 3 min
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- Alta
+- 8
+- alertas
+- Parada não prevista · R-008
+- Parado desde 11:05 dentro da A-02, no Anel Rodoviário; o limite do VUC 3/4 é 10 min
+- Dados do mapa ©2026 Google
+- 11:02
+- Entrada na A-02
+- área proibida · alerta próprio, não tratado
+- 11:05
+- Parou
+- ignição desligada, no Anel Rodoviário
+- 11:15
+- Alerta
+- vencidos os 10 min do modelo
+- 11:16
+- Em aberto
+- com Thacyo Lima
+- Em aberto
+- Média
+- Rota
+- R-008 · Betim industrial
+- Início
+- 17/09/2026 11:05
+- Duração
+- parado há 15 min, em curso
+- Ativo
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- Funcionário
+- 20445 - Rafael Souza
+- Regra
+- parado mais de 10 min fora de local previsto · VUC 3/4 · 2022 · Urbana
+- Onde se configura
+- Parâmetros → Modelos de ativo
+- , coluna Parada não prevista
+- O que conta como parada não prevista
+- Veículo parado, com a ignição desligada ou a velocidade zero, por mais tempo que o limite do modelo, fora de um local previsto: parada da rota, cerca da UO ou local cadastrado. Pausa aberta no app não conta.
+- Tratativa · com Thacyo Lima desde 11:16
+- Motivo *
+- Escolha o motivo
+- Descrição *
+- O que foi apurado e o que foi feito
+- Abrir no Replay
+- Escolha o motivo e descreva
+- Fechar
+- Salvar tratativa
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra a fila
+- não tratados e em aberto
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-044 | MOB-5F77 -
+- Truck - 2020
+- 20452 -
+- Vanda Alves
+- Alerta
+- Início
+- Fim
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Alerta
+- Início
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+
+## T09-06 · estado · dia sem alerta
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 13/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- 0
+- em 13/09/2026
+- Não tratados
+- 0
+- aguardam tratativa
+- Em aberto
+- 0
+- com alguém cuidando
+- Tratados
+- 0
+- nenhum no dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 0
+- Saída de área de operação
+- 0
+- Parada não prevista
+- 0
+- Desvio de rota
+- 0
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 0
+- Alertas por hora
+- 13/09 · nenhum alerta
+- Nenhum alerta na fila
+- não tratados e em aberto
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- Dia sem alerta
+- Nenhuma violação nem ocorrência na UC Operação BH em 13/09.
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra a fila
+
+## T09-07 · estado · o filtro zerou a fila
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 2
+- Atualiza a cada 30 s
+- Total
+- 10
+- em 17/09/2026
+- Não tratados
+- 5
+- aguardam tratativa
+- Em aberto
+- 3
+- com alguém cuidando
+- Tratados
+- 2
+- 20% do dia
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- 4
+- Saída de área de operação
+- 1
+- Parada não prevista
+- 2
+- Desvio de rota
+- 2
+- Fora do horário previsto
+- 0
+- Entrega fora da janela
+- 0
+- Ocorrência do funcionário
+- 1
+- Alertas por hora
+- 17/09 · 10 alertas até 11:20
+- Nenhum alerta na fila
+- não tratados e em aberto · severidade baixa
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+- Nenhum alerta neste filtro
+- Mude os filtros ou limpe pra ver a fila do dia.
+- Limpar filtros
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra a fila
+- 1
+
+## T09-08 · estado · carregando
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Total
+- Não tratados
+- Em aberto
+- Tratados
+- Por alerta
+- clique filtra a fila
+- Entrada em área proibida
+- Saída de área de operação
+- Parada não prevista
+- Desvio de rota
+- Fora do horário previsto
+- Entrega fora da janela
+- Ocorrência do funcionário
+- Alertas por hora
+- Rota
+- Alerta
+- Tratativa
+- Início
+- Fim
+- Ativo · funcionário
+- Severidade
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra a fila
+
+## T09-09 · estado · erro ao carregar
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Não deu pra carregar os alertas
+- Os filtros continuam aqui. Tente de novo em alguns segundos.
+- Tentar de novo
+
+Campos: `Buscar rota ou funcionário`
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+
+## T09-10 · estado · sem UC · a tela pede a UC
+
+- Violações e ocorrências
+- UC
+- UO
+- Data: 17/09/2026
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Escolha a unidade de controle
+- A fila mostra os alertas da unidade de controle no dia.
+- Escolher a unidade de controle
+
+Campos: `Buscar rota ou funcionário`
+
+## T09-11 · estado · sem data · a tela pede o dia
+
+- Violações e ocorrências
+- UC: Operação Belo Horizonte
+- UO
+- Data
+- Mais filtros
+- 1
+- Atualiza a cada 30 s
+- Escolha a data
+- A fila mostra os alertas do dia escolhido.
+- Escolher a data
+
+Campos: `Buscar rota ou funcionário`

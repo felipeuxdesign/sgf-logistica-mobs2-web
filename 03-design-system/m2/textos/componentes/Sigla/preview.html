@@ -1,0 +1,67 @@
+<!-- @dsCard group="Dados" height=464 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Sigla</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var mock = M2.mock;
+  var Sigla = M2.Sigla;
+  var useState = React.useState;
+
+  var UOS = {}; mock.base.uos.forEach(function (u) { UOS[u.id] = u.nome; });
+  var TIPOS = {}; mock.passagem.locais_salvos.tipos.forEach(function (t) { TIPOS[t.id] = t.rotulo; });
+  var CLASSE_DO_TIPO = { ponto_de_operacao: 'inf', residencia_de_colaborador: 'wrn' };
+
+  function bloco(titulo, filho) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } }, e('span', { className: 'lab' }, titulo), filho);
+  }
+
+  // o cabeçalho de tabela: a Tabela troca o UO do rótulo pela Sigla sozinha (Locais salvos, T07)
+  function Locais() {
+    var colunas = [
+      { id: 'local', rotulo: 'Local', celula: function (l) { return e('b', null, l.nome); } },
+      { id: 'tipo', rotulo: 'Tipo', largura: 188, celula: function (l) { return e('span', { className: ('tgx ' + (CLASSE_DO_TIPO[l.tipo] || '')).trim() }, TIPOS[l.tipo]); } },
+      { id: 'uo', rotulo: 'UO', largura: 112, celula: function (l) { return UOS[l.uo]; } }
+    ];
+    return e(M2.Tabela, { colunas: colunas, linhas: mock.passagem.locais_salvos.itens.slice(0, 2), paginar: false, rotulo: 'Locais salvos' });
+  }
+
+  // a aba: Por UO e Por rota, no painel do Ao vivo (T05); a Abas troca a sigla sozinha
+  function AbasDoAoVivo() {
+    var s = useState('uo');
+    return e(M2.Abas, { abas: [{ id: 'uo', rotulo: 'Por UO' }, { id: 'rota', rotulo: 'Por rota' }], valor: s[0], aoMudar: s[1], rotulo: 'Agrupar' });
+  }
+
+  // a coluna estreita de rótulos: o modal do dia da tripulação (T07), com a 1ª linha do mock
+  function Tripulacao() {
+    var l = mock.passagem.tripulacoes.linhas[0];
+    var reg = mock.passagem.tripulacoes._fora_da_base.regionais.find(function (r) { return r.id === l.regional; });
+    return e('dl', { className: 'kvl', style: { margin: 0, gridTemplateColumns: '112px minmax(0, 1fr)', maxWidth: '520px' } },
+      e('dt', null, e(Sigla, { s: 'UO' })), e('dd', null, UOS[l.uo] + ' · ' + reg.nome),
+      e('dt', null, 'Tripulação'), e('dd', null, M2.formatos.pessoa(l.motorista), ' com ', M2.formatos.pessoa(l.auxiliar))
+    );
+  }
+
+  function Vitrine() {
+    return e('div', { style: { padding: 'var(--space-6)', background: 'var(--background)', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' } },
+      bloco('As quatro formas (o nome inteiro na dica do mouse e no leitor de tela)',
+        e('div', { style: { display: 'flex', gap: 'var(--space-6)', font: 'var(--text-corpo)' } },
+          e(Sigla, { s: 'UC' }), e(Sigla, { s: 'UCs' }), e(Sigla, { s: 'UO' }), e(Sigla, { s: 'UOs' }))),
+      bloco('Cabeçalho de tabela', e(Locais)),
+      bloco('Aba', e(AbasDoAoVivo)),
+      bloco('Coluna de rótulos', e(Tripulacao))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

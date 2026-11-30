@@ -1,0 +1,164 @@
+/* T02 · Rotas. Toda medida é a do quadro (02-telas/T02-rotas/quadros); toda cor, espaço, raio e sombra, o token.
+   Os seletores começam pela raiz da tela (.t02) ou pela classe t02- das camadas que moram fora dela (o modal, o popover). */
+
+/* ---------- a lista: a página rola inteira, com o cabeçalho da tabela preso (C-211); o trilho de 12 fica na borda ---------- */
+.t02 .t02-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.tela.dmob .t02 .t02-pagina { padding-right: 0; }
+@media (pointer: coarse) { .t02 .t02-pagina { padding-right: var(--space-5); } .tela.dmob .t02 .t02-pagina { padding-right: var(--space-3); } }
+.t02 .t02-pagina > .tw:not(.tw-de-lado) { overflow: clip; }
+.t02 .t02-km-inf { display: inline-flex; align-items: center; gap: var(--space-2); }
+/* o estado no lugar da lista: do tamanho do conteúdo (P6, C-56) */
+.t02 .tcont > .t02-cheio { flex: 1 1 auto; display: flex; flex-direction: column; }
+.t02 .t02-vazio-corpo { flex: 1 1 auto; display: flex; flex-direction: column; }
+/* a barra (folha 16): a busca fica com o que sobra, de 200 a 260; a reserva só pesa na conta do medidor (60 = 260 - 200);
+   o Mais filtros com o respiro do .lead, como os quadros; no tablet, a UC encurta com reticências (responsivo.md da T02) */
+.t02 .ytb > .search { flex: 0 1 260px !important; }
+.t02 .ytb .ytb-medidor .t02-reserva { display: inline-block; width: calc(260px - 200px - var(--space-2) + var(--t02-reserva-uc, 0px)); height: 1px; }
+.t02 .t02-medidor-uc { position: absolute; left: -9999px; top: 0; visibility: hidden; pointer-events: none; display: flex; gap: var(--space-2); }
+.t02 .t02-medidor-uc > span { display: inline-flex; }
+.t02 .ytb > .t02-reserva { display: none; }
+.t02 .ytb .chip.more { padding-right: var(--space-3); }
+.tela.dtab .t02 .ytb .chip-uc { max-width: 205px; }
+/* no celular: a linha do computador embaixo da UC e do Filtros (C-27, folha 05) */
+.t02 .mtb .row { flex-wrap: wrap; }
+.t02 .mtb .t02-dsk { flex: 0 0 100%; margin-top: calc(-1 * var(--space-1)); }
+
+/* o quadro do aviso no celular (folha 17, seção 4): o momento guardado no lugar, no meio da janela */
+.t02 .t02-aviso-celular { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.t02 .t02-aviso-caixa { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6); text-align: center; max-width: 300px; }
+.t02 .t02-aviso-caixa b { font-size: 14px; line-height: 20px; font-weight: 600; }
+.t02 .t02-aviso-caixa .hl { font-size: 13px; line-height: 20px; }
+
+/* ---------- o assistente (o modal grande, lg 1040; no tablet, a largura menos 32, até 720 de altura) ---------- */
+.md.t02-assist > .mdb { padding: 0; gap: 0; display: flex; flex-direction: column; }
+/* o título, as etapas e o rodapé ficam presos; quem rola, na altura curta, é o corpo do passo (o alvo das etapas não corta) */
+.md.t02-assist > .mdb.rola { overflow: visible; }
+.tela.dtab .md.t02-assist { max-height: calc(100% - 2 * var(--space-6)) !important; }
+.t02-etapas { flex: 0 0 auto; padding: 0 var(--space-6) var(--space-4); border-bottom: 1px solid var(--border); }
+.t02-etapas .t02-stx { margin: 0; padding: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+.t02-corpo { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5) var(--space-6) var(--space-6); }
+.t02-corpo { flex: 1 1 auto; min-height: 0; }
+.md.ov .t02-corpo { overflow: visible; }
+.t02-cab { display: grid; grid-template-columns: minmax(0, 1fr) 220px 140px; gap: var(--space-4); align-items: start; }
+.t02-lk { margin: 0; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+
+/* a caixa: a sequência de 380 ao lado do mapa; encolhe quando o aviso entra em cima, e o mapa fica no tamanho dele */
+.t02-caixa { display: flex; flex: 0 1 auto; height: 522px; min-height: 280px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.tela.dtab .t02-caixa { height: 442px; }
+.t02-seq { width: 380px; flex: 0 0 380px; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border); min-height: 0; }
+.t02-seq-cab { display: flex; flex-direction: column; gap: 6px; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+.t02-seq-titulo { display: flex; align-items: center; justify-content: space-between; height: 28px; }
+.t02-seq-nome { display: flex; align-items: baseline; gap: var(--space-2); }
+.t02-seq-nome b { font-size: 14px; font-weight: 600; }
+.t02-seq-rot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t02-seq-vazia { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.t02-dz { width: 100%; height: 160px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.t02-progresso { display: block; width: 160px; height: 4px; border-radius: var(--radius-full); background: var(--track); overflow: hidden; }
+.t02-progresso i { display: block; height: 100%; background: var(--primary); transform-origin: left center; }
+
+/* a lista que rola dentro da coluna (R10): a barra de 12 fica nos 16 de respiro da linha, e o resto fica a 4 dela (C-216) */
+.t02-seq-area { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; overflow: hidden; }
+.t02-seq-lista { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+.t02-seq-lista .sq { padding-right: var(--space-1); }
+.t02-seq-lista .sqh { margin-right: calc(-1 * var(--space-1)); }
+@media (pointer: coarse) {
+  .t02-seq-lista .sq { padding-right: var(--space-4); }
+  .t02-seq-lista .sqh { margin-right: var(--space-2); }
+}
+.t02-seq-voo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.t02-sq-nome { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t02-sq-end { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t02-seq-lista .sq { cursor: default; transition: background-color var(--dur-fast) var(--ease); }
+.t02-seq-lista .sq .t02-alca { cursor: grab; touch-action: none; }
+.t02-seq-lista .sq:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.t02-seq-lista .sq.t02-marcada { background: var(--primary-soft); }
+.t02-seq-lista .sq.t02-marcada .n { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+@media (hover: hover) { .t02-seq-lista .sq:not(.drop):not(.t02-marcada):hover { background: var(--surface-muted); } }
+/* a linha de 48 é o alvo do toque (folha 17): a alça cresce pros lados livres, sem mudar o desenho */
+@media (pointer: coarse) { .t02-seq-lista .sq .t02-alca { position: relative; } .t02-seq-lista .sq .t02-alca::after { content: ""; position: absolute; left: -8px; right: -10px; top: -16px; bottom: -16px; } }
+
+.t02-seq-resumo { margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); }
+.t02-resumo-linha { display: flex; justify-content: space-between; }
+.t02-resumo-km { color: var(--foreground); font-weight: 600; }
+.t02-resumo-bts { display: flex; gap: var(--space-2); }
+
+/* o mapa do assistente: o Incluir local no mapa no vidro, a dica do modo e o Novo local preso no pino */
+.t02-incluir { position: absolute; left: var(--space-4); top: var(--space-4); height: 36px; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); font-size: 13px; font-weight: 500; color: var(--foreground); font-family: inherit; cursor: pointer; transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.t02-incluir.on { color: var(--primary); border-color: var(--primary); }
+.t02-incluir:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.t02-dica-mapa { position: absolute; left: 50%; transform: translateX(-50%); background: var(--foreground); color: var(--background); white-space: nowrap; pointer-events: none; }
+.t02-dica-mapa .i16 { color: var(--background); }
+.mform .t02-mform-titulo { font-size: 14px; line-height: 20px; font-weight: 600; }
+.mform .t02-mform-par { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: var(--space-3); }
+.mform .t02-mform-par .in, .mform .t02-mform-janela .in { font-variant-numeric: tabular-nums; }
+.mform .t02-mform-janela { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+.mform .t02-mform-bts { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.mform { z-index: 3; }
+
+/* o cartão da parada: o número, o nome, o endereço e o horário do mock (D·5) */
+.t02-cartao { position: absolute; z-index: 4; display: flex; flex-direction: column; gap: var(--space-1); padding: 10px var(--space-3) var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); font-size: 13px; line-height: 20px; }
+.t02-cartao-cab { display: flex; align-items: center; gap: var(--space-2); margin-right: -6px; }
+.t02-cartao-cab b { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t02-cartao-n { width: 24px; height: 24px; flex: 0 0 24px; border-radius: var(--radius-full); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 2px solid var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.t02-cartao small { font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.t02-cartao-hora { font-size: 12px; line-height: 16px; }
+
+/* a roteirização (o popover preso no botão, por cima da sequência; C-09) */
+.pop.t02-rot { display: flex; flex-direction: column; }
+.t02-rot-corpo { display: flex; flex-direction: column; gap: 14px; padding: var(--space-3) 14px 14px; flex: 1 1 auto; min-height: 0; overflow: auto; }
+.t02-rot-campo { display: flex; flex-direction: column; gap: 6px; }
+.t02-rot-pe { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) 14px; border-top: 1px solid var(--border); flex: 0 0 auto; }
+.t02-sg2 button { justify-content: center; flex-direction: column; height: auto; padding: 6px var(--space-1); line-height: 16px; font-family: inherit; cursor: pointer; }
+.t02-sg2 button small { font-size: 11px; line-height: 14px; font-weight: 400; color: var(--subtle-foreground); transition: color var(--dur-fast) var(--ease); }
+.t02-sg2 button.on small { color: var(--primary-soft-fg); }
+.t02-sg2 button:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+
+/* passo 2 · Recorrência */
+.t02-p2 { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.t02-p2-campos { display: flex; flex-direction: column; gap: var(--space-4); }
+.t02-oc-par { display: flex; gap: var(--space-2); }
+.t02-oc { flex: 1; padding: var(--space-3) 14px; margin: 0; text-align: left; font-family: inherit; color: inherit; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.t02-oc-txt { display: flex; flex-direction: column; font-size: 13px; line-height: 20px; }
+.t02-oc-txt b { font-weight: 600; }
+.t02-dias { display: flex; gap: var(--space-1); }
+.t02-dias .tch { font-family: inherit; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.t02-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.t02-p2-lado { display: flex; flex-direction: column; gap: var(--space-3); }
+.t02-kvl { margin: 0; grid-template-columns: 160px minmax(0, 1fr); }
+
+/* passo 3 · Previsão: a lista do motorista sai embaixo do campo e passa da borda do modal (o quadro) */
+.t02-p3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); align-items: start; }
+.t02-col { display: flex; flex-direction: column; gap: var(--space-4); }
+.t02-lista-motorista { position: absolute; left: 0; right: 0; top: 58px; width: auto; z-index: 3; }
+.t02-lista-motorista .li { cursor: pointer; }
+.t02-lista-motorista .li.ds { cursor: default; }
+.t02-lista-sep { height: 1px; background: var(--border); margin: var(--space-1) 0; }
+
+/* a lista da hora (folha 08, Hora): 8 horas à vista e o resto rolando */
+
+/* o alvo de toque de 44 (lei 8 do protótipo): as etapas clicáveis crescem pra cima e pra baixo, sem mudar o desenho; o
+   texto de ajuda que fica embaixo de um tocável não rouba o toque dele */
+@media (pointer: coarse) {
+  .t02-etapas .t02-stx { position: relative; }
+  .t02-etapas .t02-stx::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; }
+}
+.t02-seq-rot, .t02-rot .hl, .t02-p2 .hl, .t02-p3 .hl, .mform .hl { pointer-events: none; }
+@media (pointer: coarse) {
+  .t02-p3 .t02-motorista-campo { position: relative; }
+  .t02-p3 .t02-motorista-campo::before { content: ""; position: absolute; left: 0; right: 0; top: -7px; bottom: -7px; }
+}
+
+/* ---------- abaixo de 1024 (o tablet em pé, o celular deitado): o mapa em cima e a sequência embaixo; o corpo do passo rola ----
+   (10-responsividade/regras.md, Modal grande e assistente com mapa; o quadro do tablet deitado, em 1024, ainda é lado a lado) */
+.md.t02-pilha .t02-caixa { flex-direction: column-reverse; height: auto; min-height: 0; flex: 0 0 auto; }
+.md.t02-pilha .t02-seq { width: auto; flex: 0 0 auto; height: 400px; border-right: 0; border-top: 1px solid var(--border); }
+.md.t02-pilha .t02-caixa > .map { flex: 0 0 auto; }
+.md.t02-pilha .t02-p2 { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+@media (max-width: 860px) {
+  .md.t02-pilha .t02-cab { grid-template-columns: minmax(0, 1fr) minmax(0, 180px) 120px; }
+  .md.t02-pilha .t02-p3 { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+
+/* os cartões do celular: uma coluna; de 480 a 767, duas quando cabem dois de 320 (10-responsividade/regras.md) */
+.t02 .t02-cartoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 480px) { .t02 .t02-cartoes { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } }

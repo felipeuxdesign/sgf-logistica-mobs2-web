@@ -1,0 +1,55 @@
+<!-- @dsCard group="Campos" height=235 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Caixa</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  function Vitrine() {
+    var a = useState(false); var vazia = a[0], setVazia = a[1];
+    var b = useState(true); var marcada = b[0], setMarcada = b[1];
+    var c = useState(true); var texto = c[0], setTexto = c[1];
+    var d = useState('parcial'); var cab = d[0], setCab = d[1];
+    var nada = function () {};
+    var linha = { display: 'flex', alignItems: 'center', gap: 'var(--space-5)' };
+    var coluna = { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' };
+    // o porquê da caixa desligada, o texto da fila das Violações (T09, Fila.jsx:96)
+    var porque = 'Este alerta já foi tratado';
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 'var(--space-6) var(--space-5)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'Vazia e marcada (clique pra trocar)' },
+        h('div', { style: linha },
+          h(M2.Caixa, { rotulo: 'Marcar', marcada: vazia, aoMudar: setVazia }),
+          h(M2.Caixa, { rotulo: 'Marcar', marcada: marcada, aoMudar: setMarcada }))),
+      h(Exemplo, { legenda: 'Desligada com o porquê: a dica diz (mouse, foco ou toque)' },
+        h('div', { style: linha },
+          h(M2.Caixa, { rotulo: 'Marcar', marcada: false, desligada: porque, aoMudar: nada }),
+          h(M2.Caixa, { rotulo: 'Marcar', marcada: true, desligada: porque, aoMudar: nada }))),
+      h(Exemplo, { legenda: 'Com o texto dentro (children): a linha .ln; o clique no texto também marca' },
+        h('div', { style: coluna },
+          h(M2.Caixa, { marcada: texto, aoMudar: setTexto }, 'Marcar'),
+          h(M2.Caixa, { marcada: false, desligada: porque, aoMudar: nada }, 'Marcar'))),
+      h(Exemplo, { legenda: 'Em parte (parcial): o marcar a página com parte marcada; clique pra trocar' },
+        h(M2.Caixa, { rotulo: 'Marcar a página', parcial: cab === 'parcial', marcada: cab === 'tudo',
+          aoMudar: function () { setCab(cab === 'tudo' ? 'nada' : 'tudo'); } }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

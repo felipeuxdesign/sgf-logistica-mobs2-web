@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Entorno da Savassi</name>
+<Placemark>
+<name>Entorno da Savassi</name>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>
+-43.9418,-19.9332,0 -43.9292,-19.9324,0 -43.9238,-19.9372,0 -43.9284,-19.9438,0 -43.9396,-19.945,0 -43.9418,-19.9332,0
+</coordinates></LinearRing></outerBoundaryIs></Polygon>
+</Placemark>
+</Document>
+</kml>

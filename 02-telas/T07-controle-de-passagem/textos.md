@@ -1,0 +1,1203 @@
+# Textos · T07 Controle de passagem
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado). Na das pilotos 39 a 41, a consulta por ponto ficou como o quadro novo: o chip `Unidade de controle`, o rótulo `Unidade organizacional`, as horas do mock (06:00 a 11:20) e a coordenada do ponto do mock.
+
+## T07-00 · tela · sem consulta
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Defina o ponto
+- Unidade organizacional *
+- CD Barreiro
+- Local de consulta *
+- Buscar endereço
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Raio de detecção *
+- 100
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Limpar
+- Aplicar
+- Clique no mapa pra marcar o local
+- Dados do mapa ©2026 Google
+
+No celular:
+
+- UC: BH
+- Toque no mapa pra marcar o local
+
+## T07-01 · momento · local marcado, com a coordenada, antes de aplicar
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Pronto
+- Unidade organizacional *
+- CD Contagem
+- Local de consulta *
+- Anel Rodoviário x Av. Amazonas
+- -19.9372, -43.9978
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Raio de detecção *
+- 900
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Limpar
+- Aplicar
+- Arraste o ponto ou a borda pra ajustar
+- Dados do mapa ©2026 Google
+
+No celular:
+
+- UC: BH
+
+## T07-02 · momento · resultado embaixo do resumo
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Consulta
+- Editar
+- Anel Rodoviário x Av. Amazonas
+- raio 900 m · CD Contagem
+- 17/09 · 06:00 a 11:20
+- 4 passagens
+- Exportar
+- 3 ativos · V-008 duas vezes
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 06:41 → 06:44
+- 3 min
+- V-044 | MOB-5F77
+- Truck - 2020
+- 20452 - Vanda Alves
+- 06:58 → 07:02
+- 4 min
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- 08:03 → 08:05
+- 1 min 50 s
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 11:02 →
+- agora
+- dentro há 18 min
+- Dados do mapa ©2026 Google
+
+No celular:
+
+- UC: BH
+
+## T07-03 · momento · passagem aberta, com o trecho no mapa
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Consulta
+- Editar
+- Anel Rodoviário x Av. Amazonas
+- raio 900 m · CD Contagem
+- 17/09 · 06:00 a 11:20
+- 4 passagens
+- Exportar
+- 3 ativos · V-008 duas vezes
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 06:41 → 06:44
+- 3 min
+- V-044 | MOB-5F77
+- Truck - 2020
+- 20452 - Vanda Alves
+- 06:58 → 07:02
+- 4 min
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- 08:03 → 08:05
+- 1 min 50 s
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 11:02 →
+- agora
+- dentro há 18 min
+- CM
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- Data
+- 17/09/2026
+- Entrada
+- 08:03
+- Saída
+- 08:05
+- No raio
+- 1 min 50 s
+- Velocidade
+- 59 km/h de média
+- Endereço
+- Av. Amazonas, sentido centro
+- Rota
+- R-022 · Eixo Contagem
+- Abrir no Replay
+- Ver viagem
+- Dados do mapa ©2026 Google
+
+No celular:
+
+- UC: BH
+
+## T07-04 · momento · editando a consulta, a lista embaixo
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Pronto
+- Unidade organizacional *
+- CD Contagem
+- Local de consulta *
+- Anel Rodoviário x Av. Amazonas
+- -19.9372, -43.9978
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Raio de detecção *
+- 1.200
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Anel x Amazonas · 900 m
+- Cancelar
+- Aplicar
+- 4 passagens
+- Exportar
+- Ainda da consulta anterior
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 06:41 → 06:44
+- 3 min
+- V-044 | MOB-5F77
+- Truck - 2020
+- 20452 - Vanda Alves
+- 06:58 → 07:02
+- 4 min
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- 08:03 → 08:05
+- 1 min 50 s
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 11:02 →
+- agora
+- dentro há 18 min
+- Aplique pra atualizar a lista
+- Dados do mapa ©2026 Google
+
+Campos: `CD Contagem` · `Anel Rodoviário x Av. Amazonas` · `Escolher um local salvo` · `17/09/2026` · `17/09/2026` · `06:00` · `11:20` · `Nome do favorito`
+
+No celular:
+
+- UC: BH
+
+## T07-05 · momento · favorito salvo, no fim do painel
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Pronto
+- Unidade organizacional *
+- CD Contagem
+- Local de consulta *
+- Anel Rodoviário x Av. Amazonas
+- -19.9372, -43.9978
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Raio de detecção *
+- 900
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Anel x Amazonas · 900 m
+- Limpar
+- Aplicar
+- Arraste o ponto ou a borda pra ajustar
+- Dados do mapa ©2026 Google
+- Favorito salvo
+- Anel x Amazonas, com raio de 900 m. Fica no fim do painel.
+
+No celular:
+
+- UC: BH
+- Anel x Amazonas, com raio de 900 m.
+
+## T07-06 · estado · consulta sem passagem
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Consulta
+- Editar
+- Anel Rodoviário x Av. Amazonas
+- raio 900 m · CD Contagem
+- 16/09 22:00 a 17/09 06:00
+- Ninguém passou no raio
+- Nenhum ativo da CD Contagem passou no período. Em Editar, mude o período, o raio ou o local.
+- Dados do mapa ©2026 Google
+
+No celular:
+
+- UC: BH
+
+## T07-07 · momento · ou usar local salvo: a lista da UO
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Defina o ponto
+- Unidade organizacional *
+- CD Barreiro
+- Local de consulta *
+- Buscar endereço
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Da operação
+- Portaria CD Barreiro
+- raio de 150 m
+- Balança Anel Rodoviário
+- raio de 300 m
+- Residência de colaborador
+- 20418 - Anderson Ribeiro
+- raio de 100 m
+- 30112 - Tiago Silva
+- raio de 100 m
+- 4 locais salvos do CD Barreiro
+- Raio de detecção *
+- 100
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Limpar
+- Aplicar
+- Clique no mapa pra marcar o local
+- Dados do mapa ©2026 Google
+
+No celular:
+
+- UC: BH
+- Toque no mapa pra marcar o local
+- Locais salvos do CD Barreiro
+- Gerenciar e importar locais fica no computador
+
+## T07-08 · momento · gerenciar locais salvos
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Defina o ponto
+- Unidade organizacional *
+- CD Barreiro
+- Local de consulta *
+- Buscar endereço
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Raio de detecção *
+- 100
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Limpar
+- Aplicar
+- Clique no mapa pra marcar o local
+- Dados do mapa ©2026 Google
+- Locais salvos
+- Os lugares que a operação consulta sempre: portaria, balança, posto, cliente e residência de colaborador
+- Residência de colaborador é dado pessoal
+- Finalidade: controle de jornada e de desvio de rota. O endereço só aparece pra quem tem a permissão de tripulações; pros outros perfis, fica mascarado.
+- Local
+- Tipo
+- UO
+- Endereço
+- Raio
+- Status
+- Portaria CD Barreiro
+- Ponto de operação
+- CD Barreiro
+- Av. Olinto Meireles, 1800 · Barreiro, BH
+- 150 m
+- Ativo
+- Balança Anel Rodoviário
+- Ponto de operação
+- CD Barreiro
+- BR-040, km 540 · BH
+- 300 m
+- Ativo
+- Posto Vale · abastecimento
+- Apoio e abastecimento
+- CD Contagem
+- Av. João César de Oliveira, 4100 · Contagem
+- 120 m
+- Ativo
+- Residência · 20418 - Anderson Ribeiro
+- Residência de colaborador
+- CD Barreiro
+- R. Jacuí, 240 · Santa Efigênia, BH
+- 100 m
+- Ativo
+- Residência · 30112 - Tiago Silva
+- Residência de colaborador
+- CD Barreiro
+- R. Pitangui, 55 · Sagrada Família, BH
+- 100 m
+- Ativo
+- Residência · 20427 - Carla Menezes
+- Residência de colaborador
+- CD Contagem
+- Av. Riacho das Pedras, 980 · Contagem
+- 100 m
+- Ativo
+- Cliente Savassi · doca
+- Cliente
+- CD Barreiro
+- R. Pernambuco, 1200 · Savassi, BH
+- 80 m
+- Rascunho
+- 7 locais · 6 ativos
+- Fechar
+- Importar locais
+
+Marcador do canvas, que não entra no app (lei P9): `Decisão a confirmar` · `Os locais salvos são da UO, com permissão própria, ou de cada usuário?` · `Até fechar, valem pra UO inteira: a torre toda enxerga, e só quem tem a permissão de tripulações vê o endereço de residência.`
+
+No celular:
+
+- A lista, o novo local e a importação ficam no computador. No celular, o local salvo se escolhe na consulta.
+
+## T07-09 · momento · importar locais em lote
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Defina o ponto
+- Unidade organizacional *
+- CD Barreiro
+- Local de consulta *
+- Buscar endereço
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Raio de detecção *
+- 100
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Limpar
+- Aplicar
+- Clique no mapa pra marcar o local
+- Dados do mapa ©2026 Google
+- Importar locais salvos
+- Carrega em lote os locais de uma unidade organizacional, inclusive as residências
+- Arraste a planilha ou clique pra escolher
+- CSV ou XLSX · uma linha por local · até 5 MB
+- Colunas aceitas
+- nome, UO, tipo, raio, endereço e matrícula
+- Residência de colaborador pede a matrícula. Cada linha é conferida antes de gravar, e a que tem erro pode ser corrigida na validação.
+- Baixar modelo
+- Escolha a planilha
+- Cancelar
+- Validar planilha
+
+No celular:
+
+- Importar locais em lote
+- A planilha se valida no computador, linha a linha.
+
+## T07-10 · tela · Tripulações: por UO, ativo e tripulação
+
+- Controle de passagem
+- UC: Operação Belo Horizonte
+- UO
+- Período: 17/08 a 16/09/2026
+- Mais filtros
+- Enviar por e-mail
+- Exportar
+- Consulta por ponto
+- Tripulações
+- Nada aqui é coleta nova no app
+- Sai do ponto salvo, do trajeto previsto, da linha do tempo da viagem e da ignição do embarcado.
+- Residência de colaborador é dado pessoal
+- Finalidade: controle de jornada e de desvio de rota. Só vê quem tem a permissão de tripulações, e a consulta fica no Log.
+- Paradas em residência
+- 4
+- 204 min parados em casa de colaborador
+- Desvios de rota
+- 7
+- 99 min fora do traçado previsto
+- Devoluções por falta de tempo
+- 6
+- cada uma abre a linha do tempo do veículo
+- Motor ocioso
+- 308
+- min
+- 12,3 L · R$ 76,26 estimados
+- Por tripulação
+- 6 no período · a linha abre a linha do tempo do veículo
+- UO · regional
+- Ativo
+- Tripulação
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- Diesel
+- CD Barreiro
+- Metropolitana BH
+- V-014 | MOB-4C21
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- aux.
+- 30112 - Tiago Silva
+- R-014
+- 1 · 68 min
+- 2 · 31 min
+- 2
+- 74 min
+- 3,0 L
+- CD Contagem
+- Metropolitana BH
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- aux.
+- 30137 - Leandro Reis
+- R-022
+- 2 · 95 min
+- 1 · 12 min
+- 1
+- 58 min
+- 2,3 L
+- CD Neves
+- Metropolitana BH
+- V-017 | MOB-3D90
+- VUC 3/4 - 2022
+- 20461 - Josué Martins
+- aux.
+- 30125 - Bruno Costa
+- R-041
+- –
+- –
+- –
+- 22 min
+- 0,9 L
+- CD Cariacica
+- Espírito Santo
+- V-057 | MOB-8K44
+- Toco - 2021
+- 20491 - Everton Cruz
+- aux.
+- 30148 - Paulo Mendes
+- R-030
+- –
+- 3 · 47 min
+- 3
+- 101 min
+- 4,0 L
+- CD Linhares
+- Espírito Santo
+- V-059 | MOB-4P19
+- Truck - 2020
+- 20503 - Hélio Batista
+- aux.
+- 30156 - Sérgio Alves
+- R-033
+- 1 · 41 min
+- –
+- –
+- 35 min
+- 1,4 L
+- CD Uberlândia
+- Triângulo
+- V-053 | MOB-6H12
+- VUC 3/4 - 2022
+- 20474 - Priscila Rocha
+- aux.
+- 30163 - Wesley Dias
+- R-012
+- –
+- 1 · 9 min
+- –
+- 18 min
+- 0,7 L
+- 6
+- tripulações
+
+Marcador do canvas, que não entra no app (lei P9): `Decisão a confirmar` · `Regional, desvio de rota e motor ocioso dependem de cadastro novo.` · `Até fechar: a regional agrupa UOs; o desvio é a distância do traçado acima do limite por mais que a tolerância, por modelo · ano · operação; o motor ocioso usa 2,4 L por hora e R$ 6,19 o litro.`
+
+No tablet:
+
+- Com ocorrência
+- Ativo
+
+No celular:
+
+- UC: BH
+- Filtros
+- Sai do ponto salvo, do trajeto previsto, da linha do tempo e da ignição do embarcado.
+- Só vê quem tem a permissão de tripulações, e a consulta fica no Log.
+- 204 min parados
+- 99 min fora do traçado
+- abrem a linha do tempo
+- 12,3 L · R$ 76,26
+- o cartão abre a linha do tempo
+- · Metropolitana BH
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- aux. 30112 - Tiago Silva
+- 3,0 L de diesel
+- · Metropolitana BH
+- V-022 | MOB-7A08 | Van - 2023
+- Tripulação
+- aux. 30137 - Leandro Reis
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 2,3 L de diesel
+- · Metropolitana BH
+- V-017 | MOB-3D90 | VUC 3/4 - 2022
+- Tripulação
+- aux. 30125 - Bruno Costa
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 0,9 L de diesel
+- · Espírito Santo
+- V-057 | MOB-8K44 | Toco - 2021
+- Tripulação
+- aux. 30148 - Paulo Mendes
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 4,0 L de diesel
+- · Espírito Santo
+- V-059 | MOB-4P19 | Truck - 2020
+- Tripulação
+- aux. 30156 - Sérgio Alves
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 1,4 L de diesel
+- · Triângulo
+- V-053 | MOB-6H12 | VUC 3/4 - 2022
+- Tripulação
+- aux. 30163 - Wesley Dias
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 0,7 L de diesel
+
+## T07-11 · momento · a linha do tempo do veículo
+
+- Controle de passagem
+- UC: Operação Belo Horizonte
+- UO
+- Período: 17/08 a 16/09/2026
+- Mais filtros
+- Enviar por e-mail
+- Exportar
+- Consulta por ponto
+- Tripulações
+- Nada aqui é coleta nova no app
+- Sai do ponto salvo, do trajeto previsto, da linha do tempo da viagem e da ignição do embarcado.
+- Residência de colaborador é dado pessoal
+- Finalidade: controle de jornada e de desvio de rota. Só vê quem tem a permissão de tripulações, e a consulta fica no Log.
+- Paradas em residência
+- 4
+- 204 min parados em casa de colaborador
+- Desvios de rota
+- 7
+- 99 min fora do traçado previsto
+- Devoluções por falta de tempo
+- 6
+- cada uma abre a linha do tempo do veículo
+- Motor ocioso
+- 308
+- min
+- 12,3 L · R$ 76,26 estimados
+- Por tripulação
+- 6 no período · a linha abre a linha do tempo do veículo
+- UO · regional
+- Ativo
+- Tripulação
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- Diesel
+- CD Barreiro
+- Metropolitana BH
+- V-014 | MOB-4C21
+- VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- aux.
+- 30112 - Tiago Silva
+- R-014
+- 1 · 68 min
+- 2 · 31 min
+- 2
+- 74 min
+- 3,0 L
+- CD Contagem
+- Metropolitana BH
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- aux.
+- 30137 - Leandro Reis
+- R-022
+- 2 · 95 min
+- 1 · 12 min
+- 1
+- 58 min
+- 2,3 L
+- CD Neves
+- Metropolitana BH
+- V-017 | MOB-3D90
+- VUC 3/4 - 2022
+- 20461 - Josué Martins
+- aux.
+- 30125 - Bruno Costa
+- R-041
+- –
+- –
+- –
+- 22 min
+- 0,9 L
+- CD Cariacica
+- Espírito Santo
+- V-057 | MOB-8K44
+- Toco - 2021
+- 20491 - Everton Cruz
+- aux.
+- 30148 - Paulo Mendes
+- R-030
+- –
+- 3 · 47 min
+- 3
+- 101 min
+- 4,0 L
+- CD Linhares
+- Espírito Santo
+- V-059 | MOB-4P19
+- Truck - 2020
+- 20503 - Hélio Batista
+- aux.
+- 30156 - Sérgio Alves
+- R-033
+- 1 · 41 min
+- –
+- –
+- 35 min
+- 1,4 L
+- CD Uberlândia
+- Triângulo
+- V-053 | MOB-6H12
+- VUC 3/4 - 2022
+- 20474 - Priscila Rocha
+- aux.
+- 30163 - Wesley Dias
+- R-012
+- –
+- 1 · 9 min
+- –
+- 18 min
+- 0,7 L
+- 6
+- tripulações
+- Linha do tempo · V-014 | MOB-4C21 | VUC 3/4 - 2022
+- O dia do veículo, do jeito que sustenta a conversa sobre a devolução por falta de tempo
+- UO
+- CD Barreiro · Metropolitana BH
+- Tripulação
+- 20418 - Anderson Ribeiro
+- com
+- 30112 - Tiago Silva
+- Viagem
+- R-014 · 16/09/2026
+- 06:12
+- Saída do CD Barreiro
+- cruzamento da cerca da UO
+- 07:48
+- Início das entregas
+- chegada na 1ª parada da R-014
+- 11:36
+- Entrada em residência de colaborador
+- 68 min no raio de Residência · 20418 - Anderson Ribeiro, da própria tripulação
+- 12:44
+- Saída da residência
+- retomada do trajeto previsto
+- 14:05
+- Desvio de rota
+- 31 min fora do traçado previsto
+- 16:20
+- 2 devoluções por falta de tempo
+- 99 min fora do previsto antes de a janela estourar
+- 18:02
+- Retorno ao CD Barreiro
+- 74 min de motor ocioso no dia · 3,0 L
+- É a linha do tempo da Gestão de viagens, só com os eventos que explicam a devolução: onde o veículo estava nas horas antes de a janela estourar.
+- Fechar
+- Abrir no Replay
+
+Marcador do canvas, que não entra no app (lei P9): `Decisão a confirmar` · `Regional, desvio de rota e motor ocioso dependem de cadastro novo.` · `Até fechar: a regional agrupa UOs; o desvio é a distância do traçado acima do limite por mais que a tolerância, por modelo · ano · operação; o motor ocioso usa 2,4 L por hora e R$ 6,19 o litro.`
+
+No tablet:
+
+- Com ocorrência
+- Ativo
+
+No celular:
+
+- UC: BH
+- Filtros
+- Sai do ponto salvo, do trajeto previsto, da linha do tempo e da ignição do embarcado.
+- Só vê quem tem a permissão de tripulações, e a consulta fica no Log.
+- 204 min parados
+- 99 min fora do traçado
+- abrem a linha do tempo
+- 12,3 L · R$ 76,26
+- o cartão abre a linha do tempo
+- · Metropolitana BH
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- aux. 30112 - Tiago Silva
+- 3,0 L de diesel
+- · Metropolitana BH
+- V-022 | MOB-7A08 | Van - 2023
+- aux. 30137 - Leandro Reis
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 2,3 L de diesel
+- · Metropolitana BH
+- V-017 | MOB-3D90 | VUC 3/4 - 2022
+- Tripulação
+- aux. 30125 - Bruno Costa
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 0,9 L de diesel
+- · Espírito Santo
+- V-057 | MOB-8K44 | Toco - 2021
+- Tripulação
+- aux. 30148 - Paulo Mendes
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 4,0 L de diesel
+- · Espírito Santo
+- V-059 | MOB-4P19 | Truck - 2020
+- Tripulação
+- aux. 30156 - Sérgio Alves
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 1,4 L de diesel
+- · Triângulo
+- V-053 | MOB-6H12 | VUC 3/4 - 2022
+- Tripulação
+- aux. 30163 - Wesley Dias
+- Rota
+- Residências
+- Desvios
+- Devoluções
+- Motor ocioso
+- 0,7 L de diesel
+- Tripulação
+
+## T07-13 · estado · locais salvos sem a permissão de tripulações: o endereço mascarado
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Defina o ponto
+- Unidade organizacional *
+- CD Barreiro
+- Local de consulta *
+- Buscar endereço
+- Ou clique no mapa; o ponto e a borda arrastam.
+- Ou usar local salvo
+- Gerenciar locais salvos
+- Escolher um local salvo
+- Raio de detecção *
+- 100
+- m
+- Entre 50 e 5.000 metros. O círculo no mapa acompanha.
+- Data inicial *
+- 17/09/2026
+- Data final *
+- 17/09/2026
+- Hora início (opcional)
+- 06:00
+- Hora fim (opcional)
+- 11:20
+- Favoritos
+- Nome do favorito
+- Salva o ponto e o raio atuais pra repetir a consulta depois.
+- Portaria CD Barreiro · 150 m
+- Savassi · R. Pernambuco · 400 m
+- Limpar
+- Aplicar
+- Clique no mapa pra marcar o local
+- Dados do mapa ©2026 Google
+- Locais salvos
+- Os lugares que a operação consulta sempre: portaria, balança, posto, cliente e residência de colaborador
+- Você não tem a permissão de tripulações
+- As residências continuam na lista, pra consulta de passagem, mas o endereço fica mascarado pro seu perfil.
+- Local
+- Tipo
+- UO
+- Endereço
+- Raio
+- Status
+- Portaria CD Barreiro
+- Ponto de operação
+- CD Barreiro
+- Av. Olinto Meireles, 1800 · Barreiro, BH
+- 150 m
+- Ativo
+- Balança Anel Rodoviário
+- Ponto de operação
+- CD Barreiro
+- BR-040, km 540 · BH
+- 300 m
+- Ativo
+- Posto Vale · abastecimento
+- Apoio e abastecimento
+- CD Contagem
+- Av. João César de Oliveira, 4100 · Contagem
+- 120 m
+- Ativo
+- Residência · 20418 - Anderson Ribeiro
+- Residência de colaborador
+- CD Barreiro
+- só com a permissão de tripulações
+- 100 m
+- Ativo
+- Residência · 30112 - Tiago Silva
+- Residência de colaborador
+- CD Barreiro
+- só com a permissão de tripulações
+- 100 m
+- Ativo
+- Residência · 20427 - Carla Menezes
+- Residência de colaborador
+- CD Contagem
+- só com a permissão de tripulações
+- 100 m
+- Ativo
+- Cliente Savassi · doca
+- Cliente
+- CD Barreiro
+- R. Pernambuco, 1200 · Savassi, BH
+- 80 m
+- Rascunho
+- 7 locais · 6 ativos
+- Fechar
+
+No celular:
+
+- Locais salvos sem a permissão
+- A lista de locais salvos fica no computador; lá, o endereço de residência aparece mascarado pra quem não tem a permissão de tripulações.
+
+## T07-14 · estado · Tripulações sem ocorrência no recorte
+
+- Controle de passagem
+- UC: Operação Belo Horizonte
+- UO: CD Neves
+- Período: 17/08 a 16/09/2026
+- Mais filtros
+- Enviar por e-mail
+- Exportar
+- Consulta por ponto
+- Tripulações
+- Nada aqui é coleta nova no app
+- Sai do ponto salvo, do trajeto previsto, da linha do tempo da viagem e da ignição do embarcado.
+- Residência de colaborador é dado pessoal
+- Finalidade: controle de jornada e de desvio de rota. Só vê quem tem a permissão de tripulações, e a consulta fica no Log.
+- Sem ocorrência no recorte
+- Nenhuma tripulação do CD Neves teve parada em residência, desvio ou devolução no período.
+- Limpar filtros
+
+No tablet:
+
+- Ativo
+- Com ocorrência
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+- Sai do ponto salvo, do trajeto previsto, da linha do tempo e da ignição do embarcado.
+- Só vê quem tem a permissão de tripulações, e a consulta fica no Log.
+
+## T07-15 · estado · sem UC · o painel pede a UC
+
+- Controle de passagem
+- Unidade de controle
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Ponto de controle
+- Escolha a unidade de controle
+- A consulta usa as unidades organizacionais e os locais salvos da unidade de controle escolhida.
+- Escolher a unidade de controle
+- Limpar
+- Aplicar
+- Dados do mapa ©2026 Google
+
+## T07-16 · estado · Tripulações sem período · a tela pede o período
+
+- Controle de passagem
+- UC: Operação Belo Horizonte
+- UO
+- Período
+- Mais filtros
+- Enviar por e-mail
+- Exportar
+- Consulta por ponto
+- Tripulações
+- Escolha o período
+- A lista mostra as tripulações do período escolhido.
+- Escolher o período
+
+## T07-17 · momento · posicionamento do trecho · popup
+
+- Controle de passagem
+- Unidade de controle: Operação Belo Horizonte
+- O ponto se define aqui, na consulta, e pode ser qualquer lugar do mapa
+- Consulta por ponto
+- Tripulações
+- Consulta
+- Editar
+- Anel Rodoviário x Av. Amazonas
+- raio 900 m · CD Contagem
+- 17/09 · 06:00 a 11:20
+- 4 passagens
+- Exportar
+- 3 ativos · V-008 duas vezes
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 06:41 → 06:44
+- 3 min
+- V-044 | MOB-5F77
+- Truck - 2020
+- 20452 - Vanda Alves
+- 06:58 → 07:02
+- 4 min
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- 08:03 → 08:05
+- 1 min 50 s
+- V-008 | MOB-9B13
+- VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 11:02 →
+- agora
+- dentro há 18 min
+- CM
+- V-022 | MOB-7A08
+- Van - 2023
+- 20427 - Carla Menezes
+- Data
+- 17/09/2026
+- Entrada
+- 08:03
+- Saída
+- 08:05
+- No raio
+- 1 min 50 s
+- Velocidade
+- 59 km/h de média
+- Endereço
+- Av. Amazonas, sentido centro
+- Rota
+- R-022 · Eixo Contagem
+- Abrir no Replay
+- Ver viagem
+- V-022
+- MOB-7A08
+- Ligada
+- Ativo
+- Van - 2023
+- Data e hora
+- 17/09/2026 08:03:33
+- Velocidade
+- 59 km/h
+- Funcionário
+- 20427 - Carla Menezes
+- Rota
+- R-022 · Eixo Contagem
+- Endereço
+- Av. Amazonas, sentido centro
+- Dados do mapa ©2026 Google

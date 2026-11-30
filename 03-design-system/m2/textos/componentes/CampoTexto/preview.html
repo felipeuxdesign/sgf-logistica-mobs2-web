@@ -1,0 +1,74 @@
+<!-- @dsCard group="Campos" height=396 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>CampoTexto</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var BASE = M2.mock.base;
+  var IDENT = M2.mock.parametros.identidade_e_acesso;
+  var AREA = M2.mock.areas.nova_area;
+  var RAIO = M2.mock.passagem.raio;
+
+  // a legenda de cada exemplo (fora da peça), no texto secundário da página
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  // o campo de número dos Parâmetros (CampoNumero, T04 modais.jsx:76): só dígito, o erro ao sair do campo
+  function SessaoNoAparelho() {
+    var s = useState(String(IDENT.sessao_no_aparelho_dias)); var valor = s[0], setValor = s[1];
+    var t = useState(false); var tocou = t[0], setTocou = t[1];
+    var n = valor === '' ? null : Number(valor);
+    var erro = !tocou ? null : (n == null ? 'Preencha o valor.' : (n === 0 ? 'Precisa ser maior que zero.' : null));
+    return h(M2.CampoTexto, {
+      rotulo: 'Sessão no aparelho', obrigatorio: true, ajuda: 'Depois disso o app pede a senha de novo.', erro: erro,
+      valor: valor, sufixo: 'dias', inputMode: 'numeric',
+      aoMudar: function (x) { setValor(x.replace(/\D/g, '')); }, aoSair: function () { setTocou(true); },
+    });
+  }
+
+  function Vitrine() {
+    var a = useState(AREA.nome); var nome = a[0], setNome = a[1];
+    var r = useState(''); var rota = r[0], setRota = r[1];
+    var f = useState(''); var tel = f[0], setTel = f[1];
+    var l = useState(''); var local = l[0], setLocal = l[1];
+    var rr = useState('20'); var raio = rr[0], setRaio = rr[1];
+    var nRaio = Number(raio);
+    var erroRaio = raio === '' || nRaio < RAIO.minimo_m || nRaio > RAIO.maximo_m ? 'Entre 50 e 5.000 metros.' : null;
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-6) var(--space-5)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'Repouso, preenchido, com a ajuda' },
+        h(M2.CampoTexto, { rotulo: 'Nome da área', obrigatorio: true, ajuda: 'Aparece no alerta e no Log.', valor: nome, aoMudar: setNome })),
+      h(Exemplo, { legenda: 'Foco, vazio, com o exemplo' },
+        h(M2.CampoTexto, { rotulo: 'Nome da rota', obrigatorio: true, placeholder: 'Ex.: BH Sul · carteira B', valor: rota, aoMudar: setRota, autoFocus: true })),
+      h(Exemplo, { legenda: 'Opcional, com o teclado do telefone' },
+        h(M2.CampoTexto, { rotulo: 'Telefone (WhatsApp)', placeholder: '(31) 90000-0000', tipo: 'tel', inputMode: 'tel', valor: tel, aoMudar: setTel })),
+      h(Exemplo, { legenda: 'Erro de vazio, depois de salvar' },
+        h(M2.CampoTexto, { rotulo: 'Local', obrigatorio: true, valor: local, aoMudar: setLocal, erro: local.trim() ? null : 'Dê um nome ao local' })),
+      h(Exemplo, { legenda: 'Sufixo e erro de valor' },
+        h(M2.CampoTexto, { rotulo: 'Raio', obrigatorio: true, sufixo: 'm', inputMode: 'numeric', valor: raio, ajuda: 'Entre 50 e 5.000 metros.', erro: erroRaio,
+          aoMudar: function (x) { setRaio(x.replace(/[^\d.]/g, '')); } })),
+      h(Exemplo, { legenda: 'Número: o erro ao sair do campo' }, h(SessaoNoAparelho)),
+      h(Exemplo, { legenda: 'Somente leitura' },
+        h(M2.CampoTexto, { rotulo: 'Código da empresa', valor: BASE.empresa.codigo, somenteLeitura: true, ajuda: 'Fixo: cada aparelho guarda desde o primeiro login.' })),
+      h(Exemplo, { legenda: 'Somente leitura, de outro cadastro' },
+        h(M2.CampoTexto, { rotulo: 'Razão social', valor: IDENT.razao_social, somenteLeitura: true, ajuda: 'Vem do cadastro da empresa no M2 Configurador.' })),
+      h(Exemplo, { legenda: 'Desligado' },
+        h(M2.CampoTexto, { rotulo: 'Nome da área', valor: M2.mock.areas.areas[0].nome, desligado: true }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

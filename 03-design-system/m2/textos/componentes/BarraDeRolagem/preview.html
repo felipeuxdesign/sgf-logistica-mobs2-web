@@ -1,0 +1,157 @@
+<!-- @dsCard group="Navegação" height=946 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Barra de rolagem</title>
+<style>
+  /* só a montagem da vitrine; a barra é a do bundle.css (.rola, src/ds/app.css:20-51) */
+  .vt { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--background); color: var(--foreground); min-height: 100%; box-sizing: border-box; }
+  .vt-bloco { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .vt-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); }
+  .vt-cartao { display: flex; flex-direction: column; height: 240px; }
+  .vt-cartao .rola { flex: 1 1 auto; min-height: 0; }
+  .vt-fixa { table-layout: fixed; }
+  .vt-larga { min-width: 640px; }
+  /* a anatomia, em 4 vezes: o trilho de 12 vira 48, o polegar de 8 vira 32, os 2 da borda viram 8, o mínimo de 32 vira 128 */
+  .vt-anat { display: flex; gap: var(--space-10); align-items: flex-start; flex-wrap: wrap; }
+  .vt-escala { display: flex; gap: var(--space-4); align-items: flex-start; }
+  .vt-trilho { position: relative; width: 48px; height: 200px; border: 1px dashed var(--border); border-radius: var(--radius-sm); box-sizing: border-box; flex: none; }
+  .vt-polegar { position: absolute; left: 7px; width: 32px; border-radius: var(--radius-full); background: var(--input); }
+  .vt-polegar.mouse { background: var(--muted-foreground); }
+  .vt-cotas { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-1); }
+  .vt-cota { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: var(--space-3); font-size: 13px; line-height: 20px; }
+  .vt-cota b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vt-cota span { color: var(--muted-foreground); }
+  .vt-estado { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+  .vt-mini { position: relative; width: 12px; height: 120px; }
+  .vt-mini i { position: absolute; left: 2px; top: 16px; width: 8px; height: 48px; border-radius: var(--radius-full); background: var(--input); }
+  .vt-mini.mouse i { background: var(--muted-foreground); }
+  /* as duas caixas do respiro e a do toque */
+  .vt-caixa { height: 164px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .vt-linhas { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) 0 var(--space-2) var(--space-2); }
+  .vt-linha { height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--surface-muted); font-size: 13px; line-height: 20px; }
+  .vt-linha small { font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .vt-toque { scrollbar-width: none; }
+  .vt-toque::-webkit-scrollbar { display: none; }
+  .vt-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+</style>
+</head>
+<body style="margin:0">
+<div class="vt">
+
+  <div class="vt-duas">
+    <div class="vt-bloco">
+      <span class="gt">No que anda, na vertical</span>
+      <span class="gd">A lista que rola dentro do cartão: .rola.so-y. O cabeçalho fica fora do que rola, e o trilho começa embaixo dele.</span>
+      <div class="tw vt-cartao">
+        <table class="tbl vt-fixa"><colgroup><col style="width: 80px"><col style="width: 104px"><col style="width: 128px"><col></colgroup><thead><tr><th>Ativo</th><th>Placa</th><th>Modelo</th><th>UO</th></tr></thead></table>
+        <div class="rola so-y com-respiro" tabindex="0" aria-label="Ativos, 10">
+          <table class="tbl vt-fixa"><colgroup><col style="width: 80px"><col style="width: 104px"><col style="width: 128px"><col></colgroup>
+            <tbody>
+              <tr><td>V-008</td><td>MOB-9B13</td><td>VUC 3/4 - 2022</td><td>CD Contagem</td></tr>
+              <tr><td>V-014</td><td>MOB-4C21</td><td>VUC 3/4 - 2022</td><td>CD Barreiro</td></tr>
+              <tr><td>V-017</td><td>MOB-3D90</td><td>VUC 3/4 - 2022</td><td>CD Barreiro</td></tr>
+              <tr><td>V-019</td><td>MOB-2G67</td><td>VUC 3/4 - 2018</td><td>CD Barreiro</td></tr>
+              <tr><td>V-022</td><td>MOB-7A08</td><td>Van - 2023</td><td>CD Contagem</td></tr>
+              <tr><td>V-031</td><td>MOB-2E55</td><td>Toco - 2021</td><td>CD Barreiro</td></tr>
+              <tr><td>V-044</td><td>MOB-5F77</td><td>Truck - 2020</td><td>CD Contagem</td></tr>
+              <tr><td>V-055</td><td>MOB-1J30</td><td>Van - 2023</td><td>CD Barreiro</td></tr>
+              <tr><td>V-057</td><td>MOB-8K44</td><td>Toco - 2021</td><td>CD Contagem</td></tr>
+              <tr><td>V-059</td><td>MOB-4P19</td><td>Truck - 2016</td><td>CD Barreiro</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="vt-bloco">
+      <span class="gt">De lado, na tabela larga</span>
+      <span class="gd">No tablet, a tabela que não cabe rola dentro do cartão: .rola.so-x, com a 1ª coluna presa. A página nunca rola de lado.</span>
+      <div class="tw tw-de-lado rola so-x" tabindex="0" aria-label="Ativos, rola de lado">
+        <table class="tbl vt-larga">
+          <thead><tr><th>Ativo</th><th>Placa</th><th>Modelo</th><th>Ano</th><th>UO</th></tr></thead>
+          <tbody>
+            <tr><td>V-008</td><td>MOB-9B13</td><td>VUC 3/4</td><td>2022</td><td>CD Contagem</td></tr>
+            <tr><td>V-014</td><td>MOB-4C21</td><td>VUC 3/4</td><td>2022</td><td>CD Barreiro</td></tr>
+            <tr><td>V-017</td><td>MOB-3D90</td><td>VUC 3/4</td><td>2022</td><td>CD Barreiro</td></tr>
+            <tr><td>V-019</td><td>MOB-2G67</td><td>VUC 3/4</td><td>2018</td><td>CD Barreiro</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="vt-bloco">
+    <span class="gt">Anatomia</span>
+    <span class="gd">A barra do navegador, pintada. Desenhada aqui em 4 vezes o tamanho.</span>
+    <div class="vt-anat">
+      <div class="vt-escala">
+        <div class="vt-trilho" aria-hidden="true"><div class="vt-polegar" style="top: 24px; height: 128px"></div></div>
+        <div class="vt-cotas">
+          <div class="vt-cota"><b>Trilho 12</b><span>--space-3, transparente, sem setas</span></div>
+          <div class="vt-cota"><b>Polegar 8</b><span>a 2 da borda (a borda transparente de 2)</span></div>
+          <div class="vt-cota"><b>Mínimo 32</b><span>--space-8, em qualquer comprimento da lista</span></div>
+          <div class="vt-cota"><b>Raio</b><span>--radius-full</span></div>
+          <div class="vt-cota"><b>Respiro</b><span>o conteúdo fica a pelo menos 4 do trilho</span></div>
+        </div>
+      </div>
+      <div class="vt-escala" style="gap: var(--space-8)">
+        <div class="vt-estado"><div class="vt-mini" aria-hidden="true"><i></i></div>Repouso<br>--input</div>
+        <div class="vt-estado"><div class="vt-mini mouse" aria-hidden="true"><i></i></div>Mouse em cima<br>ou arrastando<br>--muted-foreground</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vt-tres">
+    <div class="vt-bloco">
+      <span class="gt">Sem rolar</span>
+      <span class="gd">Tudo à vista: a barra some.</span>
+      <div class="vt-caixa rola so-y com-respiro">
+        <div class="vt-linhas">
+          <div class="vt-linha">V-008 <small>MOB-9B13</small></div>
+          <div class="vt-linha">V-014 <small>MOB-4C21</small></div>
+          <div class="vt-linha">V-017 <small>MOB-3D90</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="vt-bloco">
+      <span class="gt">Rolando</span>
+      <span class="gd">Com .com-respiro, as linhas não mudam de largura.</span>
+      <div class="vt-caixa rola so-y com-respiro" tabindex="0" aria-label="Ativos, 10">
+        <div class="vt-linhas">
+          <div class="vt-linha">V-008 <small>MOB-9B13</small></div>
+          <div class="vt-linha">V-014 <small>MOB-4C21</small></div>
+          <div class="vt-linha">V-017 <small>MOB-3D90</small></div>
+          <div class="vt-linha">V-019 <small>MOB-2G67</small></div>
+          <div class="vt-linha">V-022 <small>MOB-7A08</small></div>
+          <div class="vt-linha">V-031 <small>MOB-2E55</small></div>
+          <div class="vt-linha">V-044 <small>MOB-5F77</small></div>
+          <div class="vt-linha">V-055 <small>MOB-1J30</small></div>
+          <div class="vt-linha">V-057 <small>MOB-8K44</small></div>
+          <div class="vt-linha">V-059 <small>MOB-4P19</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="vt-bloco">
+      <span class="gt">No toque</span>
+      <span class="gd">Nenhuma barra desenhada: a linha cortada avisa que tem mais.</span>
+      <div class="vt-caixa rola so-y vt-toque" tabindex="0" aria-label="Ativos, 10">
+        <div class="vt-linhas" style="padding-right: var(--space-2)">
+          <div class="vt-linha">V-008 <small>MOB-9B13</small></div>
+          <div class="vt-linha">V-014 <small>MOB-4C21</small></div>
+          <div class="vt-linha">V-017 <small>MOB-3D90</small></div>
+          <div class="vt-linha">V-019 <small>MOB-2G67</small></div>
+          <div class="vt-linha">V-022 <small>MOB-7A08</small></div>
+          <div class="vt-linha">V-031 <small>MOB-2E55</small></div>
+          <div class="vt-linha">V-044 <small>MOB-5F77</small></div>
+          <div class="vt-linha">V-055 <small>MOB-1J30</small></div>
+          <div class="vt-linha">V-057 <small>MOB-8K44</small></div>
+          <div class="vt-linha">V-059 <small>MOB-4P19</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

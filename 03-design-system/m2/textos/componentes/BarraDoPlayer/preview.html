@@ -1,0 +1,67 @@
+<!-- @dsCard group="Mapa" height=256 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>BarraDoPlayer</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+
+  // o CD Barreiro (base.json) no fundo de cada mapa
+  var uo = M.mock.base.uos.filter(function (u) { return u.id === 'cd-barreiro'; })[0];
+  var pUo = P(uo.ponto[0], uo.ponto[1]);
+
+  // o estado do player como o usePlayer (src/simulacao/player.js:13-50): parado, tocando ou pausado, e a velocidade
+  function usaPlayer(inicial) {
+    var e = React.useState(inicial.estado); var estado = e[0]; var setEstado = e[1];
+    var v = React.useState(inicial.velocidade); var velocidade = v[0]; var setVelocidade = v[1];
+    return {
+      estado: estado, velocidade: velocidade, setVelocidade: setVelocidade,
+      tocar: function () { setEstado('tocando'); },
+      pausar: function () { setEstado(function (x) { return x === 'tocando' ? 'pausado' : x; }); },
+      parar: function () { setEstado('parado'); }
+    };
+  }
+
+  function Exemplo(props) {
+    var p = usaPlayer(props.inicial);
+    // parado, o player está no começo: não há posicionamento antes (os textos do Replay, T06.jsx:422-423, e da viagem, MapaDaViagem.jsx:201-202)
+    var noComeco = p.estado === 'parado';
+    var anterior = noComeco ? { desligado: true, dica: props.primeiro } : { desligado: false, dica: 'Posicionamento anterior', aoClicar: function () {} };
+    // a viagem em andamento abre pausada no fim (o agora): não há posicionamento depois
+    var noFim = props.ultimo && p.estado === 'pausado';
+    var proximo = noFim ? { desligado: true, dica: props.ultimo } : { desligado: false, dica: 'Próximo posicionamento', aoClicar: function () {} };
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'fh' }, props.titulo),
+      h(M.Mapa, { camera: { cx: pUo[0] + 60, cy: pUo[1] - 30, z: 1 }, borda: true, controles: null, semNomes: true, rotulo: props.titulo, estilo: { width: '100%', height: 70 } },
+        h(M.BarraDoPlayer, {
+          estado: p.estado, apagado: props.apagado, velocidade: p.velocidade, setVelocidade: p.setVelocidade,
+          tocar: p.tocar, pausar: p.pausar, parar: p.parar, anterior: anterior, proximo: proximo,
+          rotulo: props.rotulo,
+          estilo: { position: 'absolute', left: 'var(--space-4)', top: 'var(--space-4)' },
+          extra: props.aoVivo ? h('span', { className: 'tgx suc', style: { whiteSpace: 'nowrap' } }, h('i'), 'ao vivo') : null
+        })));
+  }
+
+  function Previa() {
+    // o botão cheio mostra o que ele faz: parado e pausado, o triângulo; tocando, as duas barras (C-228)
+    return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-4)', padding: 'var(--space-4)' } },
+      h(Exemplo, { titulo: 'Replay: parado, em 1×', inicial: { estado: 'parado', velocidade: 1 }, primeiro: 'Primeiro posicionamento do período' }),
+      h(Exemplo, { titulo: 'Replay: tocando, em 2×', inicial: { estado: 'tocando', velocidade: 2 }, primeiro: 'Primeiro posicionamento do período' }),
+      h(Exemplo, { titulo: 'Viagem em andamento: pausada no fim', inicial: { estado: 'pausado', velocidade: 1 },
+        aoVivo: true, rotulo: 'Player da viagem', primeiro: 'Primeiro posicionamento da viagem', ultimo: 'Último posicionamento da viagem' }),
+      h(Exemplo, { titulo: 'Replay sem ativo: apagado', inicial: { estado: 'parado', velocidade: 1 }, apagado: true, primeiro: 'Primeiro posicionamento do período' })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

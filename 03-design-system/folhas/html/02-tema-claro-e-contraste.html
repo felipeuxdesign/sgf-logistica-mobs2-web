@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>02 · Tema claro e contraste</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../05-recursos/fontes/inter.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1a1c2b;background:#f5f6f8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#282894}a:hover{color:#1f1f7a}
+.sec{display:flex;flex-direction:column;gap:20px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gt{margin:0;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.01em}
+.gd{font-size:13px;line-height:20px;color:#5f6578}
+.pal{display:flex;flex-direction:column;gap:10px}
+.pl{font-size:12px;line-height:16px;font-weight:600;color:#5f6578}
+.chips{display:flex;gap:8px}
+.chip{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.chip i{display:block;height:40px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(26,28,43,0.08)}
+.chip span{font-size:11px;line-height:14px;color:#5f6578;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e1e3ea;border-radius:8px;overflow:hidden;font-size:13px;line-height:20px}
+.tb th{text-align:left;font-size:12px;line-height:16px;font-weight:600;color:#5f6578;background:#eff0f4;padding:10px 16px;border-bottom:1px solid #e1e3ea}
+.tb td{padding:10px 16px;border-bottom:1px solid #e1e3ea;vertical-align:middle}
+.tb tr:last-child td{border-bottom:0}
+.tb .n{font-variant-numeric:tabular-nums;text-align:right}
+.tb th.n{text-align:right}
+.pair{display:flex;align-items:center;gap:8px;font-weight:500}
+.pair i{width:20px;height:20px;border-radius:4px;flex:0 0 20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-style:normal;box-shadow:inset 0 0 0 1px rgba(26,28,43,0.12)}
+.v{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:9999px;white-space:nowrap}
+.ok{background:#e5f4eb;color:#0f5a31}
+.lim{background:#faf0dc;color:#6a4200}
+.no{background:#fbe7e6;color:#7a1a16}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:9999px;flex:0 0 8px}
+</style>
+<style data-peca="mesa-ds">.ds-caixa{display:flex;flex-direction:column;gap:20px;padding:24px;background:#f5f6f8;border-radius:12px}.sec:not(.ds-caixa .sec)>.gh .gt{color:#f5f5f5}.sec:not(.ds-caixa .sec)>.gh .gd{color:#bdbdbd}.part:not(.ds-caixa .part),.eb:not(.ds-caixa .eb){color:#a6acf8;border-bottom-color:#4d4d4d}</style>
+</helmet>
+<div style="width: 1920px; height: 1729px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 56px; background: #333333">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding-bottom: 32px; border-bottom: 1px solid #4d4d4d">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a6acf8">Folha 02 · SGF Logística web</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; color: #f5f5f5">Tema claro e contraste</h1>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #bdbdbd; max-width: 760px">O claro não é desenhado: ele sai dos mesmos tokens do escuro, trocando só os valores. Esta folha existe pra conferir. Mesmo trecho nos dois temas e a tabela de contraste de cada par que aparece em tela. O mapa no claro e as sombras estão na 19; as telas inteiras lado a lado, na 20.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start">
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Paleta no claro</h2><span class="gd">os mesmos papéis da folha 01</span></div><div class="ds-caixa">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 24px; background: #ffffff; border: 1px solid #e1e3ea; border-radius: 8px">
+<div class="pal"><span class="pl">Superfícies e bordas</span><div class="chips">
+<div class="chip"><i style="background: #f5f6f8"></i><span>background</span></div>
+<div class="chip"><i style="background: #ffffff"></i><span>surface</span></div>
+<div class="chip"><i style="background: #eff0f4"></i><span>surface-muted</span></div>
+<div class="chip"><i style="background: #e7e9ef"></i><span>surface-sunken</span></div>
+<div class="chip"><i style="background: #e1e3ea"></i><span>border</span></div>
+<div class="chip"><i style="background: #c5c8d3"></i><span>border-strong</span></div>
+<div class="chip"><i style="background: #8b91a3"></i><span>input</span></div>
+</div></div>
+<div class="pal"><span class="pl">Tintas e marca</span><div class="chips">
+<div class="chip"><i style="background: #1a1c2b"></i><span>foreground</span></div>
+<div class="chip"><i style="background: #5f6578"></i><span>muted</span></div>
+<div class="chip"><i style="background: #8b91a3"></i><span>subtle</span></div>
+<div class="chip"><i style="background: #282894"></i><span>primary</span></div>
+<div class="chip"><i style="background: #e9e9f8"></i><span>primary-soft</span></div>
+<div class="chip"><i style="background: #4f007d"></i><span>accent</span></div>
+<div class="chip"><i style="background: #282894"></i><span>logo-mark</span></div>
+<div class="chip"><i style="background: #71706f"></i><span>logo-type</span></div>
+</div></div>
+<div class="pal"><span class="pl">Status: sinal, fundo, texto</span><div class="chips">
+<div class="chip"><i style="background: linear-gradient(90deg, #0e7bc4 0 33.3%, #e2f0fa 33.3% 66.6%, #0b4a76 66.6%)"></i><span>info</span></div>
+<div class="chip"><i style="background: linear-gradient(90deg, #158448 0 33.3%, #e5f4eb 33.3% 66.6%, #0f5a31 66.6%)"></i><span>success</span></div>
+<div class="chip"><i style="background: linear-gradient(90deg, #a36605 0 33.3%, #faf0dc 33.3% 66.6%, #6a4200 66.6%)"></i><span>warning</span></div>
+<div class="chip"><i style="background: linear-gradient(90deg, #d32f2b 0 33.3%, #fbe7e6 33.3% 66.6%, #7a1a16 66.6%)"></i><span>destructive</span></div>
+</div></div>
+<div class="pal"><span class="pl">Séries</span><div class="chips">
+<div class="chip"><i style="background: #2563eb"></i><span>series-1</span></div>
+<div class="chip"><i style="background: #b45309"></i><span>series-2</span></div>
+<div class="chip"><i style="background: #0f766e"></i><span>series-3</span></div>
+<div class="chip"><i style="background: #4d7c0f"></i><span>series-4</span></div>
+<div class="chip"><i style="background: #be123c"></i><span>series-5</span></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">O mesmo trecho nos dois temas</h2><span class="gd">só tokens, nenhum valor solto</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #191c2e; border: 1px solid #2c3150; border-radius: 8px; color: #e9eaf3">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9ba1ba">Escuro</span>
+<span style="font-size: 16px; line-height: 24px; font-weight: 600">Rota R-014</span>
+<span style="font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums">20418 - Anderson Ribeiro</span>
+<span style="font-size: 12px; line-height: 16px; color: #9ba1ba">Saída da UO às 06:42 · 14 de 18 entregas</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="st"><span class="dot" style="background: #4fb0ee"></span>Em andamento</span>
+<span class="st"><span class="dot" style="background: #2fcf74"></span>Concluído</span>
+<span class="st"><span class="dot" style="background: #efae43"></span>Não finalizado</span>
+<span class="st"><span class="dot" style="background: #f0605c"></span>Estourou horário</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #2c3150">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 16px; color: #9ba1ba"><span style="width: 40px; border-top: 2px dashed #c08ce8"></span>previsto</span>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 16px; color: #9ba1ba"><span style="width: 40px; border-top: 2px solid #8b93f5"></span>realizado</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #ffffff; border: 1px solid #e1e3ea; border-radius: 8px; color: #1a1c2b">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5f6578">Claro</span>
+<span style="font-size: 16px; line-height: 24px; font-weight: 600">Rota R-014</span>
+<span style="font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums">20418 - Anderson Ribeiro</span>
+<span style="font-size: 12px; line-height: 16px; color: #5f6578">Saída da UO às 06:42 · 14 de 18 entregas</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="st"><span class="dot" style="background: #0e7bc4"></span>Em andamento</span>
+<span class="st"><span class="dot" style="background: #158448"></span>Concluído</span>
+<span class="st"><span class="dot" style="background: #a36605"></span>Não finalizado</span>
+<span class="st"><span class="dot" style="background: #d32f2b"></span>Estourou horário</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #e1e3ea">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 16px; color: #5f6578"><span style="width: 40px; border-top: 2px dashed #4f007d"></span>previsto</span>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 16px; color: #5f6578"><span style="width: 40px; border-top: 2px solid #282894"></span>realizado</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Tabela de contraste</h2><span class="gd">cada par que aparece em tela, medido nos dois temas</span></div><div class="ds-caixa">
+<table class="tb">
+<thead><tr><th style="width: 300px">Par</th><th>Onde aparece</th><th class="n" style="width: 120px">Escuro</th><th class="n" style="width: 120px">Claro</th><th class="n" style="width: 120px">Mínimo</th><th style="width: 260px">Situação</th></tr></thead>
+<tbody>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #1a1c2b">Aa</i>foreground · surface</span></td><td>texto principal</td><td class="n">14.1</td><td class="n">16.9</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #5f6578">Aa</i>muted · surface</span></td><td>texto secundário, rótulo</td><td class="n">6.6</td><td class="n">5.8</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #eff0f4; color: #5f6578">Aa</i>muted · surface-muted</span></td><td>cabeçalho de tabela, chip</td><td class="n">5.8</td><td class="n">5.1</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #8b91a3">Aa</i>subtle · surface</span></td><td>ícone apagado, desabilitado</td><td class="n">3.6</td><td class="n">3.2</td><td class="n">3.0</td><td><span class="v lim">passa só como ícone</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #282894">Aa</i>primary · surface</span></td><td>link, ícone ativo</td><td class="n">6.1</td><td class="n">11.5</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #e9e9f8; color: #282894">Aa</i>primary · primary-soft</span></td><td>item ativo da sidebar, seleção</td><td class="n">5.2</td><td class="n">9.6</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #282894; color: #ffffff">Aa</i>primary-foreground · primary</span></td><td>texto do botão principal</td><td class="n">7.0</td><td class="n">11.5</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #4f007d">/</i>accent · surface</span></td><td>traço do previsto</td><td class="n">6.5</td><td class="n">12.9</td><td class="n">3.0</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #282894">Aa</i>logo-mark · surface</span></td><td>o mobs2 da logo, na sidebar, no azul da ação</td><td class="n">6.1</td><td class="n">11.5</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #71706f">Aa</i>logo-type · surface</span></td><td>o LOGISTICS da logo, na sidebar</td><td class="n">6.6</td><td class="n">4.9</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #0e7bc4">●</i>info · surface</span></td><td>sinal de em andamento</td><td class="n">7.0</td><td class="n">4.5</td><td class="n">3.0</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #158448">●</i>success · surface</span></td><td>sinal de concluído, número da parada no mapa</td><td class="n">8.3</td><td class="n">4.7</td><td class="n">3.0</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #a36605">●</i>warning · surface</span></td><td>sinal de não finalizado</td><td class="n">8.7</td><td class="n">4.7</td><td class="n">3.0</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #d32f2b">●</i>destructive · surface</span></td><td>sinal de estourou, erro</td><td class="n">5.2</td><td class="n">5.0</td><td class="n">3.0</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #e5f4eb; color: #0f5a31">Aa</i>status-fg · status-bg</span></td><td>texto de aviso dos 4 status</td><td class="n">7.8 a 9.8</td><td class="n">7.3 a 8.9</td><td class="n">4.5</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; color: #b45309">/</i>series-2 · surface</span></td><td>traço de ativo no mapa</td><td class="n">10.1</td><td class="n">5.0</td><td class="n">3.0</td><td><span class="v ok">passa</span></td></tr>
+<tr><td><span class="pair"><i style="background: #ffffff; box-shadow: inset 0 0 0 2px #8b91a3"></i>input · surface</span></td><td>contorno de campo e caixa de seleção</td><td class="n">3.6</td><td class="n">3.2</td><td class="n">3.0</td><td><span class="v ok">passa</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+</x-dc>
+</body>
+</html>

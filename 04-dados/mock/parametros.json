@@ -1,0 +1,1100 @@
+{
+ "_sobre": "Os cadastros da T04 Parâmetros, que governam o resto do sistema: modelos de ativo, motivos, janelas de atividade, notificações (os canais nos dois estados da conta, os contatos, as listas e o histórico de envios de 17/09), envio de relatórios (as assinaturas, o histórico de envio da que falhou, a nova assinatura e o reenvio) e identidade e acesso do app. Alimenta os quadros T04-00 a T04-17, T04-19 e T04-20 (esses dois com o caso de volume motivos-com-26, em volume.json) e o estado T04-18 (sem quadro, pelo caso conta-sem-whatsapp-ativado; até 23/11 era o T04-12, que hoje é a aba Envio de relatórios); a Nova área (T01-04) lê daqui os canais, os contatos e as listas.",
+ "_notas": "Duração em segundos, com o sufixo _s (formatos.md); dias como seg, ter, qua, qui, sex, sab, dom. Quem é pessoa aponta pra base pela matrícula, quem é usuário da web pelo slug; Renata Alves, que não está na base, mora aqui. O que muda no estado da conta (WhatsApp conectado ou não ativado) está chaveado pelo estado: o caso T04-18 (era o T04-12) só troca notificacoes.canais.whatsapp.estado. Achados e regras de leitura em _notas/parametros-areas.md.",
+ "abas": [
+  {
+   "id": "modelos-de-ativo",
+   "nome": "Modelos de ativo",
+   "dono": "planejador"
+  },
+  {
+   "id": "motivos",
+   "nome": "Motivos",
+   "dono": "planejador"
+  },
+  {
+   "id": "janelas-de-atividade",
+   "nome": "Janelas de atividade",
+   "dono": "planejador"
+  },
+  {
+   "id": "notificacoes",
+   "nome": "Notificações",
+   "dono": "administrador"
+  },
+  {
+   "id": "envio-de-relatorios",
+   "nome": "Envio de relatórios",
+   "dono": "administrador"
+  },
+  {
+   "id": "identidade-e-acesso",
+   "nome": "Identidade e acesso",
+   "dono": "administrador"
+  }
+ ],
+ "modelos_de_ativo": {
+  "operacoes": [
+   {
+    "id": "urbana",
+    "nome": "Urbana"
+   },
+   {
+    "id": "metropolitana",
+    "nome": "Metropolitana"
+   },
+   {
+    "id": "rodoviaria",
+    "nome": "Rodoviária"
+   }
+  ],
+  "ordem_dos_modelos": [
+   "VUC 3/4",
+   "Van",
+   "Toco",
+   "Truck"
+  ],
+  "linhas": [
+   {
+    "id": "vuc-3-4-2022-urbana",
+    "modelo": "VUC 3/4",
+    "ano": 2022,
+    "operacao": "urbana",
+    "base": true,
+    "ativos": [
+     "V-008",
+     "V-014",
+     "V-017"
+    ],
+    "velocidade_max_kmh": 80,
+    "usa_limite_da_via": true,
+    "tolerancia_velocidade_pct": 7,
+    "parada_nao_prevista_s": 600,
+    "atendimento_s": 480,
+    "capacidade_volumes": 120,
+    "capacidade_t": 3,
+    "pausa_minima_s": 3600,
+    "jornada_max_s": 28800,
+    "custo_por_km": 2.9
+   },
+   {
+    "id": "vuc-3-4-2018-urbana",
+    "modelo": "VUC 3/4",
+    "ano": 2018,
+    "operacao": "urbana",
+    "base": false,
+    "ativos": [
+     "V-019"
+    ],
+    "velocidade_max_kmh": 80,
+    "usa_limite_da_via": true,
+    "tolerancia_velocidade_pct": 7,
+    "parada_nao_prevista_s": 600,
+    "atendimento_s": 480,
+    "capacidade_volumes": 110,
+    "capacidade_t": 3,
+    "pausa_minima_s": null,
+    "jornada_max_s": 28800,
+    "custo_por_km": 3.25
+   },
+   {
+    "id": "van-2023-urbana",
+    "modelo": "Van",
+    "ano": 2023,
+    "operacao": "urbana",
+    "base": true,
+    "ativos": [
+     "V-022",
+     "V-055"
+    ],
+    "velocidade_max_kmh": 90,
+    "usa_limite_da_via": true,
+    "tolerancia_velocidade_pct": 7,
+    "parada_nao_prevista_s": 600,
+    "atendimento_s": 360,
+    "capacidade_volumes": 60,
+    "capacidade_t": 1.5,
+    "pausa_minima_s": null,
+    "jornada_max_s": 28800,
+    "custo_por_km": 2.35
+   },
+   {
+    "id": "toco-2021-metropolitana",
+    "modelo": "Toco",
+    "ano": 2021,
+    "operacao": "metropolitana",
+    "base": true,
+    "ativos": [
+     "V-031",
+     "V-057"
+    ],
+    "velocidade_max_kmh": 70,
+    "usa_limite_da_via": true,
+    "tolerancia_velocidade_pct": 5,
+    "parada_nao_prevista_s": 900,
+    "atendimento_s": 720,
+    "capacidade_volumes": 220,
+    "capacidade_t": 6,
+    "pausa_minima_s": null,
+    "jornada_max_s": 28800,
+    "custo_por_km": 3.45
+   },
+   {
+    "id": "truck-2020-rodoviaria",
+    "modelo": "Truck",
+    "ano": 2020,
+    "operacao": "rodoviaria",
+    "base": true,
+    "ativos": [
+     "V-044"
+    ],
+    "velocidade_max_kmh": 60,
+    "usa_limite_da_via": true,
+    "tolerancia_velocidade_pct": 5,
+    "parada_nao_prevista_s": 900,
+    "atendimento_s": 900,
+    "capacidade_volumes": 380,
+    "capacidade_t": 12,
+    "pausa_minima_s": null,
+    "jornada_max_s": 28800,
+    "custo_por_km": 4.1
+   },
+   {
+    "id": "truck-2016-rodoviaria",
+    "modelo": "Truck",
+    "ano": 2016,
+    "operacao": "rodoviaria",
+    "base": false,
+    "ativos": [
+     "V-059"
+    ],
+    "velocidade_max_kmh": 60,
+    "usa_limite_da_via": true,
+    "tolerancia_velocidade_pct": 5,
+    "parada_nao_prevista_s": 900,
+    "atendimento_s": 900,
+    "capacidade_volumes": 350,
+    "capacidade_t": 12,
+    "pausa_minima_s": null,
+    "jornada_max_s": 28800,
+    "custo_por_km": 4.65
+   }
+  ],
+  "aberta_no_t04_01": "vuc-3-4-2022-urbana",
+  "nova_linha_t04_02": {
+   "id": "vuc-3-4-2026-urbana",
+   "modelo": "VUC 3/4",
+   "ano": 2026,
+   "operacao": "urbana",
+   "copiar_de": "vuc-3-4-2022-urbana"
+  }
+ },
+ "motivos": {
+  "grupos": [
+   {
+    "id": "nao_entrega",
+    "nome": "Não-entrega"
+   },
+   {
+    "id": "retorno_uo",
+    "nome": "Retorno à UO"
+   },
+   {
+    "id": "ocorrencia",
+    "nome": "Ocorrência"
+   }
+  ],
+  "itens": [
+   {
+    "id": "cliente-ausente",
+    "nome": "Cliente ausente",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 41,
+    "status": "ativo"
+   },
+   {
+    "id": "estabelecimento-fechado",
+    "nome": "Estabelecimento fechado",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 28,
+    "status": "ativo"
+   },
+   {
+    "id": "recusa-divergencia-de-pedido",
+    "nome": "Recusa · divergência de pedido",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 24,
+    "status": "ativo"
+   },
+   {
+    "id": "recusa-mercadoria-avariada",
+    "nome": "Recusa · mercadoria avariada",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 19,
+    "status": "ativo"
+   },
+   {
+    "id": "endereco-nao-localizado",
+    "nome": "Endereço não localizado",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 16,
+    "status": "ativo"
+   },
+   {
+    "id": "local-de-risco-acesso-impedido",
+    "nome": "Local de risco · acesso impedido",
+    "grupo": "nao_entrega",
+    "do_cliente": true,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 13,
+    "status": "ativo"
+   },
+   {
+    "id": "janela-de-entrega-estourada",
+    "nome": "Janela de entrega estourada",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 12,
+    "status": "ativo"
+   },
+   {
+    "id": "recusa-sem-verba-pra-pagamento",
+    "nome": "Recusa · sem verba pra pagamento",
+    "grupo": "nao_entrega",
+    "do_cliente": true,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 11,
+    "status": "ativo"
+   },
+   {
+    "id": "cliente-pediu-reentrega-em-outra-data",
+    "nome": "Cliente pediu reentrega em outra data",
+    "grupo": "nao_entrega",
+    "do_cliente": true,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 9,
+    "status": "ativo"
+   },
+   {
+    "id": "veiculo-quebrou",
+    "nome": "Veículo quebrou",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 4,
+    "status": "ativo"
+   },
+   {
+    "id": "rota-cancelada-pela-torre",
+    "nome": "Rota cancelada pela torre",
+    "grupo": "nao_entrega",
+    "do_cliente": false,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "torre",
+    "usos_30_dias": 3,
+    "status": "ativo"
+   },
+   {
+    "id": "carga-nao-conferida-na-expedicao",
+    "nome": "Carga não conferida na expedição",
+    "grupo": "nao_entrega",
+    "do_cliente": true,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 2,
+    "status": "ativo"
+   },
+   {
+    "id": "reabastecimento",
+    "nome": "Reabastecimento",
+    "grupo": "retorno_uo",
+    "do_cliente": false,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 14,
+    "status": "ativo"
+   },
+   {
+    "id": "devolucao-de-carga",
+    "nome": "Devolução de carga",
+    "grupo": "retorno_uo",
+    "do_cliente": false,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 6,
+    "status": "ativo"
+   },
+   {
+    "id": "recarga-de-mercadoria",
+    "nome": "Recarga de mercadoria",
+    "grupo": "retorno_uo",
+    "do_cliente": false,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 5,
+    "status": "ativo"
+   },
+   {
+    "id": "reparo-mecanico",
+    "nome": "Reparo mecânico",
+    "grupo": "retorno_uo",
+    "do_cliente": false,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 3,
+    "status": "ativo"
+   },
+   {
+    "id": "sos-ou-emergencia",
+    "nome": "SOS ou emergência",
+    "grupo": "retorno_uo",
+    "do_cliente": false,
+    "foto_obrigatoria": false,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 1,
+    "status": "ativo"
+   },
+   {
+    "id": "problema-no-veiculo",
+    "nome": "Problema no veículo",
+    "grupo": "ocorrencia",
+    "do_cliente": false,
+    "foto_obrigatoria": true,
+    "quem_escolhe": "motorista",
+    "usos_30_dias": 7,
+    "status": "ativo"
+   }
+  ],
+  "novo_motivo_t04_04": {
+   "id": "recusa-produto-fora-da-validade",
+   "nome": "Recusa · produto fora da validade",
+   "grupo": "nao_entrega",
+   "do_cliente": true,
+   "foto_obrigatoria": true,
+   "quem_escolhe": "motorista",
+   "status": "ativo"
+  }
+ },
+ "janelas_de_atividade": {
+  "itens": [
+   {
+    "id": "cd-barreiro-todos-2026-01-01",
+    "uo": "cd-barreiro",
+    "modelo": null,
+    "das": "08:00",
+    "ate": "18:00",
+    "dias": [
+     "seg",
+     "ter",
+     "qua",
+     "qui",
+     "sex"
+    ],
+    "tolerancia_s": 600,
+    "vigencia": {
+     "inicio": "2026-01-01",
+     "fim": null
+    },
+    "status": "ativa"
+   },
+   {
+    "id": "cd-barreiro-vuc-3-4-2026-01-01",
+    "uo": "cd-barreiro",
+    "modelo": "VUC 3/4",
+    "das": "07:00",
+    "ate": "20:00",
+    "dias": [
+     "seg",
+     "ter",
+     "qua",
+     "qui",
+     "sex",
+     "sab"
+    ],
+    "tolerancia_s": 600,
+    "vigencia": {
+     "inicio": "2026-01-01",
+     "fim": null
+    },
+    "status": "ativa"
+   },
+   {
+    "id": "cd-contagem-todos-2026-01-01",
+    "uo": "cd-contagem",
+    "modelo": null,
+    "das": "06:00",
+    "ate": "22:00",
+    "dias": [
+     "seg",
+     "ter",
+     "qua",
+     "qui",
+     "sex",
+     "sab"
+    ],
+    "tolerancia_s": 900,
+    "vigencia": {
+     "inicio": "2026-01-01",
+     "fim": null
+    },
+    "status": "ativa"
+   },
+   {
+    "id": "cd-barreiro-todos-2025-03-01",
+    "uo": "cd-barreiro",
+    "modelo": null,
+    "das": "08:00",
+    "ate": "17:00",
+    "dias": [
+     "seg",
+     "ter",
+     "qua",
+     "qui",
+     "sex"
+    ],
+    "tolerancia_s": 600,
+    "vigencia": {
+     "inicio": "2025-03-01",
+     "fim": "2025-12-31"
+    },
+    "status": "vigencia_vencida"
+   }
+  ],
+  "nova_janela_t04_06": {
+   "id": "cd-contagem-vuc-3-4-2026-09-18",
+   "uo": "cd-contagem",
+   "modelo": "VUC 3/4",
+   "das": "06:00",
+   "ate": "20:00",
+   "dias": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex"
+   ],
+   "tolerancia_s": 120,
+   "vigencia": {
+    "inicio": "2026-09-18",
+    "fim": null
+   }
+  }
+ },
+ "notificacoes": {
+  "canais": {
+   "whatsapp": {
+    "estado": "conectado",
+    "estados": {
+     "conectado": {
+      "numero": "+55 31 4003-2210",
+      "nome_exibido": "Log Minas Transportes",
+      "nome_exibido_verificado": true,
+      "templates": [
+       {
+        "id": "alerta_area_v2",
+        "status": "aprovado"
+       },
+       {
+        "id": "alerta_area_fim_v1",
+        "status": "aprovado"
+       },
+       {
+        "id": "alerta_area_esc_v1",
+        "status": "em_analise"
+       }
+      ],
+      "optin": {
+       "com_optin": 10,
+       "contatos": 14
+      },
+      "hoje": {
+       "enviados": 4,
+       "lidos": 2,
+       "bloqueados_sem_optin": 1
+      }
+     },
+     "nao_ativado": {
+      "contatos": 14,
+      "contatos_com_email": 14,
+      "hoje": {
+       "enviados": 0
+      }
+     }
+    }
+   },
+   "email": {
+    "estado": "conectado",
+    "remetente": "alertas@mobs2.com.br",
+    "dominio": {
+     "spf_verificado": true,
+     "dkim_verificado": true
+    },
+    "modelos": [
+     "abertura",
+     "encerramento",
+     "escalonamento"
+    ],
+    "reenvio": {
+     "intervalo_s": 300,
+     "tentativas": 3
+    },
+    "hoje": {
+     "whatsapp_conectado": {
+      "enviados": 3,
+      "falhas_recuperadas": 1
+     },
+     "whatsapp_nao_ativado": {
+      "enviados": 6,
+      "falhas_recuperadas": 1
+     }
+    }
+   }
+  },
+  "contatos": [
+   {
+    "id": "thacyo-lima",
+    "usuario": "thacyo-lima",
+    "optin_whatsapp": "aceito"
+   },
+   {
+    "id": "bruno-oliveira",
+    "usuario": "bruno-oliveira",
+    "telefone": "(31) 99641-2207",
+    "email": "bruno.oliveira@logminas.com.br",
+    "optin_whatsapp": "pendente",
+    "_notas": "telefone e e-mail da T01-04; desde 02/12 o base.usuarios tem o e-mail do Bruno (o Log escreve o usuário da web pelo e-mail), e o telefone só está aqui"
+   },
+   {
+    "id": "renata-alves",
+    "nome": "Renata Alves",
+    "telefone": null,
+    "email": "renata.alves@logminas.com.br",
+    "optin_whatsapp": null,
+    "_notas": "sem matrícula e sem usuário na base; sem telefone, recebe só e-mail"
+   },
+   {
+    "id": "20486",
+    "pessoa": "20486",
+    "optin_whatsapp": "pendente"
+   },
+   {
+    "id": "20461",
+    "pessoa": "20461",
+    "optin_whatsapp": "aceito",
+    "_notas": "telefone e e-mail não aparecem em quadro nem na base"
+   }
+  ],
+  "listas": [
+   {
+    "id": "torre-bh",
+    "nome": "Torre BH",
+    "contagem": {
+     "pessoas": 4,
+     "whatsapp_com_optin": 3,
+     "email": 4
+    },
+    "usada_em_areas": 4,
+    "pessoas_identificadas": [
+     "20486"
+    ]
+   },
+   {
+    "id": "torre-oeste",
+    "nome": "Torre Oeste",
+    "contagem": {
+     "pessoas": 3,
+     "whatsapp_com_optin": 3,
+     "email": 3
+    },
+    "usada_em_areas": 5,
+    "pessoas_identificadas": [
+     "20461"
+    ]
+   },
+   {
+    "id": "gestores-de-frota",
+    "nome": "Gestores de frota",
+    "contagem": {
+     "pessoas": 2,
+     "whatsapp_com_optin": 1,
+     "email": 2
+    },
+    "usada_em_areas": 2,
+    "pessoas_identificadas": []
+   },
+   {
+    "id": "seguranca-patrimonial",
+    "nome": "Segurança patrimonial",
+    "contagem": {
+     "pessoas": 5,
+     "whatsapp_com_optin": 3,
+     "email": 5
+    },
+    "usada_em_areas": 0,
+    "pessoas_identificadas": []
+   }
+  ],
+  "historico": {
+   "dia": "2026-09-17",
+   "whatsapp_conectado": [
+    {
+     "hora": "11:06",
+     "destinatario": {
+      "pessoa": "20461",
+      "lista": "torre-oeste"
+     },
+     "canal": "whatsapp",
+     "registro": "ZR-3112",
+     "status": "lido"
+    },
+    {
+     "hora": "11:04",
+     "destinatario": {
+      "listas": [
+       "torre-oeste"
+      ],
+      "contatos": 3
+     },
+     "canal": "whatsapp",
+     "registro": "ZR-3112",
+     "status": "entregue"
+    },
+    {
+     "hora": "10:21",
+     "destinatario": {
+      "listas": [
+       "torre-bh",
+       "gestores-de-frota"
+      ],
+      "contatos": 6
+     },
+     "canal": "email",
+     "registro": "ZR-3104",
+     "status": "entregue"
+    },
+    {
+     "hora": "10:21",
+     "destinatario": {
+      "listas": [
+       "torre-bh"
+      ],
+      "contatos": 3,
+      "de": 4
+     },
+     "canal": "whatsapp",
+     "registro": "ZR-3104",
+     "status": "lido",
+     "leram": 2
+    },
+    {
+     "hora": "10:21",
+     "destinatario": {
+      "pessoa": "20486",
+      "lista": "torre-bh"
+     },
+     "canal": "whatsapp",
+     "registro": "ZR-3104",
+     "status": "sem_optin"
+    },
+    {
+     "hora": "07:17",
+     "destinatario": {
+      "listas": [
+       "torre-oeste",
+       "gestores-de-frota"
+      ],
+      "contatos": 5
+     },
+     "canal": "email",
+     "registro": "ZR-3096",
+     "status": "entregue"
+    },
+    {
+     "hora": "07:05",
+     "destinatario": {
+      "email": "torre.oeste@logminas.com.br"
+     },
+     "canal": "email",
+     "registro": "ZR-3093",
+     "status": "entregue",
+     "tentativa": 2
+    },
+    {
+     "hora": "07:00",
+     "destinatario": {
+      "email": "torre.oeste@logminas.com.br"
+     },
+     "canal": "email",
+     "registro": "ZR-3093",
+     "status": "falhou",
+     "motivo_da_falha": "caixa de entrada cheia"
+    },
+    {
+     "hora": "07:00",
+     "destinatario": {
+      "listas": [
+       "torre-oeste"
+      ],
+      "contatos": 3
+     },
+     "canal": "whatsapp",
+     "registro": "ZR-3093",
+     "status": "entregue"
+    }
+   ],
+   "whatsapp_nao_ativado": [
+    {
+     "hora": "11:06",
+     "destinatario": {
+      "pessoa": "20461",
+      "lista": "torre-oeste"
+     },
+     "canal": "email",
+     "registro": "ZR-3112",
+     "status": "entregue"
+    },
+    {
+     "hora": "11:04",
+     "destinatario": {
+      "listas": [
+       "torre-oeste"
+      ],
+      "contatos": 3
+     },
+     "canal": "email",
+     "registro": "ZR-3112",
+     "status": "entregue"
+    },
+    {
+     "hora": "10:21",
+     "destinatario": {
+      "listas": [
+       "torre-bh",
+       "gestores-de-frota"
+      ],
+      "contatos": 6
+     },
+     "canal": "email",
+     "registro": "ZR-3104",
+     "status": "entregue"
+    },
+    {
+     "hora": "07:17",
+     "destinatario": {
+      "listas": [
+       "torre-oeste",
+       "gestores-de-frota"
+      ],
+      "contatos": 5
+     },
+     "canal": "email",
+     "registro": "ZR-3096",
+     "status": "entregue"
+    },
+    {
+     "hora": "07:05",
+     "destinatario": {
+      "email": "torre.oeste@logminas.com.br"
+     },
+     "canal": "email",
+     "registro": "ZR-3093",
+     "status": "entregue",
+     "tentativa": 2
+    },
+    {
+     "hora": "07:00",
+     "destinatario": {
+      "email": "torre.oeste@logminas.com.br"
+     },
+     "canal": "email",
+     "registro": "ZR-3093",
+     "status": "falhou",
+     "motivo_da_falha": "caixa de entrada cheia"
+    },
+    {
+     "hora": "07:00",
+     "destinatario": {
+      "listas": [
+       "torre-oeste"
+      ],
+      "contatos": 3
+     },
+     "canal": "email",
+     "registro": "ZR-3093",
+     "status": "entregue"
+    }
+   ]
+  },
+  "nova_lista_t04_10": {
+   "id": "supervisao-contagem",
+   "nome": "Supervisão Contagem",
+   "pessoas": [
+    "thacyo-lima",
+    "20486",
+    "renata-alves"
+   ]
+  }
+ },
+ "envio_de_relatorios": {
+  "_sobre": "A aba Envio de relatórios (T04-12 a T04-16, nos três aparelhos): as assinaturas de relatório que chegam sozinhas por e-mail, uma por linha, com o relatório, o escopo, a frequência, o horário, o formato, os destinatários, o último envio e a situação (regra 11); o histórico de envio da que falhou, com as três tentativas de 15 em 15 min e o dono avisado (regra 12, T04-14); o Reenviar agora do T04-15 (regra 13); a nova assinatura do T04-13; e o vazio do T04-16. O relatório aponta pro id do relatorios.json, que é o nome do relatório em slug.",
+  "_notas": "Destinatário: usuario (o slug do usuário da web, base.usuarios), pessoa (a matrícula, base.pessoas), contato (notificacoes.contatos) ou email (o endereço avulso, fora do cadastro, que o quadro mostra). Escopo são os filtros do relatório sem o período, que sai da frequência, e as chaves são os ids dos campos do modal dele em relatorios.json (relatorios[].modal.campos): lista vazia é Todas ou Todos, como o filtro sem valor, e null é o que nenhum quadro mostra. No escopo do Controle de tripulações o quadro só diz 5 de 6 UOs: quais são as 5 nenhum quadro mostra, e a base tem 2 UOs na UC (divergência anotada pro orquestrador). dia: seg a dom no semanal, o dia do mês no mensal e null no diário. formatos: pdf e excel, como em relatorios.json. ultimo_envio.data_hora é a hora da tentativa que fechou o envio; historico[].agendado é a hora marcada. historico null: nenhum quadro mostra o histórico das duas assinaturas que chegaram.",
+  "reenvio_automatico": {
+   "tentativas": 3,
+   "intervalo_s": 900
+  },
+  "frequencias": [
+   {
+    "id": "diario",
+    "nome": "Diário"
+   },
+   {
+    "id": "semanal",
+    "nome": "Semanal"
+   },
+   {
+    "id": "mensal",
+    "nome": "Mensal"
+   }
+  ],
+  "situacoes": [
+   {
+    "id": "entregue",
+    "nome": "Entregue"
+   },
+   {
+    "id": "falhou",
+    "nome": "Envio falhou"
+   },
+   {
+    "id": "reenviando",
+    "nome": "Reenviando"
+   }
+  ],
+  "situacoes_do_historico": [
+   {
+    "id": "entregue",
+    "nome": "Entregue"
+   },
+   {
+    "id": "falhou",
+    "nome": "Falhou"
+   },
+   {
+    "id": "bloqueado",
+    "nome": "Bloqueado"
+   }
+  ],
+  "assinaturas": [
+   {
+    "id": "eventos-de-conducao-semanal",
+    "relatorio": "eventos-de-conducao",
+    "escopo": {
+     "regional": [],
+     "uo": [],
+     "tipo_de_evento": [],
+     "motorista": []
+    },
+    "frequencia": "semanal",
+    "dia": "seg",
+    "horario": "07:00",
+    "formatos": [
+     "pdf",
+     "excel"
+    ],
+    "destinatarios": [
+     {
+      "email": "operacoes@logminas.com.br"
+     },
+     {
+      "usuario": "thacyo-lima"
+     }
+    ],
+    "dono": null,
+    "ultimo_envio": {
+     "data_hora": "2026-09-14T07:00",
+     "tentativa": 1
+    },
+    "situacao": "entregue",
+    "historico": null
+   },
+   {
+    "id": "controle-de-tripulacoes-diario",
+    "relatorio": "controle-de-tripulacoes",
+    "escopo": {
+     "uo": {
+      "marcadas": 5,
+      "de": 6,
+      "quais": null
+     },
+     "ativo": null,
+     "motorista": null
+    },
+    "frequencia": "diario",
+    "dia": null,
+    "horario": "06:30",
+    "formatos": [
+     "pdf"
+    ],
+    "destinatarios": [
+     {
+      "email": "logistica@logminas.com.br"
+     },
+     {
+      "usuario": "thacyo-lima"
+     }
+    ],
+    "dono": null,
+    "ultimo_envio": {
+     "data_hora": "2026-09-17T06:30",
+     "tentativa": 1
+    },
+    "situacao": "entregue",
+    "historico": null
+   },
+   {
+    "id": "historico-de-rastreio-mensal",
+    "relatorio": "historico-de-rastreio",
+    "escopo": {
+     "ativo": "V-014",
+     "acima_de_kmh": null
+    },
+    "frequencia": "mensal",
+    "dia": 1,
+    "horario": "08:00",
+    "formatos": [
+     "excel"
+    ],
+    "destinatarios": [
+     {
+      "email": "frota@logminas.com.br"
+     }
+    ],
+    "dono": "thacyo-lima",
+    "ultimo_envio": {
+     "data_hora": "2026-09-01T08:30",
+     "tentativa": 3
+    },
+    "situacao": "falhou",
+    "historico": [
+     {
+      "agendado": "2026-09-01T08:00",
+      "situacao": "falhou",
+      "tentativas": [
+       "08:00",
+       "08:15",
+       "08:30"
+      ],
+      "motivo_da_falha": "caixa cheia",
+      "endereco_da_falha": "frota@logminas.com.br",
+      "dono_avisado": "08:30"
+     },
+     {
+      "agendado": "2026-08-01T08:00",
+      "situacao": "entregue",
+      "destinatarios": 1,
+      "tamanho_mb": 2.1
+     },
+     {
+      "agendado": "2026-07-01T08:00",
+      "situacao": "entregue",
+      "destinatarios": 1,
+      "tamanho_mb": 2.0
+     },
+     {
+      "agendado": "2026-06-01T08:00",
+      "situacao": "bloqueado",
+      "motivo_do_bloqueio": "o endereço recusou a mensagem",
+      "arquivo_pro_dono": true
+     },
+     {
+      "agendado": "2026-05-01T08:00",
+      "situacao": "entregue",
+      "destinatarios": 1,
+      "tamanho_mb": 1.9
+     }
+    ]
+   }
+  ],
+  "nova_assinatura_t04_13": {
+   "relatorio": "eventos-de-conducao",
+   "escopo": {
+    "regional": [],
+    "uo": [],
+    "tipo_de_evento": [],
+    "motorista": []
+   },
+   "frequencia": "semanal",
+   "dia": "seg",
+   "horario": "07:00",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "destinatarios": [
+    {
+     "usuario": "thacyo-lima"
+    },
+    {
+     "email": "operacoes@logminas.com.br"
+    }
+   ]
+  },
+  "reenvio_t04_15": {
+   "assinatura": "historico-de-rastreio-mensal",
+   "pedido_em": "2026-09-17T11:20",
+   "por": "thacyo-lima",
+   "situacao": "reenviando",
+   "linha_no_historico": {
+    "pedido_em": "2026-09-17T11:20",
+    "situacao": "reenviando"
+   }
+  },
+  "sem_assinatura_t04_16": {
+   "_nota": "o caso envio-de-relatorios-sem-assinatura troca envio_de_relatorios.assinaturas por esta lista vazia",
+   "assinaturas": []
+  }
+ },
+ "identidade_e_acesso": {
+  "empresa": "log-minas",
+  "razao_social": "Log Minas Transportes Ltda.",
+  "uos_no_app": [
+   "cd-barreiro",
+   "cd-contagem"
+  ],
+  "primeiro_acesso": "senha padrão e código por SMS",
+  "sessao_no_aparelho_dias": 30,
+  "edicao_t04_11": {
+   "editaveis": [
+    "uos_no_app",
+    "sessao_no_aparelho_dias"
+   ],
+   "so_leitura": [
+    "codigo_da_empresa",
+    "razao_social",
+    "primeiro_acesso"
+   ],
+   "vale_no_proximo_login": true
+  }
+ }
+}

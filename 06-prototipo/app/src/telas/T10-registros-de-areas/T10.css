@@ -1,0 +1,75 @@
+/* T10 · Registros de áreas. As medidas são as dos quadros (02-telas/T10-registros-de-areas/quadros); cor, espaço, raio
+   e tempo, os tokens. O modal mora fora da tela (no #tela), então o CSS dele leva a classe t10-detalhe. */
+
+.t10-tela { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+/* no celular o título ocupa a largura toda (flex 1, como o quadro) */
+
+/* a página rola inteira, com o cabeçalho da tabela preso (C-211, C-216), como a T13 */
+.t10 .t10-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.tela.dmob .t10 .t10-pagina { padding-right: 0; }
+@media (pointer: coarse) { .t10 .t10-pagina { padding-right: var(--space-5); } .tela.dmob .t10 .t10-pagina { padding-right: var(--space-3); } }
+.t10 .t10-pagina > .tw { overflow: clip; }
+.t10 .t10-pagina > * { max-width: 2288px; }
+
+/* os cinco números numa linha (no celular, Registros na largura toda e os outros dois por linha) */
+.t10 .t10-numeros { display: flex; gap: var(--space-3); }
+.tela.dmob .t10 .t10-numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+/* os cinco dividem a linha (flex 1, como o quadro); no tablet em pé, abaixo de 1000, cinco não cabem no tamanho do desenho
+   sem quebrar o rótulo: três por linha, no mesmo tamanho, sem esticar a de baixo (regras.md, Cartões de indicador) */
+.t10 .t10-numeros > .kp { flex: 1 1 0; }
+@media (min-width: 768px) and (max-width: 999.98px) {
+  .t10 .t10-numeros { flex-wrap: wrap; }
+  .t10 .t10-numeros > .kp { flex: 0 0 calc((100% - 2 * var(--space-3)) / 3); }
+}
+
+/* o Por área: três colunas, cada área um botão (clique filtra a lista), separadas pela linha; no celular, uma embaixo da outra */
+.t10 .t10-por-area { padding: 14px var(--space-1) var(--space-4); }
+.t10 .t10-por-area > .chart-h { padding: 0 var(--space-4); }
+.t10 .t10-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tela.dmob .t10 .t10-areas { display: flex; flex-direction: column; gap: var(--space-3); }
+.t10 .t10-area { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--space-4); border: 0; border-left: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm); min-width: 0; }
+.t10 .t10-area.t10-area-seg { border-left: 1px solid var(--border); border-radius: 0; }
+.tela.dmob .t10 .t10-area.t10-area-seg { border-left: 0; border-radius: var(--radius-sm); }
+.t10 .t10-area-cima { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 13px; line-height: 20px; min-width: 0; }
+.t10 .t10-area-cima > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t10 .t10-area-cima > .hl { flex: 0 0 auto; }
+.t10 .t10-area-barra { display: block; height: 6px; border-radius: var(--radius-full); background: var(--surface-muted); overflow: hidden; }
+.t10 .t10-area-barra > i { display: block; height: 100%; border-radius: var(--radius-full); background: var(--destructive); }
+@media (hover: hover) { .t10 .t10-area:hover { background: var(--surface-muted); } }
+.t10 .t10-area.on { background: var(--primary-soft); }
+.t10 .t10-area.on .t10-area-cima > b { color: var(--primary); }
+.t10 .t10-area:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.t10 .t10-area { transition: background-color var(--dur-fast) var(--ease); }
+
+/* entre 1200 e 1279 a lista não cabe com o texto inteiro (em 1280 cabe): a área e o ativo encurtam com reticências, com o
+   texto inteiro na dica (P4), na medida da largura; a tabela não rola de lado */
+.t10 .t10-corta-ativo { display: block; }
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+  .t10 .t10-corta-area { display: inline-block; max-width: calc(120px + (100vw - 1200px) * 0.3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+  .t10 .t10-corta-ativo { max-width: calc(180px + (100vw - 1200px) * 0.65); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* a linha e o cartão que abrem o detalhe */
+.t10 .tbl tbody tr.clicavel { cursor: pointer; }
+.t10 .tbl tbody tr.clicavel:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.t10 .t10-mcd { cursor: pointer; }
+.t10 .t10-ttw > .fade { z-index: 3; }
+.t10 .t10-ttw { overflow: clip; overflow-clip-margin: var(--space-2); }
+.t10 .t10-ttw > .tw-de-lado { padding-top: var(--space-2); margin-top: calc(-1 * var(--space-2)); background: transparent; }
+
+/* o período sem registro (R6): o cabeçalho fica e o vazio ocupa o resto do cartão até o fim da página (212 no mínimo);
+   no celular, a caixa de 240 no lugar dos cartões */
+.t10 .t10-pagina > .t10-vazio { flex: 1 0 auto; display: flex; flex-direction: column; }
+.t10 .t10-ttw.t10-vazio > .tw { flex: 1 0 auto; display: flex; flex-direction: column; }
+.t10 .t10-area-vazia { flex: 1 0 212px; display: flex; flex-direction: column; }
+.t10 .t10-caixa-vazia { flex: 0 0 240px; display: flex; flex-direction: column; }
+.t10 .t10-cartoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 672px) and (max-width: 767.98px) { .t10 .t10-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- o detalhe (modal lg): mora no #tela ---------- */
+.md.t10-detalhe > .mdb { flex-direction: column; }
+.md.t10-detalhe.t10-lado > .mdb { flex-direction: row; gap: var(--space-6); align-items: flex-start; }
+.md.fs.t10-detalhe > .mdb { gap: var(--space-4); }
+.md.t10-detalhe:not(.fs) > .mdb { scrollbar-gutter: stable; padding-right: calc(var(--space-6) - var(--space-3)); }
+@media (pointer: coarse) { .md.t10-detalhe:not(.fs) > .mdb { padding-right: var(--space-6); } }
+.tela.dtab .md.t10-detalhe { max-height: calc(100vh - 48px) !important; }

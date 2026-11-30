@@ -1,0 +1,1019 @@
+{
+ "_sobre": "Ao vivo (T05): onde está cada ativo às 11:20 de 17/09, com o que a linha de baixo do painel, o selo de alerta e o cartão precisam; a contagem por UO; o Por rota com a R-014 marcada (paradas com o estado, ocioso, realizado e previsto; o previsto e o previsto_retorno são o que faltava às 11:20 e, desde 02/12, a tela desenha a rota inteira do cadastro, rotas.json plano.tracado r014-plano, divergencias.md decisão 13); o Painel do CD; as Camadas; e os dados dos estados abrindo e sem atualização. Alimenta T05-00 a T05-07 no desktop, no tablet e no celular; o T05-08 é o sem UC (casos.json) e o T05-09 a T05-11 são a frota de 24 ativos, com os 14 a mais do volume (volume.json, frota-de-24-ativos). Coordenada em [lat, lng]; direção em graus, 0 no norte, crescendo no sentido horário.",
+ "_notas": "Tudo sai dos textos dos quadros e do gerador (gen/t05.py, mapa2.py e bh.py; a posição do V-008 vem de gen/t09.py, a mesma do alertas.json). A linha de baixo de cada ativo é montada pela tela a partir de linha_de_baixo e dos campos (ver _notas/mapas.md). O progresso, a próxima parada, a pontualidade e o status da escala moram em viagens.json; aqui estão pra linha e o cartão e batem com ela. O selo aponta os alertas não tratados do alertas.json. Os achados estão em _notas/mapas.md. direcao dos desligados (30/11): o veículo parado mantém a última direção (folha 11). A do V-022 é a do último trecho da volta à CD Contagem (o realizado da R-022 em viagens.json, ao contrário); as dos parados que não saíram da UO (V-031, V-055, V-059, V-044, V-057) são de exemplo. O sem comunicação (V-019) segue sem seta.",
+ "dia": "2026-09-17",
+ "hora": "11:20",
+ "atualizacao": {
+  "intervalo_s": 30,
+  "ultima": "11:20"
+ },
+ "abertura": {
+  "quadro": "T05-00",
+  "marcados": [],
+  "uo_sugerida": "cd-barreiro"
+ },
+ "ativos": [
+  {
+   "ativo": "V-014",
+   "uo": "cd-barreiro",
+   "ignicao": "ligada",
+   "posicao": [
+    -19.92738,
+    -43.92776
+   ],
+   "direcao": 239,
+   "velocidade": 38,
+   "parado_desde": null,
+   "posicao_em": "2026-09-17T11:19:52",
+   "endereco": "Av. Brasil · Santa Efigênia",
+   "hodometro": 184203,
+   "na_uo": false,
+   "fora_de_escala": false,
+   "escala": "2026-09-17/R-014",
+   "rota": "R-014",
+   "status_da_escala": "em_andamento",
+   "etapa": "entregas",
+   "progresso": {
+    "feitas": 14,
+    "previstas": 18
+   },
+   "proxima_parada": {
+    "n": 9,
+    "nome": "Drogaria Centro Sul"
+   },
+   "pontualidade": {
+    "atraso_min": 6,
+    "parada": 9
+   },
+   "motorista": "20418",
+   "auxiliar": "30112",
+   "logado_no_app": true,
+   "logado_desde": "06:31",
+   "selo_alerta": true,
+   "alertas_nao_tratados": [
+    "2026-09-17/V-014/08:55"
+   ],
+   "linha_de_baixo": "em_rota",
+   "trecho_seguinte": {
+    "ate_a_parada": 9,
+    "pontos": [
+     [
+      -19.92738,
+      -43.92776
+     ],
+     [
+      -19.9297,
+      -43.93186
+     ],
+     [
+      -19.9244,
+      -43.93523
+     ]
+    ]
+   }
+  },
+  {
+   "ativo": "V-017",
+   "uo": "cd-barreiro",
+   "ignicao": "ligada",
+   "posicao": [
+    -19.89905,
+    -43.93162
+   ],
+   "direcao": 20,
+   "velocidade": 17,
+   "parado_desde": null,
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": false,
+   "fora_de_escala": true,
+   "escala": null,
+   "rota": null,
+   "status_da_escala": null,
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": null,
+   "auxiliar": null,
+   "logado_no_app": true,
+   "logado_desde": null,
+   "selo_alerta": false,
+   "alertas_nao_tratados": [],
+   "linha_de_baixo": "fora_de_escala",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-019",
+   "uo": "cd-barreiro",
+   "ignicao": "sem_comunicacao",
+   "posicao": [
+    -19.9565,
+    -43.99401
+   ],
+   "direcao": 135,
+   "velocidade": null,
+   "parado_desde": null,
+   "posicao_em": "2026-09-17T08:20",
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": false,
+   "fora_de_escala": true,
+   "escala": null,
+   "rota": null,
+   "status_da_escala": null,
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": null,
+   "auxiliar": null,
+   "logado_no_app": false,
+   "logado_desde": null,
+   "selo_alerta": false,
+   "alertas_nao_tratados": [],
+   "linha_de_baixo": "sem_sinal",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-031",
+   "uo": "cd-barreiro",
+   "ignicao": "desligada",
+   "posicao": [
+    -19.97502,
+    -44.01604
+   ],
+   "direcao": 90,
+   "velocidade": 0,
+   "parado_desde": null,
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": true,
+   "fora_de_escala": false,
+   "escala": "2026-09-17/R-031",
+   "rota": "R-031",
+   "status_da_escala": "nao_iniciada",
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": "20433",
+   "auxiliar": null,
+   "logado_no_app": false,
+   "logado_desde": null,
+   "selo_alerta": false,
+   "alertas_nao_tratados": [],
+   "linha_de_baixo": "na_uo",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-055",
+   "uo": "cd-barreiro",
+   "ignicao": "desligada",
+   "posicao": [
+    -19.97502,
+    -44.01604
+   ],
+   "direcao": 200,
+   "velocidade": 0,
+   "parado_desde": null,
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": true,
+   "fora_de_escala": true,
+   "escala": null,
+   "rota": null,
+   "status_da_escala": null,
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": null,
+   "auxiliar": null,
+   "logado_no_app": false,
+   "logado_desde": null,
+   "selo_alerta": false,
+   "alertas_nao_tratados": [],
+   "linha_de_baixo": "na_uo",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-059",
+   "uo": "cd-barreiro",
+   "ignicao": "desligada",
+   "posicao": [
+    -19.97502,
+    -44.01604
+   ],
+   "direcao": 315,
+   "velocidade": 0,
+   "parado_desde": null,
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": true,
+   "fora_de_escala": true,
+   "escala": null,
+   "rota": null,
+   "status_da_escala": null,
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": null,
+   "auxiliar": null,
+   "logado_no_app": false,
+   "logado_desde": null,
+   "selo_alerta": false,
+   "alertas_nao_tratados": [],
+   "linha_de_baixo": "na_uo",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-008",
+   "uo": "cd-contagem",
+   "ignicao": "ligada",
+   "posicao": [
+    -19.9404,
+    -43.99854
+   ],
+   "direcao": 356,
+   "velocidade": 0,
+   "parado_desde": "2026-09-17T11:05",
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": false,
+   "fora_de_escala": false,
+   "escala": "2026-09-17/R-008",
+   "rota": "R-008",
+   "status_da_escala": "estourou_horario",
+   "etapa": null,
+   "progresso": {
+    "feitas": 7,
+    "previstas": 9
+   },
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": "20445",
+   "auxiliar": null,
+   "logado_no_app": true,
+   "logado_desde": null,
+   "selo_alerta": true,
+   "alertas_nao_tratados": [
+    "2026-09-17/V-008/11:02"
+   ],
+   "linha_de_baixo": "em_rota",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-022",
+   "uo": "cd-contagem",
+   "ignicao": "desligada",
+   "posicao": [
+    -19.9103,
+    -44.0537
+   ],
+   "direcao": 53,
+   "velocidade": 0,
+   "parado_desde": null,
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": true,
+   "fora_de_escala": false,
+   "escala": "2026-09-17/R-022",
+   "rota": "R-022",
+   "status_da_escala": "concluida",
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": "20427",
+   "auxiliar": null,
+   "logado_no_app": false,
+   "logado_desde": null,
+   "selo_alerta": true,
+   "alertas_nao_tratados": [
+    "2026-09-17/V-022/10:48",
+    "2026-09-17/V-022/10:42"
+   ],
+   "linha_de_baixo": "na_uo",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-044",
+   "uo": "cd-contagem",
+   "ignicao": "desligada",
+   "posicao": [
+    -19.9103,
+    -44.0537
+   ],
+   "direcao": 45,
+   "velocidade": 0,
+   "parado_desde": null,
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": true,
+   "fora_de_escala": true,
+   "escala": null,
+   "rota": null,
+   "status_da_escala": null,
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": null,
+   "auxiliar": null,
+   "logado_no_app": false,
+   "logado_desde": null,
+   "selo_alerta": true,
+   "alertas_nao_tratados": [
+    "2026-09-17/V-044/06:58"
+   ],
+   "linha_de_baixo": "na_uo",
+   "trecho_seguinte": null
+  },
+  {
+   "ativo": "V-057",
+   "uo": "cd-contagem",
+   "ignicao": "desligada",
+   "posicao": [
+    -19.9103,
+    -44.0537
+   ],
+   "direcao": 160,
+   "velocidade": 0,
+   "parado_desde": null,
+   "posicao_em": null,
+   "endereco": null,
+   "hodometro": null,
+   "na_uo": true,
+   "fora_de_escala": true,
+   "escala": null,
+   "rota": null,
+   "status_da_escala": null,
+   "etapa": null,
+   "progresso": null,
+   "proxima_parada": null,
+   "pontualidade": null,
+   "motorista": null,
+   "auxiliar": null,
+   "logado_no_app": false,
+   "logado_desde": null,
+   "selo_alerta": false,
+   "alertas_nao_tratados": [],
+   "linha_de_baixo": "na_uo",
+   "trecho_seguinte": null
+  }
+ ],
+ "contagem": [
+  {
+   "uo": "cd-barreiro",
+   "ativos": 6,
+   "ignicao_ligada": 2,
+   "ignicao_desligada": 3,
+   "sem_comunicacao": 1
+  },
+  {
+   "uo": "cd-contagem",
+   "ativos": 4,
+   "ignicao_ligada": 1,
+   "ignicao_desligada": 3,
+   "sem_comunicacao": 0
+  }
+ ],
+ "por_rota": {
+  "quadro": "T05-03",
+  "escalas": [
+   {
+    "escala": "2026-09-17/R-014",
+    "rota": "R-014",
+    "uo": "cd-barreiro",
+    "faixa": [
+     "06:00",
+     "12:40"
+    ],
+    "motorista": "20418",
+    "ativos": [
+     "V-014"
+    ]
+   },
+   {
+    "escala": "2026-09-17/R-031",
+    "rota": "R-031",
+    "uo": "cd-barreiro",
+    "faixa": [
+     "12:00",
+     "18:40"
+    ],
+    "motorista": "20433",
+    "ativos": [
+     "V-031"
+    ]
+   },
+   {
+    "escala": "2026-09-17/R-008",
+    "rota": "R-008",
+    "uo": "cd-contagem",
+    "faixa": [
+     "06:00",
+     "12:40"
+    ],
+    "motorista": "20445",
+    "ativos": [
+     "V-008"
+    ]
+   },
+   {
+    "escala": "2026-09-17/R-022",
+    "rota": "R-022",
+    "uo": "cd-contagem",
+    "faixa": [
+     "06:00",
+     "12:40"
+    ],
+    "motorista": "20427",
+    "ativos": [
+     "V-022"
+    ]
+   }
+  ],
+  "fora_de_escala": [
+   "V-017",
+   "V-019",
+   "V-055",
+   "V-059",
+   "V-044",
+   "V-057"
+  ]
+ },
+ "rota_marcada": {
+  "quadros": [
+   "T05-02",
+   "T05-03"
+  ],
+  "escala": "2026-09-17/R-014",
+  "rota": "R-014",
+  "ativo": "V-014",
+  "paradas": [
+   {
+    "n": 1,
+    "ponto": [
+     -19.9602,
+     -44.0212
+    ],
+    "estado": "entregue"
+   },
+   {
+    "n": 2,
+    "ponto": [
+     -19.9338,
+     -43.9769
+    ],
+    "estado": "entregue"
+   },
+   {
+    "n": 3,
+    "ponto": [
+     -19.9372,
+     -43.9612
+    ],
+    "estado": "nao_entregue"
+   },
+   {
+    "n": 4,
+    "ponto": [
+     -19.94139,
+     -43.93818
+    ],
+    "estado": "entregue"
+   },
+   {
+    "n": 5,
+    "ponto": [
+     -19.9372,
+     -43.93081
+    ],
+    "estado": "entregue"
+   },
+   {
+    "n": 6,
+    "ponto": [
+     -19.93348,
+     -43.92491
+    ],
+    "estado": "entregue"
+   },
+   {
+    "n": 7,
+    "ponto": [
+     -19.94325,
+     -43.91626
+    ],
+    "estado": "entregue"
+   },
+   {
+    "n": 8,
+    "ponto": [
+     -19.92412,
+     -43.92203
+    ],
+    "estado": "entregue"
+   },
+   {
+    "n": 9,
+    "ponto": [
+     -19.9244,
+     -43.93523
+    ],
+    "estado": "proxima"
+   },
+   {
+    "n": 10,
+    "ponto": [
+     -19.92662,
+     -43.95094
+    ],
+    "estado": "fora_da_janela"
+   }
+  ],
+  "ocioso": [
+   [
+    -19.9762,
+    -44.0231
+   ],
+   [
+    -19.97566,
+    -44.02346
+   ],
+   [
+    -19.97459,
+    -44.02406
+   ],
+   [
+    -19.97407,
+    -44.02431
+   ],
+   [
+    -19.97151,
+    -44.02539
+   ],
+   [
+    -19.97051,
+    -44.02589
+   ],
+   [
+    -19.97,
+    -44.02619
+   ],
+   [
+    -19.9655,
+    -44.024
+   ],
+   [
+    -19.9602,
+    -44.0212
+   ]
+  ],
+  "realizado": [
+   [
+    -19.9602,
+    -44.0212
+   ],
+   [
+    -19.9612,
+    -44.01721
+   ],
+   [
+    -19.95999,
+    -44.01103
+   ],
+   [
+    -19.9588,
+    -44.00968
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.95729,
+    -44.00788
+   ],
+   [
+    -19.95568,
+    -44.00579
+   ],
+   [
+    -19.95362,
+    -44.00298
+   ],
+   [
+    -19.95193,
+    -44.00062
+   ],
+   [
+    -19.94969,
+    -43.9976
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.9451,
+    -43.99123
+   ],
+   [
+    -19.94327,
+    -43.98857
+   ],
+   [
+    -19.94145,
+    -43.98588
+   ],
+   [
+    -19.93919,
+    -43.98241
+   ],
+   [
+    -19.9365,
+    -43.97815
+   ],
+   [
+    -19.93561,
+    -43.97681
+   ],
+   [
+    -19.9338,
+    -43.9769
+   ],
+   [
+    -19.9372,
+    -43.9612
+   ],
+   [
+    -19.941,
+    -43.9518
+   ],
+   [
+    -19.94156,
+    -43.95102
+   ],
+   [
+    -19.94228,
+    -43.9498
+   ],
+   [
+    -19.9431,
+    -43.94828
+   ],
+   [
+    -19.94394,
+    -43.94659
+   ],
+   [
+    -19.94475,
+    -43.94489
+   ],
+   [
+    -19.94544,
+    -43.94329
+   ],
+   [
+    -19.94595,
+    -43.94195
+   ],
+   [
+    -19.9462,
+    -43.94101
+   ],
+   [
+    -19.94624,
+    -43.94002
+   ],
+   [
+    -19.9462,
+    -43.93945
+   ],
+   [
+    -19.94139,
+    -43.93818
+   ],
+   [
+    -19.9372,
+    -43.93081
+   ],
+   [
+    -19.93239,
+    -43.92954
+   ],
+   [
+    -19.93348,
+    -43.92491
+   ],
+   [
+    -19.94122,
+    -43.91999
+   ],
+   [
+    -19.94325,
+    -43.91626
+   ],
+   [
+    -19.9375,
+    -43.92049
+   ],
+   [
+    -19.93669,
+    -43.92012
+   ],
+   [
+    -19.93545,
+    -43.91972
+   ],
+   [
+    -19.93393,
+    -43.91931
+   ],
+   [
+    -19.93225,
+    -43.91891
+   ],
+   [
+    -19.92899,
+    -43.91827
+   ],
+   [
+    -19.92769,
+    -43.91808
+   ],
+   [
+    -19.9268,
+    -43.918
+   ],
+   [
+    -19.92412,
+    -43.92203
+   ],
+   [
+    -19.92738,
+    -43.92776
+   ]
+  ],
+  "previsto": [
+   [
+    -19.92738,
+    -43.92776
+   ],
+   [
+    -19.9297,
+    -43.93186
+   ],
+   [
+    -19.9244,
+    -43.93523
+   ],
+   [
+    -19.92858,
+    -43.9426
+   ],
+   [
+    -19.92662,
+    -43.95094
+   ]
+  ],
+  "previsto_retorno": [
+   [
+    -19.92662,
+    -43.95094
+   ],
+   [
+    -19.9238,
+    -43.9548
+   ],
+   [
+    -19.9205,
+    -43.956
+   ],
+   [
+    -19.92435,
+    -43.96104
+   ],
+   [
+    -19.92601,
+    -43.96331
+   ],
+   [
+    -19.93152,
+    -43.97104
+   ],
+   [
+    -19.93379,
+    -43.97418
+   ],
+   [
+    -19.93516,
+    -43.97614
+   ],
+   [
+    -19.9365,
+    -43.97815
+   ],
+   [
+    -19.93919,
+    -43.98241
+   ],
+   [
+    -19.94145,
+    -43.98588
+   ],
+   [
+    -19.94327,
+    -43.98857
+   ],
+   [
+    -19.9451,
+    -43.99123
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.94969,
+    -43.9976
+   ],
+   [
+    -19.95193,
+    -44.00062
+   ],
+   [
+    -19.95461,
+    -44.00434
+   ],
+   [
+    -19.95568,
+    -44.00579
+   ],
+   [
+    -19.95729,
+    -44.00788
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.95983,
+    -44.01086
+   ],
+   [
+    -19.96087,
+    -44.01201
+   ],
+   [
+    -19.96245,
+    -44.01367
+   ],
+   [
+    -19.96348,
+    -44.0147
+   ],
+   [
+    -19.96501,
+    -44.01616
+   ],
+   [
+    -19.96601,
+    -44.01707
+   ],
+   [
+    -19.96749,
+    -44.01836
+   ],
+   [
+    -19.96899,
+    -44.01951
+   ],
+   [
+    -19.96949,
+    -44.01986
+   ],
+   [
+    -19.97,
+    -44.02021
+   ],
+   [
+    -19.97109,
+    -44.02083
+   ],
+   [
+    -19.97168,
+    -44.02115
+   ],
+   [
+    -19.97347,
+    -44.02197
+   ],
+   [
+    -19.97552,
+    -44.0228
+   ],
+   [
+    -19.9762,
+    -44.0231
+   ]
+  ]
+ },
+ "painel_do_cd": {
+  "quadro": "T05-04",
+  "uos": [
+   {
+    "uo": "cd-barreiro",
+    "saem_hoje": [
+     {
+      "ativo": "V-031",
+      "escala": "2026-09-17/R-031",
+      "rota": "R-031",
+      "saida_prevista": "12:00",
+      "motorista": "20433",
+      "logado_no_app": false,
+      "no_patio_desde": "2026-09-16T18:52",
+      "status": "no_horario"
+     }
+    ],
+    "tambem_no_patio": [
+     "V-055",
+     "V-059"
+    ]
+   },
+   {
+    "uo": "cd-contagem",
+    "saem_hoje": [],
+    "tambem_no_patio": [
+     "V-022",
+     "V-044",
+     "V-057"
+    ]
+   }
+  ]
+ },
+ "camadas": {
+  "quadro": "T05-05",
+  "itens": [
+   {
+    "id": "areas-de-alerta",
+    "rotulo": "Áreas de alerta",
+    "ligada": false
+   },
+   {
+    "id": "cercas-das-uos",
+    "rotulo": "Cercas das UOs",
+    "ligada": true
+   },
+   {
+    "id": "paradas-da-rota",
+    "rotulo": "Paradas da rota",
+    "ligada": true
+   },
+   {
+    "id": "nomes-dos-veiculos",
+    "rotulo": "Nomes dos veículos",
+    "ligada": true
+   },
+   {
+    "id": "transito",
+    "rotulo": "Trânsito",
+    "ligada": false
+   }
+  ],
+  "base": "mapa",
+  "bases": [
+   {
+    "id": "mapa",
+    "rotulo": "Mapa"
+   },
+   {
+    "id": "satelite",
+    "rotulo": "Satélite"
+   }
+  ]
+ },
+ "abrindo": {
+  "quadro": "T05-06",
+  "uc": "uc-bh",
+  "posicoes": "carregando"
+ },
+ "sem_atualizacao": {
+  "quadro": "T05-07",
+  "uo_marcada": "cd-barreiro",
+  "ultima": "11:18",
+  "tentando_a_cada_s": 30
+ }
+}

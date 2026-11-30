@@ -1,0 +1,390 @@
+<!-- @dsCard group="Dados" height=1458 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Gráfico</title>
+<style>
+  /* a montagem da vitrine, só com tokens; o cartão e as peças de dentro são os do bundle.css (.br, src/ds/pecas.css:372-380;
+     .chart, .htip e .efl, src/ds/pecas.css:507-522) */
+  .vt { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--background); color: var(--foreground); }
+  .vt-bloco { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .vt-cabeca { display: flex; flex-direction: column; gap: var(--space-1); }
+  .vt-celula { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .vt .vt-dois { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vt.vt-mob .vt-dois { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+
+  /* o que a tela põe e o bundle não traz, copiado do CSS da tela.
+     Os dois gráficos da Operação, um embaixo do outro quando a proporção não cabe (src/telas/T11-indicadores-operacionais/T11.css:84-89) */
+  .vt .t11-graficos { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+  .vt.t11-a-desk .t11-graficos-op { grid-template-columns: minmax(0, 696fr) minmax(0, 456fr); }
+  .vt.t11-a-tab.t11-lado .t11-graficos-op { grid-template-columns: minmax(0, 584fr) minmax(0, 384fr); }
+  .vt.t11-a-mob .t11-graficos { gap: var(--space-2); }
+  /* abaixo de 360, a barra de motivo encolhe (src/telas/T11-indicadores-operacionais/T11.css:66-69) */
+  @media (max-width: 359.98px) { .vt.t11-a-mob .t11-grafico-mot .br { grid-template-columns: minmax(0, 1fr) 64px 24px !important; } }
+  /* a rota da régua: no toque, a área vai até o meio do vão; a linha cresce com a frase (src/telas/T11-indicadores-operacionais/T11.css:154-161) */
+  @media (pointer: coarse) { .vt .efr { position: relative; } .vt .efr::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; bottom: -1px; } }
+  .vt .efr { height: auto; min-height: 36px; }
+
+  /* os dois gráficos das Violações, numa faixa de 252; no celular, um embaixo do outro (src/telas/T09-violacoes-e-ocorrencias/T09.css:26-31) */
+  .vt .t09-graficos { display: flex; gap: var(--space-4); height: 252px; }
+  .vt .t09-graficos > .chart { flex: 1 1 0; min-width: 0; }
+  .vt .t09-chart-alerta { padding-bottom: 10px; }
+  .vt.vt-mob .t09-graficos { flex-direction: column; gap: var(--space-2); height: auto; }
+  .vt.vt-mob .t09-graficos > .chart { flex: 0 0 auto; width: 100%; }
+  /* a barra do Por alerta é um botão de 28 (src/telas/T09-violacoes-e-ocorrencias/T09.css:34-42) */
+  .vt .t09-br { height: 28px; grid-template-columns: minmax(0, 1fr) 80px 24px; width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; }
+  .vt button.t09-br { cursor: pointer; }
+  @media (hover: hover) { .vt button.t09-br:hover { background: var(--surface-muted); } }
+  .vt .t09-br.zr { color: var(--subtle-foreground); }
+  .vt .t09-br.on { background: var(--primary-soft); color: var(--primary); font-weight: 500; }
+  .vt .t09-br.on .bn2 { color: var(--primary); }
+  .vt .t09-br:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+  @media (pointer: coarse) { .vt button.t09-br { position: relative; } .vt button.t09-br::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; } }
+
+  /* o Por área: três colunas separadas pela linha; no celular, uma embaixo da outra (src/telas/T10-registros-de-areas/T10.css:26-42) */
+  .vt .t10-por-area { padding: 14px var(--space-1) var(--space-4); }
+  .vt .t10-por-area > .chart-h { padding: 0 var(--space-4); }
+  .vt .t10-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vt.vt-mob .t10-areas { display: flex; flex-direction: column; gap: var(--space-3); }
+  .vt .t10-area { display: flex; flex-direction: column; gap: 6px; padding: 0 var(--space-4); border: 0; border-left: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm); min-width: 0; }
+  .vt .t10-area.t10-area-seg { border-left: 1px solid var(--border); border-radius: 0; }
+  .vt.vt-mob .t10-area.t10-area-seg { border-left: 0; border-radius: var(--radius-sm); }
+  .vt .t10-area-cima { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 13px; line-height: 20px; min-width: 0; }
+  .vt .t10-area-cima > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vt .t10-area-cima > .hl { flex: 0 0 auto; }
+  .vt .t10-area-barra { display: block; height: 6px; border-radius: var(--radius-full); background: var(--surface-muted); overflow: hidden; }
+  .vt .t10-area-barra > i { display: block; height: 100%; border-radius: var(--radius-full); background: var(--destructive); }
+  @media (hover: hover) { .vt .t10-area:hover { background: var(--surface-muted); } }
+  .vt .t10-area.on { background: var(--primary-soft); }
+  .vt .t10-area.on .t10-area-cima > b { color: var(--primary); }
+  .vt .t10-area:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+  .vt .t10-area { transition: background-color var(--dur-fast) var(--ease); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var useRef = React.useRef;
+  var useEffect = React.useEffect;
+  var useLayoutEffect = React.useLayoutEffect;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var f = M2.formatos;
+  var mock = M2.mock;
+  var numero = f.numero;
+  var pct = f.pct;
+  var HOJE = M2.relogio.HOJE;
+
+  // lê o token de tempo como a tela lê (src/ds/presenca.js:11-15; o pacote não expõe essa função)
+  function tempoDoToken(nome) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
+    if (!v) return 0;
+    return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+  }
+
+  // ---------------------------------------------------------------- o dado, lido do mock como a tela lê
+  // Indicadores operacionais: a cor de cada nível, as marcas e a legenda (src/telas/T11-indicadores-operacionais/dados.js:13-21)
+  var IND = mock.indicadores;
+  var COR_NIVEL = { critica: 'var(--destructive)', atencao: 'var(--warning)', adequada: 'var(--success)' };
+  var MARCAS = IND.niveis.filter(function (n) { return n.de != null; }).map(function (n) { return n.de; });
+  var LEGENDA = IND.niveis.map(function (n) {
+    return { id: n.id, texto: n.de == null ? n.nome + ' · abaixo de ' + n.abaixo_de + '%' : n.abaixo_de == null ? n.nome + ' · ' + n.de + '% ou mais' : n.nome + ' · de ' + n.de + '% a ' + n.abaixo_de + '%' };
+  });
+  // a ordem de partida é a do gráfico do mock; a rota não iniciada diz por quê
+  // (src/telas/T11-indicadores-operacionais/dados.js:93-96 e src/telas/T11-indicadores-operacionais/dados.js:162-166)
+  var ORDEM = IND.eficiencia_por_rota.grafico;
+  var pos = function (r) { var i = ORDEM.indexOf(r.rota); return i < 0 ? ORDEM.length : i; };
+  var ROTAS = IND.por_rota.slice().sort(function (a, b) { return pos(a) - pos(b); }).map(function (r) {
+    return { rota: r.rota, eficiencia: r.eficiencia, nivel: r.nivel,
+      texto: r.eficiencia == null && r.status_da_viagem === 'nao_iniciada' ? 'não iniciada · sai às ' + r.saida_da_uo.prevista + ' e entra quando tiver entrega prevista' : null };
+  });
+  // da pior pra melhor, ou ao contrário; a sem número fica no fim (src/telas/T11-indicadores-operacionais/dados.js:77-84)
+  function ordenaEficiencia(linhas, invertido) {
+    return linhas.slice().sort(function (a, b) {
+      if (a.eficiencia == null && b.eficiencia == null) return 0;
+      if (a.eficiencia == null) return 1;
+      if (b.eficiencia == null) return -1;
+      return invertido ? b.eficiencia - a.eficiencia : a.eficiencia - b.eficiencia;
+    });
+  }
+  // as não-entregas por motivo, com o nome de Parâmetros; a barra pela maior (src/telas/T11-indicadores-operacionais/dados.js:172-181)
+  var NOME_MOTIVO = {}; mock.parametros.motivos.itens.forEach(function (m) { NOME_MOTIVO[m.id] = m.nome; });
+  var NM = IND.nao_entregas_por_motivo;
+  var MOTIVOS = NM.motivos.map(function (m) { return { id: m.motivo, nome: NOME_MOTIVO[m.motivo] || m.motivo, qtd: m.quantidade }; })
+    .filter(function (m) { return m.qtd > 0; });
+  var TOTAL_MOT = MOTIVOS.reduce(function (s, m) { return s + m.qtd; }, 0);
+  var MAX_MOT = Math.max.apply(null, [1].concat(MOTIVOS.map(function (m) { return m.qtd; })));
+  MOTIVOS.forEach(function (m) { m.pct = (m.qtd / MAX_MOT) * 100; });
+  var SUB_MOT = TOTAL_MOT ? numero(TOTAL_MOT) + ' até ' + NM.ate : 'nenhuma até ' + NM.ate;
+  // a nota do pé (src/telas/T11-indicadores-operacionais/Operacao.jsx:13)
+  var NOTA_MOTIVOS = 'Motivos do grupo Não-entrega, de Parâmetros · Motivos. Só entram os usados no dia.';
+
+  // Violações e ocorrências: o dia inteiro da UC, por tipo e por hora (src/telas/T09-violacoes-e-ocorrencias/dados.js:30-46)
+  var A = mock.alertas;
+  var DO_DIA = A.alertas.filter(function (a) { return a.inicio.slice(0, 10) === HOJE; });
+  var POR_TIPO = {}; A.tipos.forEach(function (t) { POR_TIPO[t.id] = 0; });
+  var POR_HORA = []; for (var h = 0; h < 24; h += 1) POR_HORA.push(0);
+  DO_DIA.forEach(function (a) { POR_TIPO[a.tipo] = (POR_TIPO[a.tipo] || 0) + 1; POR_HORA[Number(a.inicio.slice(11, 13))] += 1; });
+  var MAX_TIPO = Math.max.apply(null, [0].concat(A.tipos.map(function (t) { return POR_TIPO[t.id]; })));
+  // o ícone de cada tipo (src/telas/T09-violacoes-e-ocorrencias/dados.js:11-14)
+  var ICONE_DO_TIPO = { entrada_area_proibida: I.Ban, saida_area_operacao: I.Target, parada_nao_prevista: I.OctagonPause, desvio_de_rota: I.RouteOff,
+    fora_do_horario_previsto: I.ClockAlert, entrega_fora_da_janela: I.CalendarX, ocorrencia_do_motorista: I.Smartphone };
+  // o subtítulo do Alertas por hora: o dia e a conta, até a hora do mock no dia corrente
+  // (src/telas/T09-violacoes-e-ocorrencias/T09.jsx:118-119 e src/telas/T09-violacoes-e-ocorrencias/dados.js:184-188)
+  var DIA_DO_MOCK = A.dias.filter(function (d) { return d.data === HOJE; })[0];
+  var ATE = (DIA_DO_MOCK && DIA_DO_MOCK.ate) || M2.relogio.AGORA;
+  function textoDoDia(dia, total, ate) {
+    if (!total) return f.dataCurta(dia) + ' · nenhum alerta';
+    var n = total === 1 ? '1 alerta' : total + ' alertas';
+    return ate ? f.dataCurta(dia) + ' · ' + n + ' até ' + ate : f.dataCurta(dia) + ' · ' + n;
+  }
+  // a hora da dica parada: a de mais alertas no dia
+  var HORA_DA_DICA = POR_HORA.indexOf(Math.max.apply(null, POR_HORA));
+
+  // Registros de áreas: as infrações de cada área no período de abertura, a barra pela maior
+  // (src/telas/T10-registros-de-areas/dados.js:24-40 e src/telas/T10-registros-de-areas/dados.js:100-114)
+  var R = mock.registros;
+  var SIT = {}; R.situacoes.forEach(function (s) { SIT[s.id] = s; });
+  var AREA = {}; mock.areas.areas.forEach(function (a) { AREA[a.codigo] = a; });
+  var PERIODO = { ini: R.periodo_padrao.inicio, fim: R.periodo_padrao.fim };
+  var DO_PERIODO = R.registros.filter(function (r) { var d = r.entrada.slice(0, 10); return d >= PERIODO.ini && d <= PERIODO.fim; });
+  var AREAS_DO_POR_AREA = ((R.periodos[0] && R.periodos[0].por_area) || []).map(function (p) { return p.area; });
+  var nomeDaArea = function (a) { return a ? a.codigo + ' · ' + a.nome : f.MEIA; };
+  var POR_AREA = (function () {
+    var n = {}; AREAS_DO_POR_AREA.forEach(function (c) { n[c] = 0; });
+    DO_PERIODO.forEach(function (r) { if (SIT[r.situacao] && SIT[r.situacao].alerta === true && r.area in n) n[r.area] += 1; });
+    var max = Math.max.apply(null, [0].concat(AREAS_DO_POR_AREA.map(function (c) { return n[c]; })));
+    return AREAS_DO_POR_AREA.map(function (cod) {
+      var area = AREA[cod]; var inf = n[cod];
+      return { cod: cod, area: area, largura: max ? Math.round((inf / max) * 100) : 0,
+        texto: inf === 0 ? 'nenhuma infração' : inf === 1 ? '1 infração' : inf + ' infrações',
+        uso: area && area.uso === 'operacao' ? 'operação · alerta ao sair' : 'proibida · alerta ao entrar' };
+    });
+  })();
+
+  // ---------------------------------------------------------------- as peças, com o DOM da tela
+  // o botão de ordem: o rótulo diz a ordem em que a régua está e o clique inverte (src/telas/T11-indicadores-operacionais/Operacao.jsx:82-90)
+  function BotaoOrdem(p) {
+    return e('button', { type: 'button', className: 'bt g sm lead', onClick: p.aoClicar },
+      e(Icone, { de: I.ArrowUpDown }), p.invertido ? 'Melhor → pior' : 'Pior → melhor');
+  }
+
+  // a rota da régua: um botão, com a dica e o nome que dizem o que o clique faz (src/telas/T11-indicadores-operacionais/Operacao.jsx:92-115)
+  function RotaDoGrafico(p) {
+    var r = p.r;
+    var dica = M2.useDica('Abrir a ' + r.rota + ' na Gestão de viagens');
+    var corpo = r.eficiencia == null ? [
+      e('b', { key: 'b', style: { color: 'var(--muted-foreground)' } }, r.rota),
+      r.texto ? e('span', { key: 't', className: 'hl' }, r.texto) : e('span', { key: 't' }),
+      e('span', { key: 'v', className: 'efv', style: { color: 'var(--muted-foreground)' } }, f.MEIA)
+    ] : [
+      e('b', { key: 'b' }, r.rota),
+      e('span', { key: 't', className: 'eft' },
+        e('i', { style: { width: r.eficiencia.toFixed(1) + '%', background: COR_NIVEL[r.nivel] } }),
+        MARCAS.map(function (m) { return e('span', { key: m, className: 'efk', style: { left: m + '%' } }); })),
+      e('span', { key: 'v', className: 'efv' }, pct(r.eficiencia))
+    ];
+    return e('button', Object.assign({ type: 'button', className: 'efr',
+      'aria-label': r.rota + ': ' + (r.eficiencia == null ? (r.texto || 'sem número') : pct(r.eficiencia)) + '. Abrir a ' + r.rota + ' na Gestão de viagens',
+      onClick: function () { p.aoAbrir(r.rota); } }, dica), corpo);
+  }
+
+  // Eficiência por rota: o botão de ordem no lugar do subtítulo, a régua e a legenda (src/telas/T11-indicadores-operacionais/Operacao.jsx:229-240)
+  function Eficiencia(p) {
+    var s = useState(false); var invertido = s[0]; var setInvertido = s[1];
+    return e('div', { className: 'chart t11-grafico-ef' },
+      e('div', { className: 'chart-h', style: { alignItems: 'center' } },
+        e('span', { className: 'chart-t' }, 'Eficiência por rota'),
+        e(BotaoOrdem, { invertido: invertido, aoClicar: function () { setInvertido(!invertido); } })),
+      e('div', { className: 'efl' }, ordenaEficiencia(ROTAS, invertido).map(function (r) { return e(RotaDoGrafico, { key: r.rota, r: r, aoAbrir: p.aoAbrir }); })),
+      e('div', { className: 'eflg' }, LEGENDA.map(function (l) { return e('span', { key: l.id }, e('i', { style: { background: COR_NIVEL[l.id] } }), l.texto); })));
+  }
+
+  // Não-entregas por motivo: a barra não é controle; a nota encostada embaixo (src/telas/T11-indicadores-operacionais/Operacao.jsx:241-262)
+  function Motivos() {
+    return e('div', { className: 'chart t11-grafico-mot' },
+      e('div', { className: 'chart-h' }, e('span', { className: 'chart-t' }, 'Não-entregas por motivo'), e('span', { className: 'chart-s' }, SUB_MOT)),
+      e('div', { style: { display: 'flex', flexDirection: 'column', margin: '0 -10px' } },
+        MOTIVOS.map(function (l) {
+          return e('div', { key: l.id, className: 'br', style: { gridTemplateColumns: 'minmax(0, 1fr) 120px 24px' } },
+            e('span', null, l.nome), e('span', { className: 'bk' }, e('i', { style: { width: l.pct + '%' } })), e('span', { className: 'bn2' }, l.qtd));
+        })),
+      e('span', { className: 'hl', style: { marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--border)' } }, NOTA_MOTIVOS));
+  }
+
+  // Por alerta: cada barra é um botão que filtra a fila por aquele tipo; o tipo sem alerta fica .zr e segue clicável
+  // (src/telas/T09-violacoes-e-ocorrencias/T09.jsx:221-255)
+  function PorAlerta(p) {
+    return e('div', { className: 'chart t09-chart-alerta' },
+      e('div', { className: 'chart-h' }, e('span', { className: 'chart-t' }, 'Por alerta'), e('span', { className: 'chart-s' }, p.celular ? 'toque filtra a fila' : 'clique filtra a fila')),
+      e('div', { style: { display: 'flex', flexDirection: 'column', margin: '0 -10px' } },
+        A.tipos.map(function (t) {
+          var n = POR_TIPO[t.id] || 0;
+          var on = p.tipo.indexOf(t.id) >= 0;
+          return e('button', { key: t.id, type: 'button', className: 'br t09-br' + (n ? '' : ' zr') + (on ? ' on' : ''), 'aria-pressed': on,
+            'aria-label': t.nome_curto + ': ' + n + ' ' + (n === 1 ? 'alerta' : 'alertas') + '. ' + (on ? 'Tirar o filtro' : 'Filtrar a fila'),
+            onClick: function () { p.aoFiltrar(p.tipo.length === 1 && p.tipo[0] === t.id ? [] : [t.id]); } },
+            e('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', minWidth: 0 } },
+              e(Icone, { de: ICONE_DO_TIPO[t.id], t: 14, style: { color: on ? undefined : 'var(--muted-foreground)' } }),
+              e('span', { style: { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, t.nome_curto)),
+            e('span', { className: 'bk' }, e('i', { style: { width: (MAX_TIPO ? Math.round((n / MAX_TIPO) * 100) : 0) + '%' } })),
+            e('span', { className: 'bn2' }, n));
+        })));
+  }
+
+  // o gráfico por hora, em SVG próprio, com o HTML e as classes de src/telas/T09-violacoes-e-ocorrencias/pecas/PorHora.jsx:8-82.
+  // Uma barra por hora; a hora sem alerta fica vazia; a escala em número par, de 4 pra cima; a largura é medida na hora.
+  // O `fixa` é só da vitrine: a hora com a dica aberta e parada, sem alvo (o exemplo estático)
+  var ALTURA = 150; var BASE = 126; var TOPO = 8; var X0 = 24;
+  function PorHora(p) {
+    var porHora = p.porHora; var carregando = !!p.carregando; var fixa = p.fixa;
+    var caixa = useRef(null);
+    var sw = useState(0); var w = sw[0]; var setW = sw[1];
+    var sa = useState(fixa != null ? fixa : null); var ativa = sa[0]; var setAtiva = sa[1];
+    var espera = useRef(0);
+    useLayoutEffect(function () {
+      var el = caixa.current; if (!el) return undefined;
+      var mede = function () { setW(el.clientWidth); };
+      mede();
+      var ro = new ResizeObserver(mede); ro.observe(el);
+      return function () { ro.disconnect(); };
+    }, []);
+    useEffect(function () { return function () { clearTimeout(espera.current); }; }, []);
+
+    var max = Math.max.apply(null, [0].concat(porHora));
+    var topo = Math.max(4, Math.ceil(max / 2) * 2);
+    var passo = w ? (w - 2 - X0) / 24 : 0;
+    var yDe = function (n) { return BASE - (n / topo) * (BASE - TOPO); };
+    var tip = M2.usePresenca(ativa != null);
+    var su = useState(null); var ultima = su[0]; var setUltima = su[1];
+    useEffect(function () { if (ativa != null) setUltima(ativa); }, [ativa]);
+
+    // com mouse, depois da espera da dica; no toque e no teclado, na hora (src/telas/T09-violacoes-e-ocorrencias/pecas/PorHora.jsx:35-40)
+    var mostra = function (hora, imediato) {
+      clearTimeout(espera.current);
+      if (imediato) { setAtiva(hora); return; }
+      espera.current = setTimeout(function () { setAtiva(hora); }, tempoDoToken('--delay-tip'));
+    };
+    var esconde = function () { clearTimeout(espera.current); setAtiva(null); };
+    var hh = function (hora) { return String(hora).padStart(2, '0') + 'h'; };
+    var conta = function (n) { return n === 1 ? '1 alerta' : n + ' alertas'; };
+    var eixo = { fill: 'var(--muted-foreground)', fontVariantNumeric: 'tabular-nums' };
+    var mostrada = ativa != null ? ativa : ultima;
+
+    var svg = null;
+    if (!carregando && w) {
+      svg = e('svg', { viewBox: '0 0 ' + w + ' ' + ALTURA, width: w, height: ALTURA, style: { display: 'block' }, role: 'img', 'aria-label': 'Alertas por hora' },
+        e('line', { x1: X0, x2: w - 2, y1: BASE.toFixed(1), y2: BASE.toFixed(1), strokeWidth: '1', style: { stroke: 'var(--border)' } }),
+        e('text', { x: '16', y: (BASE + 4).toFixed(1), textAnchor: 'end', fontSize: '12', style: eixo }, '0'),
+        e('line', { x1: X0, x2: w - 2, y1: yDe(topo / 2).toFixed(1), y2: yDe(topo / 2).toFixed(1), strokeWidth: '1', strokeDasharray: '3 3', style: { stroke: 'var(--border)' } }),
+        e('text', { x: '16', y: (yDe(topo / 2) + 4).toFixed(1), textAnchor: 'end', fontSize: '12', style: eixo }, topo / 2),
+        e('line', { x1: X0, x2: w - 2, y1: TOPO.toFixed(1), y2: TOPO.toFixed(1), strokeWidth: '1', strokeDasharray: '3 3', style: { stroke: 'var(--border)' } }),
+        e('text', { x: '16', y: (TOPO + 4).toFixed(1), textAnchor: 'end', fontSize: '12', style: eixo }, topo),
+        porHora.map(function (n, hora) {
+          return n > 0 ? e('rect', { key: hora, x: (X0 + hora * passo + 2).toFixed(1), y: yDe(n).toFixed(1), width: (passo - 4).toFixed(1), height: (BASE - yDe(n)).toFixed(1), rx: '2',
+            style: { fill: ativa === hora ? 'var(--primary-hover)' : 'var(--primary)', transition: 'fill var(--dur-fast) var(--ease)' } }) : null;
+        }),
+        [0, 6, 12, 18].map(function (hora) {
+          return e('text', { key: 'h' + hora, x: (X0 + hora * passo + passo / 2).toFixed(1), y: '144', textAnchor: 'middle', fontSize: '12', style: eixo }, hh(hora));
+        }),
+        e('text', { x: (w - 2).toFixed(1), y: '144', textAnchor: 'end', fontSize: '12', style: eixo }, '23h'),
+        // o alvo de cada hora com alerta: a coluna inteira, pro mouse, o toque e o teclado (src/telas/T09-violacoes-e-ocorrencias/pecas/PorHora.jsx:63-71)
+        fixa != null ? null : porHora.map(function (n, hora) {
+          return n > 0 ? e('rect', { key: 'a' + hora, x: (X0 + hora * passo).toFixed(1), y: '0', width: passo.toFixed(1), height: BASE, fill: 'transparent', tabIndex: 0, role: 'img',
+            'aria-label': hh(hora) + ' · ' + conta(n), style: { outlineOffset: 0 },
+            onPointerEnter: function (ev) { if (ev.pointerType === 'mouse') mostra(hora, false); },
+            onPointerLeave: function (ev) { if (ev.pointerType === 'mouse') esconde(); },
+            onPointerDown: function (ev) { if (ev.pointerType !== 'mouse') { if (ativa === hora) esconde(); else mostra(hora, true); } },
+            onFocus: function (ev) { if (ev.currentTarget.matches(':focus-visible')) mostra(hora, true); },
+            onBlur: esconde }) : null;
+        }));
+    }
+    // a dica: presa 8 acima do topo da barra, com a hora em peso 600 (src/telas/T09-violacoes-e-ocorrencias/pecas/PorHora.jsx:74-79)
+    var dica = tip.montado && mostrada != null && porHora[mostrada] > 0 ? e('span', { ref: tip.ref, 'data-estado': tip.estado, className: 'htip cam-dica', role: 'tooltip',
+      style: { left: Math.round(X0 + mostrada * passo + passo / 2), top: Math.round(yDe(porHora[mostrada]) - 8), pointerEvents: 'none', zIndex: 2 } },
+      e('b', { style: { fontWeight: 600 } }, hh(mostrada)), ' · ', conta(porHora[mostrada])) : null;
+    return e('div', { ref: caixa, style: { position: 'relative' } },
+      carregando ? e('span', { className: 'sk', style: { width: '100%', height: ALTURA, borderRadius: 'var(--radius-sm)' } }) : svg,
+      dica);
+  }
+
+  // Alertas por hora; carregando, no lugar do subtítulo fica o esqueleto de 132 × 10 (src/telas/T09-violacoes-e-ocorrencias/T09.jsx:256-264)
+  function CartaoPorHora(p) {
+    return e('div', { className: 'chart t09-chart-hora' },
+      e('div', { className: 'chart-h' }, e('span', { className: 'chart-t' }, 'Alertas por hora'),
+        p.carregando ? e('span', { className: 'sk', style: { width: 132, height: 10 } }) : e('span', { className: 'chart-s' }, textoDoDia(HOJE, DO_DIA.length, ATE))),
+      e(PorHora, { porHora: POR_HORA, carregando: p.carregando, fixa: p.fixa }));
+  }
+
+  // Por área: cada área é um botão que filtra a lista, com a barra na cor de infração (src/telas/T10-registros-de-areas/T10.jsx:238-254)
+  function PorArea(p) {
+    return e('div', { className: 'chart t10-por-area' },
+      e('div', { className: 'chart-h' }, e('span', { className: 'chart-t' }, 'Por área'),
+        e('span', { className: 'chart-s' }, p.celular ? 'toque filtra' : 'clique filtra · registro só vira infração depois da tolerância do lote')),
+      e('div', { className: 't10-areas' },
+        POR_AREA.map(function (a, i) {
+          var on = p.area.indexOf(a.cod) >= 0;
+          return e('button', { key: a.cod, type: 'button', className: 't10-area' + (on ? ' on' : '') + (i ? ' t10-area-seg' : ''), 'aria-pressed': on,
+            'aria-label': nomeDaArea(a.area) + ': ' + a.texto + '. ' + (on ? 'Tirar o filtro' : 'Filtrar a lista'),
+            onClick: function () { p.aoFiltrar(p.area.length === 1 && p.area[0] === a.cod ? [] : [a.cod]); } },
+            e('span', { className: 't10-area-cima' }, e('b', { style: { fontWeight: 600 } }, nomeDaArea(a.area)), e('span', { className: 'hl tab-num' }, a.texto)),
+            e('span', { className: 'hl' }, a.uso),
+            e('span', { className: 't10-area-barra' }, e('i', { style: { width: a.largura + '%' } })));
+        })));
+  }
+
+  function Celula(p) {
+    return e('div', { className: 'vt-celula' }, e('span', { className: 'lab' }, p.rotulo), p.children);
+  }
+
+  function Vitrine() {
+    var g = M2.useGlobal();
+    // o arranjo dos Indicadores nessa largura (src/telas/T11-indicadores-operacionais/T11.jsx:116-118)
+    var util = g.largura - (g.faixa === 'desk' ? 232 : 0) - (g.faixa === 'mob' ? 24 : 40);
+    var arranjo = g.faixa === 'mob' ? 'mob' : util >= 1168 ? 'desk' : 'tab';
+    var lado = arranjo === 'desk' || (arranjo === 'tab' && util >= 984);
+    var celular = g.faixa === 'mob';
+    var sr = useState(null); var rota = sr[0]; var setRota = sr[1];
+    // o Por alerta abre com o primeiro tipo marcado, pra mostrar a barra marcada (a tela abre sem filtro)
+    var st = useState([A.tipos[0].id]); var tipo = st[0]; var setTipo = st[1];
+    var sa = useState([]); var area = sa[0]; var setArea = sa[1];
+    var nomeDoTipo = function (id) { return A.tipos.filter(function (t) { return t.id === id; })[0].nome_curto; };
+    return e('div', { className: 'vt t11-a-' + arranjo + (lado ? ' t11-lado' : '') + (celular ? ' vt-mob' : '') },
+      e('div', { className: 'vt-cabeca' },
+        e('span', { className: 'gt' }, 'Gráfico'),
+        e('span', { className: 'gd' }, 'O cartão de gráfico e o que vai dentro dele, desenhados prontos com o dado do mock: a régua de eficiência, a barra horizontal e o gráfico por hora.')),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'Indicadores operacionais, Operação (' + f.data(HOJE) + ', parcial até ' + IND.parcial_ate + '): a régua de eficiência e a barra de cada motivo.'),
+        e('div', { className: 't11-graficos t11-graficos-op' }, e(Eficiencia, { aoAbrir: setRota }), e(Motivos)),
+        e('span', { className: 'lab', 'aria-live': 'polite' }, rota
+          ? 'Clicou na ' + rota + ': a tela abre a viagem dela no dia, na Gestão de viagens.'
+          : 'O clique na rota abre a viagem dela na Gestão de viagens; o botão de ordem inverte a régua. A barra de motivo não é controle.')),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'Violações e ocorrências (' + f.data(HOJE) + '): o Por alerta filtra a fila; o Alertas por hora mostra o número da hora na dica e não filtra.'),
+        e('div', { className: 't09-graficos' }, e(PorAlerta, { tipo: tipo, aoFiltrar: setTipo, celular: celular }), e(CartaoPorHora, null)),
+        e('span', { className: 'lab', 'aria-live': 'polite' }, tipo.length
+          ? 'Filtro: ' + nomeDoTipo(tipo[0]) + '. O clique na mesma barra tira o filtro.'
+          : 'Sem filtro: o clique numa barra filtra a fila por aquele alerta.')),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'Registros de áreas (' + f.dataCurta(PERIODO.ini) + ' a ' + f.dataCurta(PERIODO.fim) + '): cada área é um botão, com as infrações do período na barra da cor de infração.'),
+        e(PorArea, { area: area, aoFiltrar: setArea, celular: celular }),
+        e('span', { className: 'lab', 'aria-live': 'polite' }, area.length
+          ? 'Filtro: ' + nomeDaArea(AREA[area[0]]) + '. O clique na mesma área tira o filtro.'
+          : 'Sem filtro: o clique numa área filtra a lista por ela.')),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'A dica do gráfico por hora, aberta e parada, e o gráfico carregando, no mesmo tamanho.'),
+        e('div', { className: 'vt-dois' },
+          e(Celula, { rotulo: 'A dica aberta: a hora, o ponto do meio e a conta' }, e(CartaoPorHora, { fixa: HORA_DA_DICA })),
+          e(Celula, { rotulo: 'Carregando: o esqueleto no lugar do gráfico e do subtítulo' }, e(CartaoPorHora, { carregando: true })))));
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

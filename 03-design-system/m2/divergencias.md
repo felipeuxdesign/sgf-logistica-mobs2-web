@@ -1,0 +1,786 @@
+# Código e documentação: onde discordam
+
+Achado ao escrever o M2 Design System (02/12/2026), parte por parte, com um revisor por parte conferindo frase por frase contra o código. O design system documenta o código como ele está: em cada item abaixo, o código vence até alguém decidir. Pra cada um, ou o código muda (e o design system é gerado de novo), ou a documentação muda.
+
+Os itens marcados **Corrigido em 02/12** (ou numa data depois) já mudaram no código, e o guia da peça foi atualizado.
+
+## O guia e os ativos (README, Marca, Ícones)
+
+- **o realizado no mapa e nos números**
+  - O código: Vai em --realizado, o verde do ativo (tokens.css linha 61; lei P2 e V12)
+  - A documentação: 01-produto/dominio.md linha 26, princípio 5: 'realizado contínuo em primary'
+- **a contagem de ícones**
+  - O código: O código importa 89 ícones Lucide (icones.json do gerar.mjs; eram 92 até o zoom único de 02/12, que tirou o ZoomIn, o ZoomOut e o LocateFixed). Onze não estão no dicionário: circle-off, crosshair, image-off, mail, maximize-2, minimize-2, power, rotate-ccw, skip-back, skip-forward e square
+  - A documentação: CLAUDE.md da raiz e 05-recursos/icones/icones.md (linha 140) dizem 75 ícones
+- **Centralizar, Aproximar e Afastar no mapa** · **Corrigido em 02/12**
+  - O código: LocateFixed, ZoomIn e ZoomOut nos ControlesDeZoom (mapa/Mapa.jsx 316 a 318, T01, T07; ZoomIn e ZoomOut também no T08). Crosshair, Plus e Minus no ZoomDoMapa (mapa/ControlesDoMapa.jsx 65 a 67, T05 e T06) Hoje: o zoom é um só, o ZoomDoMapa (mapa/ControlesDoMapa.jsx:59), com Plus, Minus e, onde a tela volta pro enquadre, a mira Crosshair, em todo mapa (C-228).
+  - A documentação: 05-recursos/icones/icones.md linhas 121 a 123: locate-fixed, zoom-in, zoom-out; lei V9, um ícone por conceito
+- **Inativar e Ativar**
+  - O código: Área: CircleOff e Power (T01-areas/pecas/MenuDaArea.jsx 33 e 34). Rota: Trash2, o mesmo do Excluir, e RotateCcw (T02-rotas/T02.jsx 92)
+  - A documentação: Lei V9; o dicionário só tem Excluir = trash-2
+- **o ícone de erro**
+  - O código: O toast de erro (src/ds/Toast.jsx 31), o alerta do cartão do Ao vivo (T05-ao-vivo/pecas/Cartao.jsx 41) e o aviso .bn.dst do Histórico de envio (T04-parametros/modais.jsx 675) usam CircleAlert, o mesmo da atenção
+  - A documentação: 05-recursos/icones/icones.md linha 134: Erro = circle-x
+- **History e RefreshCw**
+  - O código: History também é o botão Histórico do envio de relatórios (T04-parametros/abas.jsx 510 e 619). RefreshCw gira como spinner em Carregando posições (T05-ao-vivo/T05.jsx 568)
+  - A documentação: Lei V9; o dicionário põe history só no Replay (linha 25) e loader-circle no Carregando (linha 136)
+- **o chip de período**
+  - O código: src/ds/Filtros.jsx 72 e 395: data e período levam Calendar; só o pedido Escolha o período (ds/Estados.jsx 30) leva CalendarRange
+  - A documentação: 05-recursos/icones/icones.md linha 78: Período = calendar-range
+- **texto de 11 px fora do eyebrow**
+  - O código: O número do disco da parada em 11/700 (.parada-num extras.css 263, .t08-par-n T08.css 97, .t06-num-parada T06.css 85). A atribuição do mapa em 11/14 (extras.css 170, T07.css 40). O small do alternador da rota em 11/14 400 (T02.css 112)
+  - A documentação: Lei V5 e notas-de-construcao.md: abaixo de 12, só o eyebrow
+- **texto em subtle-foreground**
+  - O código: T02.css linha 112: .t02-sg2 button small pinta texto em --subtle-foreground
+  - A documentação: Lei V4: subtle-foreground nunca é texto
+- **o desfoque do vidro** · **Corrigido em 02/12**
+  - O código: pecas.css linha 396: .gl usa blur(18px) escrito à mão, não var(--glass-blur). O zero do --glass-blur com transparência reduzida não chega no .gl (o fundo vira surface pelo --glass-bg) Hoje: o .gl lê blur(var(--glass-blur)) no extras.css:208, que vem depois do pecas.css e vence: com a transparência reduzida, o desfoque zera junto com o fundo (C-228).
+  - A documentação: Lei V1 e tokens.css linhas 94 e 268
+- **as notas dos tokens**
+  - O código: O cabeçalho de tabela tem fundo --background (pecas.css 333). O chip de filtro tem fundo --surface e raio --radius-sm (pecas.css 17). --shadow-side vai no painel lateral em qualquer largura (.painel-lado, extras.css 95). --surface-sunken só pinta poço (foto .phi, prévia .ywa); o pressionado usa --surface-muted
+  - A documentação: tokens.css: --surface-muted 'hover, cabeçalho de tabela, chip'; --radius-full 'chip, avatar'; --shadow-side 'o painel lateral do tablet'; --surface-sunken 'pressionado, poço, trilho'
+- **o peso 700**
+  - O código: font-weight 700 no número dos discos: parada e agrupamento no mapa (mapa/marcadores.jsx 103 e 144), sequência da rota (.sq .n, pecas.css 426 e 495), cartão da parada (.parada-num, extras.css 263)
+  - A documentação: tokens.css e a escala de tipo só declaram 400 e 600 (e o 500 na nota do --text-corpo)
+- **o comentário do Sigla.jsx**
+  - O código: src/ds/Sigla.jsx linhas 1 e 2 põem o rótulo de campo entre os que ficam com a sigla; o mesmo arquivo tem nomeInteiro pro rótulo de campo (linhas 39 a 46)
+  - A documentação: Lei P14, revista em 01/12: o rótulo de campo leva o nome inteiro em qualquer largura
+- **o leitor de tela na seta**
+  - O código: T13-log/T13.jsx 72 e 73: a seta fica em aria-hidden, e o leitor ouve 'de' e 'para' (.ocultar-leitor). A meia-risca não tem tratamento em lugar nenhum
+  - A documentação: src/dados/formatos.js linha 51: 'o leitor de tela lê "a"'
+- **a escala do pressionado**
+  - O código: --press-scale só no .bt (pecas.css 106 a 116 e 807 a 813); o chip não tem :active
+  - A documentação: tokens.css linha 162: 'a escala do botão e do chip enquanto pressionados'
+- **o corpo grande**
+  - O código: --text-corpo-lg só no texto do modal (.md-texto, extras.css 94) e da confirmação do T03; 14/22 em 600 no título do estado (.sx b, pecas.css 319). O aviso (.bn) é 13/20 (pecas.css 290)
+  - A documentação: tokens.css linha 115: --text-corpo-lg 'modal e aviso'
+- **a entrelinha fora do token**
+  - O código: 13/18 em .trow, .sq, .pq2, .gly-t b, .chart-t e .sb-conta-nome. 14/20 em .mct, .rpc-h e .frl b (pecas.css, casca.css 40)
+  - A documentação: notas-de-construcao.md linha 8: 'todo texto usa a escala com line-height do token'
+- **cor e raio emprestados**
+  - O código: A dica (.dica, extras.css 110; .tt, pecas.css 135) tem fundo var(--border). A folha de baixo tem raio de 16 escrito à mão (.msh, pecas.css 745). A logo tem 88 × 34 escrito à mão (nav img, pecas.css 688)
+  - A documentação: Lei V1: nenhum valor solto e nunca a cor emprestada de outra peça
+
+## Leis, cores, tipo, espaço e forma (seções 01 a 04)
+
+- **tokens.css: --series-1 e --parado-2 (escuro)**
+  - O código: Os dois valem #2FCF74 no escuro: a cor do primeiro ativo é igual à da faixa de 3 a 5 min de tempo parado (no claro diferem: #158448 e #2E7D32).
+  - A documentação: C-225 e a nota dos tokens parado-* dizem que o tempo parado nunca repete cor de série.
+- **ds/pecas.css:55, 62, 147; ds/Lista.jsx:109; T11.css:138; T07.css:155; T02.css:112; T07 Tripulacoes.jsx:36; T11 EventosDoVeiculo.jsx:103-104**
+  - O código: --subtle-foreground usado em texto que se lê: o motivo do item de menu bloqueado (<kbd>), os dias de fora do mês do calendário, a linha de baixo do alternador das Rotas, o vazio da busca da lista ('Nenhum resultado com “…”.', numa .opt.dis) e a meia-risca da célula sem valor. No claro dá 3,2:1 no cartão.
+  - A documentação: Lei V4: subtle-foreground só em ícone apagado e desabilitado, nunca texto. V3 pede 4,5:1 pra texto.
+- **T09.jsx:209; T10.jsx:211; extras.css:170 e 263; T08.css:97; T07.css:40; T02.css:112**
+  - O código: Número de 24/32 nos cartões de resumo. Texto de 11 fora do eyebrow: o número da parada no cartão (.parada-num) e no detalhe da viagem (.t08-par-n), a atribuição do mapa (Mapa e consulta do T07) e a linha de baixo do alternador das Rotas (11/14). O .mk de 11 que o colega citou existe só no CSS e nenhuma tela usa.
+  - A documentação: Lei V5: só os sete degraus; abaixo de 12, só o eyebrow.
+- **T06.css:21; T07.css:86; T02.css:91; T01.css:91 e outras**
+  - O código: Título de cartão, de painel e de aviso em 14/20 600, um par fora dos degraus (o --text-corpo-lg é 14/22).
+  - A documentação: tokens.css e lei V5: cada degrau tem tamanho, linha e peso juntos.
+- **src/ds/pecas.css (portado dos quadros) e tokens.css**
+  - O código: font-size, line-height, alturas e larguras escritos em px. Os tokens --text-numero-destaque, --text-eyebrow, --row-h, --control-h, --popover-filter-w, --icon, --space-14, --glass-blur, --area-operacao-fill, --area-proibida-fill, --neutral-bg e --neutral-fg não são lidos pelo nome em lugar nenhum. A .ytb escreve 56px em vez de --bar-h, e o .it escreve 36px em vez de --nav-item-h.
+  - A documentação: Lei V1 e 06-prototipo/CLAUDE.md regra 6: todo valor sai do token.
+- **pecas.css:745, 66, 67, 686, 687, 251, 610; extras.css:152; T05.css:105; T07.css:67**
+  - O código: Raios escritos à mão: 16 na folha de baixo (fora da escala); 6 e 14 escritos no lugar de --radius-sm e --radius-xl; 2px no traço da aba; 2px 10px 10px 10px no balão da prévia da mensagem.
+  - A documentação: V1; a escala de raio vai de xs 4 a xl 14 e cheio.
+- **src/ds/pecas.css:396 (.gl)** · **Corrigido em 02/12**
+  - O código: O vidro escreve backdrop-filter: blur(18px) e não lê o --glass-blur, que a transparência reduzida zera. Hoje: o .gl lê blur(var(--glass-blur)) no extras.css:208, que vem depois do pecas.css e vence: com a transparência reduzida, o desfoque zera junto com o fundo (C-228).
+  - A documentação: tokens.css: o vidro usa --glass-blur, e com transparência reduzida o desfoque vai a 0.
+- **src/ds/pecas.css:17 (.chip)**
+  - O código: O chip de filtro usa --radius-sm (6).
+  - A documentação: Nota do --radius-full no tokens.css: chip, avatar.
+- **src/telas/T08-gestao-de-viagens/pecas/Fotos.jsx:90-91**
+  - O código: As setas do modal de Fotos usam o vidro (.gl) em cima de foto.
+  - A documentação: Lei V7: vidro só sobre o mapa.
+- **src/ds/pecas.css:114, 283, 284; src/ds/extras.css:264, 265; src/telas/T02-rotas/MapaDaRota.jsx:59**
+  - O código: --primary-foreground usado como texto sobre --destructive e --success (o botão destrutivo e os números de parada cheios). O --veil usado como sombra do pino no mapa da rota.
+  - A documentação: Lei V1: nunca a cor emprestada de outra peça.
+- **src/ds/pecas.css:201, 266, 631; T09 MapaDoEpisodio.jsx:99**
+  - O código: O tique de 12 (caixa marcada, passo feito, título do bloco da revisão) tem traço de 2,5, e o ícone do pino do episódio tem 2,4.
+  - A documentação: Lei V9: Lucide, traço 1,75.
+- **src/ds/Lista.jsx e src/ds/Campos.jsx**
+  - O código: A instrução do teclado pro leitor de tela só existe nos campos das telas (T02 Passos.jsx:155, T12 Campos.jsx:272). As peças Opcoes e CampoEscolha do ds/ não a têm.
+  - A documentação: Lei P15: a instrução do teclado fica na descrição do campo, pro leitor de tela.
+- **T11.css:21-22; T01.css:134-139**
+  - O código: Quadro-chave (@keyframes) de opacidade no conteúdo que troca nos Indicadores e na dica do desenho da área.
+  - A documentação: movimento.md, No código, item 3: quadro-chave só no spinner.
+- **tokens.css:165-167 (nota do bloco claro)**
+  - O código: No claro, --input e --neutral-dot valem #8A7A93, e quem se separa é o --subtle-foreground (#9A8BA3). A sombra do claro usa rgba(37,26,43,…).
+  - A documentação: A nota diz que no claro 'o neutral-dot é outra' e que a sombra usa o foreground (26, 28, 43).
+- **03-design-system/componentes.md:78; src/mapa/marcadores.jsx:2-3 e 149 (comentários)**
+  - O código: O realizado é --realizado (verde), e a área de operação é --area-operacao (desde 02/12, à noite, com o azul da informação).
+  - A documentação: Dizem que o primary é 'a ação, o realizado e o mobs2 da logo', e o comentário da Area diz 'operação em info'.
+- **03-design-system/notas-de-construcao.md:52 (O claro)**
+  - O código: input, subtle e neutral-dot com os valores do M2 (#836C91; claro #8A7A93, #9A8BA3 e #8A7A93).
+  - A documentação: As notas ainda trazem os valores de antes (#6c7291, #8B91A3, #6C7284).
+- **src/telas/T13-log/T13.jsx:72-73; src/dados/formatos.js:51-54**
+  - O código: Só o Log esconde a seta do leitor de tela, e o texto escondido diz 'de … para …'. Nas outras telas, mudanca() e faixa() mandam a seta e a meia-risca pro texto como estão, sem texto escondido (o comentário do mudanca() diz que o leitor lê 'a').
+  - A documentação: notas-de-construcao.md:70: a seta e a meia-risca vão num aria-hidden, e o texto escondido diz 'a' ('06:41 a 06:44').
+- **src/ds/pecas.css:388, 389 e 675 (.av)**
+  - O código: Duas regras .av de mesmo peso (28 e 32): vale a de 32 em todo lugar, e o .av.lg de 36 não tem uso.
+  - A documentação: O CSS dos quadros desenha o avatar de 28 nas listas e de 32 na conta.
+
+## Movimento, responsivo e acessibilidade (seções 05 a 07)
+
+- **Chip na pressão**
+  - O código: Só o .bt tem :active com scale(var(--press-scale)) (pecas.css:807 a :813); o chip só troca a cor.
+  - A documentação: movimento.md: 'Botão e chip · pressão: a escala vai a --press-scale'; tokens.css:162 diz 'do botão e do chip'.
+- **Dica pelo teclado**
+  - O código: Com o foco do teclado, a dica abre na hora (Dica.jsx:77, imediato). Com o mouse, a espera conta do mouseenter.
+  - A documentação: movimento.md: a espera --delay-tip vale 'com o mouse parado (ou o foco do teclado)'.
+- **Traço da aba**
+  - O código: Só o transform transita (extras.css:153); a largura nova pula.
+  - A documentação: movimento.md: 'o traço desliza até a aba nova e ajusta a largura'.
+- **Troca de tema**
+  - O código: .sem-transicao sai depois de dois requestAnimationFrame (tema.js:15).
+  - A documentação: movimento.md, No código 7, e os comentários de tema.js:2 e app.css:17: 'por um quadro'.
+- **Transição de base**
+  - O código: Inclui box-shadow além de opacity, transform, background-color, border-color e color (app.css:56).
+  - A documentação: movimento.md, No código 2: lista só cinco propriedades.
+- **Folha do painel do Ao vivo no celular**
+  - O código: .t05-folha-painel com transition: height var(--dur-slow) (T05.css:139).
+  - A documentação: M5: as camadas animam só opacidade e posição.
+- **Vidro com reduzir transparência** · **Corrigido em 02/12**
+  - O código: .gl escreve blur(18px) à mão (pecas.css:396), e o --glass-blur: 0px do tokens.css:268 não chega nele. Hoje: o .gl lê blur(var(--glass-blur)) no extras.css:208, que vem depois do pecas.css e vence: com a transparência reduzida, o desfoque zera junto com o fundo (C-228).
+  - A documentação: tokens.css e V1: o vidro lê --glass-blur, e nenhum valor fica solto.
+- **Câmera do mapa**
+  - O código: As setas do teclado andam em --dur-fast; o duplo clique (×1,5) e o ajuste do cartão, em --dur-base (Mapa.jsx:141 e :231; CartaoNoMapa.jsx:31).
+  - A documentação: movimento.md só lista o zoom pelos botões (180) e o enquadrar (220).
+- **Quadros-chave nas telas**
+  - O código: @keyframes t11-aparece (T11.css:21) e t01-dica-no-alto e t01-dica-no-cursor (T01.css:134 a :139), só de opacidade, em --dur-fast.
+  - A documentação: movimento.md, No código 3: quadro-chave só no spinner.
+- **Arrastar na sequência das Rotas**
+  - O código: A linha sobe, as vizinhas abrem espaço e ela assenta no mesmo quadro, sem transição (Sequencia.jsx; .sq.lift, pecas.css:428).
+  - A documentação: movimento.md: 120 pra levantar, 180 pras vizinhas e pra assentar.
+- **Preenchimento da área fechada**
+  - O código: Troca no lugar; só o hover da área clicável transita fill-opacity em --dur-fast (T01.css:39).
+  - A documentação: movimento.md, Desenho da área: 'fechada a forma, o preenchimento aparece' em 180.
+- **Rodela que cresce no hover**
+  - O código: scale(1.25) no Replay (T06.css:97) e scale(1.2) no Controle de passagem (T07.css:53).
+  - A documentação: 09-interacao/mapa.md: 'o ponto cresce', sem dizer quanto; as duas telas não batem.
+- **Toast**
+  - O código: right e bottom = var(--space-6), 24 px (extras.css:104).
+  - A documentação: 10-responsividade/componentes.md:38: 'no canto de baixo à direita, a 20'.
+- **Barra de filtros quando não cabe**
+  - O código: A ordem é: siglas, recortes pro Mais filtros, indicador curto, ações pro ⋯, UC até 144, busca a 200, duas linhas (Filtros.jsx:280 a :286).
+  - A documentação: regras.md e componentes.md: a busca vai a 200 e o indicador encurta antes dos recortes.
+- **Cartões em duas colunas no celular**
+  - O código: As Rotas usam 480 (auto-fill minmax 320, T02.css:164); T09 e T10 usam de 672 a 767; T13, de 680 a 767.
+  - A documentação: 02-telas/responsivo.md:13: 'De 480 a 767, os cartões vão em duas colunas quando cabem dois de 320'.
+- **Área segura do celular**
+  - O código: viewport-fit=cover no index.html, mas nenhum env(safe-area-inset-*) no CSS.
+  - A documentação: 10-responsividade/regras.md:58: o conteúdo respeita a área segura nas quatro bordas.
+- **Teclado do celular**
+  - O código: Nenhum tratamento de visualViewport; o campo .in continua com 13 px no celular (pecas.css:153); só a busca .msr tem 16.
+  - A documentação: 10-responsividade/regras.md:50: o teclado nunca cobre o campo em foco nem o botão principal.
+- **Gaveta**
+  - O código: role=dialog aria-modal, mas não leva o foco, não prende o Tab e não devolve o foco (Casca.jsx:120 a :142).
+  - A documentação: 09-interacao/controles.md: o foco entra, fica preso e volta pra quem abriu.
+- **Alternador no teclado** · **Corrigido em 03/12**
+  - O código: radiogroup sem setas: cada radio é um botão no Tab (Campos.jsx:247 a :274). Hoje: o grupo é uma parada só no Tab, na opção marcada (ou na primeira); as setas andam e marcam, com a volta na ponta, e Home e End vão pras pontas; a bloqueada recebe o foco e não marca (Campos.jsx:259 a :273, :278 e :287).
+  - A documentação: 09-interacao/controles.md:85: as setas andam no alternador.
+- **Calendário no teclado**
+  - O código: role=grid sem row nem gridcell e sem tecla própria; a dica do dia e a do Próximo mês bloqueado vêm do title do navegador (Calendario.jsx:31 e :35 a :42).
+  - A documentação: 09-interacao/controles.md:85: as setas andam no calendário; P7 e a Dica do DS.
+- **Menu no teclado**
+  - O código: Mais ações e o menu da conta são Ancorado role=menu sem setas (Filtros.jsx:199, Casca.jsx:86); só os menus próprios da T01 (MenuDaArea.jsx:18) e da T08 (Menu.jsx:84) andam com as setas.
+  - A documentação: 09-interacao/controles.md:85: as setas andam no menu.
+- **Linha da tabela**
+  - O código: Abre só com Enter, e só com o foco na própria linha (Tabela.jsx:176).
+  - A documentação: 09-interacao/controles.md:84: Enter e Espaço acionam a linha.
+- **Marcadores no teclado**
+  - O código: Uo, Parada, Agrupamento e Area são role=button tabIndex=0 sem onKeyDown (marcadores.jsx:39, :133, :141, :157): o Tab chega e o Enter não abre; só o Veiculo abre (marcadores.jsx:91).
+  - A documentação: 09-interacao/mapa.md:15: cada marcador é alcançável por Tab; controles.md: Enter e Espaço acionam o que é tocável.
+- **Rótulo do campo de escolha e do campo de data** · o campo de escolha: **Corrigido em 03/12**; o campo de data continua
+  - O código: Campo põe <label htmlFor={id}>, mas CampoEscolha e CampoData não passam id (Campos.jsx:75 e :227): o leitor ouve só o valor ou o placeholder. Hoje: o CampoEscolha passa o idRotulo pro Campo, e o botão se chama pelo rótulo e pelo próprio texto (aria-labelledby, Campos.jsx:229 e :231); o CampoData continua sem id (Campos.jsx:77).
+  - A documentação: 09-interacao/controles.md e componentes.md: todo campo tem o rótulo como nome.
+- **P15 na lista do DS**
+  - O código: A descrição escondida com a instrução do teclado só existe em T02 Passos.jsx:155 e T12 Campos.jsx:247 e :272; Opcoes e CampoEscolha não têm.
+  - A documentação: leis.md P15: a instrução do teclado fica na descrição do campo, pro leitor de tela.
+- **Dica e leitor de tela**
+  - O código: role=tooltip sem aria-describedby no gatilho (Dica.jsx:60): o leitor não ouve o porquê do apagado.
+  - A documentação: P7: o bloqueado explica (a lei não fala do leitor de tela).
+- **Anel de foco nas peças**
+  - O código: pecas.css:804, 814, 823 e 824 escrevem 'outline: 2px solid var(--primary); outline-offset: 2px' à mão.
+  - A documentação: V1: usar os tokens --focus-ring e --focus-offset.
+- **Estado global toque**
+  - O código: matchMedia('(pointer: coarse)') é lido uma vez só, no useMemo (global.jsx:29).
+  - A documentação: 10-responsividade/regras.md: o toque vale em qualquer largura e momento (o CSS acompanha, o JS não).
+
+## Conteúdo, interação e retorno (seções 08 a 10)
+
+- **Toast de erro (C-54)**
+  - O código: src/ds/Toast.jsx faz o erro (erro: true, CircleAlert, role alert, fica até fechar), mas nenhuma tela chama; o toast só tem a ação Desfazer
+  - A documentação: C-54: toast de erro pro download bloqueado, com Baixar de novo
+- **Sair sem salvar (C-53)**
+  - O código: Sem guarda global de navegação nem beforeunload; a pergunta só existe dentro de cada modal, assistente e editor (na edição da forma da área, pelo Esc e pelo clique na lista, T01.jsx:186-189, 210)
+  - A documentação: C-53: pergunta também ao sair pela sidebar, ao trocar UC ou empresa, e usa o aviso do navegador ao fechar a aba
+- **Busca da barra**
+  - O código: src/ds/Filtros.jsx:334 não tem o X; limpa com o Esc ou apagando
+  - A documentação: 09-interacao/controles.md: com texto, a busca ganha o X que limpa
+- **Calendário e teclado**
+  - O código: src/ds/Calendario.jsx (filtros, Replay, formulários) não trata seta, anda pelo Tab; só o do Exportar (telas/T12-relatorios/pecas/Calendario.jsx:47-49) anda com setas, Page Up/Down, Home e End
+  - A documentação: 09-interacao/controles.md: as setas andam dentro do calendário
+- **Dica nativa no lugar da peça de dica (P7)**
+  - O código: title do navegador (não abre no toque nem no foco): ds/Calendario.jsx:31, 41; T12 pecas/Calendario.jsx:73; ds/Lista.jsx:116; T03 ModalEscala.jsx:48 (BotaoAcao); T03 ModalImportar.jsx:209 e T07 LocaisSalvos.jsx:345 (Importar); T06 pecas/Campos.jsx:104; Atualiza curto (ds/Filtros.jsx:364); textos cortados em T09 Fila.jsx:63, 102, T10.jsx:46, 82, T04 abas.jsx:602
+  - A documentação: P7 e folha 09: o porquê do bloqueado e o texto cortado vão na dica, que abre no toque e no foco
+- **Indicador de atualização**
+  - O código: Três textos: 'Atualiza a cada 30 s' (Atualiza, T09), 'Atualiza em 30 s' (T11.jsx:58-63), 'atualiza em 30 s' (T05 Contagem.jsx:42); a forma curta do Atualiza usa title, a do T11 usa useDica
+  - A documentação: controles.md: 'Atualiza a cada 30 s'; folha 16: a forma curta com a dica
+- **Aparência da dica**
+  - O código: src/ds/extras.css:110: fundo --border, borda --border-strong (como o .tt.dk, pecas.css:459)
+  - A documentação: Comentário de src/ds/Dica.jsx:1 e folha 09: surface elevado com borda
+- **Siglas em frase (P14)**
+  - O código: Exportar dos Relatórios: 'Falta a UO' e 'Escolha a UO' (telas/T12-relatorios/Exportar.jsx:27-28, 46-47); placeholder do Ao vivo 'Buscar UO, ativo ou funcionário' (T05 Painel.jsx:221) contra 'Buscar unidade organizacional' da lista do chip (ds/Filtros.jsx:104)
+  - A documentação: P14: nas frases que explicam, sempre o nome inteiro
+- **Pedido e chip da UC**
+  - O código: 'Escolha a unidade de controle', 'Escolher a unidade de controle', 'Unidade de controle: Operação Belo Horizonte', 'na unidade de controle Operação BH' (ds/Estados.jsx:30, T09.jsx:281)
+  - A documentação: C-156 e 02-telas/textos-da-casca.md:37: 'Escolha a UC', 'Escolher a UC'; T09/textos.md: 'na UC Operação BH'
+- **Tecnologia com o usuário**
+  - O código: Mock relatorios.json:1064 (T12-05): 'O servidor não respondeu a tempo.'; telas/T02-rotas/Assistente.jsx:418-419: 'foi geocodificado' / 'foram geocodificados'
+  - A documentação: CLAUDE.md: nunca falar tecnologia com o usuário (provedor, API, serviço)
+- **Espaço que não quebra**
+  - O código: telas/T01-areas/dados.js:31-32: km2() e m() usam espaço comum ('2,0 km²', '350 m')
+  - A documentação: formatos.js:5 e 04-dados/formatos.md: número e unidade com espaço não separável
+- **Erro que cai depois de carregar (C-56)**
+  - O código: O único erro de carga (T09-09, T09.jsx:297-298) troca o conteúdo inteiro pelo Estado
+  - A documentação: C-56: se cair depois de carregar, os dados ficam e o aviso entra em cima
+- **Valores fora dos tokens e hover solto**
+  - O código: Toast no celular a 15px dos lados (extras.css:107); botões do Estado com marginTop: 8, gap: 8 à mão (Estados.jsx:16, e o markup à mão de T01 pecas/Estados.jsx:29 e T02.jsx:326), enquanto T03.jsx:238 usa var(--space-2); a:hover fora do @media (hover: hover) (pecas.css:7)
+  - A documentação: Lei V1 e CLAUDE.md: nenhum valor fora dos tokens; hover só com mouse
+
+## Filtros, listas de escolha, tabelas e paginação (seções 11 a 13)
+
+- **Busca da barra (src/ds/Filtros.jsx:334 e :312)**
+  - O código: A busca da barra não tem X. O Esc limpa só no computador e no tablet; no celular (.msr) não tem X nem Esc.
+  - A documentação: 09-interacao/controles.md (A barra da tela, Busca): 'Com texto, ganha o X, que limpa. Esc com o foco nela limpa'. Só a busca do painel do Ao vivo tem X (telas/T05-ao-vivo/Painel.jsx:36).
+- **Chip e botão da barra pressionados (src/ds/pecas.css; não existe .chip:active nem .btn:active)**
+  - O código: Só o .bt tem a escala --press-scale no :active (pecas.css:807-813). O chip e o .btn da barra não encolhem.
+  - A documentação: 03-design-system/movimento.md:64: 'Botão e chip, pressão: a escala vai a --press-scale e a cor escurece'.
+- **Ordem dos degraus da barra (src/ds/Filtros.jsx:280-286)**
+  - O código: Siglas; recortes pro Mais filtros; lado direito curto; ações pro ⋯; UC encurta até 144; busca a 200; duas linhas.
+  - A documentação: 10-responsividade/componentes.md:16: siglas; busca de 260 a 200; indicador curto; recortes pro Mais filtros; ações pro ⋯; UC até 144; duas linhas.
+- **Foco inicial da lista (src/ds/Ancorado.jsx:59-60)** · **Corrigido em 02/12**
+  - O código: O querySelector com a lista separada por vírgula devolve o primeiro option na ordem do documento: o Selecionar todos, quando tem, ou a primeira opção ligada, e não o escolhido. Só o cursor .kb (Lista.jsx:34-38) começa no escolhido. Hoje: o Ancorado procura uma de cada vez, o cursor do teclado da lista (.kb), a marcada e a primeira (Ancorado.jsx:60-64), e a Opcoes abre o cursor no escolhido da única e na primeira marcada da múltipla (Lista.jsx:33-38): o foco e o cursor abrem na mesma linha (medido no Módulo e no Usuário do Log, na UC e na velocidade do player; C-228).
+  - A documentação: Comentário do Ancorado e 09-interacao/filtros.md:15: 'o foco vai pra lista (a opção marcada, ou a primeira)'.
+- **Altura da lista de escolha (src/ds/Ancorado.jsx:24-28)**
+  - O código: A lista vai até 24 do fim da janela, com 120 no mínimo, e só então rola. O único teto fixo é o da Empresa da sidebar (casca.css:87, 330).
+  - A documentação: 09-interacao/controles.md (Lista de escolha): '8 itens à vista e o resto rolando'.
+- **Teclado do calendário (src/ds/Calendario.jsx, sem onKeyDown)**
+  - O código: Os dias são botões soltos que o Tab percorre. Não há seta pra andar entre os dias.
+  - A documentação: 09-interacao/controles.md (Teclado): 'Setas andam dentro de lista de escolha, menu, calendário...'.
+- **Menu ⋯ da barra (src/ds/Filtros.jsx:189-215)**
+  - O código: Não trata setas, Home e End. Só o menu da linha das Rotas trata (telas/T02-rotas/T02.jsx:94-103).
+  - A documentação: 09-interacao/controles.md (Teclado): setas andam no menu; Home e End vão pras pontas.
+- **Troca de página (src/ds/Tabela.jsx e as telas)**
+  - O código: As linhas trocam no lugar, sem esqueleto.
+  - A documentação: 07-decisoes/C-154: 'trocar de página ... mostra o esqueleto no lugar das linhas, com o rodapé parado'.
+- **Topo ao paginar (telas/T08-gestao-de-viagens/T08.jsx e telas/T07-controle-de-passagem/T07.jsx)**
+  - O código: A Gestão de viagens e as Tripulações não zeram o scrollTop ao trocar de página. As outras telas zeram à mão (T02.jsx:271, T03.jsx:197, T04.jsx:172, T09.jsx:199, T10.jsx:204, T13.jsx:180).
+  - A documentação: 07-decisoes/C-154 e o comentário de Tabela.jsx:6: 'trocar de página ... leva a lista pro topo, com o cabeçalho à vista'.
+- **Célula sem valor (src/dados/formatos.js:6 e :10)**
+  - O código: numero(null) e os outros formatos devolvem '–' na cor do texto. O cinza só aparece quando a tela envolve em muted-foreground (T04/abas.jsx:230).
+  - A documentação: 07-decisoes/C-19: 'Célula sem valor leva meia-risca cinza (–)'.
+- **Pedido do filtro que falta (src/ds/Estados.jsx:30)**
+  - O código: 'Escolha a unidade de controle', 'Escolher a unidade de controle', 'Escolha a unidade de controle primeiro', 'A lista mostra as rotas da unidade de controle escolhida.' (P14).
+  - A documentação: 07-decisoes/C-156:11 ainda diz 'Escolha a UC', 'Escolher a UC', 'Escolha a UC primeiro' e 'A lista mostra as rotas da UC escolhida.'
+- **Texto do ativo nas opções do filtro (src/dados/formatos.js:33-34)**
+  - O código: 'código | placa | modelo - ano' (V-014 | MOB-4C21 | VUC 3/4 - 2022).
+  - A documentação: 09-interacao/filtros.md:48 e :58 ainda dizem 'código - placa - modelo - ano'.
+- **Tratativa nas Violações (telas/T09-violacoes-e-ocorrencias/T09.jsx:128)**
+  - O código: O recorte declara 'todas: "Todas"', mas a barra lê f.todos (Filtros.jsx:165, :396). O campo vazio mostra 'Todos'.
+  - A documentação: As outras telas usam 'todos: "Todas"' nos recortes femininos (Rota, Severidade, Ação, Área, Situação, Regional, UO dos Indicadores).
+- **CampoEscolha com mais de 7 opções (src/ds/Campos.jsx:237 com Lista.jsx:97-99)** · a busca: **Corrigido em 03/12**; o listbox sem nome continua
+  - O código: titulo={null}: o listbox fica sem aria-label e, sem buscaPlaceholder, a busca mostra 'Buscar ' e se chama 'Buscar null'. Hoje: sem buscaPlaceholder, o CampoEscolha passa Buscar e o nome do campo em minúscula (Buscar motivo, Campos.jsx:239), e esse texto também é o nome da busca (Lista.jsx:99); o listbox continua sem aria-label (Lista.jsx:97).
+  - A documentação: P15 e 09-interacao/controles.md pedem a lista com nome e a busca descrita pro leitor de tela.
+- **useFiltroQueFalta e useTopoAoPaginar (Filtros.jsx:409, Tabela.jsx:218)**
+  - O código: Os dois são exportados e nenhuma tela usa. Cada tela calcula o 'falta' à mão (T08.jsx:212 e outras) e zera o scrollTop à mão.
+  - A documentação: O comentário da peça e as decisões C-156 e C-154 tratam isso como regra comum da peça.
+- **Nome do total no rodapé e no Mostrar mais (T03.jsx:258 e :272, T08.jsx:315 e :328, T13.jsx:240 e :248, T04/abas.jsx, Tripulacoes.jsx:250)**
+  - O código: Programação do dia ('escalas'), Gestão de viagens ('viagens'), Log ('registros'), Parâmetros ('linhas', 'motivos', 'janelas', 'assinaturas') e o Mostrar mais das Tripulações ('tripulações') passam o plural fixo: com uma linha, sai '1 registros'.
+  - A documentação: 08-conteudo-e-formatos e a função conta pedem singular e plural ('1 área', '4 áreas'). Rotas, Violações, Registros de áreas e o Rodape das Tripulações escolhem.
+- **Mandar recorte sempre pro Mais filtros (T11.css:32-34, T07.css:16-17)**
+  - O código: A Toolbar não tem prop pra isso. As telas dão 2600 px ao chip do medidor, pelo CSS da tela.
+  - A documentação: 02-telas/responsivo.md: 'a toolbar mede a largura ... Nenhuma tela monta toolbar à mão'; 09-interacao/filtros.md diz que esses recortes ficam no Mais filtros.
+- **Indicador de atualização (telas/T11-indicadores-operacionais/T11.jsx:59-63 e src/ds/Filtros.jsx:361-366)**
+  - O código: As Violações usam a peça Atualiza: 'Atualiza a cada 30 s'. Os Indicadores escrevem o seu: 'Atualiza em 30 s', com o curto que leva dica e role=img.
+  - A documentação: A peça Atualiza (folha 16, M7) é o indicador comum da barra, com um texto só.
+- **Seta apagada da paginação (src/ds/pecas.css:120, :793, :810, :840)** · **Corrigido em 02/12**
+  - O código: As regras de hover (.bt.g:hover e .bt.g.pgv:hover) vêm depois das do apagado (.bt.g.ds e .bt.g.pgv.ds), com o mesmo peso, e não excluem o .ds. Com o mouse em cima, a seta apagada acende: fundo surface-muted e texto foreground. Hoje: o extras.css:392-395 devolve o apagado ao repouso no hover (.bt.p.ds, .bt.s.ds, .bt.dg.ds e .bt.g.ds, a seta da paginação inclusive); medido no tocar apagado do player e na seta apagada do Log (C-228).
+  - A documentação: P7 e C-213: a seta do lado que acabou apaga e diz o porquê, sem reagir como controle ligado.
+
+## Formulários, camadas, casca e página (seções 14 a 16)
+
+- **Foco inicial do modal**
+  - O código: src/ds/Camadas.jsx:15-21 e :48-58: o foco só vai pro primeiro campo quando a pessoa chegou pelo teclado (a última entrada foi uma tecla sem Cmd, Ctrl ou Alt). Pelo mouse, pelo toque ou pelo endereço, quem recebe o foco é a própria caixa, sem anel, e o primeiro Tab entra no primeiro campo. O data-foco-inicial vence sempre.
+  - A documentação: 09-interacao/controles.md (Formulário, modal e assistente, Foco) e o comentário do topo de Camadas.jsx:3-4 dizem que o foco entra no primeiro campo ao abrir, sem condição.
+- **Dica no toque**
+  - O código: src/ds/Dica.jsx:25-32 e :85-89: no toque, a dica abre na hora no controle apagado (aria-disabled), no ícone de informação .cab-i e no que tem data-dica-no-toque, e fecha no toque seguinte.
+  - A documentação: 03-design-system/movimento.md:131 e o comentário de Dica.jsx:3 dizem que no toque a dica não abre. O 09-interacao/controles.md (Retorno) concorda com o código.
+- **Mensagem de hora inválida**
+  - O código: src/ds/Campos.jsx:93 exporta HORA_INVALIDA ('Hora vai de 00:00 a 23:59.'), mas nenhum arquivo importa a constante. A EntradaDeHora só chama aoInvalido(null) e não deixa digitar uma hora que não existe.
+  - A documentação: 09-interacao/telas/T12.md:39 e :93 dizem que a hora que não existe mostra 'Hora vai de 00:00 a 23:59.'.
+- **SairSemSalvar: papel e fechar a aba**
+  - O código: src/ds/Camadas.jsx:104 e :166-179: é um Modal com role="dialog". Não há beforeunload em nenhum lugar do código.
+  - A documentação: 07-decisoes/C-53 pede alertdialog e diz que, ao fechar a aba, vale o aviso do próprio navegador.
+- **Distância do toast ao canto**
+  - O código: src/ds/extras.css:104: right e bottom em var(--space-6), que é 24 px.
+  - A documentação: 10-responsividade/componentes.md:38 diz 20. O comentário de src/telas/T07-controle-de-passagem/T07.css:212 também diz que a peça comum põe 20 (e a regra local de 24 que vem depois ficou sem efeito).
+- **Assistente com mapa no tablet**
+  - O código: src/telas/T02-rotas/Assistente.jsx:37-38 (arranjoDoAssistente): o mapa só sobe pra cima da sequência abaixo de 1024. De 1024 a 1199, fica em duas colunas, com o mapa de 440.
+  - A documentação: 10-responsividade/regras.md (Modal grande e assistente com mapa) diz que, abaixo de 1200, o mapa vai pra cima.
+- **Topbar na tela de detalhe**
+  - O código: src/telas/T08-gestao-de-viagens/T08.jsx:86-92 e :350, src/telas/T01-areas/pecas/PainelDaArea.jsx:138-143: só no celular. Mostra o voltar e o nome do objeto ({rota} · {data}, {código} · {nome}), sem o estado.
+  - A documentação: 03-design-system/componentes.md:125 diz que o título vira voltar + nome do objeto + estado.
+- **Hover do item da sidebar**
+  - O código: src/ds/pecas.css:663-673: o .it não tem regra de :hover, só a transição. O item só muda quando está aberto (.it.on).
+  - A documentação: 07-decisoes/C-69 diz que o item do menu tem os estados repouso, hover, clique e foco.
+- **Alvo de toque do campo de digitar**
+  - O código: src/ds/extras.css:180-196: a regra comum aumenta o .in-bt e o .in-rot, mas não o .in-campo-texto. Só a Nova área (T01.css:177) e a Consulta por ponto (T07.css:220) aumentam o input no toque. Nos outros formulários (Parâmetros, Nova rota, Locais salvos, Programação), o campo de digitar fica com 32.
+  - A documentação: 10-responsividade/componentes.md e regras.md: com pointer: coarse, todo tocável chega a 44.
+- **Painel lateral no celular**
+  - O código: src/ds/Camadas.jsx:124-136 e src/ds/extras.css:95: o PainelLateral tem sempre 400 (max-width 100%) e não vira tela cheia sozinho. Quem faz a tela cheia é a tela (DetalheNoCelular).
+  - A documentação: 10-responsividade/componentes.md (As camadas) diz que, abaixo de 768, o painel lateral é tela cheia.
+- **X e Cancelar no modal de fazer algo**
+  - O código: src/telas/T04-parametros/modais.jsx:133: o Configurar a linha é um modal de formulário sem o X (semX). O rodapé dos Parâmetros põe o Cancelar à direita, junto do Salvar (modais.jsx:64-74). Nos assistentes, o Cancelar fica na ponta esquerda. A confirmação de publicar o dia (T03.jsx:518-526) usa bt p, não bt dg.
+  - A documentação: 07-decisoes/C-142 diz que o modal de fazer algo tem X, Cancelar e a ação.
+- **Gaveta: foco preso e foco que volta**
+  - O código: src/casca/Casca.jsx:120-142: a Gaveta é role=dialog com aria-modal, mas não usa o useCamada. Ao abrir, o foco não muda; ela não prende o foco e, ao fechar, não devolve o foco ao botão do menu.
+  - A documentação: 09-interacao/controles.md manda o foco ficar preso e voltar pra quem abriu (é a regra escrita pro modal). A casca não tem regra própria de foco.
+- **Stepper e TextoLongo do ds (código contra código)**
+  - O código: src/ds/Campos.jsx:47 e :59: nenhuma tela usa o TextoLongo nem o Stepper. As telas usam o Passo (T01: botões Diminuir e Aumentar, número digitável em .v, .ds na ponta), o StepperQuadro (T04) e o CampoDescricao (T09, sem o contador 'n de 500'). O Stepper do ds tem os botões Menos e Mais, o número sem o .v, e a ponta só aria-disabled, sem .ds. Hoje (03/12): o Stepper do ds é a peça dos Parâmetros, que o usam, e o StepperQuadro saiu; o Passo (T01) e o CampoRaio (T07) seguem como as montagens em que o número se digita. O TextoLongo segue sem tela.
+  - A documentação: 03-design-system/componentes.md e as folhas 08 e 15 tratam o stepper e o texto longo como uma peça só.
+- **Caixa em parte (ds)** · **Corrigido em 02/12**
+  - O código: src/ds/Campos.jsx:288-289: o parcial põe a classe .mx e o ícone Minus. Não há estilo .ck.mx no CSS comum, e .mx (pecas.css:95) é a classe de uma grade (display: grid). O em parte do sistema é .ck.pt (pecas.css:202-203), que é o que a tabela usa (CaixaCab, Tabela.jsx:82-89). Hoje nenhuma tela usa o parcial da Caixa do ds.
+  - A documentação: 03-design-system/componentes.md e a folha 08 descrevem um estado só, o em parte, para a caixa de seleção.
+- **Rótulo da Caixa (.ckl)** · **Corrigido em 02/12**
+  - O código: src/ds/Campos.jsx:286 põe a caixa e o texto num label.ckl, mas não há CSS de .ckl em lugar nenhum: os dois ficam colados, sem vão. Nas telas, a linha de caixa com texto é a .ln (pecas.css:213, vão de 10).
+  - A documentação: Lei P5 (no formulário, a caixa vem antes do texto), com o vão da linha .ln da folha 08.
+- **Foco ao abrir uma lista ancorada** · **Corrigido em 02/12**
+  - O código: src/ds/Ancorado.jsx:59-62: o seletor junta '[role=option][aria-selected=true]' e '[role=option]' (as duas sem as apagadas). O querySelector devolve a primeira na ordem da página, ou seja, a primeira opção não apagada. O teclado da lista começa na escolhida (Lista.jsx:33-38). Hoje: o Ancorado procura uma de cada vez, o cursor do teclado da lista (.kb), a marcada e a primeira (Ancorado.jsx:60-64), e a Opcoes abre o cursor no escolhido da única e na primeira marcada da múltipla (Lista.jsx:33-38): o foco e o cursor abrem na mesma linha (medido no Módulo e no Usuário do Log, na UC e na velocidade do player; C-228).
+  - A documentação: O comentário de Ancorado.jsx:56 e a direção de 30/11 (09-interacao/filtros.md) dizem que o foco vai pra opção marcada.
+- **Cartão esticado nos Indicadores**
+  - O código: src/telas/T11-indicadores-operacionais/T11.css:56-61: no computador, os cartões de número crescem juntos, na proporção 272fr e 4 × 208fr (ou 5 iguais no Eventos), até 2288 de largura (pedido do Felipe, 30/11).
+  - A documentação: 10-responsividade/regras.md:22 diz que, nos Indicadores e nos Relatórios, a sobra de largura vira mais um cartão na linha, nunca cartão esticado. Só os Relatórios fazem isso (T12.css:19-20).
+- **Carregando no salvar (código contra código)**
+  - O código: src/telas/T01-areas/pecas/Assistente.jsx:215: o Salvar área carregando só tem aria-busy. O Salvar rota (T02 Assistente.jsx:478) e o BotaoDoRodape (T04 pecas.jsx:98) também põem aria-disabled.
+  - A documentação: 03-design-system/componentes.md e a folha 07 (Botão · Carregando) descrevem um estado só, o carregando.
+
+## Mapa, gráficos e governança (seções 17 a 19)
+
+- **telas/T05-ao-vivo/pecas/Legenda.jsx:65 contra mapa/marcadores.jsx:18-22**
+  - O código: A cerca da UO no mapa é neutra desde 02/12: preenchimento a 8% e contorno tracejado 5/4 em --muted-foreground.
+  - A documentação: A amostra 'Cerca da UO' da legenda do Ao vivo pinta o preenchimento (12%) e o tracejado 3/2 em --primary (o lima). A legenda e o mapa discordam dentro do próprio código.
+- **mapa/marcadores.jsx:132-161 (Parada, Agrupamento, Uo, Area) e telas/T06-replay/pecas/MapaReplay.jsx:359-368 (ParadaDaRota)**
+  - O código: Com aoClicar, a Parada, a Uo, o Agrupamento e a Area comuns recebem tabIndex 0 e role button, mas não têm onKeyDown. Só o Veiculo clica com Enter e espaço. No Replay, a parada da rota usa a Parada comum: com o foco nela, Enter não abre o cartão.
+  - A documentação: 09-interacao/mapa.md:15 diz que cada marcador é alcançável por Tab, e a lei do protótipo pede o teclado em todo alvo. O Ao vivo, a Gestão de viagens e as Áreas têm o handler nas peças próprias deles.
+- **mapa/Mapa.jsx:307-322, mapa/ControlesDoMapa.jsx:55-71, telas/T08-gestao-de-viagens/pecas/MapaDaViagem.jsx:38-52, telas/T07-controle-de-passagem/pecas/MapaDaConsulta.jsx:26-42, telas/T01-areas/pecas/ColunaDeZoom.jsx** · **Corrigido em 02/12**
+  - O código: Há duas colunas de zoom com ícones diferentes: a ZoomDoMapa usa Plus, Minus e Crosshair; a ControlesDeZoom e as cópias locais usam ZoomIn, ZoomOut e LocateFixed. A da T08 fica embaixo à direita, só com o mais e o menos, e no computador do Ao vivo e do Replay o zoom fica embaixo à direita, a 40 do pé. Hoje: o zoom é um só, o ZoomDoMapa (mapa/ControlesDoMapa.jsx:59), com Plus, Minus e, onde a tela volta pro enquadre, a mira Crosshair, em todo mapa (C-228). A ControlesDeZoom (Mapa.jsx:306-308) e a ColunaDeZoom das Áreas só posicionam o ZoomDoMapa; a da Gestão de viagens fica embaixo à direita, com a mira, e a do computador do Ao vivo e do Replay, a 40 do pé.
+  - A documentação: A regra é 'o mesmo objeto, a mesma peça' (MEMORY e CHANGELOG de 30/11). 10-responsividade/componentes.md:44 diz que a coluna de zoom fica a 16 da borda de cima e da direita em toda largura.
+- **09-interacao/mapa.md:14 e telas/T05-ao-vivo/pecas/Legenda.jsx:31-70**
+  - O código: Os grupos Veículo, Funcionário e Rota aparecem sempre, até sem rota desenhada. Só os grupos Parada e Área dependem das Camadas.
+  - A documentação: 09-interacao/mapa.md diz que a legenda mostra só o que está no mapa naquele momento.
+- **03-design-system/movimento.md:94 e telas/T05-ao-vivo/T05.css:129, telas/T05-ao-vivo/pecas/marcadores.jsx:46, mapa/marcadores.jsx:73**
+  - O código: Só o translate do grupo .t05-vei anda, em --dur-marker. A seta gira pelo atributo transform do SVG, que o CSS não anima, então vira na hora. A regra .t05-seta-vei não tem elemento no código.
+  - A documentação: movimento.md (a linha Veículo) diz que o veículo 'desliza em linha reta até ela e gira pro rumo novo', em 600, linear.
+- **mapa/Mapa.jsx:227-231 e :216**
+  - O código: As setas do teclado movem a câmera em --dur-fast (120 ms). A roda marca o fim do movimento com um setTimeout de 160 ms escrito à mão no JS, que a varredura de tokens não pega.
+  - A documentação: A tabela Mapa de 03-design-system/movimento.md não lista as setas do teclado, e a lei não prevê duração escrita à mão.
+- **ds/pecas.css:396 e tokens.css:267-269** · **Corrigido em 02/12**
+  - O código: O .gl escreve blur(18px) em vez de var(--glass-blur). Com a transparência reduzida, o fundo vira --surface, mas o desfoque continua. Hoje: o .gl lê blur(var(--glass-blur)) no extras.css:208, que vem depois do pecas.css e vence: com a transparência reduzida, o desfoque zera junto com o fundo (C-228).
+  - A documentação: tokens.css diz que, sem transparência, o --glass-blur vai a 0px.
+- **telas/T02-rotas/T02.css:86 contra C-21 e a direção de 30/11**
+  - O código: O botão 'Incluir local no mapa' das Rotas (.gl.t02-incluir) tem 36 de altura.
+  - A documentação: C-21 e a direção de 30/11 ('tudo do mesmo tamanho') pedem 38 em todo controle de uma linha sobre o mapa.
+- **ds/extras.css:256 e mapa/BarraDoPlayer.jsx** · **Corrigido em 02/12**
+  - O código: A barra do player tem 38 de altura (ds/extras.css:258). Hoje: o comentário da barra (extras.css:314-317) diz a pílula de 38 com os botões de 32 (C-228).
+  - A documentação: O comentário da linha 256 ainda diz 'o vidro de 44, os botões de 32'.
+- **telas/T08-gestao-de-viagens/pecas/MapaDaViagem.jsx:1-7** · **Corrigido em 02/12**
+  - O código: A T08 usa a BarraDoPlayer sem régua e sem relógio: os botões, o anterior e o próximo, a velocidade e a etiqueta 'ao vivo'. Hoje: o cabeçalho diz o player do Replay sem a régua e sem a hora, com a etiqueta ao vivo no fim (MapaDaViagem.jsx:1-3; C-228).
+  - A documentação: O cabeçalho do arquivo ainda fala em 'Reproduzir, a régua e a hora, terminando em ao vivo ou em fim' e em 'arrastar a bolinha'.
+- **mapa/marcadores.jsx:149-150, telas/T01-areas/pecas/AreasNoMapa.jsx:10 e telas/T05-ao-vivo/pecas/CamadasDoAoVivo.jsx:1-3**
+  - O código: A área de operação usa --area-operacao (o azul da informação, pelo token da área), e o percorrido é uma linha só desde 02/12.
+  - A documentação: Os comentários ainda dizem 'operação em info a 14%' e 'a rota marcada (previsto, ocioso e realizado)'.
+- **telas/T09-violacoes-e-ocorrencias/T09.jsx:207-209 e telas/T10-registros-de-areas/T10.jsx:209-211**
+  - O código: O .kp das Violações e dos Registros de áreas sobrescreve o número com style inline (fontSize 24, altura 32) e o padding com 12 e 16.
+  - A documentação: ds/pecas.css:356 define o .kv em 26 px. A variante existe só como style solto, sem classe no ds/.
+- **06-prototipo/app/testes/fidelidade.mjs:44-60 contra CHANGELOG.md:59**
+  - O código: A régua da fidelidade compara a cor pixel a pixel (máximo dos três canais), sem nenhuma exceção de cor.
+  - A documentação: O CHANGELOG de 02/12 diz que a conferência de fidelidade passa a valer pra forma e pro texto, não pra cor. Com as cores do M2, o script reprova todos os quadros pela cor.
+- **05-recursos/mapa/mapa.md:63**
+  - O código: Os marcadores estão em src/mapa/marcadores.jsx (DesenhoDoVeiculo, DesenhoDaParada, DesenhoDaRodela, DesenhoDaUo).
+  - A documentação: O documento ainda manda copiar o desenho do HTML do quadro T05-02 e conferir com a folha 11 (o canvas).
+
+## As peças: Botao, Etiqueta, Sigla, TextoCortado, Icone, Logo
+
+- **Botao: o hover do apagado (src/ds/pecas.css, linhas 806, 808, 810, 812 e 840 contra 119 e 120)** · **Corrigido em 02/12**
+  - O código: Os quatro :hover e o da .pgv não excluem o apagado. No Chromium: o primário apagado ganha --primary-hover; o secundário, a borda --border-strong; o fantasma apagado (o Limpar) e a seta apagada da paginação ganham o fundo --surface-muted e o texto --foreground. Hoje: o extras.css:392-395 devolve o apagado ao repouso no hover (.bt.p.ds, .bt.s.ds, .bt.dg.ds e .bt.g.ds, a seta da paginação inclusive); medido no tocar apagado do player e na seta apagada do Log (C-228).
+  - A documentação: Folha 07 e lei P7: o apagado não reage como o botão vivo. O :active já exclui com :not([aria-disabled="true"]).
+- **Botao: o texto do apagado (pecas.css, linha 119)**
+  - O código: O rótulo do .bt.ds usa --subtle-foreground.
+  - A documentação: Lei V4 e a nota do token em tokens.css: o subtle-foreground fica só no ícone apagado e desabilitado, 'nunca texto'.
+- **Botao: a lixeira da linha (T01-areas/pecas/Passo2.jsx 157, Passo3.jsx 135; T04-parametros/modais.jsx 396)**
+  - O código: Todo Remover com lixeira é bt g io sm, sem o .dng. O .bt.g.dng existe no CSS e nenhuma tela usa.
+  - A documentação: Folha 07: 'Na linha, excluir é fantasma com lixeira, que fica vermelho no hover.'
+- **Botao: seis carregandos fora do padrão (T13-log/ExportarLog.jsx 78 a 80; T07-controle-de-passagem/Consulta.jsx 257 a 259; T02-rotas/Assistente.jsx 476 a 481; T01-areas/pecas/Assistente.jsx 215 a 217; T03-programacao-do-dia/ModalImportar.jsx 208 a 211; T07-controle-de-passagem/LocaisSalvos.jsx 344 a 347)**
+  - O código: Os seis carregam sem a classe .ld, então o cursor não vira progress. Os quatro primeiros usam o spinner na classe spinner em vez de spin. O Salvar área também não põe aria-disabled enquanto salva.
+  - A documentação: Folha 07 e o BotaoDoRodape: o carregando é .ld com o LoaderCircle em spin, aria-busy e aria-disabled.
+- **Botao: a dica do navegador (T03-programacao-do-dia/ModalImportar.jsx 209; T07-controle-de-passagem/LocaisSalvos.jsx 345; T03-programacao-do-dia/ModalEscala.jsx 45 a 55)**
+  - O código: O Importar apagado explica com o title nativo ('Nenhuma linha válida'), que não abre no foco nem no toque. O BotaoAcao do T03 não usa a useDica: o porquê fica só no .blk.
+  - A documentação: P7 e 09-interacao/controles.md: o apagado explica pela dica, que abre no mouse, no foco e no toque.
+- **Botao: .lg e .ct (pecas.css, linhas 128 e 132)**
+  - O código: As duas classes existem no CSS e nenhuma tela usa. No celular, o botão de 40 é o .mbt, e a contagem vai no texto do rótulo (Importar 2 escalas).
+  - A documentação: Folha 07: 'três tamanhos', com o lg de 40 pro celular.
+- **Etiqueta: o status dos Locais salvos (T07-controle-de-passagem/LocaisSalvos.jsx, linha 59)**
+  - O código: A coluna Status mostra o status de cadastro em pílula .tgx: Ativo com a bolinha, Rascunho sem.
+  - A documentação: Folha 09: 'Status não vira pílula colorida na tabela'. O status é a peça .sts.
+- **Etiqueta: .tgx.acc (pecas.css, linha 280)**
+  - O código: A variante accent existe no CSS e nenhuma tela usa.
+  - A documentação: Lei V12 e CLAUDE.md da raiz: o accent é só o previsto.
+- **Etiqueta: a classe .tg (pecas.css, linhas 77 a 80)**
+  - O código: O .tg é o desenho do interruptor de 32×18, e nenhuma tela usa. A etiqueta é só a .tgx.
+  - A documentação: 03-design-system/m2/textos/cartoes.json dá como fonte da Etiqueta 'src/ds/pecas.css (.tg, .tgx)'.
+- **Sigla: o espaço dentro de caixa flex (ds/Sigla.jsx comSiglas; ds/pecas.css 246 e 334)**
+  - O código: Dentro da .tab, o espaço de 'Por ' mede 0 e o gap entra no lugar. Ficam 8 px entre Por e UO, contra 3,3 px em 'Por rota'. No .hc ficam 4 px. Medido no Chromium: os dois não somam, como o colega tinha dito.
+  - A documentação: Lei P14 e os quadros: a sigla fica no lugar da palavra, com o espaço normal.
+- **Sigla: rótulos curtos sem a peça (T08-gestao-de-viagens/dados.js 129 e 140, com pecas/Detalhe.jsx 31; T11-indicadores-operacionais/dados.js 119, com Operacao.jsx 41; Operacao.jsx 128 e 141)**
+  - O código: 'Chegada na UO', 'Saída da UO' e 'Saída pontual da UO' aparecem com o UO cru, sem a dica e sem o nome pro leitor de tela.
+  - A documentação: Lei P14: no rótulo curto, a sigla leva o nome inteiro na dica do mouse e pro leitor de tela.
+- **Sigla: a dica no teclado (ds/Sigla.jsx, linhas 13 a 21)**
+  - O código: A abbr não tem tabIndex, então a dica da sigla não abre no teclado.
+  - A documentação: 09-interacao/controles.md: a dica aparece no mouse e no foco. A P14 pede só 'dica do mouse e leitor de tela'.
+- **Sigla: o pedido do Painel do CD sem UC (T05-ao-vivo/pecas/PainelDoCd.jsx, linha 38)**
+  - O código: 'Escolha a unidade de controle primeiro'
+  - A documentação: 09-interacao/decisoes.md (28/11, T05): 'Escolha a UC primeiro'. O texto ficou velho depois da P14 de 01/12.
+- **TextoCortado: o Registro com linhas={1} (T13-log/T13.jsx 196; pecas.css 337 e 348)**
+  - O código: No td.two, que tem white-space: nowrap, o texto longo é cortado seco, sem reticências, e a coluna fica nos 200 (medido no Chromium). A dica aparece. Com o mock, nenhum registro passa de 200.
+  - A documentação: Lei V11 e C-212: o que passa do lugar leva reticências e o texto inteiro na dica.
+- **TextoCortado: o aria-label (ds/TextoCortado.jsx, linha 23)**
+  - O código: O aria-label fica numa span sem role.
+  - A documentação: Nenhum documento do projeto fala disso. Pela ARIA 1.2, o papel genérico não aceita nome acessível.
+- **Icone: a contagem**
+  - O código: O código importa 89 ícones Lucide únicos (contados nos imports, igual ao M2.Icones; eram 92 até o zoom único de 02/12).
+  - A documentação: CLAUDE.md da raiz: '75 ícones Lucide' (contados em 28/11).
+- **Icone: o ⋯ de 40 dos Indicadores (T11-indicadores-operacionais/pecas.jsx, linhas 68 a 70)**
+  - O código: O bt s io mio leva o Ellipsis de 16. No Filtros e nas Tripulações ele leva o de 20.
+  - A documentação: O comentário de ds/Icone.jsx, linha 3: 'o ⋯ leva o i16 com 20'.
+- **Logo: o respiro da faixa (casca/casca.css, linha 12)**
+  - O código: .sb-logo tem padding: 1px 0 0 1px, ou seja, 1 px também em cima.
+  - A documentação: notas-de-construcao.md (Sidebar): só o padding-left de 1.
+- **Logo: a troca de tema (casca/Logo.jsx, linha 20)**
+  - O código: A logo relê as cores só quando o search do endereço muda. Se o tema troca sem mudar o endereço, ela fica com as cores velhas.
+  - A documentação: O comentário da peça e notas-de-construcao.md: 'a logo troca com o tema'.
+
+## As peças: CampoTexto, TextoLongo, Stepper, CampoData, CampoHora
+
+- **src/ds/Campos.jsx:93 e :136**
+  - O código: HORA_INVALIDA ('Hora vai de 00:00 a 23:59.') é exportada e nunca usada. A EntradaDeHora só chama aoInvalido(null), e a hora que não existe não chega a ser digitada.
+  - A documentação: 09-interacao/telas/T12.md:39 e :93: a hora que não existe diz 'Hora vai de 00:00 a 23:59.'
+- **src/telas/T03-programacao-do-dia/pecas/Campos.jsx:158**
+  - O código: O CampoHora da T03 usa a EntradaDeHora, sem lista.
+  - A documentação: O comentário do próprio arquivo ainda diz 'digita ou escolhe; a lista de 15 em 15 filtra enquanto digita'. componentes.md:37 e controles.md:60 já dizem que não há lista.
+- **src/ds/Campos.jsx:47-56 (TextoLongo)** · **Corrigido em 02/12**
+  - O código: Nenhuma tela usa a peça. O textarea sai só com .in .ta: letra de largura fixa, a alça de redimensionar, o placeholder com a transparência do navegador e nenhum aria-invalid. As telas montam o próprio textarea e completam no CSS delas (T08.css:130, T09.css:105-109), sem contador.
+  - A documentação: componentes.md:174 (folha 08): o texto longo tem 'a mesma anatomia do campo de texto'.
+- **src/ds/Campos.jsx:59-69 (Stepper)** · **Corrigido em 03/12**
+  - O código: O valor fica num span.tab-num sem .v: 16 px, sem divisórias, sem o mínimo de 72 e com a unidade sem muted. Os botões são 'bt g io sm' (28 x 28) com 'Menos' e 'Mais' e não ganham .ds na ponta. O Campo não recebe id. Só a Vitrine usa a peça. Hoje: o Stepper tem o Diminuir e o Aumentar, o número em span.v com a unidade em i, o .ds e a dica nas duas pontas, e o grupo com o nome do rótulo (o idRotulo do Campo); os Parâmetros o usam (src/ds/Campos.jsx:58-71).
+  - A documentação: pecas.css:171-175 foi escrito pra .stp com span.v e button.ds. As telas montam assim, com 'Diminuir' e 'Aumentar' (T04 pecas.jsx:52, T01 pecas/Campos.jsx:11, T07 Consulta.jsx:145).
+- **src/ds/pecas.css:171 (.stp overflow: hidden)** · **Corrigido em 03/12**
+  - O código: O anel de foco do botão do stepper (:focus-visible com 2 px de folga, app.css:14) sai cortado pela caixa; só o lado da divisa com o número aparece (conferido no navegador). Hoje: a caixa não recorta, e o anel aparece inteiro; o alvo de toque de 44 é uma regra só, pra toda caixa .stp (extras.css:248).
+  - A documentação: Lei V3 e o foco à vista em todo controle (anel de 2 com folga de 2).
+- **src/ds/pecas.css:818 (.in:hover)**
+  - O código: A regra de mouse em cima vem depois de .in.fc, .in.er e .in.ds (:158-161), com o mesmo peso. Com o mouse em cima, o campo com foco, com erro ou desligado perde o contorno dele e fica com --muted-foreground (conferido: o erro foi de #f0605c a #af9bba).
+  - A documentação: componentes.md (folha 08) e a seção 14-formularios.md, Estados: o erro tem contorno destructive e o foco tem contorno primary, sem exceção.
+- **src/ds/app.css:14 com src/ds/pecas.css:819 (.in-bt e textarea.in)**
+  - O código: Quando a própria caixa recebe o foco do teclado (o botão do CampoData e o textarea do TextoLongo e da T08), aparecem dois anéis: o contorno primary com o halo de 3 px focus-glow, e por cima o outline de 2 px primary a 2 px. Só a T09 tira o outline (T09.css:109).
+  - A documentação: A seção 14-formularios.md:55 e a folha 08: o foco do campo é o contorno primary e o halo 0 0 0 3px focus-glow.
+- **src/ds/Campos.jsx:75-77 (CampoData)**
+  - O código: O label não tem htmlFor e o botão não leva aria-label. O nome acessível fica só '16/09/2026' ou 'dd/mm/aaaa', sem o rótulo (conferido).
+  - A documentação: As montagens das telas põem aria-label `${rotulo}: ${valor}` (T02 campos.jsx:36, T04 pecas.jsx:77), ou ligam o label (T03 pecas/Campos.jsx:179-180).
+- **src/ds/Calendario.jsx:55-63 (CalendarioDia com aceitaFuturo={false})**
+  - O código: O porquê do dia bloqueado vai só no title, que só aparece com o mouse. No clique e no toque, nada acontece e nada explica. A seta 'Próximo mês' não bloqueia.
+  - A documentação: O comentário de Calendario.jsx:1-5, componentes.md:159 e a lei P7: o dia bloqueado diz o porquê no rodapé, no clique e no toque. Hoje isso só existe no CalendarioPeriodo.
+- **src/ds/Campos.jsx:38 (CampoTexto)**
+  - O código: O input não leva .tab-num. Os Parâmetros põem o tabular pelo CSS da tela (T04.css:60).
+  - A documentação: componentes.md:174 (folha 08): 'número sempre tabular'. Lei V6.
+- **src/telas/T12-relatorios/Exportar.jsx:52 e :56 vs T13-log/ExportarLog.jsx:57, T11 ExportarEventos.jsx:70, T07 Consulta.jsx:353, T02 Passos.jsx:83, T06 Painel.jsx:142**
+  - O código: No T12, a mensagem do erro de comparação fica no campo inicial, e o final só ganha o contorno. Nas outras telas, a mensagem fica no campo final.
+  - A documentação: A seção 14-formularios.md:247 (deste livro) diz que a mensagem fica no primeiro campo, como só o T12 faz.
+- **src/telas/T06-replay/T06.jsx:324 e :366**
+  - O código: 'A hora final vem depois da inicial.' com ponto final.
+  - A documentação: Nas outras telas, a mesma mensagem vem sem ponto (T02 MapaDaRota.jsx:123, T07 Consulta.jsx:326, T12 Exportar.jsx:56).
+- **src/telas/T07-controle-de-passagem/Consulta.jsx:184-192 (HoraOpcional)**
+  - O código: O rótulo leva '(opcional)' em peso 400, sem espaço no texto. O placeholder '--:--' é trocado por '00:00' ou '23:59' direto no DOM (useLayoutEffect).
+  - A documentação: A seção 14-formularios.md:346 manda não marcar o opcional: o obrigatório leva o asterisco.
+
+## As peças: CampoEscolha, Opcoes, CalendarioPeriodo, Alternador, Interruptor, Caixa
+
+- **Ancorado.jsx:60 (foco ao abrir a lista)** · **Corrigido em 02/12**
+  - O código: Um seletor só, e o querySelector devolve a primeira [role=option] da camada. Medido: na única com 'Veículo quebrou' escolhido, o foco em 'Cliente ausente' e o cursor .kb em 'Veículo quebrou'; na múltipla, o foco no 'Selecionar todos'. Hoje: o Ancorado procura uma de cada vez, o cursor do teclado da lista (.kb), a marcada e a primeira (Ancorado.jsx:60-64), e a Opcoes abre o cursor no escolhido da única e na primeira marcada da múltipla (Lista.jsx:33-38): o foco e o cursor abrem na mesma linha (medido no Módulo e no Usuário do Log, na UC e na velocidade do player; C-228).
+  - A documentação: P16 e o comentário do Ancorado: ao abrir, o foco vai pra opção marcada.
+- **Lista.jsx:34-38 e 71 com Ancorado.jsx:60 (múltipla)** · **Corrigido em 02/12**
+  - O código: O foco abre no Selecionar todos, mas o cursor já está na opção 0; a primeira seta pra baixo vai pra opção 1 (medido no Módulo do Log: 'Áreas' é pulada, o foco vai pra 'Rotas'). As setas nunca voltam pro Selecionar todos. Hoje: o foco e o cursor abrem juntos na primeira marcada, ou na primeira opção, e a primeira seta anda pra segunda (Lista.jsx:33-38, Ancorado.jsx:63). O Selecionar todos fica no alto (componentes.md:158) e fora das setas: se chega nele com Shift+Tab (C-228).
+  - A documentação: 09-interacao/filtros.md e P16: as setas andam pela lista a partir do começo.
+- **Campos.jsx:228 e 236 com Ancorado.jsx:44 (CampoEscolha, Esc)** · **Corrigido em 03/12**
+  - O código: O Esc chama focus() no div .in sem tabindex; o foco cai no body (medido). Com um botão de gatilho (o período) o foco volta certo. Hoje: o Esc devolve o foco pro primeiro elemento que recebe foco dentro do gatilho, o botão in-rot (Ancorado.jsx:61 e :114 a :119).
+  - A documentação: Ancorado.jsx:3-4 e 09-interacao/filtros.md: o foco volta pro gatilho.
+- **Campos.jsx:227 (CampoEscolha)** · **Corrigido em 03/12**
+  - O código: Não passa id pro Campo: o label.fh fica sem htmlFor e não nomeia o botão in-rot (medido). Hoje: o label.fh ganha o id (idRotulo), e o botão se chama pelo rótulo e pelo próprio texto (aria-labelledby, Campos.jsx:229 e :231); medido: 'Motivo* Cliente ausente'.
+  - A documentação: Folha 08: o rótulo do campo é o nome dele.
+- **Campos.jsx:233 (CampoEscolha, X sem rótulo)** · **Corrigido em 03/12**
+  - O código: O aria-label é `Limpar ${rotulo}`: 'Limpar undefined' no Copiar de outra linha (modais.jsx:139) e 'Limpar null' na correção da T07 (LocaisSalvos.jsx:140). Hoje: o X se chama Limpar e o nome inteiro do rótulo, ou só Limpar sem rótulo (Campos.jsx:235).
+  - A documentação: Lei 8 do protótipo: todo tocável tem nome acessível.
+- **Lista.jsx:99 com CampoEscolha titulo={null}** · **Corrigido em 03/12**
+  - O código: Sem buscaPlaceholder, a busca mostra 'Buscar ' e o aria-label é 'Buscar null' (medido). Acontece no Motivo da T08, com 12 motivos. Hoje: o CampoEscolha passa Buscar e o nome do campo em minúscula (Buscar motivo, Campos.jsx:239), e a Opcoes sem título e sem buscaPlaceholder diz Buscar (Lista.jsx:99).
+  - A documentação: 09-interacao/filtros.md: a busca diz onde procura.
+- **pecas.css:818 contra pecas.css:161 (CampoEscolha desligado)**
+  - O código: O .in:hover vem depois e muda a borda do desligado pra muted-foreground (medido).
+  - A documentação: A caixa de seleção desligada segura o hover (extras.css:233); o desligado não reage.
+- **pecas.css:805 (.opt.dis)** · o fundo: **Corrigido em 03/12**; o cursor do teclado continua
+  - O código: A linha apagada ganha o fundo surface-muted e o cursor do teclado com o mouse em cima. Hoje: a linha apagada não acende com o mouse e fica com o cursor normal (extras.css:75); o cursor do teclado ainda vai pra ela (Lista.jsx:116).
+  - A documentação: O menu segura o hover do apagado (.mn .mi:not([aria-disabled]), extras.css:115).
+- **Lista.jsx:109 e pecas.css:50 (vazio da busca)**
+  - O código: A linha do vazio é .opt, numa linha só com reticências: na camada de 340, 'Confira o código, a placa ou o modelo.' sai cortado (a prévia mostra).
+  - A documentação: P16: o vazio diz o que não achou e pede pra conferir.
+- **Lista.jsx:26 (ordem)**
+  - O código: Os marcados vêm primeiro só na múltipla e na com limite, com busca; na única, não.
+  - A documentação: 09-interacao/filtros.md: 'os marcados vêm primeiro ao abrir uma lista com busca', sem separar a única.
+- **Ancorado.jsx:9 e 27 (altura da lista)**
+  - O código: A lista vai até 24 do fim da janela; só a da Empresa para em 330 (casca.css:87).
+  - A documentação: componentes.md, folha 08: 8 itens inteiros e o 9º cortado.
+- **pecas.css:71 contra extras.css:57 (CalendarioPeriodo)** · **Corrigido em 03/12**
+  - O código: O .cal-atalhos .at vem depois e tira o fundo e a cor do .at.on; medido: fundo transparente, cor foreground, só o peso 500. Hoje: o .cal-atalhos .at.on devolve o fundo primary-soft e a cor primary (extras.css:57).
+  - A documentação: Folha 07 e .at.on: o atalho ativo com o fundo primary-soft e a cor primary.
+- **Calendario.jsx:35-47 (grade)**
+  - O código: Nenhum tratamento de tecla: os dias são botões no Tab, e o role=grid não tem linhas nem células.
+  - A documentação: 09-interacao/controles.md:85: as setas andam dentro do calendário.
+- **Calendario.jsx:41 e 103**
+  - O código: O porquê do dia bloqueado no mouse é o title do navegador, não a Dica do M2.
+  - A documentação: Calendario.jsx:4-5 e P7: o porquê na dica (a Dica da folha 09, com a espera de 300).
+- **Campos.jsx:269 e CSS (Alternador)**
+  - O código: A opção bloqueada recebe a classe ds, mas nenhuma regra pinta .sg button.ds: medido, a cor é a mesma das livres (muted-foreground). Só o hover não acende (extras.css:198).
+  - A documentação: 09-interacao/controles.md:51: a opção bloqueada fica apagada, com a dica.
+- **Campos.jsx:247-274 (Alternador)** · **Corrigido em 03/12**
+  - O código: Sem tratamento de tecla: a seta pra direita não muda a opção (medido). Cada opção é um botão no Tab. Hoje: as setas andam e marcam, com a volta na ponta, e o grupo é uma parada só no Tab (Campos.jsx:259 a :273).
+  - A documentação: 09-interacao/controles.md:85: as setas andam dentro do alternador.
+- **Campos.jsx:251-255 (Alternador)**
+  - O código: A marca só se mede quando muda valor, largura ou o número de opções; se a caixa muda de largura por fora, a marca fica com a medida antiga.
+  - A documentação: movimento.md (Alternador): o fundo fica embaixo da opção marcada e só desliza na troca.
+- **Campos.jsx:288 (Caixa, prop parcial)** · **Corrigido em 02/12**
+  - O código: Põe a classe mx (a grade da matriz, pecas.css:95), não pt: a caixa fica vazia e o Minus em primary-foreground não se vê (a prévia mostra).
+  - A documentação: Folha 08: o parcial do marcar tudo; o CSS do parcial é .ck.pt, que as caixas das telas usam.
+- **Campos.jsx:286 (Caixa, label.ckl)** · **Corrigido em 02/12**
+  - O código: Não existe CSS pra .ckl: o texto ao lado herda 16 px e encosta na caixa (a prévia mostra).
+  - A documentação: V5 e folha 08: texto de 13, com espaço entre a caixa e o texto.
+- **Campos.jsx:284 (Caixa)** · a desligada com o porquê: **Corrigido em 02/12**; o resto continua
+  - O código: Nenhuma tela usa a Caixa do ds (só a Vitrine.jsx:83); as telas têm seis caixas próprias com o desenho .ck (Tabela.jsx:82 e 91, T09 Fila.jsx:17, T01 ListaDasAreas.jsx:35, T05 Painel.jsx:76 e 99). A desligada da Caixa do ds é booleana e não explica.
+  - A documentação: O mesmo objeto, a mesma peça; e P7: o bloqueado explica.
+- **Campos.jsx:276-282 (Interruptor) e extras.css:193**
+  - O código: desligado é booleano e o porquê depende de a tela passar dica ou escrever na linha. O alvo de toque fica em 40 × 42.
+  - A documentação: P7: todo bloqueado explica. Lei 8 do protótipo: todo tocável chega a 44.
+
+## As peças: Toolbar, Chip, Atualiza, Abas, Sidebar, Topo, Gaveta
+
+- **Foco ao fechar o popover do chip e do campo do Mais filtros (Filtros.jsx:127-133 e :163-172; Ancorado.jsx:44)** · **Corrigido em 03/12**
+  - O código: O Esc chama focus() no div.chip ou no div.in-campo, que não recebem foco, e o foco cai no body. Escolher na lista (Enter ou clique) também fecha sem devolver o foco. Conferido com script na prévia. O Mais filtros e o ⋯ devolvem o foco certo, porque são botões. Hoje: o Esc e a escolha que fecha a lista devolvem o foco pro primeiro botão do div, o chip-rot ou o in-rot (Ancorado.jsx:60, :61 e :114 a :119).
+  - A documentação: 09-interacao/filtros.md:7 e o comentário do Ancorado.jsx: o foco volta pro chip.
+- **Ordem dos degraus da barra (Filtros.jsx:277-286)**
+  - O código: Os degraus: a sigla; os recortes pro Mais filtros; o lado direito curto; as secundárias pro ⋯; a UC até 144; a busca de 260 a 200; duas linhas.
+  - A documentação: 10-responsividade/componentes.md:16 (e as notas da folha 16 em notas-de-construcao.md:23): a busca vai a 200 e o indicador encurta antes de os recortes irem pro Mais filtros.
+- **Traço das Abas (extras.css:153)**
+  - O código: Só o transform tem transição (180). A largura do traço troca na hora.
+  - A documentação: movimento.md:72, Abas: o traço desliza até a aba nova e ajusta a largura.
+- **Mais ações no celular (Filtros.jsx:189-204)**
+  - O código: O ⋯ da própria barra (.bt.s.io.mio) abre o mesmo menu ancorado .mn do computador. As telas que precisam da folha montam o ⋯ delas e passam em direita.curto (T11/pecas.jsx:61-80, T07 Tripulacoes.jsx:146-160).
+  - A documentação: componentes.md:165, folha 07: no celular, o ⋯ da toolbar abre a folha de baixo.
+- **Menu do ⋯ da barra (Filtros.jsx:189-215)**
+  - O código: role menu com menuitem, mas sem as setas: só o Tab anda entre os itens. O ⋯ dos Indicadores, montado pela tela, tem setas, Home e End (andaNoMenu).
+  - A documentação: 09-interacao/controles.md:85: as setas andam dentro do menu; Home e End vão pras pontas.
+- **Até onde a UC encolhe (extras.css:19; Filtros.jsx:272)**
+  - O código: A UC com valor encolhe até 144 (.ytb .chip-uc.on { min-width: 144px }).
+  - A documentação: componentes.md:290, folha 16: em 1280 a UC encurta até 168. Já 10-responsividade/componentes.md diz 144.
+- **Casca em uso (pecas.css:663-673; casca.css:20-27, :62-80; Casca.jsx:55-57, :137, :149)**
+  - O código: O item da sidebar (.it) não muda com o mouse. O menu da topbar e o X da gaveta não têm dica. A Empresa aberta só ganha aria-expanded, sem CSS.
+  - A documentação: C-69 (decisoes_como.md:115) e folha 05: cada peça da casca nos estados repouso, hover, aberto e foco; o hambúrguer, o voltar e o X ganham a dica depois de 300 ms; a Empresa segue o chip da 07.
+- **Tratativa das Violações (T09.jsx:128)**
+  - O código: O recorte usa o campo `todas: 'Todas'`, mas a barra só lê `todos` (Filtros.jsx:165, :396). No Mais filtros e na folha do celular, o campo vazio mostra 'Todos'.
+  - A documentação: Os outros recortes da mesma tela (Rota, Severidade) e as outras telas usam `todos: 'Todas'`. Parece erro de digitação no código.
+- **Gaveta e Topo (Casca.jsx:120-156)**
+  - O código: A gaveta é role dialog com aria-modal=true, mas não move o foco ao abrir (ele fica no menu da topbar), não prende o Tab e, ao fechar, deixa o foco cair no body. O botão Abrir menu não tem aria-expanded.
+  - A documentação: O papel de diálogo modal, e o padrão das outras camadas (useCamada, FolhaDeBaixo), levam o foco pra dentro e devolvem ao fechar.
+- **Indicador de atualização (Filtros.jsx:360-366; T11.jsx:58-63)**
+  - O código: A função Atualiza escreve 'Atualiza a cada 30 s', com o curto no title. Os Indicadores montam à mão 'Atualiza em 30 s', com o curto em role img, aria-label e a dica. O número é fixo nos dois: nada conta nem atualiza.
+  - A documentação: 09-interacao/controles.md:26 e o comentário do código: 'o número troca no lugar' (M7). Os textos de cada tela (T09 e T11 textos.md) confirmam os dois textos diferentes pro mesmo indicador.
+- **Chip de escolha (pecas.css:242-244)**
+  - O código: O .tch está no CSS, mas nenhuma tela nem peça usa. A escolha rápida no código é o Alternador (.sg).
+  - A documentação: A folha 08 tem o chip de escolha como peça.
+
+## As peças: Tabela, Rodape, MostrarMais, ToastHost, Estado, Pedido, DicaHost
+
+- **Toast, a entrada**
+  - O código: O UmToast nasce com usePresenca(!t.saindo), que é true, e monta direto em data-estado="aberto" (presenca.js:25-32). A transição de entrada não roda: medido, opacidade 1 e transform none desde o primeiro quadro. Só a saída (120) e a subida dos de cima (180) animam.
+  - A documentação: movimento.md (Camadas, Toast), app.css:81-84 e o comentário do Toast.jsx:1: 'sobe 8 e aparece em --dur-base'.
+- **Tabela, a linha marcada com o mouse em cima** · **Corrigido em 02/12**
+  - O código: O .tbl tr:hover td (pecas.css:830) tem o mesmo peso do .tbl tr.sel td (346) e vem depois: com o mouse em cima, a marcada fica --surface-muted (medido). O mesmo vale pra 1ª coluna presa (extras.css:216-217). Só o T01 corrige isso no CSS dele (T01.css:31).
+  - A documentação: extras.css:231-232 corrige o mesmo caso na caixa ('a caixa marcada não perde a cor'). A linha não tem a correção.
+- **Toast, o botão Desfazer** · **Corrigido em 03/12**
+  - O código: É um <button class="lk"> sem reset. O .lk (pecas.css:133) não zera fundo, borda nem respiro. Medido: fundo cinza do navegador, borda 2px outset, respiro 1px 6px, 26 de altura. Hoje: o .lk:where(button) zera o fundo, a borda e o respiro do botão (pecas.css:134), e o Desfazer é o link sublinhado.
+  - A documentação: A folha 09 e a seção 10-retorno-e-estados desenham o Desfazer como link sublinhado. O palco faz o reset no dele (palco.css:97).
+- **Tabela, cabecalhoPreso**
+  - O código: Sozinho, o cabeçalho não gruda: o .tw é overflow: hidden (pecas.css:331) e prende o sticky. Cada tela põe overflow: clip no seu CSS (T13.css:9, T02.css:8, T03.css:12-13, T04.css:18, T07.css:165, T09.css:13, T10.css:11). Só com pointer: coarse a peça faz isso sozinha (extras.css:198).
+  - A documentação: Tabela.jsx:6-7 e a C-211 tratam o cabeçalho preso como comportamento da peça.
+- **Tabela, a linha clicável**
+  - O código: tr.clicavel não tem estilo no ds (medido: cursor auto). T04, T07 e T11 põem cursor: pointer, e T04 e T07 põem outline-offset: -2px, no CSS deles. A Programação do dia e a Gestão de viagens usam aoAbrir e não põem nenhum dos dois: a linha abre com o cursor de seta.
+  - A documentação: 09-interacao/controles.md trata a linha clicável como da tabela.
+- **Tabela, o teclado na linha**
+  - O código: Só Enter abre a linha (Tabela.jsx:176). Espaço não faz nada.
+  - A documentação: 09-interacao/controles.md:84: 'Enter e Espaço acionam botão, chip, caixa, aba e linha'.
+- **Tabela, a linha do grupo**
+  - O código: tr.grp é só título e contagem: não recolhe nem marca.
+  - A documentação: movimento.md:81 põe 'o grupo da tabela' entre os grupos que recolhem, com a seta girando.
+- **Tabela, o carregando**
+  - O código: A Tabela não tem estado de carregando. Só a fila das Violações tem esqueleto, na tabela própria.
+  - A documentação: movimento.md:83: 'se demorar, o esqueleto entra nas linhas e o rodapé fica'.
+- **Rodape, a seta apagada com o mouse em cima** · **Corrigido em 02/12**
+  - O código: O :hover do fantasma vem depois do .ds no CSS (pecas.css:810 e 840 contra 120 e 793). Medido: a seta apagada fica --foreground com fundo --surface-muted, igual à viva. Hoje: o extras.css:392-395 devolve o apagado ao repouso no hover (.bt.p.ds, .bt.s.ds, .bt.dg.ds e .bt.g.ds, a seta da paginação inclusive); medido no tocar apagado do player e na seta apagada do Log (C-228).
+  - A documentação: A folha 08 e a seção 13 dizem que a seta apagada fica em --subtle-foreground.
+- **Toast, a distância da borda**
+  - O código: A pilha fica a --space-6 (24) da direita e de baixo (extras.css:104). No celular, 15 px dos lados, escritos à mão, fora da escala (extras.css:107).
+  - A documentação: 10-responsividade/componentes.md:38 diz 'a 20'. 09-interacao/telas/T12.md:59 diz que 'a peça comum põe 20'.
+- **Toast de erro**
+  - O código: A peça faz o erro (erro: true), mas nenhuma tela chama. O toast não aceita outra ação além do Desfazer.
+  - A documentação: A C-54 e 09-interacao/telas/T12.md:61 pedem 'Arquivo não baixou' com o botão 'Baixar de novo'.
+- **Mostrar mais, o alvo de toque**
+  - O código: O botão tem 40 de altura, e o .bt::before cresce 7 em cima e 7 embaixo (extras.css:183): o alvo chega a 54.
+  - A documentação: C-154, 03-design-system/componentes.md:16 e 10-responsividade dizem 'de 40 com 44 de toque'.
+- **Pedido, os textos**
+  - O código: 'Escolha a unidade de controle' e 'Escolher a unidade de controle' (Estados.jsx:30). A dica do bloqueado é 'Escolha a unidade de controle primeiro'.
+  - A documentação: A C-156, 02-telas/textos-da-casca.md:37 e 03-design-system/componentes.md:12 escrevem 'Escolha a UC', 'Escolher a UC' e 'Escolha a UC primeiro'.
+- **Barra de lote, o texto do marcar todos**
+  - O código: `Marcar as ${total}`, no feminino, pras escalas (T03.jsx:384).
+  - A documentação: 03-design-system/componentes.md:17 diz 'Marcar os 45'.
+- **Dica, as cores**
+  - O código: Fundo --border e borda --border-strong (extras.css:110).
+  - A documentação: O comentário do Dica.jsx:1 e 03-design-system/componentes.md:201 dizem 'surface elevado com borda'.
+- **Dica no toque**
+  - O código: No toque, a dica abre no apagado, no .cab-i e no data-dica-no-toque (o texto cortado), e fecha no toque seguinte (Dica.jsx:85-89, 26-32).
+  - A documentação: movimento.md:131: 'No toque ... a dica não abre', sem a exceção do apagado (controles.md já tem a exceção).
+- **Dica e o leitor de tela**
+  - O código: A bolha (role=tooltip) não é ligada ao gatilho: não há aria-describedby. O porquê do apagado só chega ao leitor quando a tela o escreve ao lado (.blk).
+  - A documentação: A P7 pede que todo bloqueado diga o que falta. Pelo leitor de tela, o apagado só diz aria-disabled.
+- **Tabela, useTopoAoPaginar**
+  - O código: É exportado (Tabela.jsx:217-225), mas nenhuma tela usa. Cada uma repete a volta ao topo à mão (T13.jsx:177-182, T03.jsx:195-197).
+  - A documentação: O comentário de Tabela.jsx:6-7 e 217 apresenta a volta ao topo como comportamento da peça.
+- **T09, texto do Dia sem alerta**
+  - O código: 'Nenhuma violação nem ocorrência na unidade de controle Operação BH em 13/09.' (T09.jsx:281)
+  - A documentação: 02-telas/T09/textos.md:1304 escreve 'na UC Operação BH'.
+
+## As peças: Modal, PainelLateral, FolhaDeBaixo, SairSemSalvar, Ancorado
+
+- **Foco do Ancorado numa lista ao abrir** · **Corrigido em 02/12**
+  - O código: src/ds/Ancorado.jsx:59-61: um querySelector só, com os dois seletores separados por vírgula, devolve a primeira opção ligada em ordem de página. Na única, o foco abre na primeira opção, não na marcada; na múltipla, no Selecionar todos. Hoje: o Ancorado procura uma de cada vez, o cursor do teclado da lista (.kb), a marcada e a primeira (Ancorado.jsx:60-64), e a Opcoes abre o cursor no escolhido da única e na primeira marcada da múltipla (Lista.jsx:33-38): o foco e o cursor abrem na mesma linha (medido no Módulo e no Usuário do Log, na UC e na velocidade do player; C-228). Na múltipla, o foco não abre mais no Selecionar todos: o componentes.md:158 ("a múltipla começa no Selecionar todos") é lido como a linha do alto, como o comentário da Lista de 30/11 ("toda múltipla abre com o Selecionar todos no alto").
+  - A documentação: O comentário da linha 56 do próprio Ancorado.jsx e a direção de 30/11 dizem que o foco vai pra opção marcada (ou a primeira). componentes.md:158 (a múltipla começa no Selecionar todos) bate com o código.
+- **Mais ações e UC na barra do celular**
+  - O código: src/ds/Filtros.jsx:189-204 e :315: na Toolbar do celular, o ⋯ de 40 (bt s io mio) abre um Ancorado .mn e o chip da UC abre um Ancorado .pop. Só as telas com o ⋯ próprio (T07 Tripulacoes.jsx:156, T08 Menu.jsx:119, T11 pecas.jsx:71) usam a FolhaDeBaixo.
+  - A documentação: 03-design-system/componentes.md:165: 'o ⋯ da toolbar abre a folha de baixo'. 10-responsividade/regras.md:37: o popover e a lista de escolha, no celular, viram folha de baixo.
+- **Foco ao fechar o Ancorado (Esc e clique fora)** · o Esc: **Corrigido em 03/12**; o clique fora continua
+  - O código: src/ds/Ancorado.jsx:44-48: só o Esc chama alvo.current.focus(); o clique fora chama aoFechar('fora') sem mexer no foco. E no chip da barra e no CampoEscolha o alvo é um div sem foco (Filtros.jsx:77, Campos.jsx:228), então nem o Esc devolve o foco: ele cai no body quando a caixa desmonta. Hoje: o Esc devolve o foco pro gatilho e, quando o gatilho é uma caixa sem foco, pro primeiro elemento dentro dela que recebe foco; a camada que fecha com o foco dentro também devolve (Ancorado.jsx:60, :61 e :114 a :119). O clique fora continua sem mexer no foco.
+  - A documentação: 09-interacao/filtros.md:7 e o comentário do topo de Ancorado.jsx: 'Esc, clique fora e o próprio chip fecham, e o foco volta pro chip'.
+- **Quando o Ancorado abre em cima**
+  - O código: src/ds/Ancorado.jsx:26: com preferir='baixo', abre em cima só se o conteúdo não cabe embaixo E há mais espaço em cima do que embaixo.
+  - A documentação: 09-interacao/filtros.md:7 e 10-responsividade/componentes.md:37: 'se não cabe embaixo, abre em cima'.
+- **Foco ao abrir o Modal, o PainelLateral e a FolhaDeBaixo**
+  - O código: src/ds/Camadas.jsx:48-58: o foco vai pro primeiro campo só quando a pessoa chegou pelo teclado (ou pro elemento com data-foco-inicial). Pelo mouse, pelo toque ou pelo endereço, vai pra própria caixa, sem anel. A T04 força o primeiro input sempre (useFocoAoAbrir, src/telas/T04-parametros/pecas.jsx:294-301).
+  - A documentação: 09-interacao/controles.md:67: 'entra no primeiro campo do modal ao abrir'.
+- **SairSemSalvar: papel, aviso do navegador e caminhos que perguntam**
+  - O código: src/ds/Camadas.jsx:104 e :168: role='dialog'. Não há beforeunload em src, e nenhum arquivo de src/casca usa a peça: a sidebar, a troca de UC ou de empresa e o fechar da aba não perguntam. A pergunta só aparece nos modais e assistentes listados e na edição da forma da T01.
+  - A documentação: 07-decisoes/decisoes_como.md (C-53): 'sm de 440, alertdialog', aparece 'pela sidebar, pelo voltar, ... trocando aba, UC ou empresa' e 'Fechar a aba do navegador usa o aviso do próprio navegador'. A C-71 repete a pergunta ao trocar a UC ou a empresa.
+- **Cor do véu no claro**
+  - O código: 03-design-system/tokens.css:244: --veil: rgba(37, 26, 43, 0.36), o foreground #251A2B do M2.
+  - A documentação: 03-design-system/componentes.md:328: 'no claro a sombra e o véu usam o foreground (#1A1C2B)', a cor de antes de 02/12.
+- **Rodapé da lista de escolha**
+  - O código: src/ds/Lista.jsx:86-131: na múltipla, o .pf conta só o que está marcado ('1 selecionado', 'n selecionados', ou o texto do limite) e traz o Limpar; sem nada marcado, fica vazio. Na única, o rodapé só aparece com valor.
+  - A documentação: 03-design-system/leis.md:41 (P15) dá como exemplo de rodapé que só conta '10 opções' e '2 de 10 ativos'.
+- **Largura do .pop**
+  - O código: src/ds/pecas.css:44: .pop{width:340px}, número escrito à mão, sem var(--popover-filter-w).
+  - A documentação: tokens.css:136 define --popover-filter-w: 340px 'popover de filtro e Mais filtros', e o 06-prototipo/CLAUDE.md pede todo valor pelo token.
+
+## As peças: Mapa, ZoomDoMapa, TipoDeMapa, PainelDeCamadas, CartaoNoMapa, BarraDoPlayer
+
+- **03-design-system/movimento.md, Mapa, linha Camadas (180 entra, 120 sai)**
+  - O código: Só o Ao vivo anima a camada: cada uma é um <g class="cam-mapa"> com usePresenca (CamadasDoAoVivo.jsx:13-17; app.css:124-127). O MapaReplay.jsx não usa cam-mapa nem usePresenca, então no Replay o desenho entra e sai na hora.
+  - A documentação: Ligar e desligar uma camada faz o desenho aparecer com opacidade em 180 e sumir em 120, em todo mapa.
+- **07-decisoes/C-226 (linha 11) e 02-telas/T06-replay/tela.md:15 (Camadas "sempre aberto")**
+  - O código: O PainelDeCamadas recolhe e abre (aberto/aoAlternar, ControlesDoMapa.jsx:28-41). O Replay abre aberto com 768 ou mais de mapa e recolhido abaixo disso (T06.jsx:184).
+  - A documentação: No Replay, Camadas fica em cima à direita, sempre aberto.
+- **ControlesDoMapa.jsx:13 e 07-decisoes/C-226 (o Satélite "aparece apagado")**
+  - O código: Não há regra de CSS pra .sg button.ds. O Satélite fica com a cor de opção não marcada (--muted-foreground), e o .sg button:hover (pecas.css:826) pinta ele mesmo bloqueado. Só a dica e o aria-disabled dizem que está apagado.
+  - A documentação: O Satélite aparece apagado, com a dica.
+- **07-decisoes/C-226 (revista em 01/12: uma peça só pros controles) e folha 11** · **Corrigido em 02/12**
+  - O código: O código tem quatro colunas de zoom. ZoomDoMapa (ControlesDoMapa.jsx:55; Plus, Minus, Crosshair) no Replay e no Ao vivo. ControlesDeZoom (Mapa.jsx:307; ZoomIn, ZoomOut, LocateFixed), o padrão controles='zoom', hoje só nas Rotas. ColunaDeZoom das Áreas (T01-areas/pecas/ColunaDeZoom.jsx, uma cópia da ControlesDeZoom). E o Zoom da Gestão de viagens (MapaDaViagem.jsx:38-51; ZoomIn, ZoomOut, sem Centralizar). Hoje: o zoom é um só, o ZoomDoMapa (mapa/ControlesDoMapa.jsx:59), com Plus, Minus e, onde a tela volta pro enquadre, a mira Crosshair, em todo mapa (C-228). O botão do mapa também é um só, o BotaoDoMapa (ControlesDoMapa.jsx:81).
+  - A documentação: Os controles do mapa são uma peça só (ControlesDoMapa) pro Replay e pro Ao vivo, e o player da Gestão de viagens segue o mesmo modelo.
+- **src/ds/extras.css:257 (comentário da barra do player)** · **Corrigido em 02/12**
+  - O código: .player-mapa tem height: 38px (extras.css:258). Os botões são .bt.io de 32. Hoje: o comentário da barra (extras.css:314-317) diz a pílula de 38 com os botões de 32 (C-228).
+  - A documentação: O comentário diz "o vidro de 44, os botões de 32". O 44 ficou de antes da C-226.
+- **03-design-system/tokens.css:94 e :268 (--glass-blur)** · **Corrigido em 02/12**
+  - O código: O .gl escreve backdrop-filter: blur(18px) direto (pecas.css:396) e não lê var(--glass-blur). Com a transparência reduzida, o token vai a 0px mas o desfoque continua; só o --glass-bg vira surface. Hoje: o .gl lê blur(var(--glass-blur)) no extras.css:208, que vem depois do pecas.css e vence: com a transparência reduzida, o desfoque zera junto com o fundo (C-228).
+  - A documentação: O token --glass-blur é o desfoque do vidro, e com a transparência reduzida o vidro vira surface sólido, sem desfoque.
+- **09-interacao/mapa.md:15 ("cada marcador é alcançável por Tab")**
+  - O código: Parada, Uo, Agrupamento e Area com aoClicar recebem tabIndex 0 e role button, mas não tratam Enter nem Espaço (marcadores.jsx:39, :133, :141, :157). Só o Veiculo trata (marcadores.jsx:91). Os marcadores próprios do Ao vivo tratam (T05/pecas/marcadores.jsx:26). No SVG, o onClick não dispara no Enter. Além disso, o SVG inteiro do Mapa é aria-hidden="true" (Mapa.jsx:266-267), então o leitor de tela não anuncia nenhum marcador, nem os que recebem o foco.
+  - A documentação: Cada marcador é alcançável por Tab (e, por ser botão, deveria ser acionável pelo teclado e anunciado pelo leitor).
+- **src/mapa/CartaoNoMapa.jsx:45-83 (o ajuste ao abrir)**
+  - O código: Quando o cartão abre na mesma montagem do Mapa, com tam ainda 0, as layout effects do filho rodam antes da medida do Mapa: o lado e o ajuste se decidem pela vista vazia, e a câmera anda o que não precisava (visto na prévia; tirado da leitura do código, não conferido no app). O CartaoOuFolha escapa disso (com tam 0 põe a folha e só depois troca pro cartão). Mas o Replay usa o CartaoNoMapa direto (MapaReplay.jsx:407) e abre o popup na montagem nas referências T06-04, T06-05, T06-11 e T06-12.
+  - A documentação: C-22 e C-35: ao abrir, a câmera se ajeita o mínimo pro cartão caber inteiro. A documentação não fala desse caso.
+- **03-design-system/movimento.md, Mapa (o teclado e o duplo clique)**
+  - O código: As setas andam 64 px de tela em --dur-fast (120). O duplo clique aproxima 1,5× em --dur-base (Mapa.jsx:222-233).
+  - A documentação: A tabela do movimento do mapa não tem as setas nem o duplo clique. 09-interacao/mapa.md só diz que eles aproximam.
+- **src/ds/Ancorado.jsx:54-63 (comentário) e 09-interacao/filtros.md:15 e decisoes.md:291 (o foco vai pra opção marcada)** · **Corrigido em 02/12**
+  - O código: Na lista da velocidade da BarraDoPlayer, a própria camada Ancorado é o role="listbox". O querySelector('[role="listbox"]') procura só nos filhos, não acha, e o foco cai no primeiro role="option" (1×), qualquer que seja a velocidade marcada. Hoje: a camada que é o próprio listbox conta como lista (r.matches), e a marcada vem antes da primeira: o foco abre no 1× marcado (Ancorado.jsx:61-63; C-228).
+  - A documentação: Ao abrir, o foco vai pra opção marcada (ou pra primeira).
+
+## As peças: Veiculo, Parada, Uo, Agrupamento, Area, Previsto, Realizado
+
+- **SVG do mapa (src/mapa/Mapa.jsx:266-267) e todos os marcadores clicáveis (marcadores.jsx, T05 pecas/marcadores.jsx, T06 marcas.jsx, T07 Marcas.jsx, T08 marcas.jsx, T01 AreasNoMapa.jsx)**
+  - O código: O <svg> das camadas é aria-hidden="true". Os marcadores com role="button" ou role="img", aria-label e tabIndex 0 ficam dentro dele: o Tab chega neles, mas o papel, o rótulo e o aria-pressed não chegam ao leitor de tela.
+  - A documentação: 09-interacao/mapa.md (cada marcador é alcançável por Tab) e 17-mapa.md:389 (todo marcador clicável é role=button com aria-label, com os nomes acessíveis de cada tela).
+- **Parada, Uo, Agrupamento e Area da peça comum (src/mapa/marcadores.jsx:39, :133, :141, :157)**
+  - O código: Com aoClicar viram role="button" e tabIndex 0, mas não têm onKeyDown: Enter e espaço não clicam. Só o Veiculo trata o teclado (:91). O Replay usa a Parada direto (MapaReplay.jsx:364): lá a parada focada não abre pelo teclado.
+  - A documentação: 17-mapa.md:389 (todo marcador clicável deve clicar com Enter e espaço) e a regra Tudo responde do CLAUDE.md da raiz.
+- **Parada no Replay (telas/T06-replay/pecas/MapaReplay.jsx:359-367)**
+  - O código: A Parada usada direto não tem o círculo transparente de r 22: o alvo de toque fica nos 24 do desenho.
+  - A documentação: 09-interacao/mapa.md:36: todo alvo do mapa tem pelo menos 24 no mouse e 44 no toque.
+- **UO no Controle de passagem (telas/T07-controle-de-passagem/pecas/Marcas.jsx:15-28; T07.css:46-50)**
+  - O código: A UoMarca é clicável (rótulo 'CD Barreiro: marcar o ponto aqui'), mas não tem o .t07-area-de-toque. Por isso fica sem o alvo de 44 no toque e sem o anel de foco do teclado: o .t07-alvo tira o outline, e o anel do T07 mora no .t07-area-de-toque.
+  - A documentação: 09-interacao/mapa.md:36 (24 no mouse e 44 no toque) e 17-mapa.md:392 (o anel em --primary no :focus-visible).
+- **Legenda do Ao vivo, item Cerca da UO (telas/T05-ao-vivo/pecas/Legenda.jsx:65)**
+  - O código: A miniatura da cerca é pintada em --primary (preenchimento a 12% e contorno). A cerca no mapa (CercaDaUo, marcadores.jsx:19-22) é --muted-foreground desde 02/12.
+  - A documentação: Lei V12 (leis.md:21): a cerca da UO é neutra. marcadores.jsx:18: neutra desde 02/12.
+- **Comentário de telas/T08-gestao-de-viagens/pecas/marcas.jsx:13**
+  - O código: A cerca é desenhada em --muted-foreground (é a CercaDaUo comum).
+  - A documentação: O comentário diz "primary a 8%".
+- **Comentário de src/mapa/marcadores.jsx:1-3 e 03-design-system/componentes.md:78**
+  - O código: O realizado é --realizado (o verde da series-1), com o padrão cor='var(--realizado)' (marcadores.jsx:173).
+  - A documentação: "primary é o realizado e a ação" no comentário; "primary é a ação, o realizado e o mobs2 da logo" em componentes.md:78. A lei V12 e a P2, revistas em 02/12, dizem que o realizado não é o lima.
+- **Comentários de src/mapa/marcadores.jsx:149 e telas/T01-areas/pecas/AreasNoMapa.jsx:10**
+  - O código: A área de operação é var(--area-operacao), o azul da informação (#4fb0ee e, no claro, #0b6fb0).
+  - A documentação: Os dois comentários dizem "operação em info a 14%": a cor bate de novo desde 02/12, à noite; só o token tem outro nome (tokens.css:104, lei V12).
+- **Comentário de src/mapa/marcadores.jsx:60-61 (DesenhoDoVeiculo)**
+  - O código: Nenhuma tela passa corDaSeta. O veículo com a ignição desligada leva o aro e a seta em --warning (Ao vivo; a legenda também, Legenda.jsx:40).
+  - A documentação: O comentário diz que o parado com a ignição desligada leva a seta em --neutral-dot.
+- **Veículo sem comunicação (aovivo.json, V-019; telas/T05-ao-vivo/T05.jsx:173-177)**
+  - O código: O V-019, sem comunicação, chega com direcao 135 e é desenhado com a seta em --neutral-dot. Só um veículo sem direcao vira o disco sem seta.
+  - A documentação: Comentário de marcadores.jsx:62 e 17-mapa.md:303: "Sem rumo (sem comunicação), só o disco, sem seta".
+- **Área com o mouse em cima, nas Áreas (telas/T01-areas/T01.css:38-42)**
+  - O código: O mouse em cima só sobe o preenchimento a 24%, em --dur-fast, e só fora da marcada. O contorno não muda, e o nome já está sempre à vista.
+  - A documentação: 09-interacao/mapa.md:29 (Área): "o contorno engrossa e o nome aparece".
+- **03-design-system/m2/textos/secoes/17-mapa.md:344 (A UO e a cerca)**
+  - O código: Nenhum código liga o enquadre da UO à C-132. A C-132 é "No celular, uma folha por vez" (07-decisoes/C-132-...), e a própria 17-mapa.md a cita certo em :421 e :510.
+  - A documentação: "A cerca conta junto com a UO quando a câmera enquadra (C-132)": a referência à decisão está errada.
+- **Agrupamento no Ao vivo (telas/T05-ao-vivo/pecas/CamadasDoAoVivo.jsx:19-50, 101-107)**
+  - O código: Com as posições do mock, nenhum par de veículos na rua fica a menos de 26 px na tela em nenhum degrau. Os trios no mesmo ponto (V-031/V-055/V-059 e V-022/V-044/V-057) são espalhados antes de agrupar. Por isso o agrupamento nunca aparece no protótipo. A peça comum Agrupamento só é usada na Vitrine (Vitrine.jsx:112) e não põe cursor: pointer; o Ao vivo usa a cópia MarcadorDoAgrupamento.
+  - A documentação: componentes.md (folha 11) e 17-mapa.md:346-350 descrevem o agrupamento como parte visível do Ao vivo.
+- **Série do ativo no Replay (telas/T06-replay/dados.js:304-308, proximaSerie)**
+  - O código: O ativo novo leva a primeira série que nenhum item usa. Só com as cinco em uso a série repete, pela ordem de entrada.
+  - A documentação: 17-mapa.md:371: "a série do ativo, --series-1 a --series-5, na ordem em que entram".
+- **Miniaturas da legenda do Ao vivo (telas/T05-ao-vivo/pecas/Legenda.jsx:20-28, 46, 62)**
+  - O código: O halo da próxima na miniatura é --primary a 22%; no mapa é a 18% (marcadores.jsx:108). O tracejado da área de operação é 4/3 na miniatura e 8/5 no mapa. O previsto é igual nos dois desde a C-231: a linha de 6 com o miolo de 4.
+  - A documentação: Folha 11 e 17-mapa.md: a legenda repete o desenho do mapa. A diferença vale como escala de miniatura, mas não está nomeada em lugar nenhum.
+

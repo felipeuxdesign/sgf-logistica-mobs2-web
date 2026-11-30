@@ -1,0 +1,107 @@
+<!-- @dsCard group="Camadas" height=720 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Sair sem salvar</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var useRef = React.useRef;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var MOT = M2.mock.parametros.motivos;
+  var NM = MOT.novo_motivo_t04_04; // Recusa · produto fora da validade
+  var VAZIO = { nome: '', grupo: null, quem: 'motorista', foto: false, cliente: false, ativo: true };
+  var PREENCHIDO = { nome: NM.nome, grupo: NM.grupo, quem: NM.quem_escolhe, foto: NM.foto_obrigatoria, cliente: NM.do_cliente, ativo: NM.status === 'ativo' };
+
+  function espera() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--dur-spin').trim();
+    var ms = v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+    return Math.max(ms || 0, 400);
+  }
+
+  // a opção única da T04 (src/telas/T04-parametros/pecas.jsx:19-48), com o botão sem fundo do .t04-opcao (T04.css:56)
+  function OpcaoUnica(p) {
+    var refs = useRef([]);
+    var ix = p.opcoes.findIndex(function (o) { return o.valor === p.valor; });
+    var anda = function (ev, i) {
+      var j = null;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') j = (i + 1) % p.opcoes.length;
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') j = (i - 1 + p.opcoes.length) % p.opcoes.length;
+      if (j == null) return;
+      ev.preventDefault(); p.aoMudar(p.opcoes[j].valor); refs.current[j].focus();
+    };
+    var id = 'op-' + p.rotulo;
+    return e('div', { className: 'f', style: { width: '100%' } },
+      e('span', { className: 'fh', id: id }, p.rotulo, p.obrigatorio ? e('span', { className: 'rq' }, '*') : null),
+      e('div', { role: 'radiogroup', 'aria-labelledby': id, style: { display: 'flex', gap: 'var(--space-5)', height: 32, alignItems: 'center' } },
+        p.opcoes.map(function (o, i) {
+          var on = o.valor === p.valor;
+          return e('button', { key: o.valor, ref: function (el) { refs.current[i] = el; }, type: 'button', role: 'radio', 'aria-checked': on,
+            tabIndex: on || (ix < 0 && i === 0) ? 0 : -1, className: 'ln', onClick: function () { p.aoMudar(o.valor); }, onKeyDown: function (ev) { anda(ev, i); },
+            style: { border: 0, padding: 0, margin: 0, background: 'transparent', color: 'inherit', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' } },
+            e('span', { className: 'rd' + (on ? ' on' : ''), 'aria-hidden': 'true' }), o.rotulo);
+        })),
+      p.ajuda ? e('span', { className: 'hl' }, p.ajuda) : null);
+  }
+
+  // o Novo motivo da T04, com o Sair sem salvar por cima (src/telas/T04-parametros/modais.jsx:48-60 e :218-251)
+  function NovoMotivo(p) {
+    var s = useState(PREENCHIDO); var v = s[0]; var setV = s[1];
+    var base = useRef(JSON.stringify(VAZIO)); // o que o formulário era ao abrir: vazio
+    var pg = useState(true); var perguntando = pg[0]; var setPerguntando = pg[1];
+    var c = useState(false); var carregando = c[0]; var setCarregando = c[1];
+    React.useEffect(function () { if (!p.aberto) setPerguntando(false); else if (p.n) { setV(VAZIO); base.current = JSON.stringify(VAZIO); setCarregando(false); } }, [p.aberto, p.n]);
+    var muda = function (k) { return function (x) { setV(function (o) { var n = Object.assign({}, o); n[k] = x; return n; }); }; };
+    var sujo = JSON.stringify(v) !== base.current;
+    var tenta = function () { if (sujo) setPerguntando(true); else p.aoFechar(); };
+    var bloqueio = !v.nome.trim() && !v.grupo ? 'Dê um nome e escolha o grupo' : !v.nome.trim() ? 'Dê um nome ao motivo' : !v.grupo ? 'Escolha o grupo' : null;
+    var salva = function () { setCarregando(true); setTimeout(function () { setCarregando(false); p.aoFechar(); }, espera()); };
+    var linhaSw = function (rot, sub, k) {
+      return e('div', { className: 'ysr' }, e('span', { className: 'yst' }, e('span', null, rot), e('small', { className: 'hl' }, sub)),
+        e(M2.Interruptor, { ligado: v[k], aoMudar: muda(k), rotulo: rot }));
+    };
+    var cls = 'bt p' + (bloqueio ? ' ds' : '') + (carregando ? ' ld ctr' : '');
+    return e(React.Fragment, null,
+      e(M2.Modal, { aberto: p.aberto, aoFechar: tenta, titulo: 'Novo motivo', subtitulo: 'Desfecho que o funcionário escolhe no app', tamanho: 'md',
+        rodape: e(React.Fragment, null,
+          e('span', { className: 'hl' }, '* obrigatório'),
+          e('span', { className: 'sp' }),
+          bloqueio ? e('span', { className: 'blk', role: 'status' }, e(Icone, { de: I.CircleAlert, t: 14 }), bloqueio) : null,
+          e('button', { type: 'button', className: 'bt s', onClick: tenta }, 'Cancelar'),
+          e('button', { type: 'button', className: cls, 'aria-disabled': bloqueio || carregando ? 'true' : undefined, 'aria-busy': carregando || undefined,
+            onClick: function () { if (!bloqueio && !carregando) salva(); } },
+            e('span', { className: 'lbl' }, 'Salvar motivo'), carregando ? e(Icone, { de: I.LoaderCircle, className: 'spin' }) : null)) },
+        e(M2.CampoTexto, { rotulo: 'Nome', obrigatorio: true, ajuda: 'Aparece no app do funcionário, na lista de motivos.', valor: v.nome, aoMudar: muda('nome'), maxLength: 60 }),
+        e(OpcaoUnica, { rotulo: 'Grupo', obrigatorio: true, valor: v.grupo, aoMudar: muda('grupo'), opcoes: MOT.grupos.map(function (g) { return { valor: g.id, rotulo: g.nome }; }) }),
+        e(OpcaoUnica, { rotulo: 'Quem escolhe', ajuda: 'Motivo da torre não aparece no app.', valor: v.quem, aoMudar: muda('quem'), opcoes: [{ valor: 'motorista', rotulo: 'funcionário' }, { valor: 'torre', rotulo: 'torre' }] }),
+        e('div', { className: 'ysw' },
+          linhaSw('Exigir foto da situação', 'O app só fecha a não-entrega com a foto.', 'foto'),
+          linhaSw('Motivo do cliente', 'Conta à parte no relatório de entregas, sem pesar no funcionário.', 'cliente'),
+          linhaSw('Ativo no app', 'Desligado, some da lista no próximo sincronismo.', 'ativo'))),
+      e(M2.SairSemSalvar, { aberto: p.aberto && perguntando, aoContinuar: function () { setPerguntando(false); }, aoSair: function () { setPerguntando(false); p.aoFechar(); } })
+    );
+  }
+
+  function Vitrine() {
+    var s = useState(true); var aberto = s[0]; var setAberto = s[1];
+    var n = useState(0); var vez = n[0]; var setVez = n[1];
+    return e('div', { style: { minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--space-6)', background: 'var(--background)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+      e('span', { className: 'gt' }, 'Sair sem salvar'),
+      e('span', { className: 'gd' }, 'Com alteração, o Cancelar, o X e o Esc perguntam antes. O foco abre no Continuar editando.'),
+      e('div', null, e('button', { type: 'button', className: 'bt p sm lead nar', onClick: function () { setVez(vez + 1); setAberto(true); } }, e(Icone, { de: I.Plus }), 'Novo motivo')),
+      e(NovoMotivo, { aberto: aberto, n: vez, aoFechar: function () { setAberto(false); } })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

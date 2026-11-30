@@ -1,0 +1,52 @@
+/* O CSS do palco como está desenhado no canvas (prancha Palco · o protótipo da web, v473).
+   É referência de medida e de token: o palco de verdade mora em 06-prototipo/app/src/palco/ e pode organizar as classes como quiser,
+   mas os valores dos tokens --palco-* são estes. Nada aqui usa token do produto. */
+.pk{--palco-fundo:#1f1f1f;--palco-fundo-2:#2a2a2a;--palco-mesa:#333333;--palco-borda:#3d3d3d;--palco-moldura:#5c5c5c;--palco-tinta:#f5f5f5;--palco-tinta-2:#bdbdbd;--palco-tinta-3:#8a8a8a;--palco-marcado:#f5f5f5;--palco-marcado-tinta:#141414;--palco-veu:rgba(0,0,0,0.6);--palco-sombra:0 16px 48px rgba(0,0,0,0.55);--palco-raio:10px;--palco-fonte:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--palco-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+ position:absolute;inset:0;z-index:99;font-family:var(--palco-fonte);font-size:13px;line-height:20px;color:var(--palco-tinta);letter-spacing:0}
+.pk-veu{position:absolute;inset:0;background:var(--palco-veu)}
+.pk-mesa{position:absolute;inset:0;background:var(--palco-mesa)}
+.pk-sob{font-family:var(--palco-mono);font-size:11px;line-height:16px;letter-spacing:0.08em;text-transform:uppercase;color:var(--palco-tinta-3)}
+.pk kbd{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 7px;border-radius:6px;background:var(--palco-fundo-2);border:1px solid var(--palco-borda);font-family:var(--palco-mono);font-size:11px;line-height:16px;color:var(--palco-tinta)}
+/* o aviso de abertura */
+.pk-aviso{position:absolute;left:50%;top:50%;width:440px;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:14px;padding:28px;background:var(--palco-fundo);border:1px solid var(--palco-borda);border-radius:var(--palco-raio);box-shadow:var(--palco-sombra)}
+.pk-aviso h3{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.pk-aviso p{margin:0;color:var(--palco-tinta-2)}
+.pk-aviso p.t{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pk-aviso small{font-size:12px;line-height:16px;color:var(--palco-tinta-3)}
+.pk-pe{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
+.pk-pe.col{flex-direction:column;align-items:stretch;gap:12px}
+.pk-pe.col .pk-ok{width:100%;height:40px}
+.pk-ok{white-space:nowrap;height:36px;padding:0 16px;border:0;border-radius:var(--palco-raio);background:var(--palco-marcado);color:var(--palco-marcado-tinta);font:600 13px/20px var(--palco-fonte)}
+/* o painel */
+.pk-painel{position:absolute;top:0;right:0;bottom:0;width:360px;display:flex;flex-direction:column;background:var(--palco-fundo);border-left:1px solid var(--palco-borda);box-shadow:var(--palco-sombra)}
+.pk-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 12px 16px 20px;border-bottom:1px solid var(--palco-borda)}
+.pk-cab b{display:block;font-size:15px;line-height:22px;font-weight:600;margin-top:2px}
+.pk-x{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:var(--palco-tinta)}
+.pk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.pk-bl{display:flex;flex-direction:column;gap:8px;padding:14px 20px 0}
+.pk-sel{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 10px 0 12px;border-radius:var(--palco-raio);background:var(--palco-fundo-2);border:1px solid var(--palco-borda)}
+.pk-sel code,.pk-ln code{font-family:var(--palco-mono);font-size:12px;color:var(--palco-tinta-2)}
+.pk-sel svg{width:14px;height:14px;fill:none;stroke:var(--palco-tinta-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pk-lista{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:6px 12px 0;overflow:hidden}
+.pk-gr{padding:8px 8px 4px;font-size:12px;line-height:16px;color:var(--palco-tinta-3)}
+.pk-ln{display:flex;align-items:center;gap:10px;height:30px;padding:0 8px;border-radius:8px;white-space:nowrap}
+.pk-ln code{flex:0 0 46px}
+.pk-ln span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pk-ln.on{background:var(--palco-marcado);color:var(--palco-marcado-tinta)}
+.pk-ln.on code{color:var(--palco-marcado-tinta)}
+.pk-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:2px;border-radius:var(--palco-raio);background:var(--palco-fundo-2);border:1px solid var(--palco-borda)}
+.pk-seg span{display:flex;align-items:center;justify-content:center;height:28px;border-radius:8px;color:var(--palco-tinta-2)}
+.pk-seg span.on{background:var(--palco-marcado);color:var(--palco-marcado-tinta);font-weight:600}
+.pk-rod{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding:14px 20px 16px;border-top:1px solid var(--palco-borda);color:var(--palco-tinta-2)}
+.pk-rod .l{display:flex;align-items:center;gap:6px}
+.pk-rod a{color:var(--palco-tinta-2);text-decoration:underline;text-underline-offset:3px}
+.pk-rod code{font-family:var(--palco-mono);font-size:11px;line-height:16px;color:var(--palco-tinta-3)}
+/* a moldura do formato */
+.pk-mold{position:absolute;outline:1px solid var(--palco-moldura);background:#0f1120}
+.pk-mold img{display:block;width:100%;height:100%}
+.pk-rot{position:absolute;font-family:var(--palco-mono);font-size:11px;line-height:16px;color:var(--palco-tinta-2)}
+.pk-chips{position:absolute;display:flex;gap:4px}
+.pk-chips span{display:flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;border:1px solid var(--palco-borda);background:var(--palco-fundo);font-family:var(--palco-mono);font-size:11px;line-height:16px;color:var(--palco-tinta-2)}
+.pk-chips span.on{background:var(--palco-marcado);border-color:var(--palco-marcado);color:var(--palco-marcado-tinta)}
+.pk-alca{position:absolute;border-radius:3px;background:var(--palco-tinta)}
+.pk-aba{position:absolute;right:0;top:50%;width:6px;height:56px;margin-top:-28px;border-radius:3px 0 0 3px;background:var(--palco-tinta-2)}

@@ -1,0 +1,231 @@
+/* T07 · Controle de passagem. As peças são as dos quadros (pecas.css); aqui o arranjo da tela e as medidas que o quadro
+   escreve em linha, com as cores, os espaços e os tempos dos tokens. Todo seletor começa pela raiz da tela (.t07) ou por uma
+   classe só dela (.t07-*), pras camadas que vão pra fora da raiz (o painel da folha do celular, os modais, as folhas): o CSS
+   fica carregado nas outras telas. */
+
+/* a raiz não tem caixa: a topbar, a barra, as abas e o conteúdo seguem em coluna na casca (.tmain) */
+.t07 { display: contents; }
+
+/* ---------- a barra ---------- */
+/* a nota da Consulta por ponto vem logo depois da UC e encurta com reticências quando a largura não cabe (C-144) */
+.t07 .t07-nota { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Tripulações: o Mais filtros com o respiro do quadro (chip more lead: 12 dos dois lados) */
+.t07 .t07-barra-trip .chip.more { padding-right: var(--space-3); }
+/* no computador, Ativo e Com ocorrência ficam sempre no Mais filtros (09-interacao/filtros.md); a barra comum decide pela
+   medida, então a medida deles nunca cabe (contorno local; a mudança comum vai no relatório) */
+.t07 .t07-barra-trip-mais .ytb-medidor > [data-m="ativo"],
+.t07 .t07-barra-trip-mais .ytb-medidor > [data-m="com"] { flex: 0 0 2600px; }
+/* o ⋯ do tablet (Mais ações): o botão de 32 da barra */
+.t07 .t07-mais-acoes { width: 32px; padding: 0; justify-content: center; }
+.t07 .t07-mais-acoes .i16 { color: var(--muted-foreground); }
+/* no celular, o Filtros leva o ícone de 14, como o quadro (a barra comum põe 16) */
+.t07.t07-mob .mtb .mfl > .i14 { width: 14px !important; height: 14px !important; flex-basis: 14px !important; }
+
+/* as abas no celular: a aba de 44 numa linha de 48, e o traço a 1 da linha de baixo, como o quadro */
+.t07 .t07-abas-cel .tabs-faixa > .tab { height: 44px; }
+.t07 .t07-abas-cel .tabs-traco { bottom: 1px; }
+
+/* ---------- a Consulta por ponto ---------- */
+.t07 .t07-consulta, .t07.t07-mob .tcont.t07-consulta { padding: 0; flex-direction: row; gap: 0; }
+.t07 .t07-consulta-cel, .t07.t07-mob .tcont.t07-consulta-cel { flex-direction: column; }
+.t07 .t07-consulta > .t07-painel { width: 320px; flex: 0 0 320px; overflow: hidden; position: relative; }
+
+/* o mapa: a caixa recorta o mapa, que passa 24 em cima e embaixo (ver MapaDaConsulta) */
+.t07 .t07-mapa-caixa { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; background: var(--map-land); }
+.t07 .t07-consulta-cel .t07-mapa-caixa { flex: 0 0 324px; }
+.t07 .t07-mapa .mapa-atribuicao { visibility: hidden; }
+/* no tablet, o gerador dos quadros não contou a atribuição entre os obstáculos dos nomes (a Serra do Curral passa por baixo
+   dela no quadro): fora do layout, o motor não a mede */
+.t07.t07-tab .t07-mapa .mapa-atribuicao { display: none; }
+.t07 .t07-atribuicao { position: absolute; right: var(--space-2); font-size: 11px; line-height: 14px; color: var(--map-label); text-shadow: 0 0 3px var(--map-water); pointer-events: none; white-space: nowrap; }
+.t07 .t07-dica-mapa { background: var(--foreground); color: var(--background); pointer-events: none; }
+/* a dica que não cabe nem encostada (o celular de 360 pra baixo) quebra em duas linhas, na mesma pílula */
+.t07 .t07-dica-mapa { width: max-content; height: auto; min-height: 32px; white-space: normal; padding-top: var(--space-1); padding-bottom: var(--space-1); text-align: center; }
+.t07 .t07-dica-mapa .i16 { color: var(--background); }
+/* os alvos do mapa: a área de toque transparente (24 no mouse, 44 no toque) e o foco do teclado no anel dela */
+.t07 .t07-area-de-toque { fill: transparent; }
+@media (pointer: coarse) { .t07 .t07-area-de-toque { r: 22px; } }
+.t07 .t07-alvo { cursor: pointer; outline: none; }
+.t07 .t07-alca, .t07 .t07-pino { cursor: grab; outline: none; touch-action: none; }
+.t07 .t07-alvo:focus-visible .t07-area-de-toque, .t07 .t07-alca:focus-visible .t07-area-de-toque, .t07 .t07-pino:focus-visible .t07-area-de-toque { stroke: var(--primary); stroke-width: 2px; }
+/* a rodela cresce com o mouse em cima (09-interacao/mapa.md: o ponto cresce), em 120 */
+.t07 .t07-rodela { transform-box: fill-box; transform-origin: center; transition: transform var(--dur-fast) var(--ease); }
+@media (hover: hover) { .t07 .t07-alvo:hover .t07-rodela { transform: scale(1.2); } }
+
+/* o card da passagem no mapa (computador e tablet): 288, a 16 da esquerda e 40 de baixo do que se vê */
+.t07 .t07-card { position: absolute; left: var(--space-4); width: 288px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); display: flex; flex-direction: column; z-index: 3; }
+/* no mapa baixo (o tablet deitado), o card não passa do topo da caixa: a lista de rótulo e valor rola e a cabeça e os botões ficam */
+.t07 .t07-card { max-height: calc(100% - 64px - 24px - var(--space-4)); }
+.t07 .t07-card > .t07-card-cab, .t07 .t07-card > .t07-card-pe { flex: none; }
+.t07 .t07-card > .t07-card-kvl { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.t07 .t07-card-cab, .t07-folha-passagem .t07-card-cab { display: flex; align-items: flex-start; gap: 10px; padding: var(--space-3) var(--space-2) var(--space-2) var(--space-3); }
+.t07 .t07-card-quem, .t07-folha-passagem .t07-card-quem { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; }
+.t07 .t07-card-pessoa, .t07-folha-passagem .t07-card-pessoa { color: var(--foreground); }
+.t07 .t07-card-kvl, .t07-folha-passagem .t07-card-kvl { grid-template-columns: 96px minmax(0, 1fr); margin: 0; padding: 0 var(--space-3); font-size: 12px; line-height: 16px; }
+.t07 .t07-card-pe, .t07-folha-passagem .t07-card-pe { display: flex; gap: var(--space-2); padding: var(--space-3); border-top: 1px solid var(--border); margin-top: var(--space-3); }
+/* no celular, o card sobe como folha, por cima da folha da consulta (17) */
+.t07-folha-passagem { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; min-height: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px 16px 0 0; box-shadow: var(--shadow-md); display: flex; flex-direction: column; }
+.t07-folha-passagem .t07-folha-alca { display: flex; justify-content: center; padding: var(--space-2) 0 0; }
+.t07-folha-passagem .t07-folha-alca > i { width: 36px; height: 4px; border-radius: var(--radius-full); background: var(--border-strong); }
+
+/* o popup do instante (T07-17), embaixo da rodela, com a ponta */
+.t07 .t07-pop { position: absolute; width: 264px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); z-index: 4; }
+.t07 .t07-pop-cab { display: flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 6px 0 var(--space-3); border-bottom: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.t07 .t07-pop-placa { font-size: 12px; color: var(--muted-foreground); }
+.t07 .t07-pop-ign, .t07-folha-instante .t07-pop-ign { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--success-bg); border: 1px solid var(--success-brd); color: var(--success-fg); font-size: 12px; font-weight: 500; }
+.t07 .t07-pop-corpo, .t07-folha-instante .t07-pop-corpo { display: flex; flex-direction: column; gap: var(--space-1); padding: 10px var(--space-3) var(--space-3); }
+.t07 .t07-pop-linha, .t07-folha-instante .t07-pop-linha { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); font-size: 13px; line-height: 20px; }
+.t07 .t07-pop-k, .t07-folha-instante .t07-pop-k { color: var(--muted-foreground); white-space: nowrap; }
+.t07 .t07-pop-v, .t07-folha-instante .t07-pop-v { text-align: right; min-width: 0; }
+.t07 .t07-pop-ponta { position: absolute; top: -6px; width: 10px; height: 10px; background: var(--surface); transform: rotate(45deg); border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+.t07 .t07-pop-ponta.em-baixo { top: auto; bottom: -6px; border-left: 0; border-top: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+/* ---------- o painel (o mesmo no computador, no tablet e na folha do celular) ---------- */
+.t07-painel { display: flex; flex-direction: column; }
+.t07-painel .t07-cab { display: flex; align-items: center; gap: var(--space-2); height: 48px; flex: 0 0 48px; padding: 0 var(--space-4); border-bottom: 1px solid var(--border); }
+.t07-painel .t07-cab-t { font-size: 14px; line-height: 20px; font-weight: 600; }
+/* a área que rola (R7, C-211): o título fica preso em cima; com mouse, o trilho de 12 fica na borda e sai do respiro da
+   direita (16 vira 4 + 12 do trilho); no toque não há trilho (P12) e o respiro volta inteiro */
+.t07-painel .t07-rola { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; --t07-trilho: var(--space-3); }
+@media (pointer: coarse) { .t07-painel .t07-rola { --t07-trilho: 0px; } }
+.t07-painel .t07-corpo { display: flex; flex-direction: column; gap: 14px; padding: var(--space-4) calc(var(--space-4) - var(--t07-trilho)) var(--space-4) var(--space-4); flex: 0 0 auto; }
+.t07-painel.t07-painel-cel .t07-corpo { padding-bottom: 48px; }
+.t07-painel .t07-grade2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+/* o rodapé com Limpar e Aplicar fica preso embaixo da área que rola; com a lista embaixo, no tablet, a lista aparece 52 por
+   baixo dele (T07-04: a consulta reaberta empurra a lista pra baixo) */
+.t07-painel .t07-pe { display: flex; gap: var(--space-2); padding: var(--space-3) calc(var(--space-4) - var(--t07-trilho)) var(--space-3) var(--space-4); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: auto; position: sticky; bottom: 0; z-index: 2; background: var(--surface); flex: 0 0 auto; }
+.t07.t07-tab .t07-rola.t07-com-lista > .t07-pe { bottom: 52px; }
+.t07.t07-tab .t07-rola.t07-com-lista > .t07-lista-cab { position: sticky; bottom: -17px; z-index: 2; }
+.t07-painel .t07-linha16 { display: flex; align-items: center; justify-content: space-between; height: 16px; }
+.t07-painel .t07-resumo { display: flex; flex-direction: column; gap: 2px; padding: var(--space-4) calc(var(--space-4) - var(--t07-trilho)) var(--space-4) var(--space-4); border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+.t07-painel .t07-resumo-t { margin-top: 6px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.t07-painel .t07-lista-cab { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) calc(var(--space-4) - var(--t07-trilho)) var(--space-4) var(--space-4); border-bottom: 1px solid var(--border); flex: 0 0 auto; background: var(--surface); }
+.t07-painel .t07-lista { display: flex; flex-direction: column; flex: 0 0 auto; }
+.t07-painel .t07-linha { padding: 10px calc(var(--space-4) - var(--t07-trilho)) 10px var(--space-4); cursor: pointer; }
+.t07-painel .t07-linha[aria-pressed] { cursor: pointer; }
+@media (hover: hover) { .t07-painel .t07-linha[role="button"]:not(.on):hover { background: var(--surface-muted); } }
+.t07-painel .t07-linha:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.t07-painel .t07-linha-h { text-align: right; font-size: 12px; line-height: 16px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t07-painel .t07-agora { color: var(--destructive-fg); }
+/* o sem resultado (T07-06) e o pedido da UC (T07-15) ocupam o lugar da lista, centrados na largura do painel */
+.t07-painel .t07-vazio { flex: 1 0 auto; padding: var(--space-8) calc(var(--space-6) - var(--t07-trilho)) 33px var(--space-6); }
+.t07-painel .t07-vazio > span { text-wrap: balance; }
+.t07-painel .t07-pedido { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; }
+.t07-painel .t07-pedido > .sx { padding-right: calc(var(--space-6) - var(--t07-trilho)); }
+
+/* o link Gerenciar locais salvos: um botão com a cara do link de 12 do quadro */
+.t07-painel .t07-lk { padding: 0; border: 0; background: none; font-family: inherit; font-size: 12px; line-height: 16px; cursor: pointer; }
+/* o raio: o número cresce com o que se digita, e o "m" fica colado nele (o desenho do .stp .v) */
+.t07-painel .t07-stp:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-glow); }
+.t07-painel .t07-stp.t07-er { border-color: var(--destructive); }
+.t07-painel .t07-raio-num { display: inline-grid; }
+.t07-painel .t07-raio-num > span, .t07-painel .t07-raio-num > input { grid-area: 1 / 1; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; }
+.t07-painel .t07-raio-num > span { visibility: hidden; white-space: pre; }
+.t07-painel .t07-raio-num > input { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: center; outline: none; }
+/* os favoritos: a etiqueta é um grupo, o rótulo repete a consulta e o x apaga (o desenho do chip com a estrela e o x) */
+.t07-painel .t07-fav-rot { display: inline-flex; align-items: center; gap: 6px; height: 100%; min-width: 0; margin: 0 0 0 -12px; padding: 0 0 0 12px; border: 0; background: transparent; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+.t07-painel .t07-fav-txt { overflow: hidden; text-overflow: ellipsis; }
+.t07-painel .t07-fav-x { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin: 0 -10px 0 0; padding: 0 10px 0 0; box-sizing: content-box; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.t07-painel .t07-fav:has(.t07-fav-rot:focus-visible), .t07-painel .t07-fav:has(.t07-fav-x:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.t07-painel .t07-fav-rot:focus-visible, .t07-painel .t07-fav-x:focus-visible { outline: none; }
+@media (pointer: coarse) { .t07-painel .t07-fav-x::after { content: ""; position: absolute; top: -15px; bottom: -15px; left: -10px; right: -10px; } .t07-painel .t07-fav-rot { position: relative; } .t07-painel .t07-fav-rot::after { content: ""; position: absolute; left: 0; right: 0; top: -7px; bottom: -7px; } }
+
+/* as listas presas no campo (o endereço e o local salvo) */
+.t07-lb .li.two { cursor: pointer; }
+.t07-lb .li.t07-kb { background: var(--surface-muted); }
+.t07-lb .li:focus { outline: none; background: var(--surface-muted); }
+
+/* a folha da consulta no celular: a alça sobe e desce entre as três alturas; nunca cobre o mapa inteiro */
+.t07-folha-consulta { max-height: calc(100% - 260px); }
+.t07-folha-consulta .t07-alca-folha { width: 100%; margin: 0; border: 0; background: transparent; cursor: grab; }
+.t07-folha-consulta .t07-painel-cel { width: 100%; height: 100%; overflow: hidden; background: transparent; border: 0; }
+/* a folha do local salvo no celular: o X de 44 (o quadro e a folha 07) e as linhas da lista */
+.t07-folha-locais .shh > .bt.io, .t07-folha-acoes .shh > .bt.io, .t07-folha-instante .shh > .bt.io { width: 44px; height: 44px; }
+.t07-folha-locais .t07-local-cel { display: flex; flex-direction: column; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.t07-folha-locais .t07-local-cel-n { font-size: 14px; line-height: 20px; }
+.t07-folha-locais .t07-local-cel:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+/* Mais ações no celular: as linhas de 48 (folha 07) */
+.t07-folha-acoes .shb { gap: 0; }
+.t07-folha-acoes .t07-acao { display: flex; align-items: center; gap: 14px; width: 100%; height: 48px; padding: 0; border: 0; background: transparent; color: var(--foreground); font: var(--text-titulo-secao); font-weight: 400; text-align: left; cursor: pointer; }
+.t07-folha-acoes .t07-acao .i16 { color: var(--muted-foreground); }
+.t07-folha-acoes .t07-acao.ds { color: var(--subtle-foreground); cursor: default; }
+.t07-folha-acoes .t07-acao kbd { margin-left: auto; font: var(--text-meta); color: var(--subtle-foreground); }
+
+/* ---------- Tripulações ---------- */
+/* a página rola inteira, com a topbar, a barra e as abas presas (R15, C-211): o trilho de 12 fica na borda da janela, e o
+   respiro de 20 à direita vira 8 + 12; no toque não há trilho (P12) e o respiro volta inteiro */
+.t07 .t07-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.t07.t07-mob .t07-pagina { padding-right: 0; }
+@media (pointer: coarse) { .t07 .t07-pagina { padding-right: var(--space-5); } .t07.t07-mob .t07-pagina { padding-right: var(--space-3); } }
+/* sem teto de largura: em janela maior que o quadro, avisos, indicadores e tabela ocupam a largura toda (regra do Felipe, 29/11) */
+/* o cartão da tabela recorta o canto sem virar área que rola, pro cabeçalho grudar na página */
+.t07 .t07-pagina > .tw { overflow: clip; }
+.t07 .t07-avisos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.t07 .t07-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.t07.t07-tab .t07-kpis { gap: var(--space-3); }
+.t07.t07-mob .t07-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.t07.t07-mob .t07-kpis > .kp { padding: var(--space-3) 14px; }
+/* o ícone de ajuda: o tamanho do ícone; no toque, 44 de alvo sem mudar o desenho */
+.t07 .t07-ajuda { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 14px; width: 14px; height: 14px; border-radius: var(--radius-full); outline-offset: 2px; }
+@media (pointer: coarse) { .t07 .t07-ajuda::after { content: ""; position: absolute; inset: -15px; } }
+.t07 .t07-titulo-cel { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-2) var(--space-1) 0; }
+.t07 .t07-cartoes { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.t07 .t07-cartao { cursor: pointer; }
+.t07 .t07-cartao:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.t07 .tbl tr.clicavel { cursor: pointer; }
+.t07 .tbl tr.clicavel:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+/* no tablet a tabela rola de lado dentro do cartão, com a 1ª coluna presa (P8; a peça comum já prende) e o degradê na borda */
+.t07 .t07-ttw > .tw { width: 100%; }
+.t07 .t07-ttw .fade { z-index: 3; }
+
+/* ---------- os modais ---------- */
+/* os modais novos (a lista dos locais, a linha do tempo) vão até 32 da borda no computador e 16 no tablet, como os quadros
+   (divergencias.md: vale o quadro, 960 e 736 de altura), e o corpo rola por dentro (C-211) */
+.md.t07-modal-locais, .md.t07-modal-dia { max-height: calc(100vh - 2 * var(--space-8)) !important; }
+@media (max-width: 1199.98px) { .md.t07-modal-locais, .md.t07-modal-dia { max-height: calc(100vh - 2 * var(--space-4)) !important; } }
+.md.fs.t07-modal-locais, .md.fs.t07-modal-dia { max-height: none !important; }
+/* no tablet em pé, o endereço não fica mais estreito que no quadro do tablet (161): a tabela rola de lado antes */
+.t07-modal-locais td.wrap { min-width: 160px; }
+/* o endereço que quebra segue o quadro do tablet (a linha cresce com o texto, 10 em cima e 11 embaixo, como o .wrap da folha 11)
+   e não a altura fixa de 52 que a peça comum dá ao .wrap */
+.t07-modal-locais .tbl td.wrap { height: auto; padding-top: 10px; padding-bottom: 11px; line-height: 20px; }
+.t07-modal-locais .tbl tbody tr:last-child td.wrap { padding-bottom: 0; }
+.t07-modal-locais .t07-mascara { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); }
+.t07-modal-importar .t07-envio { display: flex; flex-direction: column; gap: var(--space-2); }
+.t07-modal-importar .dz { font-family: inherit; color: inherit; cursor: pointer; }
+.t07-modal-importar .t07-colunas { display: flex; flex-direction: column; gap: 6px; }
+.t07-modal-importar .t07-colunas-t { font-size: 13px; line-height: 20px; color: var(--foreground); }
+.t07-modal-editar .t07-grade-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); align-items: start; }
+.t07-modal-editar .t07-grade-inteira { grid-column: 1 / -1; }
+.md.fs.t07-modal-editar .t07-grade-form { grid-template-columns: minmax(0, 1fr); }
+.t07-modal-validacao .t07-corrige { width: 180px; }
+.t07-modal-validacao .t07-corrige .f { width: 100%; }
+
+/* ---------- o celular: o quadro que guarda o lugar do que fica no computador (T07-08, T07-09, T07-13) ---------- */
+.t07.t07-so-no-computador { display: flex; flex: 1; align-items: center; justify-content: center; }
+.t07 .t07-snc { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6); text-align: center; max-width: 300px; }
+.t07 .t07-snc-t { font-size: 14px; line-height: 20px; font-weight: 600; }
+.t07 .t07-snc-x { font-size: 13px; line-height: 20px; }
+
+/* o toast fica a 24 do canto, como os quadros (T07-05; a peça comum põe 20): contorno local enquanto a tela está aberta */
+#tela:has(.t07) .toast-pilha { right: var(--space-6); bottom: var(--space-6); }
+@media (max-width: 767px) { #tela:has(.t07) .toast-pilha { right: 15px; bottom: var(--space-4); } }
+
+/* ---------- o alvo de toque de 44 com pointer: coarse, sem mudar o desenho (C-29) ---------- */
+@media (pointer: coarse) {
+  /* os campos de digitar: a caixa do texto passa da borda do campo, por cima e por baixo, sem mexer no desenho */
+  .t07-painel .in > .in-campo-texto { height: 44px; margin: -7px 0; }
+  .t07-painel .t07-raio-num > input { height: 44px; margin: -14px 0; }
+  .t07-painel .t07-stp, .t07-painel .t07-stp .v, .t07-painel .t07-raio-num { overflow: visible; }
+  /* a alça da folha do celular */
+  .t07-folha-consulta .t07-alca-folha { position: relative; }
+  .t07-folha-consulta .t07-alca-folha::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -14px; }
+  /* a linha do Editar e do Exportar fica por cima da linha de baixo, pra área de toque do botão de 28 passar dela */
+  .t07-painel .t07-linha16, .t07-painel .t07-fav-linha { position: relative; z-index: 1; }
+  .t07-painel .t07-linha16 .bt.sm::before { top: -9px; bottom: -9px; }
+  .t07-painel .t07-stp .v i { pointer-events: none; }
+  .t07-painel .f > .in, .t07-painel .f > .t07-stp { position: relative; z-index: 1; }
+  /* o ⓘ do cabeçalho da tabela */
+  .t07 .cab-i { position: relative; }
+  .t07 .cab-i::after { content: ""; position: absolute; inset: -15px; }
+}

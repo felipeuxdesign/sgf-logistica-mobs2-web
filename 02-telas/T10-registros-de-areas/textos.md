@@ -1,0 +1,475 @@
+# Textos · T10 Registros de áreas
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado).
+
+## T10-00 · tela · ontem e hoje
+
+- Registros de áreas
+- UC: Operação Belo Horizonte
+- UO
+- Período: 16/09 a 17/09/2026
+- Área
+- Uso
+- Situação
+- Ativo
+- Registros
+- 6
+- entradas e saídas em 16 e 17/09
+- Viraram infração
+- 5
+- 1 abaixo da tolerância
+- Em curso agora
+- 1
+- V-008 na A-02, sem saída
+- Tempo em infração
+- 50 min
+- soma das infrações
+- Envios com falha
+- 1
+- reenviado sozinho
+- Por área
+- clique filtra · registro só vira infração depois da tolerância do lote
+- A-02 · Anel Rodoviário
+- 3 infrações
+- proibida · alerta ao entrar
+- A-01 · Hipercentro BH
+- 1 infração
+- proibida · alerta ao entrar
+- A-03 · Polo Contagem
+- 1 infração
+- operação · alerta ao sair
+- Área
+- Ativo · funcionário
+- Entrada
+- Saída
+- Tempo
+- Situação
+- Alerta
+- A-02 · Anel Rodoviário
+- proibida
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza · R-008
+- 11:02
+- em curso
+- 18 min
+- Infração em curso
+- Lido
+- WhatsApp · Torre Oeste
+- A-01 · Hipercentro BH
+- proibida
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro · R-014
+- 10:16
+- 10:22
+- 6 min
+- Infração encerrada
+- Lido
+- WhatsApp · Torre BH
+- A-02 · Anel Rodoviário
+- proibida
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes · R-022
+- 08:03
+- 08:05
+- 1 min 50 s
+- Abaixo da tolerância
+- não alerta
+- A-03 · Polo Contagem
+- de operação
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes · R-022
+- 07:12
+- 07:31
+- 19 min fora
+- Infração encerrada
+- Entregue
+- e-mail · Torre Oeste
+- A-02 · Anel Rodoviário
+- proibida
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves · fora de escala
+- 06:58
+- 07:02
+- 4 min
+- Infração encerrada
+- Falhou
+- e-mail · caixa cheia, foi na 2ª
+- A-02 · Anel Rodoviário
+- proibida
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza · R-008
+- 06:41
+- 06:44
+- 3 min
+- Infração encerrada
+- Entregue
+- WhatsApp · Torre Oeste
+- 6
+- registros
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- · R-008
+- Ativo · funcionário
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- · R-014
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- · R-022
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- · R-022
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- Ativo · funcionário
+- V-044 | MOB-5F77 -
+- Truck - 2020
+- 20452 -
+- Vanda Alves
+- · fora de escala
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- · R-008
+- Entrada
+- Saída
+- Tempo
+- Alerta
+
+## T10-01 · momento · detalhe do registro em curso
+
+- Registros de áreas
+- UC: Operação Belo Horizonte
+- UO
+- Período: 16/09 a 17/09/2026
+- Área
+- Uso
+- Situação
+- Ativo
+- Registros
+- 6
+- entradas e saídas em 16 e 17/09
+- Viraram infração
+- 5
+- 1 abaixo da tolerância
+- Em curso agora
+- 1
+- V-008 na A-02, sem saída
+- Tempo em infração
+- 50 min
+- soma das infrações
+- Envios com falha
+- 1
+- reenviado sozinho
+- Por área
+- clique filtra · registro só vira infração depois da tolerância do lote
+- A-02 · Anel Rodoviário
+- 3 infrações
+- proibida · alerta ao entrar
+- A-01 · Hipercentro BH
+- 1 infração
+- proibida · alerta ao entrar
+- A-03 · Polo Contagem
+- 1 infração
+- operação · alerta ao sair
+- Área
+- Ativo · funcionário
+- Entrada
+- Saída
+- Tempo
+- Situação
+- Alerta
+- A-02 · Anel Rodoviário
+- proibida
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza · R-008
+- 11:02
+- em curso
+- 18 min
+- Infração em curso
+- Lido
+- WhatsApp · Torre Oeste
+- A-01 · Hipercentro BH
+- proibida
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro · R-014
+- 10:16
+- 10:22
+- 6 min
+- Infração encerrada
+- Lido
+- WhatsApp · Torre BH
+- A-02 · Anel Rodoviário
+- proibida
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes · R-022
+- 08:03
+- 08:05
+- 1 min 50 s
+- Abaixo da tolerância
+- não alerta
+- A-03 · Polo Contagem
+- de operação
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes · R-022
+- 07:12
+- 07:31
+- 19 min fora
+- Infração encerrada
+- Entregue
+- e-mail · Torre Oeste
+- A-02 · Anel Rodoviário
+- proibida
+- V-044 | MOB-5F77 | Truck - 2020
+- 20452 - Vanda Alves · fora de escala
+- 06:58
+- 07:02
+- 4 min
+- Infração encerrada
+- Falhou
+- e-mail · caixa cheia, foi na 2ª
+- A-02 · Anel Rodoviário
+- proibida
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza · R-008
+- 06:41
+- 06:44
+- 3 min
+- Infração encerrada
+- Entregue
+- WhatsApp · Torre Oeste
+- 6
+- registros
+- A-02 · Anel Rodoviário · V-008
+- Dentro da área proibida desde 11:02, ainda sem saída
+- Dados do mapa ©2026 Google
+- Infração em curso
+- Área proibida
+- Ativo
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- Funcionário
+- 20445 - Rafael Souza
+- Rota
+- R-008 · Betim industrial
+- Regra do lote
+- Frota pesada · 24h · tolerância 2 min
+- Tempo
+- 11:02 até agora · 18 min
+- Alerta
+- Entrada em área proibida · não tratado
+- Linha do tempo
+- 11:02
+- Entrada detectada
+- cruzou o raio de 900 m a 41 km/h
+- 11:04
+- Tolerância vencida
+- 2 min dentro · virou infração e foi pra fila de Violações
+- 11:04
+- WhatsApp enviado
+- Torre Oeste · 3 destinatários com opt-in
+- 11:05
+- Parada não prevista
+- parado dentro da área desde então
+- 11:06
+- WhatsApp lido
+- 20461 - Josué Martins · Torre Oeste
+- Abrir no Replay
+- Fechar
+- Ver alerta
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- toque filtra
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- · R-008
+- Ativo · funcionário
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- · R-014
+- Entrada
+- Saída
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- · R-022
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- Ativo · funcionário
+- V-022 | MOB-7A08 -
+- Van - 2023
+- 20427 -
+- Carla Menezes
+- · R-022
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- Ativo · funcionário
+- V-044 | MOB-5F77 -
+- Truck - 2020
+- 20452 -
+- Vanda Alves
+- · fora de escala
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- Ativo · funcionário
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- · R-008
+- Entrada
+- Saída
+- Tempo
+- Alerta
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- 20445 -
+- Rafael Souza
+- Tempo
+- Alerta
+- 20461 -
+- Josué Martins
+- · Torre Oeste
+
+## T10-02 · estado · período sem registro
+
+- Registros de áreas
+- UC: Operação Belo Horizonte
+- UO
+- Período: 12/09 a 13/09/2026
+- Área
+- Uso
+- Situação
+- Ativo
+- Registros
+- 0
+- entradas e saídas em 12 e 13/09
+- Viraram infração
+- 0
+- nenhum registro no período
+- Em curso agora
+- 0
+- o período já fechou
+- Tempo em infração
+- 0 min
+- soma das infrações
+- Envios com falha
+- 0
+- nenhum envio
+- Por área
+- clique filtra · registro só vira infração depois da tolerância do lote
+- A-02 · Anel Rodoviário
+- nenhuma infração
+- proibida · alerta ao entrar
+- A-01 · Hipercentro BH
+- nenhuma infração
+- proibida · alerta ao entrar
+- A-03 · Polo Contagem
+- nenhuma infração
+- operação · alerta ao sair
+- Área
+- Ativo · funcionário
+- Entrada
+- Saída
+- Tempo
+- Situação
+- Alerta
+- Nenhum registro de 12 a 13/09
+- Nenhum ativo entrou nem saiu das áreas no período.
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+- toque filtra
+
+## T10-03 · estado · sem UC · a tela pede a UC
+
+- Registros de áreas
+- Unidade de controle
+- Unidade organizacional
+- Período: 16/09 a 17/09/2026
+- Área
+- Uso
+- Situação
+- Ativo
+- Escolha a unidade de controle
+- A lista mostra os registros das áreas da unidade de controle.
+- Escolher a unidade de controle
+
+## T10-04 · estado · sem período · a tela pede o período
+
+- Registros de áreas
+- Unidade de controle: Operação Belo Horizonte
+- Unidade organizacional
+- Período
+- Área
+- Uso
+- Situação
+- Ativo
+- Escolha o período
+- A lista mostra os registros do período escolhido.
+- Escolher o período

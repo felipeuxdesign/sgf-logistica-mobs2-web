@@ -1,0 +1,11 @@
+{
+ "_sobre": "Os casos da T08 Gestão de viagens: o estado que depende do dado e abre por ?estado=REFERENCIA. Alimenta o T08-08. Cancelar e corrigir km não pedem dado especial: a R-031 não iniciada e a R-022 concluída já estão em viagens.json, e o resultado de cada ação está em viagens.json, em acoes_de_excecao.",
+ "casos": [
+  {
+   "id": "viagens-dia-sem-viagem",
+   "referencia": "T08-08",
+   "descricao": "Um dia sem viagem: segunda, 21/09/2026. A escala do dia ainda não existe; as rotas fixas geram em 20/09, às 18:00, como na T03-10.",
+   "o_que_muda": "A Data da Gestão de viagens vai pra 2026-09-21. viagens.json não tem viagem nesse dia e resumo_do_dia não tem a data: a tabela fica com o cabeçalho e o vazio da 07 no lugar dela e do painel da viagem, a barra perde o resumo do dia, e o botão leva pra Programação do dia. Nenhum outro dado muda."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+<!-- @dsCard group="Filtros" height=264 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Atualiza</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var B = M.mock.base;
+  var UCS = B.ucs.map(function (u) { return { valor: u.id, rotulo: u.nome, curto: u.sigla }; });
+  var UOS = B.uos.map(function (u) { return { valor: u.id, rotulo: u.nome }; });
+  var HOJE = B.dia_nominal;
+
+  // o começo da barra das Violações e ocorrências (T09.jsx:122-125 e :346), com o Atualiza à direita
+  function Barra(p) {
+    var s = React.useState({ uc: UCS[0].valor, uo: null, data: HOJE });
+    var r = s[0]; var set = s[1];
+    var filtros = [
+      { id: 'uc', rotulo: 'UC', tipo: 'uc', valor: r.uc, opcoes: UCS },
+      { id: 'uo', rotulo: 'UO', tipo: 'uo', valor: r.uo, opcoes: UOS, bloqueado: r.uc ? null : 'Escolha a unidade de controle primeiro' },
+      { id: 'data', rotulo: 'Data', tipo: 'data', valor: r.data, padrao: HOJE, aceitaFuturo: false },
+    ];
+    return h(M.Toolbar, {
+      rotulo: 'Violações e ocorrências: filtros e ações', filtros: filtros, larguraFixa: p.largura,
+      aoMudar: function (id, v) { set(function (x) { var n = Object.assign({}, x); n[id] = v; return n; }); },
+      aoLimparTudo: function () {}, direita: M.Atualiza({ segundos: 30 }),
+    });
+  }
+
+  function Legenda(p) { return h('span', { className: 'fh' }, p.children); }
+
+  // a variante dos Indicadores operacionais, montada pela tela como T11.jsx:58-63 (outro texto; o curto com a dica e o aria-label)
+  function CurtoDosIndicadores() {
+    var dica = M.useDica('Atualiza em 30 s');
+    return h('span', Object.assign({ className: 'ytx', role: 'img', 'aria-label': 'Atualiza em 30 s' }, dica),
+      h(M.Icone, { de: M.Icones.RefreshCw, t: 14 }), h('span', { 'aria-hidden': 'true' }, '30 s'));
+  }
+  var LONGO_DOS_INDICADORES = h('span', { className: 'ytx' }, h(M.Icone, { de: M.Icones.RefreshCw, t: 14 }), 'Atualiza em 30 s');
+  function Coluna(p) { return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } }, h(Legenda, null, p.legenda), p.children); }
+
+  function Previa() {
+    var a = M.Atualiza({ segundos: 30 });
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', padding: 'var(--space-4)' } },
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-4) var(--space-8)', alignItems: 'flex-start' } },
+        h(Coluna, { legenda: 'Atualiza: longo' }, a.longo),
+        h(Coluna, { legenda: 'Atualiza: curto (o texto no title)' }, a.curto),
+        h(Coluna, { legenda: 'Indicadores (à mão): longo' }, LONGO_DOS_INDICADORES),
+        h(Coluna, { legenda: 'Indicadores: curto (dica e aria-label)' }, h(CurtoDosIndicadores))),
+      h(Legenda, null, 'Violações e ocorrências, como direita da barra: longo enquanto cabe (a UC e a UO já na sigla)'),
+      h(Barra, {}),
+      h(Legenda, null, 'A mesma barra em 600: o Atualiza encurta e a UC encolhe com reticências'),
+      h(Barra, { largura: 600 })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

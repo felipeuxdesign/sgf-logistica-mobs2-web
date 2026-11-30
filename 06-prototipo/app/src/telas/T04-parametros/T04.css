@@ -1,0 +1,123 @@
+/* T04 · Parâmetros. Todo seletor começa pela classe da tela (.t04): na raiz da tela (que não desenha caixa) e nas
+   camadas dela (os modais, a folha e as listas de escolha que ela abre). Medidas dos quadros; cores, tempos e espaços,
+   os tokens. */
+
+/* a raiz da tela não desenha caixa: a topbar, a barra, as abas e o conteúdo seguem na coluna da casca */
+.t04.t04-raiz { display: contents; }
+
+/* a página que rola (C-211, C-216): o trilho de 12 na borda da janela, começando embaixo das abas; o respiro de 20 da
+   direita vira 8 + os 12 do trilho, e a tabela segue com a largura do quadro */
+.t04 .tcont.t04-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.t04.t04-mob .tcont.t04-pagina { padding-right: 0; }
+/* no toque não há trilho desenhado (P12): o respiro volta inteiro */
+@media (pointer: coarse) {
+  .t04 .tcont.t04-pagina { padding-right: var(--space-5); }
+  .t04.t04-mob .tcont.t04-pagina { padding-right: var(--space-3); }
+}
+/* o cartão recorta o canto sem virar área que rola, pro cabeçalho da tabela grudar no topo da página que rola */
+.t04 .t04-pagina > .tw:not(.tw-de-lado), .t04 .t04-pagina > .ttw, .t04 .t04-pagina > .ttw > .tw:not(.tw-de-lado) { overflow: clip; }
+
+/* a linha do que a aba faz e a do cadeado, logo depois da UC (os quadros de Notificações e Envio de relatórios): a barra
+   do design system põe o que vai à direita depois do vão; aqui ela vem antes, e o lugar dos chips e o vão vão pro fim */
+.t04 .t04-barra-linha > .ylugar, .t04 .t04-barra-linha > .sp { order: 1; }
+.t04 .t04-barra-linha > .btn { order: 2; }
+.t04 .t04-barra-linha > .hl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* o dono no fim da linha das abas: a dica no foco do teclado */
+.t04 .t04-dono { white-space: nowrap; flex: 0 0 auto; }
+.t04 .t04-dono:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-xs); }
+
+/* no celular: as abas rolam de lado numa faixa de 48, com a linha de baixo e o degradê na borda da direita (folha 17) */
+.t04 .t04-abas-cel { position: relative; flex: 0 0 48px; overflow: hidden; background: var(--background); border-bottom: 1px solid var(--border); }
+.t04 .t04-abas-degrade { position: absolute; right: 0; top: 0; bottom: 0; width: 40px; background: linear-gradient(90deg, transparent, var(--background)); pointer-events: none; }
+
+/* a tabela de Motivos: a seta que aparece com o mouse fica depois do ⓘ, pra o ⓘ ficar onde o quadro põe */
+.t04 .cab-ordena .cab-i { order: 2; }
+.t04 .cab-ordena .seta-livre { order: 3; }
+.t04 .cab-i { display: inline-flex; }
+.t04 .cab-i:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-xs); }
+/* sem resultado: o cabeçalho e o estado no mesmo cartão (folha 09) */
+.t04 .t04-vazia > .tw { border: 0; border-radius: 0; flex: 0 0 auto; }
+
+/* a linha que abre o detalhe */
+.t04 .tbl tr.clicavel { cursor: pointer; }
+.t04 .tbl tr.clicavel:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.t04 .t04-cartao-toque { cursor: pointer; }
+.t04 .t04-cartao-toque:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+/* o vazio do Envio de relatórios: o botão é o estreito do quadro (bt p sm lead nar) */
+.t04 .t04-vazio-envio .bt.lead > .i16:first-child { margin-left: -2px; }
+
+/* ---------- os modais da tela ---------- */
+/* a peça a mais do cabeçalho (Copiar de outra linha) e o X dela entram como filhos do cabeçalho */
+.t04 .t04-cab-extra { display: contents; }
+/* o interruptor e a opção única são botões: sem a caixa do navegador */
+.t04 .sw { border: 0; padding: 0; }
+.t04 .t04-opcao { border: 0; padding: 0; margin: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.t04 .t04-opcao:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-xs); }
+/* o campo de número de 160, com o número tabular (T04-01, T04-11) */
+.t04 .t04-num .in { width: 160px; }
+.t04 .t04-num .in-campo-texto { font-variant-numeric: tabular-nums; }
+/* o Horário da janela: um rótulo só pros dois campos de hora */
+.t04 .t04-hora .fh { display: none; }
+/* o campo de escolha sem o X: o quadro mostra o valor sem ele; trocar é escolher outra opção (e Todas/Todos esvazia) */
+.t04 .in-campo > .fx { display: none; }
+/* a linha de cadastro da pessoa (Adicionar pessoa e o lápis) */
+.t04 .t04-cadastro { align-items: flex-start; }
+.t04 .t04-cadastro > .av, .t04 .t04-cadastro > .yx { margin-top: 2px; }
+/* a lista do Adicionar destinatário: o nome e o e-mail embaixo, em duas linhas */
+.t04 .t04-opt2 { height: auto; min-height: 44px; padding: 6px 10px; }
+.t04 .t04-opt2 > span:first-child { display: flex; flex-direction: column; }
+.t04 .t04-opt2 .t04-opt-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t04 .t04-opt2 small { font-size: 12px; line-height: 16px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* no tablet, o modal vai até 24 da borda (os quadros do tablet: 720 em 768), e o da assinatura e o do histórico até 16
+   (736); o corpo rola por dentro, com o título e o rodapé presos (P11). No computador vale a altura do design system */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .t04.md { max-height: calc(100vh - 2 * var(--space-6)) !important; }
+  .t04.md.t04-md-alto { max-height: calc(100vh - 2 * var(--space-4)) !important; }
+}
+
+/* a folha do histórico no celular: o X de 44, como no quadro */
+.t04.msh .shh > .bt.io { width: var(--touch); height: var(--touch); }
+
+/* o toast no canto dos quadros: 24 da direita e de baixo no computador e no tablet (no celular, 15 dos lados e 16 de
+   baixo, como já está); escopo pela presença da tela */
+@media (min-width: 768px) {
+  .tela:has(.t04.t04-raiz) .toast-pilha { right: var(--space-6); bottom: var(--space-6); }
+}
+.t04 .t04-hora { min-width: 0; }
+/* o degradê do cartão no tablet passa por cima do cabeçalho da tabela, como no quadro (o cabeçalho que acompanha a
+   página e a 1ª coluna presa ficam por baixo dele) */
+.t04 .ttw > .fade { z-index: 3; }
+/* no celular a faixa que rola ocupa a largura inteira, com o respiro de 8 dentro dela, que rola junto (o quadro) */
+.t04 .t04-abas-cel .tabs-faixa { padding: 0 var(--space-2); }
+.t04 .t04-abas-degrade.esq { right: auto; left: 0; background: linear-gradient(270deg, transparent, var(--background)); }
+
+/* o alvo de toque de 44 (lei 8 do protótipo) nas peças da tela que o design system ainda não cobre, sem mudar o desenho:
+   o ⓘ do cabeçalho e a linha de 40 que abre o detalhe (Motivos e as listas); o menos e o mais do stepper são do ds */
+@media (pointer: coarse) {
+  .t04 .cab-i { position: relative; }
+  .t04 .cab-i::after { content: ""; position: absolute; inset: -15px; }
+  .t04 .ttw { overflow-clip-margin: var(--space-2); }
+  .t04 .tbl:not(.l52) tr.clicavel > td { position: relative; }
+  .t04 .tbl:not(.l52) tr.clicavel > td::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; bottom: -2px; }
+  /* o cabeçalho vazio da coluna das ações (preso no topo) deixa passar o toque pro lápis da 1ª linha */
+  .t04 .tbl th.ca { pointer-events: none; }
+}
+
+/* no celular, os cartões numa grade: uma coluna até caber dois de 320 lado a lado (de 672 a 767, duas colunas;
+   10-responsividade/regras.md, faixa de 480 a 767) */
+.t04 .t04-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-2); align-items: start; }
+/* abaixo de 1024 as seis abas e o dono não cabem: a faixa das abas rola de lado e apaga na borda que ainda tem aba */
+.t04 .t04-abas.corta-d .tabs-faixa { -webkit-mask-image: linear-gradient(90deg, black calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, black calc(100% - 40px), transparent); }
+.t04 .t04-abas.corta-e .tabs-faixa { -webkit-mask-image: linear-gradient(270deg, black calc(100% - 40px), transparent); mask-image: linear-gradient(270deg, black calc(100% - 40px), transparent); }
+.t04 .t04-abas.corta-e.corta-d .tabs-faixa { -webkit-mask-image: linear-gradient(90deg, transparent, black 40px, black calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, black 40px, black calc(100% - 40px), transparent); }
+/* a barra com a linha do que a aba faz fica numa linha só: a linha encurta com reticências antes de a ação descer */
+.t04 .ytb.t04-barra-linha.duas { flex-wrap: nowrap; height: 56px; padding-top: 1px; padding-bottom: 0; }
+/* o relatório e o escopo da assinatura: a coluna que cede quando a tabela aperta, com reticências (o nome inteiro na
+   dica do navegador); as outras colunas ficam na largura do quadro */
+.t04 .tbl td.t04-col-elastica { max-width: 0; }
+.t04 .tbl td.t04-col-elastica > b, .t04 .tbl td.t04-col-elastica > small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* o teto de 2560 (02-telas/responsivo.md): daí pra cima o conteúdo para de crescer e fica à esquerda, junto da barra */
+.t04 .t04-pagina > * { max-width: calc(2560px - var(--sidebar-w) - 2 * var(--space-5)); }

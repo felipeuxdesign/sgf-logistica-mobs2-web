@@ -1,0 +1,30 @@
+# Movimento · T01 Áreas
+
+Valem as regras de `03-design-system/movimento.md` e da folha 21: hover e pressão em `--dur-fast` (120 ms, pressão é escala 0,97), popover, menu e toast em `--dur-base` (180 ms), modal e painel em `--dur-slow` (220 ms), a saída na duração de baixo, dica depois de 300 ms e só com mouse, uma curva só (`--ease`). Não anima: entrada de tela, número contando e nada em loop. Com reduzir movimento, tudo troca no lugar. Nenhuma duração abaixo é nova: cada linha aponta pra peça de `movimento.md`.
+
+## Nesta tela
+
+- **Marcar uma área** (T01-01), na lista ou no mapa: as duas marcam no mesmo quadro. A linha troca o fundo em 120 (`movimento.md · Listas e dados · Linha de tabela e de lista`); a área ganha o contorno de 3 no lugar, sem animar a espessura (M5). Com o mouse em cima, o preenchimento da área sobe em 120, a resposta ao gesto (M2).
+- **Painel de detalhe que empurra a lista** (T01-01, computador): `movimento.md · Camadas · Painel de detalhe que empurra a lista`. Entra: a lista toma a largura nova no primeiro quadro, e o conteúdo do painel aparece e anda 16 da direita, em 220. Sai: o painel some em 180 e a lista volta à largura inteira no fim. Clicar em outra área troca o conteúdo no lugar, sem fechar.
+- **Painel lateral por cima** (T01-01, tablet): `movimento.md · Camadas · Painel lateral`. Entra inteiro da borda da direita, com o véu junto, em 220; volta pra borda em 180.
+- **Enquadrar a área marcada**, e Centralizar: a câmera vai até o enquadre em 220 (`movimento.md · Mapa · Enquadrar`). Aproximar e Afastar: um degrau em 180 (`movimento.md · Mapa · Zoom pelos botões`). Arrastar e a roda seguem o gesto, sem atraso e sem inércia (`movimento.md · Mapa · Arrastar o mapa e a roda do mouse`).
+- **A lista que rola dentro do cartão** (T01-09, T01-10): a rolagem é a do navegador, sem animação própria. O cabeçalho e a linha do grupo ficam presos, e o fio embaixo do grupo aparece só enquanto ele está preso. A cor do polegar troca em 120 com o mouse em cima e no arrasto (`movimento.md · Controles · Barra de rolagem`). Marcar no mapa uma área fora da vista leva a linha à vista no mesmo gesto.
+- **Chips da barra**: preencher e esvaziar trocam a cor em 120, e o texto novo entra pronto (`movimento.md · Controles · Chip de filtro`). O popover do chip aparece e anda 4 pra baixo em 180 e some em 120 (`movimento.md · Camadas · Popover de filtro, menu, lista de escolha…`). Filtrar troca as linhas no lugar (`movimento.md · Listas e dados · Ordenar, filtrar e paginar`).
+- **⋯ da área**: o menu de ações entra e sai como o popover (`movimento.md · Camadas · Popover de filtro, menu…`).
+- **Barra de lote**: aparece no lugar dela, com opacidade, em 180 e sai em 120 (`movimento.md · Listas e dados · Barra de lote`). A caixa marca em 120 (`movimento.md · Controles · Caixa de seleção e opção única`).
+- **Nova área e Editar área**: o assistente abre no modal grande (`movimento.md · Camadas · Modal`): o véu aparece e a caixa sobe 8, juntos, em 220; fechar apaga os dois em 180. Trocar de passo marca a etapa na hora e troca o conteúdo com opacidade em 120, sem deslizar de lado (`movimento.md · Controles · Etapas do assistente`).
+- **Sair sem salvar** e **Inativar a área**: o modal de confirmação entra por cima do que estiver aberto, igual ao modal, e o de trás não se move (`movimento.md · Camadas · Modal sobre modal`).
+- **Passo 1**: o cartão de opção do Uso marca em 120 (`movimento.md · Controles · Caixa de seleção e opção única`); Polígono e Raio deslizam o fundo da opção marcada em 180 (`movimento.md · Controles · Alternador`).
+- **Desenhando** (T01-02): cada clique põe o ponto na hora, e a linha até o ponteiro acompanha sem atraso; fechada a forma, o preenchimento aparece em 180 (`movimento.md · Mapa · Desenho da área`). O primeiro ponto cresce quando o ponteiro chega perto, a resposta ao gesto, em 120 (M2). Importar KML põe o polígono no lugar de uma vez, e a câmera enquadra a forma em 220 (`movimento.md · Mapa · Enquadrar`).
+- **Editando a forma** (T01-06): o canto, a alça do meio e a alça do raio seguem o gesto, sem atraso e sem mola; a medida e os metros trocam no lugar (`movimento.md · Mapa · Alça, ponto e raio`). A faixa de Desfazer e Salvar forma já está lá: não entra animada.
+- **Passo 2**: os dias marcam em 120 (`movimento.md · Controles · Caixa de seleção e opção única`); a lista de escolha da severidade e do modelo do ativo abre em 180 e fecha em 120 (`movimento.md · Camadas · Popover de filtro, menu, lista de escolha…`); o lote adicionado entra no lugar, pronto, junto com a lista (M6).
+- **Passo 3**: o interruptor desliza e o trilho troca de cor juntos, em 120 (`movimento.md · Controles · Interruptor`); o alternador da prévia desliza em 180 (`movimento.md · Controles · Alternador`).
+- **Campos**: o foco aparece na hora (`movimento.md · Controles · Campo · foco`); o erro troca a borda e mostra a mensagem só com opacidade, em 120, sem tremer (`movimento.md · Controles · Campo · erro`).
+- **Salvar área, Salvar forma e Inativar área**: o botão carrega com o spinner no lugar do ícone, 800 por volta, linear, sem mudar de largura (`movimento.md · Controles · Botão carregando`). O toast sobe 8 e aparece em 180, fica 4 s e some em 120 (`movimento.md · Camadas · Toast`).
+- **Avisos no lugar** (a recusa do KML, o canal apagado da conta sem WhatsApp): entram junto com o conteúdo, sem movimento (`movimento.md · Camadas · Aviso no lugar`).
+- **Bloqueios com dica** (o Nova área e a UO sem UC, o Continuar): a dica espera 300 ms com o mouse parado e aparece em 120 (`movimento.md · Camadas · Dica`); no toque, não abre.
+- **Celular**: a folha de Filtros e a lista da UC sobem da borda de baixo, com o véu, em 220, e voltam em 180 (`movimento.md · Camadas · Folha de baixo, no celular`). O detalhe da área em tela cheia entra no lugar, como trocar de tela (`movimento.md · Tela · Trocar de tela`).
+
+## Em toda tela
+
+- Na casca: o item do menu reage em 120 ms; abaixo de 1200 a sidebar vira gaveta e entra em 220 ms (`movimento.md · Camadas · Sidebar por cima, no tablet e no celular`); o menu da conta abre pra cima em 180 ms.

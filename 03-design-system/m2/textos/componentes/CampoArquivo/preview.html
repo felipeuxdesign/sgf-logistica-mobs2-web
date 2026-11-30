@@ -1,0 +1,139 @@
+<!-- @dsCard group="Campos" height=1296 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>CampoArquivo</title>
+<style>
+  /* A área da Nova rota é a mesma .dz com o CSS da tela (src/telas/T02-rotas/T02.css:55-57), que o pacote não traz:
+     refeito aqui só com os tokens. A área tem 160 de altura e a barra, 160 por 4. */
+  .t02-dz { height: calc(var(--space-10) * 4); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+  .t02-progresso { display: block; width: calc(var(--space-10) * 4); height: var(--space-1); border-radius: var(--radius-full); background: var(--track); overflow: hidden; }
+  .t02-progresso i { display: block; height: 100%; background: var(--primary); transform-origin: left center; }
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var conta = M2.formatos.conta;
+  // a planilha do T03-07: o nome e as 6 linhas, com o resultado e o motivo de cada uma
+  var PLANILHA = M2.mock.programacao.importacao.planilha;
+  var ROTAS = M2.mock.rotas.rotas;
+  // a amostra da Nova rota (T02-01)
+  var DA_NOVA_ROTA = M2.mock.rotas.nova_rota.planilha_de_exemplo.arquivo;
+
+  // O tamanho não está no mock: é o da amostra que o protótipo lê e baixa (06-prototipo/amostras/programacao-18-09.xlsx,
+  // 5.312 bytes), na conta da tela: KB inteiro, nunca menos de 1 (src/telas/T03-programacao-do-dia/ModalImportar.jsx:259)
+  var BYTES_DA_AMOSTRA = 5312;
+  var KB = Math.max(1, Math.round(BYTES_DA_AMOSTRA / 1024)) + ' KB';
+
+  // o motivo de cada linha, no texto da tela (src/telas/T03-programacao-do-dia/dados.js:197-206)
+  var MOTIVOS = {
+    veiculo_de_outro_tipo: function () { return 'Veículo de outro tipo'; },
+    rota_inativa: function () { return 'Rota inativa'; },
+    rota_nao_existe: function () { return 'Rota não existe'; },
+    motorista_repetido: function (l) { return 'Funcionário já está na linha ' + l.linha_ref; },
+  };
+  var prevista = function (cod) {
+    var r = ROTAS.filter(function (x) { return x.codigo === cod; })[0];
+    return r ? 'prevê ' + r.modelo : 'não cadastrada';
+  };
+  var validas = PLANILHA.linhas.filter(function (l) { return l.resultado === 'valida'; }).length;
+  var comErro = PLANILHA.linhas.length - validas;
+
+  // as amostras paradas não recebem o foco (a peça viva é a da tela)
+  function Area(p) {
+    return h('button', { type: 'button', className: 'dz' + (p.cls ? ' ' + p.cls : ''), tabIndex: -1 },
+      h(Icone, { de: I.Upload }),
+      h('b', null, p.frase || 'Arraste a planilha ou clique pra escolher'),
+      h('small', null, 'CSV ou XLSX · uma linha por escala · até 5 MB'));
+  }
+  function LinhaDoArquivo() {
+    return h('div', { className: 'flr' },
+      h('span', { className: 'fi' }, h(Icone, { de: I.FileSpreadsheet })),
+      h('span', { className: 'fn' }, h('b', null, PLANILHA.arquivo), h('small', null, conta(PLANILHA.linhas.length, 'linha', 'linhas') + ' · ' + KB)),
+      h('button', { type: 'button', className: 'bt s sm', tabIndex: -1 }, 'Trocar'));
+  }
+  // o pedaço do rodapé do modal que conversa com a peça
+  function Rodape(p) {
+    return h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 'var(--space-2)', alignSelf: 'stretch' } }, p.children);
+  }
+  function Validar(p) {
+    return h('button', { type: 'button', className: 'bt p' + (p.vazio ? ' ds' : ' ld ctr'), 'aria-disabled': 'true', 'aria-busy': p.vazio ? undefined : 'true', tabIndex: -1 },
+      h('span', { className: 'lbl' }, 'Validar planilha'), p.vazio ? null : h(Icone, { de: I.LoaderCircle, className: 'spin' }));
+  }
+  // a amostra e a legenda embaixo, como nas folhas; a validação ocupa a largura toda, com o vão do corpo do modal (.mdb)
+  function Celula(p) {
+    return h('div', { className: 'cell', style: p.largo ? { gridColumn: '1 / -1', alignItems: 'stretch' } : null },
+      h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: p.largo ? 'stretch' : 'flex-start', gap: p.largo ? 'var(--space-4)' : 'var(--space-2)', alignSelf: 'stretch' } }, p.children),
+      h('span', { className: 'lab' }, p.rotulo));
+  }
+
+  function Validacao() {
+    return h(React.Fragment, null,
+      h('div', { className: 'zsum' },
+        h('span', null, PLANILHA.arquivo + ' · ' + conta(PLANILHA.linhas.length, 'linha', 'linhas')),
+        h('span', { className: 'sp' }),
+        h('span', { className: 'tgx suc' }, h('i'), validas === 1 ? '1 válida' : validas + ' válidas'),
+        comErro ? h('span', { className: 'tgx dst' }, h('i'), comErro + ' com erro') : null),
+      h('div', { className: 'tw' },
+        h('table', { className: 'tbl', 'aria-label': 'Linhas da planilha' },
+          h('thead', null, h('tr', null,
+            h('th', { className: 'r', style: { width: 'var(--space-14)' } }, 'Linha'), h('th', null, 'Rota'), h('th', null, 'Início'), h('th', null, 'Validação'))),
+          h('tbody', null, PLANILHA.linhas.map(function (l) {
+            return h('tr', { key: l.linha },
+              h('td', { className: 'r tn' }, l.linha),
+              h('td', { className: 'two' }, h('b', null, l.rota), h('small', null, prevista(l.rota))),
+              h('td', { className: 'tn' }, l.inicio),
+              h('td', null, l.resultado === 'valida'
+                ? h('span', { className: 'sts' }, h('i', { style: { background: 'var(--success)' } }), 'Válida')
+                : h('span', { className: 'zvl' }, h(Icone, { de: I.CircleX, t: 14 }), MOTIVOS[l.motivo](l))));
+          })))),
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-2)' } },
+        h('button', { type: 'button', className: 'bt s', tabIndex: -1 }, 'Cancelar'),
+        h('span', { style: { flex: 1 } }),
+        h('span', { className: 'blk' }, h(Icone, { de: I.CircleAlert, t: 14 }), comErro === 1 ? '1 linha com erro não entra' : comErro + ' linhas com erro não entram'),
+        h('button', { type: 'button', className: 'bt s', tabIndex: -1 }, 'Trocar arquivo'),
+        h('button', { type: 'button', className: 'bt p lead', tabIndex: -1 }, h(Icone, { de: I.Check }), 'Importar ' + conta(validas, 'escala', 'escalas'))));
+  }
+
+  function Vitrine() {
+    return h('div', { style: { boxSizing: 'border-box', padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-8)' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } },
+        h('span', { className: 'gt' }, 'Campo de arquivo'),
+        h('span', { className: 'gd' }, 'A área de soltar a planilha e, com o arquivo escolhido, a linha dele, com o Trocar. O Validar planilha leva ao passo seguinte: o resumo e o motivo de cada linha.')),
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', columnGap: 'var(--space-10)', rowGap: 'var(--space-6)', alignItems: 'start' } },
+        h(Celula, { rotulo: 'vazio · o rodapé diz o que falta' },
+          h(Area),
+          h(Rodape, null, h('span', { className: 'blk' }, h(Icone, { de: I.CircleAlert, t: 14 }), 'Escolha a planilha'), h(Validar, { vazio: true }))),
+        h(Celula, { rotulo: 'arrastando por cima' },
+          h(Area, { cls: 'on', frase: 'Solte pra importar' })),
+        h(Celula, { rotulo: 'arquivo recusado · diz o porquê, com role="alert"' },
+          h(Area, { cls: 'er' }),
+          h('span', { className: 'hl er', role: 'alert' }, h(Icone, { de: I.CircleX, t: 14 }), h('span', null, 'Este arquivo não é CSV nem XLSX.'))),
+        h(Celula, { rotulo: 'arquivo escolhido · a linha no lugar da área' },
+          h(LinhaDoArquivo)),
+        h(Celula, { rotulo: 'validando · a linha fica, o botão gira' },
+          h(LinhaDoArquivo),
+          h(Rodape, null, h(Validar, { vazio: false }))),
+        h(Celula, { rotulo: 'lendo, na Nova rota · o nome e a barra do progresso' },
+          h('div', { className: 'dz t02-dz', role: 'button', tabIndex: -1, 'aria-label': 'Arraste a planilha de locais ou clique pra escolher. CSV ou XLSX' },
+            h(Icone, { de: I.Upload }),
+            h('b', null, DA_NOVA_ROTA),
+            // o último quadro da leitura da amostra, conferido no protótipo: a barra cheia
+            h('span', { className: 't02-progresso', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': 100 },
+              h('i', { style: { transform: 'scaleX(1)' } })))),
+        h(Celula, { largo: true, rotulo: 'o passo seguinte · a validação, na ordem do arquivo (recorte da Programação do dia, sem as colunas Veículo e Funcionário · auxiliar)' },
+          h(Validacao))));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

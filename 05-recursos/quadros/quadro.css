@@ -1,0 +1,2 @@
+/* o quadro solto: a tela no tamanho do aparelho, sem o contorno e o canto redondo que o canvas desenha em volta */
+html,body{margin:0;background:#0f1120}body{overflow:hidden}.tela{border-radius:0!important;box-shadow:none!important}

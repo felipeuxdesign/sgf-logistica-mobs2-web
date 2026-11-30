@@ -1,0 +1,69 @@
+<!-- @dsCard group="Navegação" height=300 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Abas</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var Lock = M.Icones.Lock;
+  // o estilo da linha das abas debaixo da barra, como as telas passam (src/telas/T04-parametros/pecas.jsx:266, T07.jsx:29, T11.jsx:258)
+  var ESTILO = { flex: '0 0 48px', padding: '1px var(--space-2) 0', background: 'var(--background)' };
+  // as seis abas dos Parâmetros, do mock (parametros.json, abas; src/telas/T04-parametros/dados.js:14)
+  var PARAMETROS = M.mock.parametros.abas.map(function (a) { return { id: a.id, rotulo: a.nome, dono: a.dono }; });
+  var PASSAGEM = [{ id: 'consulta', rotulo: 'Consulta por ponto' }, { id: 'tripulacoes', rotulo: 'Tripulações' }];
+  var INDICADORES = [{ id: 'operacao', rotulo: 'Operação' }, { id: 'eventos', rotulo: 'Eventos de condução' }];
+
+  function Legenda(p) { return h('span', { className: 'fh' }, p.children); }
+
+  // o painel que as abas controlam: role tabpanel, ligado pela aba aberta (aba-<id>)
+  function Painel(p) {
+    return h('div', { id: p.id, role: 'tabpanel', 'aria-labelledby': 'aba-' + p.aba, className: 'hl', style: { padding: 'var(--space-3) var(--space-4)' } }, p.children);
+  }
+
+  // o dono da aba, como a T04 monta (src/telas/T04-parametros/pecas.jsx:150-158; o nowrap e o flex vêm do T04.css:27): foco do teclado e a dica
+  function Dono(p) {
+    var dica = M.useDica('Quem responde por esta aba');
+    return h('span', Object.assign({ className: 'hl t04-dono', tabIndex: 0, 'data-dica-no-toque': '',
+      style: { marginLeft: 'auto', alignSelf: 'center', paddingRight: 'var(--space-3)', display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flex: '0 0 auto' } }, dica),
+      h(M.Icone, { de: Lock, t: 14 }), 'Dono da aba: ' + p.dono);
+  }
+
+  function Parametros(p) {
+    var s = React.useState(p.inicial); var aba = s[0]; var setAba = s[1];
+    var dono = PARAMETROS.find(function (a) { return a.id === aba; }).dono;
+    return h('div', { style: { width: p.largura, maxWidth: '100%', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', overflow: 'hidden' } },
+      h(M.Abas, { abas: PARAMETROS, valor: aba, aoMudar: setAba, rotulo: 'Parâmetros', idPainel: p.idPainel, estilo: ESTILO },
+        p.comDono ? h(Dono, { dono: dono }) : null),
+      h(Painel, { id: p.idPainel, aba: aba }, PARAMETROS.find(function (a) { return a.id === aba; }).rotulo));
+  }
+
+  function Duas(p) {
+    var s = React.useState(p.inicial || p.abas[0].id); var aba = s[0]; var setAba = s[1];
+    return h('div', { style: { width: p.largura, maxWidth: '100%', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', overflow: 'hidden' } },
+      h(M.Abas, { abas: p.abas, valor: aba, aoMudar: setAba, rotulo: p.rotulo, idPainel: p.idPainel, estilo: ESTILO }),
+      h(Painel, { id: p.idPainel, aba: aba }, p.abas.find(function (a) { return a.id === aba; }).rotulo));
+  }
+
+  function Previa() {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', padding: 'var(--space-4)' } },
+      h(Legenda, null, 'Parâmetros: seis abas; a faixa rola de lado e o dono da aba fica no fim (setas, Home e End)'),
+      h(Parametros, { inicial: 'motivos', idPainel: 'p-parametros', comDono: true }),
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-3)' } },
+        h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } }, h(Legenda, null, 'Indicadores operacionais'),
+          h(Duas, { abas: INDICADORES, rotulo: 'Indicadores operacionais', idPainel: 'p-indicadores' })),
+        h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } }, h(Legenda, null, 'Controle de passagem em 220: a faixa rola de lado e a aberta fica à vista'),
+          h(Duas, { abas: PASSAGEM, rotulo: 'Controle de passagem', idPainel: 'p-passagem', inicial: 'tripulacoes', largura: 220 })))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

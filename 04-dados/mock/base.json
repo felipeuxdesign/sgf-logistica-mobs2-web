@@ -1,0 +1,337 @@
+{
+ "_sobre": "O cadastro que todas as telas usam: o dia e a hora do protótipo, a empresa, a UC, as UOs, quem usa a web, motoristas e auxiliares, e os ativos. Os outros arquivos apontam pra cá pelo id.",
+ "dia_nominal": "2026-09-17",
+ "hora_nominal": "11:20",
+ "fuso": "America/Sao_Paulo",
+ "empresa": {
+  "id": "log-minas",
+  "nome": "Log Minas Transportes",
+  "codigo": "LOGMINAS-01"
+ },
+ "empresas_a_mais": {
+  "_nota": "de exemplo (direção do Felipe, 30/11): só pra lista da Empresa ter rolagem. Escolher uma troca o nome na sidebar; o dado das telas continua o da Log Minas",
+  "exemplo": true,
+  "itens": [
+   {
+    "id": "transvale",
+    "nome": "Transvale Cargas",
+    "codigo": "TRANSVALE-01"
+   },
+   {
+    "id": "rota-sul",
+    "nome": "Rota Sul Distribuição",
+    "codigo": "ROTASUL-01"
+   },
+   {
+    "id": "expresso-serra",
+    "nome": "Expresso Serra Azul",
+    "codigo": "SERRAAZUL-01"
+   },
+   {
+    "id": "minas-frio",
+    "nome": "Minas Frio Logística",
+    "codigo": "MINASFRIO-01"
+   },
+   {
+    "id": "cerrado-log",
+    "nome": "Cerrado Log",
+    "codigo": "CERRADO-01"
+   },
+   {
+    "id": "vale-entregas",
+    "nome": "Vale do Aço Entregas",
+    "codigo": "VALEACO-01"
+   },
+   {
+    "id": "tropeiro",
+    "nome": "Tropeiro Transportes",
+    "codigo": "TROPEIRO-01"
+   },
+   {
+    "id": "uai-cargo",
+    "nome": "Uai Cargo",
+    "codigo": "UAICARGO-01"
+   },
+   {
+    "id": "mantiqueira",
+    "nome": "Mantiqueira Distribuidora",
+    "codigo": "MANTIQ-01"
+   },
+   {
+    "id": "horizonte-frota",
+    "nome": "Horizonte Frota e Serviços",
+    "codigo": "HORIZONTE-01"
+   }
+  ]
+ },
+ "ucs": [
+  {
+   "id": "uc-bh",
+   "nome": "Operação Belo Horizonte",
+   "sigla": "BH"
+  }
+ ],
+ "ucs_a_mais": {
+  "_nota": "de exemplo (direção do Felipe, 30/11): só pra lista da UC ter mais opções. Não têm UO, ativo nem operação: escolher uma mostra a tela vazia daquele recorte",
+  "exemplo": true,
+  "itens": [
+   {
+    "id": "uc-betim",
+    "nome": "Operação Betim",
+    "sigla": "BET"
+   },
+   {
+    "id": "uc-sete-lagoas",
+    "nome": "Operação Sete Lagoas",
+    "sigla": "SL"
+   },
+   {
+    "id": "uc-juiz-de-fora",
+    "nome": "Operação Juiz de Fora",
+    "sigla": "JF"
+   },
+   {
+    "id": "uc-uberlandia",
+    "nome": "Operação Uberlândia",
+    "sigla": "UDI"
+   }
+  ]
+ },
+ "uos": [
+  {
+   "id": "cd-barreiro",
+   "nome": "CD Barreiro",
+   "uc": "uc-bh",
+   "ponto": [
+    -19.9762,
+    -44.0231
+   ]
+  },
+  {
+   "id": "cd-contagem",
+   "nome": "CD Contagem",
+   "uc": "uc-bh",
+   "ponto": [
+    -19.9103,
+    -44.0537
+   ]
+  }
+ ],
+ "uos_a_mais": {
+  "_nota": "de exemplo (direção do Felipe, 30/11): só pra lista da UO ter mais opções. Sem ponto no mapa, ativo nem rota: escolher uma mostra a lista vazia daquele recorte; os mapas e o painel do CD seguem com as UOs de uos",
+  "exemplo": true,
+  "itens": [
+   {
+    "id": "cd-venda-nova",
+    "nome": "CD Venda Nova",
+    "uc": "uc-bh"
+   },
+   {
+    "id": "cd-pampulha",
+    "nome": "CD Pampulha",
+    "uc": "uc-bh"
+   },
+   {
+    "id": "cd-santa-luzia",
+    "nome": "CD Santa Luzia",
+    "uc": "uc-bh"
+   },
+   {
+    "id": "cd-nova-lima",
+    "nome": "CD Nova Lima",
+    "uc": "uc-bh"
+   }
+  ]
+ },
+ "usuarios": [
+  {
+   "id": "thacyo-lima",
+   "nome": "Thacyo Lima",
+   "iniciais": "TL",
+   "papel": "Gestor de operação",
+   "uos": [
+    "cd-barreiro",
+    "cd-contagem"
+   ],
+   "permissoes": [
+    "cadastro",
+    "tratar violação",
+    "justificar não-entrega",
+    "corrigir viagem",
+    "tripulações"
+   ],
+   "administrador": true,
+   "telefone": "(31) 98877-1234",
+   "email": "thacyo.lima@logminas.com.br",
+   "_notas": "é o usuário logado do protótipo"
+  },
+  {
+   "id": "bruno-oliveira",
+   "nome": "Bruno Oliveira",
+   "iniciais": "BO",
+   "papel": "Planejador",
+   "uos": [
+    "cd-barreiro",
+    "cd-contagem"
+   ],
+   "permissoes": [
+    "cadastro"
+   ],
+   "administrador": false,
+   "email": "bruno.oliveira@logminas.com.br",
+   "_notas": "o caso planejador-na-aba-do-administrador (T04-09). O e-mail é o do contato dele nos Parâmetros (parametros.json): o Log escreve o usuário da web pelo e-mail (02/12)"
+  }
+ ],
+ "usuario_logado": "thacyo-lima",
+ "pessoas": [
+  {
+   "matricula": "20418",
+   "nome": "Anderson Ribeiro",
+   "papel": "motorista",
+   "cnh": "D"
+  },
+  {
+   "matricula": "20427",
+   "nome": "Carla Menezes",
+   "papel": "motorista"
+  },
+  {
+   "matricula": "20433",
+   "nome": "Douglas Pinto",
+   "papel": "motorista",
+   "cnh": "B"
+  },
+  {
+   "matricula": "20445",
+   "nome": "Rafael Souza",
+   "papel": "motorista"
+  },
+  {
+   "matricula": "20452",
+   "nome": "Vanda Alves",
+   "papel": "motorista"
+  },
+  {
+   "matricula": "20461",
+   "nome": "Josué Martins",
+   "papel": "motorista",
+   "cnh": "D"
+  },
+  {
+   "matricula": "20474",
+   "nome": "Priscila Rocha",
+   "papel": "motorista",
+   "cnh": "C"
+  },
+  {
+   "matricula": "20486",
+   "nome": "Marcos Leal",
+   "papel": "motorista",
+   "cnh": "D",
+   "telefone": "(31) 99812-4471",
+   "email": "marcos.leal@logminas.com.br"
+  },
+  {
+   "matricula": "20491",
+   "nome": "Everton Cruz",
+   "papel": "motorista"
+  },
+  {
+   "matricula": "30112",
+   "nome": "Tiago Silva",
+   "papel": "auxiliar"
+  },
+  {
+   "matricula": "30125",
+   "nome": "Bruno Costa",
+   "papel": "auxiliar"
+  },
+  {
+   "matricula": "30137",
+   "nome": "Leandro Reis",
+   "papel": "auxiliar"
+  },
+  {
+   "matricula": "30148",
+   "nome": "Paulo Mendes",
+   "papel": "auxiliar"
+  },
+  {
+   "matricula": "30163",
+   "nome": "Wesley Dias",
+   "papel": "auxiliar"
+  }
+ ],
+ "ativos": [
+  {
+   "codigo": "V-008",
+   "placa": "MOB-9B13",
+   "modelo": "VUC 3/4",
+   "ano": 2022,
+   "uo": "cd-contagem"
+  },
+  {
+   "codigo": "V-014",
+   "placa": "MOB-4C21",
+   "modelo": "VUC 3/4",
+   "ano": 2022,
+   "uo": "cd-barreiro"
+  },
+  {
+   "codigo": "V-017",
+   "placa": "MOB-3D90",
+   "modelo": "VUC 3/4",
+   "ano": 2022,
+   "uo": "cd-barreiro"
+  },
+  {
+   "codigo": "V-019",
+   "placa": "MOB-2G67",
+   "modelo": "VUC 3/4",
+   "ano": 2018,
+   "uo": "cd-barreiro"
+  },
+  {
+   "codigo": "V-022",
+   "placa": "MOB-7A08",
+   "modelo": "Van",
+   "ano": 2023,
+   "uo": "cd-contagem"
+  },
+  {
+   "codigo": "V-031",
+   "placa": "MOB-2E55",
+   "modelo": "Toco",
+   "ano": 2021,
+   "uo": "cd-barreiro"
+  },
+  {
+   "codigo": "V-044",
+   "placa": "MOB-5F77",
+   "modelo": "Truck",
+   "ano": 2020,
+   "uo": "cd-contagem"
+  },
+  {
+   "codigo": "V-055",
+   "placa": "MOB-1J30",
+   "modelo": "Van",
+   "ano": 2023,
+   "uo": "cd-barreiro"
+  },
+  {
+   "codigo": "V-057",
+   "placa": "MOB-8K44",
+   "modelo": "Toco",
+   "ano": 2021,
+   "uo": "cd-contagem"
+  },
+  {
+   "codigo": "V-059",
+   "placa": "MOB-4P19",
+   "modelo": "Truck",
+   "ano": 2016,
+   "uo": "cd-barreiro"
+  }
+ ]
+}

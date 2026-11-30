@@ -1,0 +1,111 @@
+/* T03 · Programação do dia. Todo seletor começa pela raiz da tela (.t03) ou por uma classe dela (t03-*), porque as camadas
+   (modal, lista, menu) moram fora da raiz e o CSS de uma tela fica carregado quando se vai pra outra. Cor, espaço, raio,
+   sombra e tempo só pelos tokens; as medidas fora da escala ficam como no quadro. */
+
+/* a página rola inteira, com o cabeçalho da tabela preso no topo (C-211, C-216), como a T13: o trilho de 12 fica na borda
+   da janela, e o respiro de 20 à direita vira 8 + 12 do trilho; no toque não há trilho (P12) */
+.t03 .t03-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.tela.dmob .t03 .t03-pagina { padding-right: 0; }
+@media (pointer: coarse) { .t03 .t03-pagina { padding-right: var(--space-5); } .tela.dmob .t03 .t03-pagina { padding-right: var(--space-3); } }
+
+/* o cartão da tabela recorta o canto sem virar área que rola, pro cabeçalho grudar na página (overflow: clip) */
+.t03 .t03-pagina > .t03-cartao { overflow: clip; }
+.t03 .t03-cartao > .tw:not(.tw-de-lado) { overflow: clip; }
+.t03 .t03-pagina > .t03-cartao .tbl.cab-preso thead th { top: calc(-1 * var(--space-5)); }
+
+/* o veículo em dois blocos, com a largura mínima do quadro (folha 10) */
+.t03 .tbl td.wrap { min-width: 132px; }
+/* o auxiliar em conflito, em destructive-fg como o motorista (folha 14) */
+.t03 .tbl td.two small.ydf { color: var(--destructive-fg); }
+
+/* a caixa de seleção é um botão: sem o fundo e o respiro do navegador; a parcial cheia, como a .pt da folha 08 */
+.t03 .tbl .ck { padding: 0; }
+.t03 .tbl .ck:not(.on):not(.mx) { background: transparent; }
+.t03 .tbl .ck.mx { background: var(--primary); border-color: var(--primary); }
+@media (hover: hover) { .t03 .tbl .ck:not(.on):not(.mx):hover { background: var(--surface-muted); } }
+
+/* a tabela que não cabe rola de lado dentro do cartão (P8, folhas 04 e 10): a peça comum prende a 1ª coluna (a caixa);
+   a Rota, que diz qual é a escala, fica presa junto, logo depois dela; a linha do grupo segue com o fundo dela */
+.t03 .t03-cartao .tw-de-lado .tbl thead th:nth-child(2),
+.t03 .t03-cartao .tw-de-lado .tbl tbody tr:not(.grp) > td:nth-child(2) { position: sticky; left: var(--t03-cc, 32px); z-index: 2; }
+.t03 .t03-cartao .tw-de-lado .tbl tbody tr:not(.grp) > td:nth-child(2) { background: var(--surface); }
+.t03 .t03-cartao .tw-de-lado .tbl tbody tr.sel:not(.grp) > td:nth-child(2) { background: var(--primary-soft); }
+/* a marcada guarda o fundo da seleção com o mouse em cima, como em toda tabela (extras.css) */
+@media (hover: hover) { .t03 .t03-cartao .tw-de-lado .tbl tbody tr:not(.grp):not(.sel):hover > td:nth-child(2) { background: var(--surface-muted); } }
+.t03 .t03-cartao .tw-de-lado .tbl tbody tr.grp > td:first-child { background: var(--background); }
+.t03 .t03-cartao .fade { z-index: 3; }
+
+/* o vazio, o sem resultado e o pedido: no lugar e no tamanho da lista, até o pé do conteúdo (P6, C-56) */
+.t03 .t03-caixa { flex: 1 1 auto; display: flex; flex-direction: column; }
+.t03 .t03-vazio { flex: 1 1 auto; display: flex; flex-direction: column; }
+
+/* a barra da tela no tablet: o ⋯ das ações é o botão de 32 com contorno do quadro, e a busca volta aos 260 depois que as
+   ações saem (folha 16, "passo que deixou de ser preciso volta"; contorno local, a peça comum fica no relatório) */
+.t03 .ytb > .btn.gh.io[aria-label="Mais ações"] { width: 32px; padding: 0; justify-content: center; background: var(--surface); border-color: var(--border); }
+.t03 .ytb:not(.duas):has(> .btn[aria-label="Mais ações"]) > .search { flex-basis: 260px !important; }
+
+/* a barra do celular: no lugar das ações, a linha do que fica no computador, embaixo da UC e do Filtros (C-27) */
+.t03 .mtb .row:has(> .t03-dsk) { flex-wrap: wrap; row-gap: var(--space-1); }
+.t03 .mtb .t03-dsk { flex: 0 0 100%; }
+
+/* a barra do dia no celular: o texto embaixo do título, alinhado depois do ícone (folha 17) */
+.t03 .ybd .t03-yt-cel { flex: 0 0 100%; padding-left: 26px; box-sizing: border-box; }
+/* o Ver pendências é ação (filtra a tabela): o botão com cara de link; marcado, o sublinhado fica cheio */
+.t03 .t03-lk { padding: 0; border: 0; background: transparent; cursor: pointer; font-family: inherit; }
+.t03 .t03-lk[aria-pressed="true"] { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+/* o status cancelado é o anel cinza (01-produto/dominio.md) */
+.t03-anel.t03-anel { background: transparent; box-shadow: inset 0 0 0 2px var(--neutral-dot); }
+
+/* os cartões do celular: um embaixo do outro; de 480 a 767, dois por linha quando cabem dois de 320 (10-responsividade) */
+.t03 .t03-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-2); align-items: start; }
+
+/* o menu da linha */
+.t03-menu { display: flex; flex-direction: column; }
+
+/* ---------- os modais (moram fora da raiz) ---------- */
+/* a confirmação do Publicar o dia (T03-02): sem X, o título até a borda e o texto colado nele */
+.t03-conf .mdh { padding-right: var(--space-6); }
+.t03-conf .mdb { padding-top: 0; }
+.t03-conf .t03-conf-texto { font: var(--text-corpo-lg); color: var(--muted-foreground); }
+
+/* o aviso com borda do lado (folha 09, .bn.sb): a classe .sb da sidebar (casca.css) vaza nele e o põe em coluna, com 232;
+   contorno local, a peça comum fica no relatório */
+.t03-escala .bn.sb { width: auto; flex: 0 0 auto; flex-direction: row; min-height: 0; }
+
+/* a escala só de leitura (T03-04): o status no cabeçalho, entre o título e o X */
+.t03-escala-leitura .t03-sts-cab { position: absolute; top: 34px; right: 64px; display: flex; }
+/* no celular, a tela cheia: o status embaixo do subtítulo */
+/* (a caixa do status tem a linha do título, como o bloco do quadro: o corpo 16 com a altura normal) */
+.t03-escala .t03-sts-fs { display: block; margin-top: var(--space-2); font-size: 16px; line-height: normal; }
+.t03-escala .t03-pilha { display: flex; flex-direction: column; gap: 6px; }
+.t03-escala .t03-ferr { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 16px; color: var(--destructive-fg); }
+
+/* o bloco Custo previsto (T03-08): o original e o novo lado a lado, com a conta e a diferença */
+.t03-escala .t03-custos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.t03-escala .t03-custo { display: flex; flex-direction: column; gap: 2px; padding: 10px var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.t03-escala .t03-custo.novo { border-color: var(--border-strong); background: var(--primary-soft); }
+.t03-escala .t03-custo-v { display: flex; align-items: baseline; gap: var(--space-2); }
+.t03-escala .t03-custo-v b { font-size: 16px; line-height: 24px; font-weight: 600; }
+.t03-escala .t03-custo .t03-sobe { color: var(--warning-fg); }
+.t03-escala .t03-custo .t03-desce { color: var(--success-fg); }
+
+/* a lista de escolha de formulário (folha 08): 8 itens inteiros e o 9º cortado, rolando por dentro */
+.t03-lb .t03-lb-vao { height: var(--space-1); flex: 0 0 var(--space-1); }
+.t03-lb .t03-lb-itens { max-height: 272px; min-height: 0; flex: 0 1 auto; }
+.t03-lb .t03-lb-itens.duas { max-height: 408px; }
+
+/* o envio e as colunas aceitas (T03-06) */
+.t03-importar .t03-envio { display: flex; flex-direction: column; gap: 6px; }
+.t03-importar .t03-colunas { display: flex; flex-direction: column; gap: 6px; }
+.t03-importar .t03-colunas-t { font: var(--text-corpo); color: var(--foreground); }
+/* dois erros na mesma linha empilham na célula (folha 14) */
+.t03-importar .t03-erros { white-space: normal; }
+.t03-importar .t03-erros .zvl { display: flex; }
+
+/* o momento de edição no celular (T03-05 a T03-08): o lugar dele, com o que fica no computador */
+.t03.t03-so-computador { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
+.t03.t03-so-computador > div { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6); text-align: center; max-width: 300px; }
+.t03.t03-so-computador .i16 { color: var(--muted-foreground); }
+.t03.t03-so-computador b { font-size: 14px; line-height: 20px; font-weight: 600; }
+.t03.t03-so-computador .hl { font-size: 13px; line-height: 20px; }

@@ -1,0 +1,62 @@
+<!-- @dsCard group="Mapa" height=210 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Agrupamento</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  // os ativos do Ao vivo (04-dados/mock/aovivo.json). No app, os parados no mesmo ponto (o pátio) são espalhados em
+  // fileira e não agrupam, e nenhum par na rua fica a menos de 26 px: o agrupamento não aparece com o mock. A prévia mostra
+  // a peça como a Vitrine (ds/Vitrine.jsx:112, n=3), no lugar do V-019, na rua; o vivo usa o formato do rótulo do Ao vivo
+  var AV = M.mock.aovivo.ativos;
+  function ativo(cod) { return AV.filter(function (a) { return a.ativo === cod; })[0]; }
+  function ponto(cod) { var a = ativo(cod); return P(a.posicao[0], a.posicao[1]); }
+  // a dica do agrupamento junta os códigos com vírgula e o último com "e" (CamadasDoAoVivo.jsx:51)
+  function junta(cs) { return cs.length <= 1 ? cs.join('') : cs.slice(0, -1).join(', ') + ' e ' + cs[cs.length - 1]; }
+
+  function Quadro(p) {
+    var c = ponto(p.cod);
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0 } },
+      h(M.Mapa, { camera: { cx: c[0], cy: c[1], z: 1 }, interativo: false, semNomes: true, controles: null, borda: true,
+        rotulo: 'Mapa: ' + p.legenda, estilo: { height: 96 }, aoMudarCamera: p.aoMudarCamera,
+        camadas: h(p.Peca || M.Agrupamento, Object.assign({ x: c[0], y: c[1] }, p.props)) }),
+      h('span', { className: 'it' }, p.legenda),
+      h('span', { style: { font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, p.nota));
+  }
+
+  // o vivo: o clique aproxima um degrau em volta do agrupamento, como o Ao vivo (T05.jsx:391-397). O agrupamento fica
+  // do mesmo tamanho na tela em qualquer zoom; quem separa os veículos é a tela, que conta de novo a cada zoom
+  function AgrupamentoQueAproxima(p) {
+    var m = M.useMapa();
+    return h(M.Agrupamento, Object.assign({}, p, { aoClicar: function () { m.degrau(1); } }));
+  }
+  function Vivo() {
+    var s = React.useState(1); var z = s[0]; var setZ = s[1];
+    var cods = ['V-022', 'V-044', 'V-057'];
+    return h(Quadro, { cod: 'V-019', Peca: AgrupamentoQueAproxima, aoMudarCamera: function (c) { setZ(c.z); },
+      props: { n: cods.length, rotulo: cods.length + ' ativos juntos: ' + junta(cods) + '. Aproximar' },
+      legenda: z >= 4 ? 'No zoom máximo' : 'Vivo: clique e aproxima', nota: 'zoom ' + String(Math.round(z * 100) / 100).replace('.', ',') });
+  }
+
+  var grade = { gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', padding: 'var(--space-4)' };
+  var cabeca = { gridColumn: '1 / -1' };
+
+  function Previa() {
+    return h('div', { className: 'lg', style: grade },
+      h('span', { className: 'gh', style: cabeca }, 'Agrupamento · a conta'),
+      h(Quadro, { cod: 'V-019', props: { n: 3 }, legenda: 'Repouso', nota: 'n={3} · sem aoClicar' }),
+      h(Vivo));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!-- @dsCard group="Campos" height=660 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>CampoEscolha</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+  var useRef = React.useRef;
+  var P = M2.mock.parametros;
+  var LOG = M2.mock.log;
+
+  // as opções como as telas montam: a Operação da nova linha de modelo (T04 modais.jsx:189), o Motivo da não-entrega
+  // (src/telas/T08-gestao-de-viagens/dados.js:16), o Módulo e a Ação do Exportar Log (T13 ExportarLog.jsx:61) e o Dia da assinatura (T04 modais.jsx:558)
+  var OPERACOES = P.modelos_de_ativo.operacoes.map(function (o) { return { valor: o.id, rotulo: o.nome }; });
+  var MOTIVOS = P.motivos.itens.filter(function (m) { return m.grupo === 'nao_entrega' && m.status === 'ativo'; })
+    .map(function (m) { return { valor: m.id, rotulo: m.nome }; });
+  var MODULOS = LOG.modulos.map(function (m) { return { valor: m.id, rotulo: m.nome }; });
+  var ACOES = LOG.acoes.map(function (a) { return { valor: a.id, rotulo: a.nome }; });
+
+  function Exemplo(props) {
+    return h('div', { ref: props.refRaiz, style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  function Vitrine() {
+    var a = useState('urbana'); var oper = a[0], setOper = a[1];
+    var b = useState(null); var motivo = b[0], setMotivo = b[1];
+    var c = useState([]); var modulo = c[0], setModulo = c[1];
+    var d = useState(['areas', 'rotas']); var modulo2 = d[0], setModulo2 = d[1];
+    var e = useState(['alteracao']); var acao = e[0], setAcao = e[1];
+    var f = useState(null); var aberto = f[0], setAberto = f[1];
+    var refAberto = useRef(null);
+    // abre a lista de um campo depois de montar, como o clique da pessoa
+    useEffect(function () {
+      var t = setTimeout(function () { var b = refAberto.current && refAberto.current.querySelector('.in-rot'); if (b) b.click(); }, 50);
+      return function () { clearTimeout(t); };
+    }, []);
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 340px)', gap: 'var(--space-5)', alignItems: 'start' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' } },
+        h(Exemplo, { legenda: 'Única, com valor: o X limpa (campo opcional)' },
+          h(M2.CampoEscolha, { rotulo: 'Operação', dica: 'Urbana, metropolitana ou rodoviária.', ajuda: 'Urbana, metropolitana ou rodoviária.',
+            valor: oper, opcoes: OPERACOES, aoMudar: setOper })),
+        h(Exemplo, { legenda: 'Obrigatória, com o erro depois de salvar' },
+          h(M2.CampoEscolha, { rotulo: 'Motivo', obrigatorio: true, valor: motivo, opcoes: MOTIVOS, erro: motivo ? null : 'Escolha o motivo.',
+            ajuda: 'Do grupo Não-entrega, em Parâmetros → Motivos. Trocar o motivo também fica no Log.', aoMudar: setMotivo })),
+        h(Exemplo, { legenda: 'Múltipla vazia: o todos no lugar do valor' },
+          h(M2.CampoEscolha, { rotulo: 'Módulo', multipla: true, todos: 'Todos', valor: modulo, opcoes: MODULOS, aoMudar: setModulo })),
+        h(Exemplo, { legenda: 'Múltipla com um marcado: o nome dele' },
+          h(M2.CampoEscolha, { rotulo: 'Ação', multipla: true, todos: 'Todas', valor: acao, opcoes: ACOES, aoMudar: setAcao })),
+        h(Exemplo, { legenda: 'Múltipla com dois ou mais: a contagem' },
+          h(M2.CampoEscolha, { rotulo: 'Módulo', multipla: true, todos: 'Todos', valor: modulo2, opcoes: MODULOS, aoMudar: setModulo2 })),
+        h(Exemplo, { legenda: 'Desligado: a dica diz o porquê' },
+          h(M2.CampoEscolha, { rotulo: 'Dia', valor: null, placeholder: M2.formatos.MEIA, opcoes: [], desligado: 'O envio diário sai todo dia.', aoMudar: function () {} }))),
+      h(Exemplo, { legenda: 'Aberta pelo teclado: com mais de 7 opções, a busca aparece', refRaiz: refAberto },
+        h(M2.CampoEscolha, { rotulo: 'Motivo', obrigatorio: true, valor: aberto, opcoes: MOTIVOS, aoMudar: setAberto }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

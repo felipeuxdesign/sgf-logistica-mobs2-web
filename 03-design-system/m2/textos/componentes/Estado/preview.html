@@ -1,0 +1,82 @@
+<!-- @dsCard group="Retorno" height=880 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Estado</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var useState = React.useState;
+
+  // a caixa do conteúdo que o estado substitui: o cartão da tela (.tw), com a altura do que ele toma o lugar (P6)
+  function Caixa(props) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      e('span', { className: 'fh' }, props.legenda),
+      e('div', { className: 'tw', style: { display: 'flex', flexDirection: 'column', height: props.altura || 248 } }, props.children));
+  }
+
+  // o sem resultado, vivo: Limpar filtros devolve as linhas (as viagens do mock), no mesmo lugar e tamanho
+  var LINHAS = M2.mock.viagens.viagens.filter(function (v) { return v.id.slice(0, 10) === '2026-09-17'; });
+  function SemResultado() {
+    var s = useState(true); var vazio = s[0]; var setVazio = s[1];
+    if (vazio) {
+      return e(M2.Estado, {
+        titulo: 'Nenhuma viagem neste filtro',
+        texto: 'Mude a data ou limpe os filtros.',
+        acoes: [{ rotulo: 'Limpar filtros', aoClicar: function () { setVazio(false); } }]
+      });
+    }
+    return e('div', { style: { padding: 'var(--space-4)', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } },
+      LINHAS.map(function (v) { return e('span', { key: v.id, className: 'hl' }, e('b', null, v.rota), ' · ', M2.formatos.dataCurta(v.id)); }));
+  }
+
+  function Vitrine() {
+    return e('div', { style: { padding: 'var(--space-4)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 'var(--space-4)' } },
+      e(Caixa, { legenda: 'Sem resultado do filtro (o ícone padrão, SearchX)' }, e(SemResultado)),
+      e(Caixa, { legenda: 'Vazio de verdade: o ícone do item no menu e a ação com ícone' },
+        e(M2.Estado, {
+          icone: I.Truck,
+          titulo: 'Nenhuma viagem em 21/09',
+          texto: M2.formatos.semViuva('As viagens saem da escala do dia, que as rotas fixas geram na véspera, às 18:00.'),
+          acoes: [{ rotulo: 'Abrir a Programação do dia', icone: I.CalendarClock, aoClicar: function () {} }]
+        })),
+      e(Caixa, { legenda: 'Erro de carga (CircleX), com Tentar de novo' },
+        e(M2.Estado, {
+          icone: I.CircleX,
+          titulo: 'Não deu pra carregar os alertas',
+          texto: M2.formatos.semViuva('Os filtros continuam aqui. Tente de novo em alguns segundos.'),
+          acoes: [{ rotulo: 'Tentar de novo', icone: I.RefreshCw, aoClicar: function () {} }]
+        })),
+      e(Caixa, { legenda: 'Sem acesso (Lock), sem ação' },
+        e(M2.Estado, {
+          icone: I.Lock,
+          titulo: 'Sem acesso a esta aba',
+          texto: 'Tripulações pede a permissão de tripulações. Peça acesso a um administrador da Log Minas.'
+        })),
+      e(Caixa, { legenda: 'Dia sem alerta (CircleCheck), só a frase' },
+        e(M2.Estado, {
+          icone: I.CircleCheck,
+          titulo: 'Dia sem alerta',
+          texto: M2.formatos.semViuva('Nenhuma violação nem ocorrência na unidade de controle Operação BH em 13/09.')
+        })),
+      e(Caixa, { legenda: 'Primeiro uso, com o principal (primario: true)' },
+        e(M2.Estado, {
+          icone: I.Mail,
+          titulo: 'Nenhum relatório chega sozinho ainda',
+          texto: 'Assine um relatório e escolha a frequência, o formato e quem recebe por e-mail.',
+          acoes: [{ rotulo: 'Nova assinatura', icone: I.Plus, primario: true, aoClicar: function () {} }]
+        }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

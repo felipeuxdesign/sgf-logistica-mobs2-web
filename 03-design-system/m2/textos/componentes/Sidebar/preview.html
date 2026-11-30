@@ -1,0 +1,29 @@
+<!-- @dsCard group="Navegação" height=840 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+
+  // a casca do computador (App.jsx:68-70): a sidebar à esquerda da área da tela, na altura da janela
+  function Previa() {
+    return h('div', { className: 'tela', style: { height: 'auto', minHeight: '100vh' } },
+      h(M.Sidebar, {}),
+      h('div', { className: 'tmain', style: { padding: 'var(--space-5)', gap: 'var(--space-3)' } },
+        h('span', { className: 'fh' }, 'A sidebar do computador, a partir de 1200'),
+        h('span', { className: 'hl' }, 'Clique num item: ele marca. A Empresa abre a lista com as de exemplo; a conta abre o menu pra cima.'))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, { rota: '/ao-vivo' }, h(Previa)));
+})();
+</script>
+</body>
+</html>

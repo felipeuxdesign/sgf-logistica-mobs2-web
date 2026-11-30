@@ -1,0 +1,141 @@
+<!-- @dsCard group="Camadas" height=600 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Modal</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var LOG = M2.mock.log;
+  var VOLUME = M2.mock.volume;
+  var USUARIOS = {};
+  M2.mock.base.usuarios.forEach(function (u) { USUARIOS[u.id] = u; });
+  var PESSOAS = {};
+  M2.mock.base.pessoas.forEach(function (p) { PESSOAS[p.matricula] = p; });
+  var A01 = M2.mock.areas.areas[0];
+  var PADRAO = { ini: LOG.periodo_padrao.inicio, fim: LOG.periodo_padrao.fim };
+
+  // quem aparece na coluna Usuário no período, como a T13 monta (src/telas/T13-log/T13.jsx:139-144)
+  function opcoesUsuario() {
+    var todas = LOG.alteracoes.concat(VOLUME.alteracoes_a_mais || []);
+    var ids = [];
+    todas.forEach(function (a) {
+      var d = a.data_hora.slice(0, 10);
+      if (d >= PADRAO.ini && d <= PADRAO.fim && ids.indexOf(a.usuario) < 0) ids.push(a.usuario);
+    });
+    var web = ids.filter(function (i) { return USUARIOS[i]; }).sort(function (a, b) { return USUARIOS[a].nome.localeCompare(USUARIOS[b].nome); });
+    var app = ids.filter(function (i) { return !USUARIOS[i]; }).sort();
+    return web.concat(app).map(function (i) {
+      return { valor: i, rotulo: USUARIOS[i] ? USUARIOS[i].nome : i + ' - ' + ((PESSOAS[i] || {}).nome || ''), tabular: !USUARIOS[i] };
+    });
+  }
+  var OPCOES_USUARIO = opcoesUsuario();
+
+  function espera() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--dur-spin').trim();
+    var ms = v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+    return Math.max(ms || 0, 400);
+  }
+
+  var grade = { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-4) var(--space-5)', alignItems: 'start' };
+
+  // o Exportar: bloqueado diz o que falta (P7); carregando, o spinner entra no lugar do ícone (ExportarLog.jsx:73-81)
+  function BotaoExportar(p) {
+    var dica = M2.useDica(p.bloqueio || '');
+    return e('button', Object.assign({ type: 'button', className: 'bt p lead' + (p.bloqueio ? ' ds' : ''), 'aria-disabled': p.bloqueio || p.gerando ? 'true' : undefined,
+      'aria-busy': p.gerando || undefined, onClick: p.aoClicar }, p.bloqueio ? dica : {}),
+      p.gerando ? e(Icone, { de: I.LoaderCircle, className: 'spinner' }) : e(Icone, { de: I.Download }), 'Exportar');
+  }
+
+  // o modal md de 720 da T13-01, com o recorte da tela (src/telas/T13-log/ExportarLog.jsx)
+  function ExportarLog(p) {
+    var g = useGlobal();
+    var inicial = function () { return { di: PADRAO.ini, hi: '00:00', df: PADRAO.fim, hf: '23:59', modulo: [], acao: [], usuario: [], formato: 'excel' }; };
+    var s = useState(inicial); var v = s[0]; var setV = s[1];
+    var gr = useState(false); var gerando = gr[0]; var setGerando = gr[1];
+    React.useEffect(function () { if (p.aberto) setV(inicial()); else setGerando(false); }, [p.aberto]);
+    var muda = function (k) { return function (x) { setGerando(false); setV(function (o) { var n = Object.assign({}, o); n[k] = x; return n; }); }; };
+    var faltaCampo = !v.di || !v.df || !v.hi || !v.hf;
+    var invertido = v.di && v.df && v.df < v.di;
+    var acima = v.di && v.df && !invertido && M2.relogio.diasEntre(v.di, v.df) + 1 > LOG.periodo_padrao.limite_dias;
+    var bloqueio = faltaCampo ? 'Preencha as datas e as horas' : invertido ? 'A data final vem depois da inicial' : acima ? 'Período acima de 90 dias' : null;
+    var exporta = function () {
+      if (bloqueio || gerando) return;
+      setGerando(true);
+      setTimeout(function () {
+        setGerando(false);
+        p.aoFechar();
+        g.toast({ titulo: 'Log de alterações baixado', texto: M2.formatos.periodo(v.di, v.df) + ' · ' + (v.formato === 'excel' ? 'Excel' : 'PDF') });
+      }, espera());
+    };
+    return e(M2.Modal, {
+      aberto: p.aberto, aoFechar: p.aoFechar, titulo: 'Exportar Log de alterações', subtitulo: 'Vem com o recorte da tela · até 90 dias', tamanho: 'md',
+      rodape: e(React.Fragment, null,
+        e('span', { className: 'hl' }, '* obrigatório'),
+        e('span', { className: 'sp' }),
+        e('button', { type: 'button', className: 'bt s', onClick: p.aoFechar }, 'Cancelar'),
+        e(BotaoExportar, { bloqueio: bloqueio, gerando: gerando, aoClicar: exporta }))
+    },
+      e('div', { style: grade },
+        e(M2.CampoData, { rotulo: 'Data inicial', obrigatorio: true, valor: v.di, aoMudar: muda('di'), erro: acima ? 'Período máximo de 90 dias' : null }),
+        e(M2.CampoHora, { rotulo: 'Hora inicial', obrigatorio: true, valor: v.hi, aoMudar: muda('hi') })),
+      e('div', { style: grade },
+        e(M2.CampoData, { rotulo: 'Data final', obrigatorio: true, valor: v.df, aoMudar: muda('df'), erro: invertido ? 'A data final vem depois da inicial' : acima ? 'Período máximo de 90 dias' : null }),
+        e(M2.CampoHora, { rotulo: 'Hora final', obrigatorio: true, valor: v.hf, aoMudar: muda('hf') })),
+      e('div', { style: grade },
+        e(M2.CampoEscolha, { rotulo: 'Módulo', multipla: true, todos: 'Todos', valor: v.modulo, aoMudar: muda('modulo'), opcoes: LOG.modulos.map(function (m) { return { valor: m.id, rotulo: m.nome }; }) }),
+        e(M2.CampoEscolha, { rotulo: 'Ação', multipla: true, todos: 'Todas', valor: v.acao, aoMudar: muda('acao'), opcoes: LOG.acoes.map(function (a) { return { valor: a.id, rotulo: a.nome }; }) })),
+      e('div', { style: grade },
+        e(M2.CampoEscolha, { rotulo: 'Usuário', multipla: true, todos: 'Todos', valor: v.usuario, aoMudar: muda('usuario'), opcoes: OPCOES_USUARIO, buscaPlaceholder: 'Buscar nome ou matrícula' }),
+        e(M2.Campo, { rotulo: 'Formato' },
+          e(M2.Alternador, { rotulo: 'Formato', valor: v.formato, aoMudar: muda('formato'), opcoes: [{ valor: 'pdf', rotulo: 'PDF' }, { valor: 'excel', rotulo: 'Excel' }] })))
+    );
+  }
+  var useGlobal = M2.useGlobal;
+
+  // a confirmação sm de 440, sem X, com o foco no Cancelar (src/telas/T01-areas/pecas/MenuDaArea.jsx:42-55)
+  function ConfirmaInativar(p) {
+    var a = A01;
+    return e(M2.Modal, {
+      aberto: p.aberto, aoFechar: p.aoCancelar, tamanho: 'sm', titulo: 'Inativar a área ' + a.codigo + '?', semX: true, rotulo: 'Inativar a área ' + a.codigo + '?',
+      rodape: e(React.Fragment, null,
+        e('span', { className: 'sp' }),
+        e('button', { type: 'button', className: 'bt s', onClick: p.aoCancelar, 'data-foco-inicial': true }, 'Cancelar'),
+        e('button', { type: 'button', className: 'bt dg', onClick: p.aoConfirmar }, 'Inativar área'))
+    }, e('p', { className: 'md-texto' }, 'Os alertas de ' + a.nome + ' param na hora. O histórico continua no Log e nos relatórios.'));
+  }
+
+  function Vitrine() {
+    var g = useGlobal();
+    var m = useState('exportar'); var aberto = m[0]; var setAberto = m[1];
+    var st = useState(A01.status); var status = st[0]; var setStatus = st[1];
+    var fecha = function () { setAberto(null); };
+    return e('div', { style: { minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--space-6)', background: 'var(--background)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+      e('span', { className: 'gt' }, 'Modal'),
+      e('span', { className: 'gd' }, 'md de 720 (formulário) e sm de 440 (confirmação, sem X). O véu não fecha; o Esc fecha a de cima.'),
+      e('div', { style: { display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' } },
+        e('button', { type: 'button', className: 'bt s lead', onClick: function () { setAberto('exportar'); } }, e(Icone, { de: I.Download }), 'Exportar'),
+        status === 'ativa'
+          ? e('button', { type: 'button', className: 'bt s lead', onClick: function () { setAberto('inativar'); } }, e(Icone, { de: I.CircleOff }), 'Inativar ' + A01.codigo)
+          : null,
+        e('span', { className: 'sts', style: { alignSelf: 'center' } },
+          e('i', { style: { background: status === 'ativa' ? 'var(--success)' : 'var(--neutral-dot)' } }), A01.codigo + ' · ' + (status === 'ativa' ? 'Ativa' : 'Inativa'))),
+      e(ExportarLog, { aberto: aberto === 'exportar', aoFechar: fecha }),
+      e(ConfirmaInativar, { aberto: aberto === 'inativar', aoCancelar: fecha,
+        aoConfirmar: function () { fecha(); g.toast({ titulo: 'Área inativada', texto: A01.codigo + ' · ' + A01.nome, info: true, desfazer: function () { setStatus('ativa'); } }); setStatus('inativa'); } })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

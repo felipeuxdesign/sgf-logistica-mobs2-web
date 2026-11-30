@@ -1,0 +1,76 @@
+/* T12 · Relatórios. Todo seletor começa por uma classe da tela: .t12 (a raiz, sem caixa própria), .t12-modal (o modal,
+   que mora na camada de cima) e as peças dele que abrem por cima (.t12-limpar). As medidas são as dos quadros;
+   cor, espaço, raio, duração e curva, os tokens. */
+
+/* a raiz não desenha nada: a topbar, a barra e o conteúdo seguem filhos da coluna da casca */
+.t12 { display: contents; }
+
+/* a página rola inteira, por baixo da topbar e da barra (C-211): o trilho de 12 fica na borda da janela, e o respiro de 20
+   à direita vira 8 mais os 12 do trilho, como no T13; no toque não há trilho (P12) e o respiro volta inteiro */
+.t12 .t12-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.t12.t12-mob .t12-pagina { padding-right: 0; }
+@media (pointer: coarse) {
+  .t12 .t12-pagina { padding-right: var(--space-5); }
+  .t12.t12-mob .t12-pagina { padding-right: var(--space-3); }
+}
+
+/* a grade: a sobra de largura vira mais um cartão na linha, nunca cartão esticado (10-responsividade/regras.md); 4 em 1440,
+   3 em 1024; abaixo de 768, duas colunas quando cabem dois de 320, senão uma */
+.t12 .rpg { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.t12.t12-mob .rpg { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+
+/* o cartão: o fundo e a borda acendem com o mouse em cima, em 120 e 120; não levanta nem cresce (animacao.md) */
+.t12 .rpc {
+  cursor: pointer;
+  transition-property: background-color, border-color;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease);
+}
+
+/* a busca com o foco tem o foco de campo da folha 08, como no T12-03 (borda primary e o halo de 3) */
+.t12 .search input:focus-visible,
+.t12 .msr input:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-glow); }
+
+/* ---------- o modal de exportar ---------- */
+/* o campo mostra o próprio foco (borda primary e o halo de 3, folha 08 · Campo · foco), sem o anel por fora */
+.t12-modal .in:focus-visible { outline: none; }
+.t12-modal .in:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-glow); }
+.t12-modal .in.er:focus-within { border-color: var(--destructive); box-shadow: 0 0 0 3px var(--destructive-bg); }
+.t12-modal .in.in-bt { cursor: pointer; }
+
+/* o ícone de calendário dentro do campo de data: o lugar dos 16 do ícone do quadro */
+.t12-modal .t12-bt-icone {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 16px; width: 16px; height: 16px; padding: 0; border: 0; background: transparent; color: var(--muted-foreground); cursor: pointer;
+}
+/* o i do rótulo (Só acima de): abre a dica */
+.t12-modal .t12-rot { display: contents; }
+.t12-modal .t12-i {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--muted-foreground); cursor: default;
+}
+.t12-modal .t12-i:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+/* no toque, o alvo cresce pra 44 sem mudar o desenho (C-29) */
+@media (pointer: coarse) {
+  .t12-modal .t12-bt-icone::after,
+  .t12-modal .t12-i::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--touch); height: var(--touch); transform: translate(-50%, -50%); }
+}
+
+/* a lista de escolha (folha 08): 8 itens inteiros e o 9º cortado, que mostra que rola */
+.t12-modal .t12-lista-itens { max-height: calc(8 * 32px + var(--space-4)); }
+.t12-modal .t12-lista-2l .t12-lista-itens { max-height: none; }
+.t12-modal .t12-lista .li { cursor: pointer; }
+.t12-modal .t12-lista .li .i16 { color: var(--primary); }
+.t12-modal .t12-lista .le { white-space: normal; }
+
+/* a lista das horas, de 15 em 15 (folha 08, Hora): 8 inteiras e a 9ª cortada */
+.t12-limpar { height: 28px; padding: 0 var(--space-2); }
+
+/* os modais novos (Histórico de rastreio, Passagem no local, Eventos de condução e Controle de tripulações) vão até 32 da
+   borda no computador e até 16 no tablet, como os quadros (960 e 736); os outros ficam nos 85% da folha 09 (divergencias.md) */
+@media (min-width: 1200px) { .t12-modal.t12-novo { max-height: calc(100vh - 2 * var(--space-8)) !important; } }
+@media (min-width: 768px) and (max-width: 1199.98px) { .t12-modal.t12-novo { max-height: calc(100vh - 2 * var(--space-4)) !important; } }
+/* na largura, o modal nunca passa da janela: entre 768 e 832 o de 800 (e o de 720 até 752) fica a 16 de cada lado */
+@media (min-width: 768px) { .t12-modal { max-width: calc(100vw - 2 * var(--space-4)); } }
+/* a prévia no modal estreito: a tabela rola dentro do cartão (P8), com a barra da área que rola (C-211; no toque, sem barra) */
+.t12-modal .mdb .tw.rola { overflow-x: auto; overflow-y: hidden; }

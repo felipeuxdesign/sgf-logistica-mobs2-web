@@ -1,0 +1,3525 @@
+{
+ "_sobre": "As rotas da UC e o que a tela de Rotas mostra delas. Alimenta os quadros T02-00 a T02-09: a lista das 4 rotas agrupada pela UO de saída (T02-00, e o fundo de todos os momentos), a R-014 completa com os 10 locais do plano publicado (C-42), a roteirização, a recorrência e a previsão; a Nova rota com a planilha de exemplo locais_carteira_b.xlsx (T02-01, T02-02, T02-03 e T02-09); a edição da R-014 sem salvar (T02-04 a T02-07) e o ⋯ da rota. A Programação do dia (T03) lê daqui a rota de cada escala (nome, UO de saída, modelo previsto, locais), e o traçado previsto da R-014 serve a quem desenha a rota no mapa.",
+ "_notas": [
+  "Achados e decisões de modelagem: _notas/rotas-programacao.md.",
+  "Coordenada em [lat, lng], tirada do gerador dos quadros (gen/mapa2.py e gen/t02.py) pela projeção de 05-recursos/mapa/mapa.md: cada ponto cai no pixel do quadro.",
+  "O km previsto vale daqui, nunca do comprimento do traçado: o traçado é o desenho do previsto no mapa, não a medida.",
+  "Dias em código: seg, ter, qua, qui, sex, sab, dom. A tela escreve seg a sex, seg a sáb e todos os dias.",
+  "Duração em segundos (formatos.md): espera_s 600 é a espera de 10 min; espera_s 0 quer dizer que o veículo chega com a janela aberta, e a tela mostra a janela no lugar da espera. Faixa de hora (janela, pausa) em lista [de, até], como em viagens.json.",
+  "O que a tela conta não está gravado: rotas por UO, locais pelo endereço, esperas, próxima escala e escalas por semana (T02-06)."
+ ],
+ "rotas": [
+  {
+   "codigo": "R-014",
+   "nome": "BH Sul · carteira A",
+   "uo": "cd-barreiro",
+   "modelo": "VUC 3/4",
+   "programacao": "fixa",
+   "dias": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex"
+   ],
+   "vigente_desde": "2026-02-01",
+   "vigente_ate": null,
+   "inicio": "06:00",
+   "fim": "12:40",
+   "qtd_locais": 10,
+   "km_previsto": 142.0,
+   "km_origem": "calculado",
+   "custo_previsto": 411.8,
+   "status": "ativa",
+   "motorista_previsto": null,
+   "auxiliar_previsto": "30112",
+   "roteirizacao": {
+    "partida": "uo_de_saida",
+    "fim": "volta_a_uo",
+    "modelo": "VUC 3/4",
+    "objetivo": "menor_distancia",
+    "areas_evitadas": [
+     "A-01"
+    ]
+   },
+   "plano": {
+    "linha_de_parametros": "vuc-3-4-2022-urbana",
+    "pausa": [
+     "10:45",
+     "11:15"
+    ],
+    "tracado": "r014-plano"
+   },
+   "locais": [
+    {
+     "seq": 1,
+     "cliente": "Supermercado Boa Vista",
+     "endereco": "R. Boa Vista, 120",
+     "bairro": "Barreiro",
+     "ponto": [
+      -19.9602,
+      -44.0212
+     ],
+     "janela": [
+      "06:30",
+      "10:00"
+     ],
+     "horario_previsto": "06:20",
+     "espera_s": 600
+    },
+    {
+     "seq": 2,
+     "cliente": "Açougue Prado",
+     "endereco": "Av. Silva Lobo, 350",
+     "bairro": "Prado",
+     "ponto": [
+      -19.9338,
+      -43.9769
+     ],
+     "janela": [
+      "06:30",
+      "11:30"
+     ],
+     "horario_previsto": "07:02",
+     "espera_s": 0
+    },
+    {
+     "seq": 3,
+     "cliente": "Hortifruti Gutierrez",
+     "endereco": "R. Mato Grosso, 99",
+     "bairro": "Gutierrez",
+     "ponto": [
+      -19.9372,
+      -43.9612
+     ],
+     "janela": [
+      "07:00",
+      "12:00"
+     ],
+     "horario_previsto": "07:35",
+     "espera_s": 0
+    },
+    {
+     "seq": 4,
+     "cliente": "Padaria Pão de Minas",
+     "endereco": "R. Alagoas, 880",
+     "bairro": "Savassi",
+     "ponto": [
+      -19.941389,
+      -43.938183
+     ],
+     "janela": [
+      "07:00",
+      "11:00"
+     ],
+     "horario_previsto": "08:08",
+     "espera_s": 0
+    },
+    {
+     "seq": 5,
+     "cliente": "Loja Savassi",
+     "endereco": "R. Paraíba, 1000",
+     "bairro": "Savassi",
+     "ponto": [
+      -19.937204,
+      -43.930812
+     ],
+     "janela": [
+      "08:00",
+      "12:30"
+     ],
+     "horario_previsto": "08:40",
+     "espera_s": 0
+    },
+    {
+     "seq": 6,
+     "cliente": "Bar do Léo",
+     "endereco": "R. Aimorés, 77",
+     "bairro": "Funcionários",
+     "ponto": [
+      -19.933478,
+      -43.924906
+     ],
+     "janela": [
+      "09:00",
+      "12:00"
+     ],
+     "horario_previsto": "09:15",
+     "espera_s": 0
+    },
+    {
+     "seq": 7,
+     "cliente": "Empório Serra",
+     "endereco": "R. do Ouro, 1200",
+     "bairro": "Serra",
+     "ponto": [
+      -19.943249,
+      -43.916261
+     ],
+     "janela": [
+      "08:00",
+      "14:00"
+     ],
+     "horario_previsto": "09:50",
+     "espera_s": 0
+    },
+    {
+     "seq": 8,
+     "cliente": "Mercado Santa Efigênia",
+     "endereco": "Av. Brasil, 410",
+     "bairro": "Santa Efigênia",
+     "ponto": [
+      -19.924123,
+      -43.92203
+     ],
+     "janela": [
+      "09:00",
+      "13:00"
+     ],
+     "horario_previsto": "10:25",
+     "espera_s": 0
+    },
+    {
+     "seq": 9,
+     "cliente": "Drogaria Centro Sul",
+     "endereco": "Av. Afonso Pena, 1500",
+     "bairro": "Centro",
+     "ponto": [
+      -19.924402,
+      -43.935229
+     ],
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "horario_previsto": "11:25",
+     "espera_s": 0
+    },
+    {
+     "seq": 10,
+     "cliente": "Conveniência Barro Preto",
+     "endereco": "R. Araguari, 600",
+     "bairro": "Barro Preto",
+     "ponto": [
+      -19.926621,
+      -43.950944
+     ],
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "horario_previsto": "11:55",
+     "espera_s": 0
+    }
+   ],
+   "_notas": "O plano publicado da R-014 (C-42), o mesmo da viagem de 17/09 na Gestão de viagens. A saída é o início (06:00) e o último local é o 10, às 11:55. O atendimento de 8 min (480 s) e o custo por km (R$ 2,90) são os da linha vuc-3-4-2022-urbana de Parâmetros. O motorista previsto aparece vazio no passo 3 (T02-07); o auxiliar previsto é o 30112. Pedido e volumes de cada local não aparecem nos quadros da T02, por isso não estão aqui; as entregas do dia, com o pedido, estão na viagem (viagens.json)."
+  },
+  {
+   "codigo": "R-031",
+   "nome": "Grande BH · norte",
+   "uo": "cd-barreiro",
+   "modelo": "Toco",
+   "programacao": "fixa",
+   "dias": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex",
+    "sab",
+    "dom"
+   ],
+   "inicio": "12:00",
+   "fim": "18:40",
+   "qtd_locais": 14,
+   "km_previsto": 187.0,
+   "km_origem": "informado",
+   "custo_previsto": 645.15,
+   "status": "ativa"
+  },
+  {
+   "codigo": "R-008",
+   "nome": "Betim industrial",
+   "uo": "cd-contagem",
+   "modelo": "VUC 3/4",
+   "programacao": "fixa",
+   "dias": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex",
+    "sab"
+   ],
+   "inicio": "06:00",
+   "fim": "12:40",
+   "qtd_locais": 9,
+   "km_previsto": 64.0,
+   "km_origem": "calculado",
+   "custo_previsto": 185.6,
+   "status": "inativa",
+   "inativada_em": "2026-09-17T09:12",
+   "_notas": "Inativada às 09:12 de 17/09, depois da escala de hoje (gerada em 16/09 às 18:00): a de hoje segue até o fim, a véspera não gera mais a R-008 e a importação de 18/09 recusa a rota por estar inativa. O mesmo instante está no Log (log.json)."
+  },
+  {
+   "codigo": "R-022",
+   "nome": "Eixo Contagem",
+   "uo": "cd-contagem",
+   "modelo": "Van",
+   "programacao": "fixa",
+   "dias": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex"
+   ],
+   "inicio": "06:00",
+   "fim": "12:40",
+   "qtd_locais": 12,
+   "km_previsto": 96.0,
+   "km_origem": "calculado",
+   "custo_previsto": 225.6,
+   "status": "ativa"
+  }
+ ],
+ "roteirizacao_opcoes": {
+  "partida": [
+   "uo_de_saida",
+   "residencia_do_motorista"
+  ],
+  "fim": [
+   "volta_a_uo",
+   "ultimo_local",
+   "residencia_do_motorista"
+  ],
+  "objetivo": [
+   "menor_distancia",
+   "menor_tempo",
+   "cumprir_janelas"
+  ],
+  "padrao": {
+   "partida": "uo_de_saida",
+   "fim": "volta_a_uo",
+   "modelo": "VUC 3/4",
+   "objetivo": "menor_distancia"
+  }
+ },
+ "porte_por_modelo": {
+  "VUC 3/4": {
+   "altura_m": 3.2,
+   "largura_m": 2.2,
+   "comprimento_m": 6.4,
+   "pbt_t": 6,
+   "cnh_minima": "C"
+  },
+  "_notas": "Só o VUC 3/4 tem porte desenhado (T02-03). O porte é do modelo; se parametros.json ganhar o porte, a roteirização passa a ler de lá."
+ },
+ "menu_da_rota": {
+  "_notas": "O ⋯ de cada linha da lista (C-76). Nenhum quadro abre o menu; os exemplos são da R-014.",
+  "acoes": [
+   {
+    "acao": "editar",
+    "rotulo": "Editar",
+    "o_que_faz": "abre a rota no assistente, no passo 1 (T02-04)"
+   },
+   {
+    "acao": "duplicar",
+    "rotulo": "Duplicar",
+    "o_que_faz": "abre o assistente no passo 1 com tudo copiado e o nome com Cópia de na frente; o código novo sai ao salvar",
+    "exemplo": {
+     "rota": "R-014",
+     "nome": "Cópia de BH Sul · carteira A",
+     "codigo": null
+    }
+   },
+   {
+    "acao": "exportar_sequencia",
+    "rotulo": "Exportar sequência",
+    "o_que_faz": "baixa a sequência na planilha do modelo da importação de locais, pronta pra editar e importar de novo"
+   },
+   {
+    "acao": "abrir_no_replay",
+    "rotulo": "Abrir no Replay",
+    "o_que_faz": "abre o Replay (T06-09) com a rota e o ativo da escala de hoje",
+    "exemplo": {
+     "rota": "R-014",
+     "escala": "2026-09-17/R-014"
+    }
+   },
+   {
+    "acao": "inativar",
+    "rotulo": "Inativar",
+    "o_que_faz": "tira a rota das próximas escalas; a escala de hoje segue; o toast tem Desfazer",
+    "exemplo": {
+     "rota": "R-014",
+     "status": [
+      "ativa",
+      "inativa"
+     ]
+    }
+   }
+  ]
+ },
+ "nova_rota": {
+  "padrao": {
+   "momento": "T02-01",
+   "descricao": "Nova rota na toolbar abre o passo 1 vazio: o nome em branco, a UO de saída e o início já preenchidos, nenhum local e o Continuar bloqueado até ter nome e ao menos um local.",
+   "nome": null,
+   "uo": "cd-barreiro",
+   "inicio": "06:00",
+   "programacao": "dia_unico",
+   "roteirizacao": {
+    "partida": "uo_de_saida",
+    "fim": "volta_a_uo",
+    "modelo": "VUC 3/4",
+    "objetivo": "menor_distancia"
+   },
+   "locais": []
+  },
+  "planilha_de_exemplo": {
+   "arquivo": "locais_carteira_b.xlsx",
+   "formatos_aceitos": [
+    "csv",
+    "xlsx"
+   ],
+   "colunas": [
+    "cliente",
+    "pedido",
+    "volumes",
+    "latitude",
+    "longitude",
+    "endereco"
+   ],
+   "_notas": "colunas é a lista do T02-01 (cliente, pedido, volumes e latitude e longitude ou endereço). A janela e o bairro que a sequência mostra não estão nessa lista; o mock põe os dois em cada linha, com o que o gerador desenha. Linha conta como na planilha: a 1 é o cabeçalho e o 1º local está na linha 2. A ordem das linhas no arquivo não aparece no desenho; o mock usa a ordem da sequência. Pedido e volumes não aparecem em nenhum quadro da carteira B, por isso ficam null. As 5 linhas sem latitude e longitude são as que entram pelo endereço.",
+   "linhas": [
+    {
+     "linha": 2,
+     "cliente": "Supermercado Boa Vista",
+     "endereco": "R. Boa Vista, 120",
+     "bairro": "Barreiro",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "06:30",
+      "10:00"
+     ],
+     "latitude": -19.9602,
+     "longitude": -44.0212
+    },
+    {
+     "linha": 3,
+     "cliente": "Açougue Prado",
+     "endereco": "Av. Silva Lobo, 350",
+     "bairro": "Prado",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "06:30",
+      "11:30"
+     ],
+     "latitude": -19.9338,
+     "longitude": -43.9769
+    },
+    {
+     "linha": 4,
+     "cliente": "Hortifruti Gutierrez",
+     "endereco": "R. Mato Grosso, 99",
+     "bairro": "Gutierrez",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "07:00",
+      "12:00"
+     ],
+     "latitude": null,
+     "longitude": null
+    },
+    {
+     "linha": 5,
+     "cliente": "Padaria Pão de Minas",
+     "endereco": "R. Alagoas, 880",
+     "bairro": "Savassi",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "07:00",
+      "11:00"
+     ],
+     "latitude": -19.941389,
+     "longitude": -43.938183
+    },
+    {
+     "linha": 6,
+     "cliente": "Loja Savassi",
+     "endereco": "R. Paraíba, 1000",
+     "bairro": "Savassi",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "08:00",
+      "12:30"
+     ],
+     "latitude": null,
+     "longitude": null
+    },
+    {
+     "linha": 7,
+     "cliente": "Bar do Léo",
+     "endereco": "R. Aimorés, 77",
+     "bairro": "Funcionários",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "09:00",
+      "12:00"
+     ],
+     "latitude": -19.933478,
+     "longitude": -43.924906
+    },
+    {
+     "linha": 8,
+     "cliente": "Empório Serra",
+     "endereco": "R. do Ouro, 1200",
+     "bairro": "Serra",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "08:00",
+      "14:00"
+     ],
+     "latitude": null,
+     "longitude": null
+    },
+    {
+     "linha": 9,
+     "cliente": "Mercado Santa Efigênia",
+     "endereco": "Av. Brasil, 410",
+     "bairro": "Santa Efigênia",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "09:00",
+      "13:00"
+     ],
+     "latitude": null,
+     "longitude": null
+    },
+    {
+     "linha": 10,
+     "cliente": "Drogaria Centro Sul",
+     "endereco": "Av. Afonso Pena, 1500",
+     "bairro": "Centro",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "latitude": -19.924402,
+     "longitude": -43.935229
+    },
+    {
+     "linha": 11,
+     "cliente": "Conveniência Barro Preto",
+     "endereco": "R. Araguari, 600",
+     "bairro": "Barro Preto",
+     "pedido": null,
+     "volumes": null,
+     "janela": [
+      "08:00",
+      "12:00"
+     ],
+     "latitude": null,
+     "longitude": null
+    }
+   ]
+  },
+  "importacao": {
+   "momentos": [
+    "T02-02",
+    "T02-03"
+   ],
+   "descricao": "Escolhida a planilha, a sequência sai pronta a partir da UO de saída: 10 locais, 5 deles geocodificados pelo endereço (em âmbar, pra conferir no mapa, sem bloquear). No T02-03 a Roteirização abre em cima da sequência com a escolha que a gerou. A carteira B repete os 10 locais, horários, janelas e o traçado da R-014: é o mesmo dado no gerador.",
+   "nome": "BH Sul · carteira B",
+   "uo": "cd-barreiro",
+   "inicio": "06:00",
+   "roteirizacao": {
+    "partida": "uo_de_saida",
+    "fim": "volta_a_uo",
+    "modelo": "VUC 3/4",
+    "objetivo": "menor_distancia",
+    "areas_evitadas": [
+     "A-01"
+    ]
+   },
+   "km_previsto": 142.0,
+   "km_origem": "calculado",
+   "tracado": "r014-plano",
+   "sequencia": [
+    {
+     "seq": 1,
+     "linha": 2,
+     "ponto": [
+      -19.9602,
+      -44.0212
+     ],
+     "origem_ponto": "planilha",
+     "horario_previsto": "06:20",
+     "espera_s": 600
+    },
+    {
+     "seq": 2,
+     "linha": 3,
+     "ponto": [
+      -19.9338,
+      -43.9769
+     ],
+     "origem_ponto": "planilha",
+     "horario_previsto": "07:02",
+     "espera_s": 0
+    },
+    {
+     "seq": 3,
+     "linha": 4,
+     "ponto": [
+      -19.9372,
+      -43.9612
+     ],
+     "origem_ponto": "endereco",
+     "horario_previsto": "07:35",
+     "espera_s": 0
+    },
+    {
+     "seq": 4,
+     "linha": 5,
+     "ponto": [
+      -19.941389,
+      -43.938183
+     ],
+     "origem_ponto": "planilha",
+     "horario_previsto": "08:08",
+     "espera_s": 0
+    },
+    {
+     "seq": 5,
+     "linha": 6,
+     "ponto": [
+      -19.937204,
+      -43.930812
+     ],
+     "origem_ponto": "endereco",
+     "horario_previsto": "08:40",
+     "espera_s": 0
+    },
+    {
+     "seq": 6,
+     "linha": 7,
+     "ponto": [
+      -19.933478,
+      -43.924906
+     ],
+     "origem_ponto": "planilha",
+     "horario_previsto": "09:15",
+     "espera_s": 0
+    },
+    {
+     "seq": 7,
+     "linha": 8,
+     "ponto": [
+      -19.943249,
+      -43.916261
+     ],
+     "origem_ponto": "endereco",
+     "horario_previsto": "09:50",
+     "espera_s": 0
+    },
+    {
+     "seq": 8,
+     "linha": 9,
+     "ponto": [
+      -19.924123,
+      -43.92203
+     ],
+     "origem_ponto": "endereco",
+     "horario_previsto": "10:25",
+     "espera_s": 0
+    },
+    {
+     "seq": 9,
+     "linha": 10,
+     "ponto": [
+      -19.924402,
+      -43.935229
+     ],
+     "origem_ponto": "planilha",
+     "horario_previsto": "11:25",
+     "espera_s": 0
+    },
+    {
+     "seq": 10,
+     "linha": 11,
+     "ponto": [
+      -19.926621,
+      -43.950944
+     ],
+     "origem_ponto": "endereco",
+     "horario_previsto": "11:55",
+     "espera_s": 0
+    }
+   ]
+  },
+  "endereco_nao_encontrado": {
+   "momento": "T02-09",
+   "como_a_planilha_produz": "O T02-09 sai da mesma locais_carteira_b.xlsx do T02-02. O Empório Serra (local 7, linha 8) vem sem latitude e longitude, só com R. do Ouro, 1200, Serra; quando o serviço de mapa não acha esse endereço, o local entra na sequência sem ponto: a linha fica em vermelho com endereço não encontrado e sem horário, o pino falta, o previsto vai do 6 direto pro 8 (tracado carteira-b-t02-09), o rodapé troca o km por km e horários sem a 7 e o Continuar espera até marcar o local no mapa (Marcar no mapa abre o Incluir local no mapa pra ele). Os outros 4 que só tinham endereço (3, 5, 8 e 10) seguem achados, em âmbar. O arquivo é o mesmo: muda só a resposta do serviço de mapa pra linha 8, que está em geocodificacao. Proposta pro protótipo: o Escolher a planilha do caminho feliz dá o T02-02, e o T02-09 abre pela lista de momentos do lado da tela, com a mesma planilha e a resposta nao_encontrado.",
+   "geocodificacao": {
+    "linha": 8,
+    "endereco": "R. do Ouro, 1200",
+    "bairro": "Serra",
+    "resultado": "nao_encontrado"
+   },
+   "muda_na_sequencia": [
+    {
+     "seq": 7,
+     "ponto": null,
+     "origem_ponto": "nao_encontrado",
+     "horario_previsto": null
+    }
+   ],
+   "km_previsto": null,
+   "tracado": "carteira-b-t02-09",
+   "_notas": "Os horários dos outros locais ficam como no T02-02, que é o que o quadro mostra (o 8 segue às 10:25); o km sem o 7 não aparece no quadro."
+  }
+ },
+ "edicao_r014": {
+  "rota": "R-014",
+  "salvo": false,
+  "momentos": [
+   "T02-04",
+   "T02-05",
+   "T02-06",
+   "T02-07"
+  ],
+  "descricao": "Editar no ⋯ da R-014 abre o assistente no passo 1 com a sequência do plano publicado. No T02-04 a Loja Savassi (local 5) é arrastada pra depois do Mercado Santa Efigênia, e o Incluir local no mapa está aberto com a Padaria São Jorge. No T02-05 a Loja Savassi foi solta: a lista e o mapa renumeram, o previsto se redesenha, o km vai a 144,8 e quatro horários se refazem, cada um com o de antes. O T02-06 é a recorrência da R-014, sem mudança. O T02-07 é a previsão com o km e o custo da sequência nova. Nada foi salvo.",
+  "t02_04": {
+   "arrastando": {
+    "local": 5,
+    "para_depois_de": 8
+   },
+   "novo_local": {
+    "cliente": "Padaria São Jorge",
+    "pedido": "PED-88219",
+    "volumes": 2,
+    "janela": [
+     "08:00",
+     "12:00"
+    ],
+    "ponto": [
+     -19.9563,
+     -43.9387
+    ],
+    "endereco": null,
+    "incluido_na_sequencia": false
+   }
+  },
+  "t02_05": {
+   "km_previsto": 144.8,
+   "km_antes": 142.0,
+   "tracado": "r014-edicao-t02-05",
+   "sequencia": [
+    {
+     "seq": 1,
+     "local": 1,
+     "horario_previsto": "06:20",
+     "horario_antes": null,
+     "espera_s": 600
+    },
+    {
+     "seq": 2,
+     "local": 2,
+     "horario_previsto": "07:02",
+     "horario_antes": null,
+     "espera_s": 0
+    },
+    {
+     "seq": 3,
+     "local": 3,
+     "horario_previsto": "07:35",
+     "horario_antes": null,
+     "espera_s": 0
+    },
+    {
+     "seq": 4,
+     "local": 4,
+     "horario_previsto": "08:08",
+     "horario_antes": null,
+     "espera_s": 0
+    },
+    {
+     "seq": 5,
+     "local": 6,
+     "horario_previsto": "08:43",
+     "horario_antes": "09:15",
+     "espera_s": 0
+    },
+    {
+     "seq": 6,
+     "local": 7,
+     "horario_previsto": "09:18",
+     "horario_antes": "09:50",
+     "espera_s": 0
+    },
+    {
+     "seq": 7,
+     "local": 8,
+     "horario_previsto": "09:53",
+     "horario_antes": "10:25",
+     "espera_s": 0
+    },
+    {
+     "seq": 8,
+     "local": 5,
+     "horario_previsto": "10:28",
+     "horario_antes": "08:40",
+     "espera_s": 0,
+     "solto": true
+    },
+    {
+     "seq": 9,
+     "local": 9,
+     "horario_previsto": "11:25",
+     "horario_antes": null,
+     "espera_s": 0
+    },
+    {
+     "seq": 10,
+     "local": 10,
+     "horario_previsto": "11:55",
+     "horario_antes": null,
+     "espera_s": 0
+    }
+   ],
+   "_notas": "local é o seq do local no plano publicado (rotas[R-014].locais). A Padaria São Jorge do T02-04 não está nesta sequência: o quadro segue com 10 locais."
+  },
+  "t02_07": {
+   "modelo": "VUC 3/4",
+   "linha_de_parametros": "vuc-3-4-2022-urbana",
+   "custo_km": 2.9,
+   "km_previsto": 144.8,
+   "km_origem": "calculado",
+   "custo_previsto": 419.92,
+   "motorista_previsto": null,
+   "auxiliar_previsto": "30112",
+   "sugestao_de_motorista": {
+    "sugeridos": [
+     {
+      "motorista": "20486",
+      "mora_a_km_da_partida": 4.6,
+      "disponibilidade": "livre_no_horario"
+     },
+     {
+      "motorista": "20461",
+      "mora_a_km_da_partida": 5.4,
+      "disponibilidade": "livre_no_horario"
+     },
+     {
+      "motorista": "20474",
+      "mora_a_km_da_partida": 5.8,
+      "disponibilidade": "livre_no_horario"
+     },
+     {
+      "motorista": "20418",
+      "mora_a_km_da_partida": 6.5,
+      "disponibilidade": "livre_no_horario"
+     }
+    ],
+    "nao_servem": [
+     {
+      "motorista": "20427",
+      "motivo": "em_outra_rota_no_horario",
+      "rota": "R-022"
+     },
+     {
+      "motorista": "20433",
+      "motivo": "cnh_abaixo_do_modelo"
+     }
+    ],
+    "_notas": "Sugeridos do mais perto da partida (a UO de saída, CD Barreiro) pro mais longe. A CNH de cada um vem de base.json e a CNH que o modelo pede, de porte_por_modelo. O horário da R-022 no motivo da 20427 vem da rota. A distância de casa não tem outra fonte: fica aqui."
+   },
+   "_notas": "custo_km é o da linha base do VUC 3/4 em Parâmetros (vuc-3-4-2022-urbana) no momento do cálculo; custo_previsto = km_previsto × custo_km."
+  }
+ },
+ "tracados": {
+  "r014-plano": [
+   [
+    -19.9762,
+    -44.0231
+   ],
+   [
+    -19.975655,
+    -44.023465
+   ],
+   [
+    -19.975118,
+    -44.023782
+   ],
+   [
+    -19.974589,
+    -44.02406
+   ],
+   [
+    -19.974067,
+    -44.024307
+   ],
+   [
+    -19.97355,
+    -44.024532
+   ],
+   [
+    -19.973038,
+    -44.024744
+   ],
+   [
+    -19.972529,
+    -44.02495
+   ],
+   [
+    -19.972022,
+    -44.025159
+   ],
+   [
+    -19.971517,
+    -44.02538
+   ],
+   [
+    -19.971013,
+    -44.025622
+   ],
+   [
+    -19.970507,
+    -44.025892
+   ],
+   [
+    -19.97,
+    -44.0262
+   ],
+   [
+    -19.9655,
+    -44.024
+   ],
+   [
+    -19.9602,
+    -44.0212
+   ],
+   [
+    -19.9612,
+    -44.0172
+   ],
+   [
+    -19.959979,
+    -44.011021
+   ],
+   [
+    -19.95983,
+    -44.010856
+   ],
+   [
+    -19.959312,
+    -44.010271
+   ],
+   [
+    -19.958801,
+    -44.009683
+   ],
+   [
+    -19.958296,
+    -44.009092
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.957295,
+    -44.007879
+   ],
+   [
+    -19.956767,
+    -44.007209
+   ],
+   [
+    -19.956227,
+    -44.006505
+   ],
+   [
+    -19.955681,
+    -44.005781
+   ],
+   [
+    -19.955141,
+    -44.005052
+   ],
+   [
+    -19.954612,
+    -44.004331
+   ],
+   [
+    -19.954106,
+    -44.003634
+   ],
+   [
+    -19.95363,
+    -44.002974
+   ],
+   [
+    -19.953192,
+    -44.002366
+   ],
+   [
+    -19.952802,
+    -44.001825
+   ],
+   [
+    -19.952469,
+    -44.001365
+   ],
+   [
+    -19.9522,
+    -44.001
+   ],
+   [
+    -19.951924,
+    -44.000624
+   ],
+   [
+    -19.951578,
+    -44.000154
+   ],
+   [
+    -19.951171,
+    -43.999603
+   ],
+   [
+    -19.950715,
+    -43.998985
+   ],
+   [
+    -19.950219,
+    -43.998313
+   ],
+   [
+    -19.949694,
+    -43.9976
+   ],
+   [
+    -19.949149,
+    -43.996859
+   ],
+   [
+    -19.948596,
+    -43.996104
+   ],
+   [
+    -19.948045,
+    -43.995347
+   ],
+   [
+    -19.947504,
+    -43.994602
+   ],
+   [
+    -19.946986,
+    -43.993882
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.946034,
+    -43.992542
+   ],
+   [
+    -19.945571,
+    -43.991883
+   ],
+   [
+    -19.945109,
+    -43.991223
+   ],
+   [
+    -19.944648,
+    -43.990563
+   ],
+   [
+    -19.944189,
+    -43.989901
+   ],
+   [
+    -19.943731,
+    -43.989238
+   ],
+   [
+    -19.943274,
+    -43.988572
+   ],
+   [
+    -19.942819,
+    -43.987904
+   ],
+   [
+    -19.942363,
+    -43.987233
+   ],
+   [
+    -19.941909,
+    -43.986559
+   ],
+   [
+    -19.941454,
+    -43.985881
+   ],
+   [
+    -19.941,
+    -43.9852
+   ],
+   [
+    -19.940546,
+    -43.984511
+   ],
+   [
+    -19.940094,
+    -43.983814
+   ],
+   [
+    -19.939643,
+    -43.983109
+   ],
+   [
+    -19.939193,
+    -43.9824
+   ],
+   [
+    -19.938743,
+    -43.981688
+   ],
+   [
+    -19.938294,
+    -43.980975
+   ],
+   [
+    -19.937845,
+    -43.980264
+   ],
+   [
+    -19.937396,
+    -43.979556
+   ],
+   [
+    -19.936948,
+    -43.978853
+   ],
+   [
+    -19.936499,
+    -43.978158
+   ],
+   [
+    -19.93605,
+    -43.977473
+   ],
+   [
+    -19.9356,
+    -43.9768
+   ],
+   [
+    -19.9338,
+    -43.9769
+   ],
+   [
+    -19.9372,
+    -43.9612
+   ],
+   [
+    -19.941,
+    -43.9518
+   ],
+   [
+    -19.941556,
+    -43.951018
+   ],
+   [
+    -19.942278,
+    -43.949797
+   ],
+   [
+    -19.943096,
+    -43.948275
+   ],
+   [
+    -19.943941,
+    -43.946591
+   ],
+   [
+    -19.944743,
+    -43.944882
+   ],
+   [
+    -19.945433,
+    -43.943289
+   ],
+   [
+    -19.945942,
+    -43.941948
+   ],
+   [
+    -19.9462,
+    -43.941
+   ],
+   [
+    -19.94624,
+    -43.940022
+   ],
+   [
+    -19.946208,
+    -43.939455
+   ],
+   [
+    -19.941389,
+    -43.938183
+   ],
+   [
+    -19.937204,
+    -43.930812
+   ],
+   [
+    -19.932385,
+    -43.929541
+   ],
+   [
+    -19.933478,
+    -43.924906
+   ],
+   [
+    -19.941217,
+    -43.919985
+   ],
+   [
+    -19.943249,
+    -43.916261
+   ],
+   [
+    -19.9375,
+    -43.9205
+   ],
+   [
+    -19.936688,
+    -43.920126
+   ],
+   [
+    -19.935448,
+    -43.919721
+   ],
+   [
+    -19.933921,
+    -43.91931
+   ],
+   [
+    -19.932244,
+    -43.918916
+   ],
+   [
+    -19.930555,
+    -43.918563
+   ],
+   [
+    -19.928992,
+    -43.918277
+   ],
+   [
+    -19.927695,
+    -43.918081
+   ],
+   [
+    -19.9268,
+    -43.918
+   ],
+   [
+    -19.924123,
+    -43.92203
+   ],
+   [
+    -19.929703,
+    -43.931858
+   ],
+   [
+    -19.924402,
+    -43.935229
+   ],
+   [
+    -19.928587,
+    -43.9426
+   ],
+   [
+    -19.926621,
+    -43.950944
+   ],
+   [
+    -19.9238,
+    -43.9548
+   ],
+   [
+    -19.9205,
+    -43.956
+   ],
+   [
+    -19.920726,
+    -43.956297
+   ],
+   [
+    -19.921008,
+    -43.956665
+   ],
+   [
+    -19.921337,
+    -43.957095
+   ],
+   [
+    -19.921707,
+    -43.957578
+   ],
+   [
+    -19.92211,
+    -43.958103
+   ],
+   [
+    -19.922538,
+    -43.958663
+   ],
+   [
+    -19.922982,
+    -43.959246
+   ],
+   [
+    -19.923437,
+    -43.959844
+   ],
+   [
+    -19.923894,
+    -43.960448
+   ],
+   [
+    -19.924345,
+    -43.961049
+   ],
+   [
+    -19.924783,
+    -43.961636
+   ],
+   [
+    -19.9252,
+    -43.9622
+   ],
+   [
+    -19.925605,
+    -43.962753
+   ],
+   [
+    -19.926011,
+    -43.963313
+   ],
+   [
+    -19.92642,
+    -43.96388
+   ],
+   [
+    -19.92683,
+    -43.964452
+   ],
+   [
+    -19.927242,
+    -43.96503
+   ],
+   [
+    -19.927656,
+    -43.965612
+   ],
+   [
+    -19.928073,
+    -43.9662
+   ],
+   [
+    -19.928493,
+    -43.966793
+   ],
+   [
+    -19.928915,
+    -43.967389
+   ],
+   [
+    -19.92934,
+    -43.967989
+   ],
+   [
+    -19.929768,
+    -43.968593
+   ],
+   [
+    -19.9302,
+    -43.9692
+   ],
+   [
+    -19.930636,
+    -43.96981
+   ],
+   [
+    -19.931077,
+    -43.970423
+   ],
+   [
+    -19.931522,
+    -43.971039
+   ],
+   [
+    -19.93197,
+    -43.971659
+   ],
+   [
+    -19.932422,
+    -43.972284
+   ],
+   [
+    -19.932875,
+    -43.972912
+   ],
+   [
+    -19.93333,
+    -43.973546
+   ],
+   [
+    -19.933785,
+    -43.974185
+   ],
+   [
+    -19.934241,
+    -43.97483
+   ],
+   [
+    -19.934695,
+    -43.97548
+   ],
+   [
+    -19.935149,
+    -43.976137
+   ],
+   [
+    -19.9356,
+    -43.9768
+   ],
+   [
+    -19.93605,
+    -43.977473
+   ],
+   [
+    -19.936499,
+    -43.978158
+   ],
+   [
+    -19.936948,
+    -43.978853
+   ],
+   [
+    -19.937396,
+    -43.979556
+   ],
+   [
+    -19.937845,
+    -43.980264
+   ],
+   [
+    -19.938294,
+    -43.980975
+   ],
+   [
+    -19.938743,
+    -43.981688
+   ],
+   [
+    -19.939193,
+    -43.9824
+   ],
+   [
+    -19.939643,
+    -43.983109
+   ],
+   [
+    -19.940094,
+    -43.983814
+   ],
+   [
+    -19.940546,
+    -43.984511
+   ],
+   [
+    -19.941,
+    -43.9852
+   ],
+   [
+    -19.941454,
+    -43.985881
+   ],
+   [
+    -19.941909,
+    -43.986559
+   ],
+   [
+    -19.942363,
+    -43.987233
+   ],
+   [
+    -19.942819,
+    -43.987904
+   ],
+   [
+    -19.943274,
+    -43.988572
+   ],
+   [
+    -19.943731,
+    -43.989238
+   ],
+   [
+    -19.944189,
+    -43.989901
+   ],
+   [
+    -19.944648,
+    -43.990563
+   ],
+   [
+    -19.945109,
+    -43.991223
+   ],
+   [
+    -19.945571,
+    -43.991883
+   ],
+   [
+    -19.946034,
+    -43.992542
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.946986,
+    -43.993882
+   ],
+   [
+    -19.947504,
+    -43.994602
+   ],
+   [
+    -19.948045,
+    -43.995347
+   ],
+   [
+    -19.948596,
+    -43.996104
+   ],
+   [
+    -19.949149,
+    -43.996859
+   ],
+   [
+    -19.949694,
+    -43.9976
+   ],
+   [
+    -19.950219,
+    -43.998313
+   ],
+   [
+    -19.950715,
+    -43.998985
+   ],
+   [
+    -19.951171,
+    -43.999603
+   ],
+   [
+    -19.951578,
+    -44.000154
+   ],
+   [
+    -19.951924,
+    -44.000624
+   ],
+   [
+    -19.9522,
+    -44.001
+   ],
+   [
+    -19.952469,
+    -44.001365
+   ],
+   [
+    -19.952802,
+    -44.001825
+   ],
+   [
+    -19.953192,
+    -44.002366
+   ],
+   [
+    -19.95363,
+    -44.002974
+   ],
+   [
+    -19.954106,
+    -44.003634
+   ],
+   [
+    -19.954612,
+    -44.004331
+   ],
+   [
+    -19.955141,
+    -44.005052
+   ],
+   [
+    -19.955681,
+    -44.005781
+   ],
+   [
+    -19.956227,
+    -44.006505
+   ],
+   [
+    -19.956767,
+    -44.007209
+   ],
+   [
+    -19.957295,
+    -44.007879
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.958296,
+    -44.009092
+   ],
+   [
+    -19.958801,
+    -44.009683
+   ],
+   [
+    -19.959312,
+    -44.010271
+   ],
+   [
+    -19.95983,
+    -44.010856
+   ],
+   [
+    -19.960351,
+    -44.011434
+   ],
+   [
+    -19.960875,
+    -44.012006
+   ],
+   [
+    -19.9614,
+    -44.012569
+   ],
+   [
+    -19.961926,
+    -44.013122
+   ],
+   [
+    -19.96245,
+    -44.013663
+   ],
+   [
+    -19.962971,
+    -44.014191
+   ],
+   [
+    -19.963488,
+    -44.014704
+   ],
+   [
+    -19.964,
+    -44.0152
+   ],
+   [
+    -19.964506,
+    -44.015683
+   ],
+   [
+    -19.965009,
+    -44.016156
+   ],
+   [
+    -19.965509,
+    -44.016619
+   ],
+   [
+    -19.966007,
+    -44.01707
+   ],
+   [
+    -19.966504,
+    -44.01751
+   ],
+   [
+    -19.967,
+    -44.017938
+   ],
+   [
+    -19.967496,
+    -44.018352
+   ],
+   [
+    -19.967993,
+    -44.018752
+   ],
+   [
+    -19.968491,
+    -44.019137
+   ],
+   [
+    -19.968991,
+    -44.019508
+   ],
+   [
+    -19.969494,
+    -44.019862
+   ],
+   [
+    -19.97,
+    -44.0202
+   ],
+   [
+    -19.970529,
+    -44.020524
+   ],
+   [
+    -19.971094,
+    -44.020838
+   ],
+   [
+    -19.971681,
+    -44.021141
+   ],
+   [
+    -19.972281,
+    -44.02143
+   ],
+   [
+    -19.972883,
+    -44.021704
+   ],
+   [
+    -19.973475,
+    -44.021963
+   ],
+   [
+    -19.974046,
+    -44.022204
+   ],
+   [
+    -19.974585,
+    -44.022426
+   ],
+   [
+    -19.975081,
+    -44.022628
+   ],
+   [
+    -19.975523,
+    -44.022809
+   ],
+   [
+    -19.9759,
+    -44.022967
+   ],
+   [
+    -19.9762,
+    -44.0231
+   ]
+  ],
+  "r014-edicao-t02-05": [
+   [
+    -19.9762,
+    -44.0231
+   ],
+   [
+    -19.975655,
+    -44.023465
+   ],
+   [
+    -19.975118,
+    -44.023782
+   ],
+   [
+    -19.974589,
+    -44.02406
+   ],
+   [
+    -19.974067,
+    -44.024307
+   ],
+   [
+    -19.97355,
+    -44.024532
+   ],
+   [
+    -19.973038,
+    -44.024744
+   ],
+   [
+    -19.972529,
+    -44.02495
+   ],
+   [
+    -19.972022,
+    -44.025159
+   ],
+   [
+    -19.971517,
+    -44.02538
+   ],
+   [
+    -19.971013,
+    -44.025622
+   ],
+   [
+    -19.970507,
+    -44.025892
+   ],
+   [
+    -19.97,
+    -44.0262
+   ],
+   [
+    -19.9655,
+    -44.024
+   ],
+   [
+    -19.9602,
+    -44.0212
+   ],
+   [
+    -19.9612,
+    -44.0172
+   ],
+   [
+    -19.959979,
+    -44.011021
+   ],
+   [
+    -19.95983,
+    -44.010856
+   ],
+   [
+    -19.959312,
+    -44.010271
+   ],
+   [
+    -19.958801,
+    -44.009683
+   ],
+   [
+    -19.958296,
+    -44.009092
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.957295,
+    -44.007879
+   ],
+   [
+    -19.956767,
+    -44.007209
+   ],
+   [
+    -19.956227,
+    -44.006505
+   ],
+   [
+    -19.955681,
+    -44.005781
+   ],
+   [
+    -19.955141,
+    -44.005052
+   ],
+   [
+    -19.954612,
+    -44.004331
+   ],
+   [
+    -19.954106,
+    -44.003634
+   ],
+   [
+    -19.95363,
+    -44.002974
+   ],
+   [
+    -19.953192,
+    -44.002366
+   ],
+   [
+    -19.952802,
+    -44.001825
+   ],
+   [
+    -19.952469,
+    -44.001365
+   ],
+   [
+    -19.9522,
+    -44.001
+   ],
+   [
+    -19.951924,
+    -44.000624
+   ],
+   [
+    -19.951578,
+    -44.000154
+   ],
+   [
+    -19.951171,
+    -43.999603
+   ],
+   [
+    -19.950715,
+    -43.998985
+   ],
+   [
+    -19.950219,
+    -43.998313
+   ],
+   [
+    -19.949694,
+    -43.9976
+   ],
+   [
+    -19.949149,
+    -43.996859
+   ],
+   [
+    -19.948596,
+    -43.996104
+   ],
+   [
+    -19.948045,
+    -43.995347
+   ],
+   [
+    -19.947504,
+    -43.994602
+   ],
+   [
+    -19.946986,
+    -43.993882
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.946034,
+    -43.992542
+   ],
+   [
+    -19.945571,
+    -43.991883
+   ],
+   [
+    -19.945109,
+    -43.991223
+   ],
+   [
+    -19.944648,
+    -43.990563
+   ],
+   [
+    -19.944189,
+    -43.989901
+   ],
+   [
+    -19.943731,
+    -43.989238
+   ],
+   [
+    -19.943274,
+    -43.988572
+   ],
+   [
+    -19.942819,
+    -43.987904
+   ],
+   [
+    -19.942363,
+    -43.987233
+   ],
+   [
+    -19.941909,
+    -43.986559
+   ],
+   [
+    -19.941454,
+    -43.985881
+   ],
+   [
+    -19.941,
+    -43.9852
+   ],
+   [
+    -19.940546,
+    -43.984511
+   ],
+   [
+    -19.940094,
+    -43.983814
+   ],
+   [
+    -19.939643,
+    -43.983109
+   ],
+   [
+    -19.939193,
+    -43.9824
+   ],
+   [
+    -19.938743,
+    -43.981688
+   ],
+   [
+    -19.938294,
+    -43.980975
+   ],
+   [
+    -19.937845,
+    -43.980264
+   ],
+   [
+    -19.937396,
+    -43.979556
+   ],
+   [
+    -19.936948,
+    -43.978853
+   ],
+   [
+    -19.936499,
+    -43.978158
+   ],
+   [
+    -19.93605,
+    -43.977473
+   ],
+   [
+    -19.9356,
+    -43.9768
+   ],
+   [
+    -19.9338,
+    -43.9769
+   ],
+   [
+    -19.9372,
+    -43.9612
+   ],
+   [
+    -19.941,
+    -43.9518
+   ],
+   [
+    -19.941556,
+    -43.951018
+   ],
+   [
+    -19.942278,
+    -43.949797
+   ],
+   [
+    -19.943096,
+    -43.948275
+   ],
+   [
+    -19.943941,
+    -43.946591
+   ],
+   [
+    -19.944743,
+    -43.944882
+   ],
+   [
+    -19.945433,
+    -43.943289
+   ],
+   [
+    -19.945942,
+    -43.941948
+   ],
+   [
+    -19.9462,
+    -43.941
+   ],
+   [
+    -19.94624,
+    -43.940022
+   ],
+   [
+    -19.946208,
+    -43.939455
+   ],
+   [
+    -19.941389,
+    -43.938183
+   ],
+   [
+    -19.930993,
+    -43.935438
+   ],
+   [
+    -19.933478,
+    -43.924906
+   ],
+   [
+    -19.941217,
+    -43.919985
+   ],
+   [
+    -19.943249,
+    -43.916261
+   ],
+   [
+    -19.9375,
+    -43.9205
+   ],
+   [
+    -19.936688,
+    -43.920126
+   ],
+   [
+    -19.935448,
+    -43.919721
+   ],
+   [
+    -19.933921,
+    -43.91931
+   ],
+   [
+    -19.932244,
+    -43.918916
+   ],
+   [
+    -19.930555,
+    -43.918563
+   ],
+   [
+    -19.928992,
+    -43.918277
+   ],
+   [
+    -19.927695,
+    -43.918081
+   ],
+   [
+    -19.9268,
+    -43.918
+   ],
+   [
+    -19.924123,
+    -43.92203
+   ],
+   [
+    -19.927678,
+    -43.928302
+   ],
+   [
+    -19.937204,
+    -43.930812
+   ],
+   [
+    -19.935649,
+    -43.928078
+   ],
+   [
+    -19.924402,
+    -43.935229
+   ],
+   [
+    -19.928587,
+    -43.9426
+   ],
+   [
+    -19.926621,
+    -43.950944
+   ],
+   [
+    -19.9238,
+    -43.9548
+   ],
+   [
+    -19.9205,
+    -43.956
+   ],
+   [
+    -19.920726,
+    -43.956297
+   ],
+   [
+    -19.921008,
+    -43.956665
+   ],
+   [
+    -19.921337,
+    -43.957095
+   ],
+   [
+    -19.921707,
+    -43.957578
+   ],
+   [
+    -19.92211,
+    -43.958103
+   ],
+   [
+    -19.922538,
+    -43.958663
+   ],
+   [
+    -19.922982,
+    -43.959246
+   ],
+   [
+    -19.923437,
+    -43.959844
+   ],
+   [
+    -19.923894,
+    -43.960448
+   ],
+   [
+    -19.924345,
+    -43.961049
+   ],
+   [
+    -19.924783,
+    -43.961636
+   ],
+   [
+    -19.9252,
+    -43.9622
+   ],
+   [
+    -19.925605,
+    -43.962753
+   ],
+   [
+    -19.926011,
+    -43.963313
+   ],
+   [
+    -19.92642,
+    -43.96388
+   ],
+   [
+    -19.92683,
+    -43.964452
+   ],
+   [
+    -19.927242,
+    -43.96503
+   ],
+   [
+    -19.927656,
+    -43.965612
+   ],
+   [
+    -19.928073,
+    -43.9662
+   ],
+   [
+    -19.928493,
+    -43.966793
+   ],
+   [
+    -19.928915,
+    -43.967389
+   ],
+   [
+    -19.92934,
+    -43.967989
+   ],
+   [
+    -19.929768,
+    -43.968593
+   ],
+   [
+    -19.9302,
+    -43.9692
+   ],
+   [
+    -19.930636,
+    -43.96981
+   ],
+   [
+    -19.931077,
+    -43.970423
+   ],
+   [
+    -19.931522,
+    -43.971039
+   ],
+   [
+    -19.93197,
+    -43.971659
+   ],
+   [
+    -19.932422,
+    -43.972284
+   ],
+   [
+    -19.932875,
+    -43.972912
+   ],
+   [
+    -19.93333,
+    -43.973546
+   ],
+   [
+    -19.933785,
+    -43.974185
+   ],
+   [
+    -19.934241,
+    -43.97483
+   ],
+   [
+    -19.934695,
+    -43.97548
+   ],
+   [
+    -19.935149,
+    -43.976137
+   ],
+   [
+    -19.9356,
+    -43.9768
+   ],
+   [
+    -19.93605,
+    -43.977473
+   ],
+   [
+    -19.936499,
+    -43.978158
+   ],
+   [
+    -19.936948,
+    -43.978853
+   ],
+   [
+    -19.937396,
+    -43.979556
+   ],
+   [
+    -19.937845,
+    -43.980264
+   ],
+   [
+    -19.938294,
+    -43.980975
+   ],
+   [
+    -19.938743,
+    -43.981688
+   ],
+   [
+    -19.939193,
+    -43.9824
+   ],
+   [
+    -19.939643,
+    -43.983109
+   ],
+   [
+    -19.940094,
+    -43.983814
+   ],
+   [
+    -19.940546,
+    -43.984511
+   ],
+   [
+    -19.941,
+    -43.9852
+   ],
+   [
+    -19.941454,
+    -43.985881
+   ],
+   [
+    -19.941909,
+    -43.986559
+   ],
+   [
+    -19.942363,
+    -43.987233
+   ],
+   [
+    -19.942819,
+    -43.987904
+   ],
+   [
+    -19.943274,
+    -43.988572
+   ],
+   [
+    -19.943731,
+    -43.989238
+   ],
+   [
+    -19.944189,
+    -43.989901
+   ],
+   [
+    -19.944648,
+    -43.990563
+   ],
+   [
+    -19.945109,
+    -43.991223
+   ],
+   [
+    -19.945571,
+    -43.991883
+   ],
+   [
+    -19.946034,
+    -43.992542
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.946986,
+    -43.993882
+   ],
+   [
+    -19.947504,
+    -43.994602
+   ],
+   [
+    -19.948045,
+    -43.995347
+   ],
+   [
+    -19.948596,
+    -43.996104
+   ],
+   [
+    -19.949149,
+    -43.996859
+   ],
+   [
+    -19.949694,
+    -43.9976
+   ],
+   [
+    -19.950219,
+    -43.998313
+   ],
+   [
+    -19.950715,
+    -43.998985
+   ],
+   [
+    -19.951171,
+    -43.999603
+   ],
+   [
+    -19.951578,
+    -44.000154
+   ],
+   [
+    -19.951924,
+    -44.000624
+   ],
+   [
+    -19.9522,
+    -44.001
+   ],
+   [
+    -19.952469,
+    -44.001365
+   ],
+   [
+    -19.952802,
+    -44.001825
+   ],
+   [
+    -19.953192,
+    -44.002366
+   ],
+   [
+    -19.95363,
+    -44.002974
+   ],
+   [
+    -19.954106,
+    -44.003634
+   ],
+   [
+    -19.954612,
+    -44.004331
+   ],
+   [
+    -19.955141,
+    -44.005052
+   ],
+   [
+    -19.955681,
+    -44.005781
+   ],
+   [
+    -19.956227,
+    -44.006505
+   ],
+   [
+    -19.956767,
+    -44.007209
+   ],
+   [
+    -19.957295,
+    -44.007879
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.958296,
+    -44.009092
+   ],
+   [
+    -19.958801,
+    -44.009683
+   ],
+   [
+    -19.959312,
+    -44.010271
+   ],
+   [
+    -19.95983,
+    -44.010856
+   ],
+   [
+    -19.960351,
+    -44.011434
+   ],
+   [
+    -19.960875,
+    -44.012006
+   ],
+   [
+    -19.9614,
+    -44.012569
+   ],
+   [
+    -19.961926,
+    -44.013122
+   ],
+   [
+    -19.96245,
+    -44.013663
+   ],
+   [
+    -19.962971,
+    -44.014191
+   ],
+   [
+    -19.963488,
+    -44.014704
+   ],
+   [
+    -19.964,
+    -44.0152
+   ],
+   [
+    -19.964506,
+    -44.015683
+   ],
+   [
+    -19.965009,
+    -44.016156
+   ],
+   [
+    -19.965509,
+    -44.016619
+   ],
+   [
+    -19.966007,
+    -44.01707
+   ],
+   [
+    -19.966504,
+    -44.01751
+   ],
+   [
+    -19.967,
+    -44.017938
+   ],
+   [
+    -19.967496,
+    -44.018352
+   ],
+   [
+    -19.967993,
+    -44.018752
+   ],
+   [
+    -19.968491,
+    -44.019137
+   ],
+   [
+    -19.968991,
+    -44.019508
+   ],
+   [
+    -19.969494,
+    -44.019862
+   ],
+   [
+    -19.97,
+    -44.0202
+   ],
+   [
+    -19.970529,
+    -44.020524
+   ],
+   [
+    -19.971094,
+    -44.020838
+   ],
+   [
+    -19.971681,
+    -44.021141
+   ],
+   [
+    -19.972281,
+    -44.02143
+   ],
+   [
+    -19.972883,
+    -44.021704
+   ],
+   [
+    -19.973475,
+    -44.021963
+   ],
+   [
+    -19.974046,
+    -44.022204
+   ],
+   [
+    -19.974585,
+    -44.022426
+   ],
+   [
+    -19.975081,
+    -44.022628
+   ],
+   [
+    -19.975523,
+    -44.022809
+   ],
+   [
+    -19.9759,
+    -44.022967
+   ],
+   [
+    -19.9762,
+    -44.0231
+   ]
+  ],
+  "carteira-b-t02-09": [
+   [
+    -19.9762,
+    -44.0231
+   ],
+   [
+    -19.975655,
+    -44.023465
+   ],
+   [
+    -19.975118,
+    -44.023782
+   ],
+   [
+    -19.974589,
+    -44.02406
+   ],
+   [
+    -19.974067,
+    -44.024307
+   ],
+   [
+    -19.97355,
+    -44.024532
+   ],
+   [
+    -19.973038,
+    -44.024744
+   ],
+   [
+    -19.972529,
+    -44.02495
+   ],
+   [
+    -19.972022,
+    -44.025159
+   ],
+   [
+    -19.971517,
+    -44.02538
+   ],
+   [
+    -19.971013,
+    -44.025622
+   ],
+   [
+    -19.970507,
+    -44.025892
+   ],
+   [
+    -19.97,
+    -44.0262
+   ],
+   [
+    -19.9655,
+    -44.024
+   ],
+   [
+    -19.9602,
+    -44.0212
+   ],
+   [
+    -19.9612,
+    -44.0172
+   ],
+   [
+    -19.959979,
+    -44.011021
+   ],
+   [
+    -19.95983,
+    -44.010856
+   ],
+   [
+    -19.959312,
+    -44.010271
+   ],
+   [
+    -19.958801,
+    -44.009683
+   ],
+   [
+    -19.958296,
+    -44.009092
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.957295,
+    -44.007879
+   ],
+   [
+    -19.956767,
+    -44.007209
+   ],
+   [
+    -19.956227,
+    -44.006505
+   ],
+   [
+    -19.955681,
+    -44.005781
+   ],
+   [
+    -19.955141,
+    -44.005052
+   ],
+   [
+    -19.954612,
+    -44.004331
+   ],
+   [
+    -19.954106,
+    -44.003634
+   ],
+   [
+    -19.95363,
+    -44.002974
+   ],
+   [
+    -19.953192,
+    -44.002366
+   ],
+   [
+    -19.952802,
+    -44.001825
+   ],
+   [
+    -19.952469,
+    -44.001365
+   ],
+   [
+    -19.9522,
+    -44.001
+   ],
+   [
+    -19.951924,
+    -44.000624
+   ],
+   [
+    -19.951578,
+    -44.000154
+   ],
+   [
+    -19.951171,
+    -43.999603
+   ],
+   [
+    -19.950715,
+    -43.998985
+   ],
+   [
+    -19.950219,
+    -43.998313
+   ],
+   [
+    -19.949694,
+    -43.9976
+   ],
+   [
+    -19.949149,
+    -43.996859
+   ],
+   [
+    -19.948596,
+    -43.996104
+   ],
+   [
+    -19.948045,
+    -43.995347
+   ],
+   [
+    -19.947504,
+    -43.994602
+   ],
+   [
+    -19.946986,
+    -43.993882
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.946034,
+    -43.992542
+   ],
+   [
+    -19.945571,
+    -43.991883
+   ],
+   [
+    -19.945109,
+    -43.991223
+   ],
+   [
+    -19.944648,
+    -43.990563
+   ],
+   [
+    -19.944189,
+    -43.989901
+   ],
+   [
+    -19.943731,
+    -43.989238
+   ],
+   [
+    -19.943274,
+    -43.988572
+   ],
+   [
+    -19.942819,
+    -43.987904
+   ],
+   [
+    -19.942363,
+    -43.987233
+   ],
+   [
+    -19.941909,
+    -43.986559
+   ],
+   [
+    -19.941454,
+    -43.985881
+   ],
+   [
+    -19.941,
+    -43.9852
+   ],
+   [
+    -19.940546,
+    -43.984511
+   ],
+   [
+    -19.940094,
+    -43.983814
+   ],
+   [
+    -19.939643,
+    -43.983109
+   ],
+   [
+    -19.939193,
+    -43.9824
+   ],
+   [
+    -19.938743,
+    -43.981688
+   ],
+   [
+    -19.938294,
+    -43.980975
+   ],
+   [
+    -19.937845,
+    -43.980264
+   ],
+   [
+    -19.937396,
+    -43.979556
+   ],
+   [
+    -19.936948,
+    -43.978853
+   ],
+   [
+    -19.936499,
+    -43.978158
+   ],
+   [
+    -19.93605,
+    -43.977473
+   ],
+   [
+    -19.9356,
+    -43.9768
+   ],
+   [
+    -19.9338,
+    -43.9769
+   ],
+   [
+    -19.9372,
+    -43.9612
+   ],
+   [
+    -19.941,
+    -43.9518
+   ],
+   [
+    -19.941556,
+    -43.951018
+   ],
+   [
+    -19.942278,
+    -43.949797
+   ],
+   [
+    -19.943096,
+    -43.948275
+   ],
+   [
+    -19.943941,
+    -43.946591
+   ],
+   [
+    -19.944743,
+    -43.944882
+   ],
+   [
+    -19.945433,
+    -43.943289
+   ],
+   [
+    -19.945942,
+    -43.941948
+   ],
+   [
+    -19.9462,
+    -43.941
+   ],
+   [
+    -19.94624,
+    -43.940022
+   ],
+   [
+    -19.946208,
+    -43.939455
+   ],
+   [
+    -19.941389,
+    -43.938183
+   ],
+   [
+    -19.937204,
+    -43.930812
+   ],
+   [
+    -19.932385,
+    -43.929541
+   ],
+   [
+    -19.933478,
+    -43.924906
+   ],
+   [
+    -19.924038,
+    -43.92242
+   ],
+   [
+    -19.924123,
+    -43.92203
+   ],
+   [
+    -19.929703,
+    -43.931858
+   ],
+   [
+    -19.924402,
+    -43.935229
+   ],
+   [
+    -19.928587,
+    -43.9426
+   ],
+   [
+    -19.926621,
+    -43.950944
+   ],
+   [
+    -19.9238,
+    -43.9548
+   ],
+   [
+    -19.9205,
+    -43.956
+   ],
+   [
+    -19.920726,
+    -43.956297
+   ],
+   [
+    -19.921008,
+    -43.956665
+   ],
+   [
+    -19.921337,
+    -43.957095
+   ],
+   [
+    -19.921707,
+    -43.957578
+   ],
+   [
+    -19.92211,
+    -43.958103
+   ],
+   [
+    -19.922538,
+    -43.958663
+   ],
+   [
+    -19.922982,
+    -43.959246
+   ],
+   [
+    -19.923437,
+    -43.959844
+   ],
+   [
+    -19.923894,
+    -43.960448
+   ],
+   [
+    -19.924345,
+    -43.961049
+   ],
+   [
+    -19.924783,
+    -43.961636
+   ],
+   [
+    -19.9252,
+    -43.9622
+   ],
+   [
+    -19.925605,
+    -43.962753
+   ],
+   [
+    -19.926011,
+    -43.963313
+   ],
+   [
+    -19.92642,
+    -43.96388
+   ],
+   [
+    -19.92683,
+    -43.964452
+   ],
+   [
+    -19.927242,
+    -43.96503
+   ],
+   [
+    -19.927656,
+    -43.965612
+   ],
+   [
+    -19.928073,
+    -43.9662
+   ],
+   [
+    -19.928493,
+    -43.966793
+   ],
+   [
+    -19.928915,
+    -43.967389
+   ],
+   [
+    -19.92934,
+    -43.967989
+   ],
+   [
+    -19.929768,
+    -43.968593
+   ],
+   [
+    -19.9302,
+    -43.9692
+   ],
+   [
+    -19.930636,
+    -43.96981
+   ],
+   [
+    -19.931077,
+    -43.970423
+   ],
+   [
+    -19.931522,
+    -43.971039
+   ],
+   [
+    -19.93197,
+    -43.971659
+   ],
+   [
+    -19.932422,
+    -43.972284
+   ],
+   [
+    -19.932875,
+    -43.972912
+   ],
+   [
+    -19.93333,
+    -43.973546
+   ],
+   [
+    -19.933785,
+    -43.974185
+   ],
+   [
+    -19.934241,
+    -43.97483
+   ],
+   [
+    -19.934695,
+    -43.97548
+   ],
+   [
+    -19.935149,
+    -43.976137
+   ],
+   [
+    -19.9356,
+    -43.9768
+   ],
+   [
+    -19.93605,
+    -43.977473
+   ],
+   [
+    -19.936499,
+    -43.978158
+   ],
+   [
+    -19.936948,
+    -43.978853
+   ],
+   [
+    -19.937396,
+    -43.979556
+   ],
+   [
+    -19.937845,
+    -43.980264
+   ],
+   [
+    -19.938294,
+    -43.980975
+   ],
+   [
+    -19.938743,
+    -43.981688
+   ],
+   [
+    -19.939193,
+    -43.9824
+   ],
+   [
+    -19.939643,
+    -43.983109
+   ],
+   [
+    -19.940094,
+    -43.983814
+   ],
+   [
+    -19.940546,
+    -43.984511
+   ],
+   [
+    -19.941,
+    -43.9852
+   ],
+   [
+    -19.941454,
+    -43.985881
+   ],
+   [
+    -19.941909,
+    -43.986559
+   ],
+   [
+    -19.942363,
+    -43.987233
+   ],
+   [
+    -19.942819,
+    -43.987904
+   ],
+   [
+    -19.943274,
+    -43.988572
+   ],
+   [
+    -19.943731,
+    -43.989238
+   ],
+   [
+    -19.944189,
+    -43.989901
+   ],
+   [
+    -19.944648,
+    -43.990563
+   ],
+   [
+    -19.945109,
+    -43.991223
+   ],
+   [
+    -19.945571,
+    -43.991883
+   ],
+   [
+    -19.946034,
+    -43.992542
+   ],
+   [
+    -19.9465,
+    -43.9932
+   ],
+   [
+    -19.946986,
+    -43.993882
+   ],
+   [
+    -19.947504,
+    -43.994602
+   ],
+   [
+    -19.948045,
+    -43.995347
+   ],
+   [
+    -19.948596,
+    -43.996104
+   ],
+   [
+    -19.949149,
+    -43.996859
+   ],
+   [
+    -19.949694,
+    -43.9976
+   ],
+   [
+    -19.950219,
+    -43.998313
+   ],
+   [
+    -19.950715,
+    -43.998985
+   ],
+   [
+    -19.951171,
+    -43.999603
+   ],
+   [
+    -19.951578,
+    -44.000154
+   ],
+   [
+    -19.951924,
+    -44.000624
+   ],
+   [
+    -19.9522,
+    -44.001
+   ],
+   [
+    -19.952469,
+    -44.001365
+   ],
+   [
+    -19.952802,
+    -44.001825
+   ],
+   [
+    -19.953192,
+    -44.002366
+   ],
+   [
+    -19.95363,
+    -44.002974
+   ],
+   [
+    -19.954106,
+    -44.003634
+   ],
+   [
+    -19.954612,
+    -44.004331
+   ],
+   [
+    -19.955141,
+    -44.005052
+   ],
+   [
+    -19.955681,
+    -44.005781
+   ],
+   [
+    -19.956227,
+    -44.006505
+   ],
+   [
+    -19.956767,
+    -44.007209
+   ],
+   [
+    -19.957295,
+    -44.007879
+   ],
+   [
+    -19.9578,
+    -44.0085
+   ],
+   [
+    -19.958296,
+    -44.009092
+   ],
+   [
+    -19.958801,
+    -44.009683
+   ],
+   [
+    -19.959312,
+    -44.010271
+   ],
+   [
+    -19.95983,
+    -44.010856
+   ],
+   [
+    -19.960351,
+    -44.011434
+   ],
+   [
+    -19.960875,
+    -44.012006
+   ],
+   [
+    -19.9614,
+    -44.012569
+   ],
+   [
+    -19.961926,
+    -44.013122
+   ],
+   [
+    -19.96245,
+    -44.013663
+   ],
+   [
+    -19.962971,
+    -44.014191
+   ],
+   [
+    -19.963488,
+    -44.014704
+   ],
+   [
+    -19.964,
+    -44.0152
+   ],
+   [
+    -19.964506,
+    -44.015683
+   ],
+   [
+    -19.965009,
+    -44.016156
+   ],
+   [
+    -19.965509,
+    -44.016619
+   ],
+   [
+    -19.966007,
+    -44.01707
+   ],
+   [
+    -19.966504,
+    -44.01751
+   ],
+   [
+    -19.967,
+    -44.017938
+   ],
+   [
+    -19.967496,
+    -44.018352
+   ],
+   [
+    -19.967993,
+    -44.018752
+   ],
+   [
+    -19.968491,
+    -44.019137
+   ],
+   [
+    -19.968991,
+    -44.019508
+   ],
+   [
+    -19.969494,
+    -44.019862
+   ],
+   [
+    -19.97,
+    -44.0202
+   ],
+   [
+    -19.970529,
+    -44.020524
+   ],
+   [
+    -19.971094,
+    -44.020838
+   ],
+   [
+    -19.971681,
+    -44.021141
+   ],
+   [
+    -19.972281,
+    -44.02143
+   ],
+   [
+    -19.972883,
+    -44.021704
+   ],
+   [
+    -19.973475,
+    -44.021963
+   ],
+   [
+    -19.974046,
+    -44.022204
+   ],
+   [
+    -19.974585,
+    -44.022426
+   ],
+   [
+    -19.975081,
+    -44.022628
+   ],
+   [
+    -19.975523,
+    -44.022809
+   ],
+   [
+    -19.9759,
+    -44.022967
+   ],
+   [
+    -19.9762,
+    -44.0231
+   ]
+  ],
+  "_notas": "Previsto de cada desenho, em [lat, lng], da UO de saída até a volta à UO. r014-plano: R-014 (T02-04) e a carteira B (T02-02 e T02-03); r014-edicao-t02-05: a Loja Savassi depois do Mercado; carteira-b-t02-09: sem o 7."
+ }
+}

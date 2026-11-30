@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>06 · Leis</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../05-recursos/fontes/inter.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#e9eaf3;background:#0f1120;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#8b93f5}a:hover{color:#a6acf8}
+.sec{display:flex;flex-direction:column;gap:20px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gt{margin:0;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.01em}
+.gd{font-size:13px;line-height:20px;color:#9ba1ba}
+.tb{width:100%;border-collapse:collapse;background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden;font-size:13px;line-height:20px}
+.tb th{text-align:left;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba;background:#212540;padding:10px 16px;border-bottom:1px solid #2c3150}
+.tb td{padding:12px 16px;border-bottom:1px solid #2c3150;vertical-align:top}
+.tb tr:last-child td{border-bottom:0}
+.tb td:first-child{color:#8b93f5;font-weight:600;font-variant-numeric:tabular-nums}
+.tb td:nth-child(2){font-weight:600}
+.tb td:nth-child(4){color:#9ba1ba}
+.voc{display:flex;flex-direction:column;gap:0;background:#191c2e;border:1px solid #2c3150;border-radius:8px;padding:4px 20px}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid #2c3150;font-size:13px;line-height:20px}
+.vr:last-child{border-bottom:0}
+.yes{display:flex;align-items:center;gap:8px;font-weight:500}
+.yes::before{content:"";width:6px;height:6px;border-radius:9999px;background:#2fcf74;flex:0 0 6px}
+.nope{display:flex;align-items:center;gap:8px;color:#f79d99;text-decoration:line-through;text-decoration-color:rgba(247,157,153,0.5)}
+</style>
+<style data-peca="mesa-ds">.ds-caixa{display:flex;flex-direction:column;gap:20px;padding:24px;background:#0f1120;border-radius:12px}.sec:not(.ds-caixa .sec)>.gh .gt{color:#f5f5f5}.sec:not(.ds-caixa .sec)>.gh .gd{color:#bdbdbd}.part:not(.ds-caixa .part),.eb:not(.ds-caixa .eb){color:#a6acf8;border-bottom-color:#4d4d4d}</style>
+</helmet>
+<div style="width: 1920px; height: 2727px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 56px; background: #333333">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding-bottom: 32px; border-bottom: 1px solid #4d4d4d">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a6acf8">Folha 06 · SGF Logística web</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; color: #f5f5f5">Leis</h1>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #bdbdbd; max-width: 760px">O que vale em toda tela, com o porquê. Quando surgir dúvida no desenho ou no código, a lei decide. Quando duas leis brigarem, a decisão é do design. As leis do movimento, M1 a M9, estão na 21.</p>
+</header>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 56px; min-width: 0">
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Visuais</h2></div><div class="ds-caixa">
+<table class="tb">
+<thead><tr><th style="width: 40px">#</th><th style="width: 260px">Lei</th><th>O que diz</th><th style="width: 360px">Por quê</th></tr></thead>
+<tbody>
+<tr><td>V1</td><td>Token do próprio papel</td><td>Cada peça usa o token do seu papel. Nenhuma cor, tamanho ou espaço solto, e nunca a cor emprestada de outra peça.</td><td>Trocar tema ou marca muda um token, não cem telas.</td></tr>
+<tr><td>V2</td><td>Desenha no escuro</td><td>As telas nascem no escuro. O claro sai dos tokens e é conferido pelo interruptor, nunca desenhado à parte.</td><td>Um desenho só pra manter; o segundo tema não diverge.</td></tr>
+<tr><td>V3</td><td>Contraste nos dois temas</td><td>Texto 4.5:1. Ícone, traço, sinal e contorno de campo 3:1. Medido no escuro e no claro.</td><td>A torre opera horas seguidas, em monitor de sala de controle.</td></tr>
+<tr><td>V4</td><td>Tinta apagada não é texto</td><td>subtle-foreground só em ícone apagado e desabilitado. Placeholder e texto secundário usam muted.</td><td>No claro ele fica em 3.2:1 e some.</td></tr>
+<tr><td>V5</td><td>Sete degraus de tipo</td><td>Só os tamanhos da escala. Abaixo de 12 px, só o eyebrow.</td><td>O wireframe tinha onze tamanhos e nenhum ritmo.</td></tr>
+<tr><td>V6</td><td>Número tabular</td><td>Todo número em algarismo tabular: km, horário, percentual, contagem, placa.</td><td>Colunas alinham e o dado ao vivo não dança quando muda.</td></tr>
+<tr><td>V7</td><td>Sombra só no que flutua</td><td>Sombra em popover, menu, modal, drawer e controle sobre o mapa. Vidro só sobre o mapa. Cartão e tabela são planos.</td><td>A sombra diz o que está por cima; usada em tudo, não diz nada.</td></tr>
+<tr><td>V8</td><td>Última linha sem divisória</td><td>Em lista e tabela, a última linha não tem borda embaixo.</td><td>A borda do contêiner já fecha; duas linhas juntas engrossam.</td></tr>
+<tr><td>V9</td><td>Um ícone por conceito</td><td>Lucide, traço 1.75. Um ícone nunca serve dois conceitos.</td><td>Ícone repetido faz o olho errar o caminho.</td></tr>
+<tr><td>V10</td><td>A medida inclui a borda</td><td>Toda altura e largura do DS é a caixa inteira, com a borda dentro (border-box). A faixa de 56 tem 56 com a linha; a linha de tabela tem 40 com a divisória.</td><td>Com a borda por fora, a topbar e a sidebar desalinhavam 1&nbsp;px e cada linha de tabela crescia 1&nbsp;px.</td></tr>
+<tr><td>V11</td><td>Duas alturas de linha</td><td>A linha de tabela tem 40 com uma linha e 52 com duas, e cada tabela usa uma só. O texto que quebra vai até duas linhas dentro dos 52; passou disso, reticências, com o texto inteiro na dica.</td><td>Linha que cresce com o texto quebra o ritmo da leitura e muda a altura da página.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Produto</h2></div><div class="ds-caixa">
+<table class="tb">
+<thead><tr><th style="width: 40px">#</th><th style="width: 260px">Lei</th><th>O que diz</th><th style="width: 360px">Por quê</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>Status é bolinha e rótulo</td><td>O status aparece como sinal na cor cheia mais o rótulo. Texto nunca na cor cheia de sucesso ou atenção.</td><td>A cor sozinha não basta; o rótulo garante a leitura.</td></tr>
+<tr><td>P2</td><td>Previsto e realizado</td><td>Previsto tracejado em accent, realizado contínuo em primary, no mapa e nos números. No mapa, o previsto é a rota inteira, por baixo; o realizado vai por cima e cobre o tracejado onde o veículo seguiu o plano, e onde ele saiu, o tracejado fica sozinho. O trecho até a 1ª entrega é realizado, sólido.</td><td>É a comparação que a torre faz o dia inteiro. Com só o que falta desenhado, o desvio que já aconteceu some.</td></tr>
+<tr><td>P3</td><td>Como pessoa e ativo aparecem</td><td>Pessoa: matrícula - nome. Ativo: código | placa | modelo - ano (V-014 | MOB-4C21 | VUC 3/4 - 2022): a barra separa os três campos, e o hífen fica só entre o modelo e o ano. Em tabela e cartão, duas linhas: código | placa em cima e modelo - ano embaixo; na lista de escolha e na busca, uma linha só, que quebra só antes do modelo onde não cabe; no popup do mapa, o ativo é o cabeçalho, e o corpo não repete. Em lista, tabela, filtro, cartão, modal, título, Log e busca; no mapa, o marcador fica só com o código.</td><td>A torre fala por matrícula e código; o nome confirma. Com tudo em hífen, não se via onde acabava a placa e começava o modelo.</td></tr>
+<tr><td>P4</td><td>Quebra entre blocos</td><td>Texto longo quebra só entre blocos; nunca no meio de um nome ou de VUC 3/4.</td><td>Pedaço solto de placa ou modelo vira outro dado.</td></tr>
+<tr><td>P5</td><td>Checkbox no fim</td><td>Na lista de seleção múltipla, a caixa fica no fim do nome. Na tabela e no formulário, vem antes do texto. Seleção única mantém o tique.</td><td>Na lista, o nome alinha à esquerda e é o que se lê primeiro; na tabela, a caixa é a primeira coluna, com o selecionar tudo no cabeçalho.</td></tr>
+<tr><td>P6</td><td>O estado muda o conteúdo</td><td>Vazio, carregando, erro e sem permissão ocupam o mesmo lugar e o mesmo tamanho do conteúdo.</td><td>A tela não pula quando o dado chega.</td></tr>
+<tr><td>P7</td><td>Botão bloqueado explica</td><td>Todo botão desabilitado diz o que falta pra liberar. O que nunca libera naquela tela não aparece nela, como o atalho do período maior que o limite de dias da tela.</td><td>Botão cinza sem motivo gera chamado no suporte; apagado pra sempre não tem o que explicar.</td></tr>
+<tr><td>P8</td><td>A página não rola pro lado</td><td>Em 1366 nenhuma tabela rola: abaixo de 1440, o respiro lateral da célula cai de&nbsp;12&nbsp;pra&nbsp;8. De 768 a 1199, a tabela larga rola dentro do cartão, com a primeira coluna presa; a página não. Abaixo de 768, vira cartão.</td><td>Coluna escondida é dado que o gestor não vê. Rolando só a tabela, a primeira coluna continua dizendo de quem é a linha.</td></tr>
+<tr><td>P9</td><td>Nada de protótipo no produto</td><td>Marcação de tela construída, nota de decisão e rótulo de rascunho ficam no palco, nunca na tela.</td><td>A bolinha azul do wireframe vazou pra sidebar.</td></tr>
+<tr><td>P10</td><td>A lista pagina de 20 em 20</td><td>Toda tabela de tela de lista abre paginada, de 20 em 20, com a faixa, o total e os números das páginas embaixo. Lista presa no mapa, tabela de indicador, aba de ajuste e tabela de modal mostram tudo e rolam.</td><td>A torre acha um registro, compara e volta pra ele. A página tem endereço; a lista sem fim, não.</td></tr>
+<tr><td>P11</td><td>Uma rolagem por área</td><td>A página rola com a topbar, a barra, as abas e o cabeçalho da tabela presos. Painel ao lado do mapa, modal, painel lateral e lista de escolha rolam por dentro, com o título e o rodapé presos. Nunca uma rolagem dentro da outra na mesma direção.</td><td>Com duas rolagens juntas, a roda do mouse anda a área errada e a pessoa perde o lugar.</td></tr>
+<tr><td>P12</td><td>Onde rola, a barra aparece</td><td>No computador, a área que não cabe mostra a barra de rolagem o tempo todo; com tudo à vista, a barra some. No toque, a barra é a do sistema e só aparece no gesto: quem avisa é o conteúdo cortado.</td><td>Barra escondida faz a lista parecer que acabou.</td></tr>
+<tr><td>P13</td><td>Funcionário, nunca motorista</td><td>Quem está com o ativo é o funcionário, em todo texto do sistema: rótulo, filtro, coluna, busca, dica e mensagem. A lista de ativos não leva o nome de quem dirige.</td><td>O ativo não é de um funcionário só: quem está com ele hoje muda amanhã.</td></tr>
+<tr><td>P14</td><td>UC e UO: o nome inteiro quando cabe</td><td>Unidade de controle e Unidade organizacional. Na barra, o chip mostra o nome inteiro quando cabe, e virar a sigla é o primeiro degrau quando falta lugar. Nas frases e no rótulo de campo, sempre o nome inteiro. No rótulo curto (cabeçalho de tabela, aba, legenda do mapa) e no chip do celular, a sigla, com o nome inteiro na dica e pro leitor de tela.</td><td>Quem não conhece a sigla aprende onde ela aparece com espaço; a tela densa continua limpa.</td></tr>
+<tr><td>P15</td><td>A tela não ensina tecla</td><td>O teclado funciona em tudo, mas nenhum rodapé, rótulo ou dica escreve isso na tela: o rodapé da lista de escolha só conta ou diz de onde vêm os itens. A instrução do teclado fica na descrição do campo, pro leitor de tela.</td><td>Setas e Enter são o jeito de todo campo de escolha; a dica ocupa lugar e, no toque, fala de tecla que não existe.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Vocabulário</h2><span class="gd">como o produto fala</span></div><div class="ds-caixa">
+<div class="voc">
+<div class="vr"><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #9ba1ba">Usa</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #9ba1ba">Nunca</span></div>
+<div class="vr"><span class="yes">funcionário</span><span class="nope">motorista</span></div>
+<div class="vr"><span class="yes">auxiliar</span><span class="nope">ajudante</span></div>
+<div class="vr"><span class="yes">veículo</span><span class="nope">carro</span></div>
+<div class="vr"><span class="yes">pontualidade</span><span class="nope">aderência</span></div>
+<div class="vr"><span class="yes">área</span><span class="nope">zona, região</span></div>
+<div class="vr"><span class="yes">Indicadores operacionais</span><span class="nope">Dashboard gerencial</span></div>
+<div class="vr"><span class="yes">Log</span><span class="nope">Registro de auditoria</span></div>
+<div class="vr"><span class="yes">entrega</span><span class="nope">parada, quando conta pedido</span></div>
+<div class="vr"><span class="yes">cerca da UO e da parada</span><span class="nope">área, pra cerca</span></div>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: #9ba1ba">Parada não é entrega: uma parada carrega várias entregas e todo percentual conta entregas. Área não é cerca: área é de operação ou proibida; cerca marca saída, chegada e retorno.</span>
+</div>
+</section>
+
+</div>
+
+</div>
+</x-dc>
+</body>
+</html>

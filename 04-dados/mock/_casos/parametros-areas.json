@@ -1,0 +1,23 @@
+{
+ "_sobre": "Os casos que produzem os estados da T01 e da T04 que não se alcançam usando: T01-07, T04-09 e T04-18 (era o T04-12 até 23/11; o T04-12 de agora é a aba Envio de relatórios). O protótipo abre cada um por ?estado=REFERENCIA.",
+ "casos": [
+  {
+   "id": "nenhuma-area-na-uc",
+   "referencia": "T01-07",
+   "descricao": "A UC Operação Belo Horizonte antes da primeira área: nenhuma área cadastrada.",
+   "o_que_muda": "Em areas.json, a lista areas fica vazia. A T01 abre com o mapa da UC sem desenho e a lista no estado vazio da 07 (Nenhuma área cadastrada, com Nova área); a toolbar fica igual e não tem filtro pra limpar. O resto do mock não muda."
+  },
+  {
+   "id": "planejador-na-aba-do-administrador",
+   "referencia": "T04-09",
+   "descricao": "Bruno Oliveira, planejador, sem permissão de administrador, abre a aba Identidade e acesso.",
+   "o_que_muda": "Em base.json, usuario_logado passa de thacyo-lima pra bruno-oliveira (Planejador, administrador false) e a T04 abre na aba identidade-e-acesso, que em parametros.json tem dono administrador. A aba e o dono ficam, o conteúdo vira o sem acesso da 07 (Sem acesso a esta aba) e a barra fica só com a UC, porque não tem ação (R10). A casca mostra Bruno Oliveira, Planejador."
+  },
+  {
+   "id": "conta-sem-whatsapp-ativado",
+   "referencia": "T04-18",
+   "descricao": "A Log Minas sem o WhatsApp ativado na conta: os alertas de 17/09 saíram todos por e-mail, pras mesmas listas.",
+   "o_que_muda": "Em parametros.json, notificacoes.canais.whatsapp.estado passa de conectado pra nao_ativado. O cartão do WhatsApp lê estados.nao_ativado: etiqueta neutra Não ativado, com Situação · ainda não ativado na conta; Envio · os alertas saem por e-mail, pras mesmas listas; Contatos · os 14 têm e-mail: ninguém fica sem o alerta; Opt-in · o pedido sai sozinho pros números quando ativar; Hoje · nenhum envio por WhatsApp. O Hoje do e-mail lê hoje.whatsapp_nao_ativado (6 enviados · 1 falha recuperada na 2ª tentativa), a coluna WhatsApp com opt-in das listas fica com meia-risca e sem a etiqueta de sem opt-in, e o histórico lê historico.whatsapp_nao_ativado (7 envios hoje, todos por e-mail). Na Nova área (T01-04), o canal WhatsApp aparece apagado com o porquê (Ainda não ativado na conta. Os alertas saem por e-mail.) e o envio cai pro e-mail."
+  }
+ ]
+}

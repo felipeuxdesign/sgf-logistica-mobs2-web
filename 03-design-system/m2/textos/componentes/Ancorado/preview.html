@@ -1,0 +1,89 @@
+<!-- @dsCard group="Camadas" height=640 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Ancorado</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var useRef = React.useRef;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var LOG = M2.mock.log;
+  var A = M2.mock.areas.areas[0]; // A-01 · Hipercentro BH
+
+  // o chip com o popover, como ChipComPop (src/ds/Filtros.jsx:129-140): o Ancorado .pop com o conteúdo do filtro, com
+  // ajusta na lista (a largura do que ela mostra; o calendário da Data e o do Período ficam no tamanho deles, ajustaDe, :127)
+  function ChipComPop(p) {
+    var ref = useRef(null);
+    return e(React.Fragment, null,
+      e(M2.Chip, { f: p.f, aoMudar: p.aoMudar, aberto: p.aberto, setAberto: p.setAberto, refChip: ref }),
+      e(M2.Ancorado, { alvo: ref, aberto: p.aberto, aoFechar: function () { p.setAberto(false); }, className: 'pop', ajusta: p.f.tipo !== 'data' && p.f.tipo !== 'periodo', rotulo: p.f.rotulo },
+        e(M2.ConteudoDoFiltro, { f: p.f, aoMudar: p.aoMudar, aoFechar: function () { p.setAberto(false); } })));
+  }
+
+  // o ⋯ da área, como MenuDaArea (src/telas/T01-areas/pecas/MenuDaArea.jsx:11-36): o Ancorado .mn, alinhado pelo fim
+  function MenuDaArea(p) {
+    var ref = useRef(null); var menu = useRef(null);
+    var anda = function (ev) {
+      var itens = Array.prototype.slice.call(menu.current ? menu.current.querySelectorAll('[role="menuitem"]') : []);
+      var i = itens.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); itens[(i + 1) % itens.length].focus(); }
+      if (ev.key === 'ArrowUp') { ev.preventDefault(); itens[(i - 1 + itens.length) % itens.length].focus(); }
+      if (ev.key === 'Home') { ev.preventDefault(); itens[0].focus(); }
+      if (ev.key === 'End') { ev.preventDefault(); itens[itens.length - 1].focus(); }
+    };
+    var escolhe = function (rot) { return function () { p.setAberto(false); p.aoEscolher(rot); }; };
+    var inativa = p.status === 'inativa';
+    return e(React.Fragment, null,
+      e('button', { ref: ref, type: 'button', className: 'bt g io sm', 'aria-label': 'Mais ações de ' + A.codigo, 'aria-haspopup': 'menu', 'aria-expanded': p.aberto,
+        onClick: function (ev) { ev.stopPropagation(); p.setAberto(!p.aberto); } }, e(Icone, { de: I.Ellipsis })),
+      e(M2.Ancorado, { alvo: ref, aberto: p.aberto, aoFechar: function () { p.setAberto(false); }, className: 'mn', role: 'menu', alinha: 'fim', rotulo: 'Ações de ' + A.codigo },
+        e('div', { ref: menu, onKeyDown: anda, style: { display: 'contents' } },
+          e('button', { type: 'button', role: 'menuitem', className: 'mi', onClick: escolhe('Editar área') }, e(Icone, { de: I.Pencil }), 'Editar área'),
+          e('button', { type: 'button', role: 'menuitem', className: 'mi', onClick: escolhe('Ver registros') }, e(Icone, { de: I.MapPinned }), 'Ver registros'),
+          e('div', { className: 'msep', role: 'separator' }),
+          inativa
+            ? e('button', { type: 'button', role: 'menuitem', className: 'mi', onClick: escolhe('Ativar') }, e(Icone, { de: I.Power }), 'Ativar')
+            : e('button', { type: 'button', role: 'menuitem', className: 'mi dng', onClick: escolhe('Inativar') }, e(Icone, { de: I.CircleOff }), 'Inativar'))));
+  }
+
+  function Vitrine() {
+    var g = M2.useGlobal();
+    var a = useState('modulo'); var aberto = a[0]; var setAberto = a[1]; // uma camada aberta por vez
+    var m = useState(['rotas']); var modulo = m[0]; // o recorte do T13-02 (src/telas/T13-log/T13.jsx:84)
+    var setModulo = m[1];
+    var s = useState(A.status); var status = s[0]; var setStatus = s[1];
+    var u = useState(null); var ultima = u[0]; var setUltima = u[1];
+    var f = { id: 'modulo', rotulo: 'Módulo', tipo: 'multipla', valor: modulo, opcoes: LOG.modulos.map(function (x) { return { valor: x.id, rotulo: x.nome }; }) };
+    var abre = function (id) { return function (v) { setAberto(v ? id : null); }; };
+    var aoEscolher = function (rot) {
+      if (rot === 'Inativar') { setStatus('inativa'); g.toast({ titulo: 'Área inativada', texto: A.codigo + ' · ' + A.nome, info: true, desfazer: function () { setStatus('ativa'); } }); }
+      else if (rot === 'Ativar') { setStatus('ativa'); g.toast({ titulo: 'Área ativada', texto: A.codigo + ' · ' + A.nome, desfazer: function () { setStatus('inativa'); } }); }
+      else setUltima(rot);
+    };
+    return e('div', { style: { minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--space-6)', background: 'var(--background)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+      e('span', { className: 'gt' }, 'Ancorado'),
+      e('span', { className: 'gd' }, 'Nasce do gatilho, 4 abaixo; abre em cima quando não cabe embaixo e há mais espaço em cima; o ⋯ alinha pela direita. Esc e clique fora fecham.'),
+      e('div', { style: { display: 'flex', gap: 'var(--space-2)', alignItems: 'center' } },
+        e(ChipComPop, { f: f, aoMudar: function (id, v) { setModulo(v); }, aberto: aberto === 'modulo', setAberto: abre('modulo') })),
+      e('span', { style: { flex: 1 } }),
+      ultima ? e('span', { className: 'gd' }, 'Escolhido: ' + ultima) : null,
+      e('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-2) var(--space-2) var(--space-2) var(--space-4)', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' } },
+        e('span', { className: 'sts' }, e('i', { style: { background: status === 'ativa' ? 'var(--success)' : 'var(--neutral-dot)' } }), status === 'ativa' ? 'Ativa' : 'Inativa'),
+        e('span', { style: { flex: 1, minWidth: 0, font: 'var(--text-corpo)', fontWeight: 500, color: 'var(--foreground)' } }, A.codigo + ' · ' + A.nome),
+        e(MenuDaArea, { aberto: aberto === 'menu', setAberto: abre('menu'), status: status, aoEscolher: aoEscolher }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

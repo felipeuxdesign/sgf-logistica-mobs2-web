@@ -1,0 +1,60 @@
+<!-- @dsCard group="Mapa" height=612 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Previsto</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  var PP = function (l) { return l.map(function (q) { return P(q[0], q[1]); }); };
+  // a R-014 do Ao vivo: o previsto é o traçado do cadastro (rotas.json, tracados, r014-plano), a rota inteira da UO por
+  // todas as paradas e de volta; o realizado junta o trecho até a 1ª entrega e o resto (aovivo.json, rota_marcada)
+  var RM = M.mock.aovivo.rota_marcada;
+  var PREVISTO = PP(M.mock.rotas.tracados['r014-plano']);
+  var REALIZADO = M.geometria.juntaTrechos(PP(RM.ocioso), PP(RM.realizado));
+  var V014 = M.mock.aovivo.ativos.filter(function (a) { return a.ativo === 'V-014'; })[0];
+  var CARRO = P(V014.posicao[0], V014.posicao[1]);
+  var xs = PREVISTO.map(function (q) { return q[0]; }); var ys = PREVISTO.map(function (q) { return q[1]; });
+  var MEIO = [(Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2];
+
+  function Quadro(p) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0, gridColumn: p.largo ? '1 / -1' : undefined } },
+      h(M.Mapa, { camera: { cx: p.centro[0], cy: p.centro[1], z: p.z }, interativo: false, semNomes: true, controles: null, borda: true,
+        rotulo: 'Mapa: ' + p.legenda, estilo: { height: p.altura || 128 }, camadas: p.camadas }),
+      h('span', { className: 'it' }, p.legenda),
+      h('span', { style: { font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, p.nota));
+  }
+
+  var grade = { gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', padding: 'var(--space-4)' };
+  var cabeca = { gridColumn: '1 / -1' };
+  // os dois mapas da rota inteira lado a lado: cada um com a proporção da rota, que no mapa da largura toda ficava pequena
+  var dupla = { gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)' };
+
+  function Previa() {
+    return h('div', { className: 'lg', style: grade },
+      h('span', { className: 'gh', style: cabeca }, 'Rota · o previsto'),
+      h('div', { style: dupla },
+        h(Quadro, { centro: MEIO, z: 0.5, altura: 264, legenda: 'Previsto: a rota inteira', nota: 'R-014 · da UO por todas as paradas e de volta',
+          camadas: h(M.Previsto, { pontos: PREVISTO }) }),
+        h(Quadro, { centro: MEIO, z: 0.5, altura: 264, legenda: 'Previsto com o realizado por cima', nota: 'R-014 · o V-014 às 11:20',
+          camadas: h(React.Fragment, null, h(M.Previsto, { pontos: PREVISTO }), h(M.Realizado, { pontos: REALIZADO, base: 6 }), h(M.Veiculo, { x: CARRO[0], y: CARRO[1], estado: 'ok', direcao: V014.direcao })) })),
+      h('span', { className: 'gh', style: cabeca }, 'Rota · o traço não cresce com o zoom'),
+      h(Quadro, { centro: CARRO, z: 1, legenda: 'No instante, de perto', nota: 'zoom 1 · 6 px, o miolo de 4',
+        camadas: h(React.Fragment, null, h(M.Previsto, { pontos: PREVISTO }), h(M.Realizado, { pontos: REALIZADO, base: 6 }), h(M.Veiculo, { x: CARRO[0], y: CARRO[1], estado: 'ok', direcao: V014.direcao })) }),
+      h(Quadro, { centro: CARRO, z: 2, legenda: 'Aproximado', nota: 'zoom 2 · os mesmos 6 px',
+        camadas: h(React.Fragment, null, h(M.Previsto, { pontos: PREVISTO }), h(M.Realizado, { pontos: REALIZADO, base: 6 }), h(M.Veiculo, { x: CARRO[0], y: CARRO[1], estado: 'ok', direcao: V014.direcao })) }),
+      h(Quadro, { centro: CARRO, z: 1, legenda: 'Previsto sozinho', nota: 'zoom 1 · sem viagem começada',
+        camadas: h(M.Previsto, { pontos: PREVISTO }) }));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

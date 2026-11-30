@@ -1,0 +1,1384 @@
+# Textos · T13 Log
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado). Na das pilotos 39 a 41, o detalhe com mudança ficou em duas linhas, como o quadro novo mostra: o campo com o antes e o depois em cima, a nota embaixo.
+
+Desde 02/12/2026 (direção do Felipe: o e-mail não se repete, e o nome pode repetir), a coluna Usuário, o cartão do celular e a lista do chip Usuário escrevem o usuário da web pelo e-mail e não têm mais as iniciais: onde abaixo está `TL` e `Thacyo Lima`, a tela escreve `thacyo.lima@logminas.com.br`; onde está `BO` e `Bruno Oliveira`, `bruno.oliveira@logminas.com.br`. O funcionário do app perde as iniciais (`AR`, `CM`, `RS`) e segue `20418 - Anderson Ribeiro`. A busca da lista do Usuário, no chip e no Exportar, é `Buscar e-mail, nome ou matrícula`. Os quadros seguem com as iniciais e o nome.
+
+## T13-00 · tela · ontem e hoje
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período: 16/09 a 17/09/2026
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+- 10:40
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2216
+- Tratativa
+- Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre
+- 09:48
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-88207
+- Justificativa
+- Não-entrega justificada · Cliente ausente · R-014, parada 3
+- 09:12
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Rotas
+- R-008 · Betim industrial
+- Inativação
+- Status: Ativa → Inativa
+- a escala de hoje segue até o fim
+- 07:44
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2207
+- Tratativa
+- Justificada pela operação · abastecimento fora do polo, registrado no app
+- 05:54
+- 17/09/2026
+- CM
+- 20427 - Carla Menezes
+- App do funcionário
+- R-022 · 17/09
+- Troca
+- Auxiliar: 30125 - Bruno Costa → 30163 - Wesley Dias
+- no pátio do CD Contagem, antes da saída
+- 18:36
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 17/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 18:21
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-008 · 17/09
+- Alteração
+- Auxiliar: sem auxiliar → 30148 - Paulo Mendes
+- 17:42
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- R-008 · 16/09
+- Correção
+- Km realizado: 71,0 km → 66,4 km
+- trecho sem sinal na BR-381; a telemetria segue no histórico
+- 15:30
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Áreas
+- A-01 · Hipercentro BH
+- Alteração
+- Tolerância: 15 min → 10 min
+- lote 2 · Sábado
+- 14:05
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Parâmetros
+- VUC 3/4 · 2022 · Urbana
+- Alteração
+- Custo por km: R$ 2,85 → R$ 2,90
+- vale pras escalas geradas depois
+- 11:12
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-022 · Eixo Contagem
+- Alteração
+- Dias: seg, qua e sex → seg a sex
+- vale da escala de 17/09 em diante
+- 09:40
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-031 · Grande BH · norte
+- Alteração
+- Horário: 07:00–13:40 → 12:00–18:40
+- vale da escala de 17/09 em diante
+- 12
+- registros
+
+No celular:
+
+- UC: BH
+- Filtros
+- Data e hora
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+
+## T13-01 · momento · exportar
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período: 16/09 a 17/09/2026
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+- 10:40
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2216
+- Tratativa
+- Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre
+- 09:48
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-88207
+- Justificativa
+- Não-entrega justificada · Cliente ausente · R-014, parada 3
+- 09:12
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Rotas
+- R-008 · Betim industrial
+- Inativação
+- Status: Ativa → Inativa
+- a escala de hoje segue até o fim
+- 07:44
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2207
+- Tratativa
+- Justificada pela operação · abastecimento fora do polo, registrado no app
+- 05:54
+- 17/09/2026
+- CM
+- 20427 - Carla Menezes
+- App do funcionário
+- R-022 · 17/09
+- Troca
+- Auxiliar: 30125 - Bruno Costa → 30163 - Wesley Dias
+- no pátio do CD Contagem, antes da saída
+- 18:36
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 17/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 18:21
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-008 · 17/09
+- Alteração
+- Auxiliar: sem auxiliar → 30148 - Paulo Mendes
+- 17:42
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- R-008 · 16/09
+- Correção
+- Km realizado: 71,0 km → 66,4 km
+- trecho sem sinal na BR-381; a telemetria segue no histórico
+- 15:30
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Áreas
+- A-01 · Hipercentro BH
+- Alteração
+- Tolerância: 15 min → 10 min
+- lote 2 · Sábado
+- 14:05
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Parâmetros
+- VUC 3/4 · 2022 · Urbana
+- Alteração
+- Custo por km: R$ 2,85 → R$ 2,90
+- vale pras escalas geradas depois
+- 11:12
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-022 · Eixo Contagem
+- Alteração
+- Dias: seg, qua e sex → seg a sex
+- vale da escala de 17/09 em diante
+- 09:40
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-031 · Grande BH · norte
+- Alteração
+- Horário: 07:00–13:40 → 12:00–18:40
+- vale da escala de 17/09 em diante
+- 12
+- registros
+- Exportar Log de alterações
+- Vem com o recorte da tela · até 90 dias
+- Data inicial *
+- 16/09/2026
+- Hora inicial *
+- 00:00
+- Data final *
+- 17/09/2026
+- Hora final *
+- 23:59
+- Módulo
+- Todos
+- Ação
+- Todas
+- Usuário
+- Todos
+- Formato
+- PDF
+- Excel
+- * obrigatório
+- Cancelar
+- Exportar
+
+No celular:
+
+- UC: BH
+- Filtros
+- Data e hora
+- Detalhe
+- Data e hora
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Usuário
+
+## T13-02 · estado · recorte sem alteração
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período: 16/09 a 17/09/2026
+- Módulo: Rotas
+- Ação: Publicação
+- Usuário
+- Exportar
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+- Nada alterado neste recorte
+- Amplie o período ou limpe os filtros.
+- Limpar filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 2
+
+## T13-03 · estado · sem UC · a tela pede a UC
+
+- Log
+- Unidade de controle
+- Período: 16/09 a 17/09/2026
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Escolha a unidade de controle
+- O log mostra as alterações feitas na unidade de controle.
+- Escolher a unidade de controle
+
+## T13-04 · estado · sem período · a tela pede o período
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Escolha o período
+- O log mostra as alterações do período, até 90 dias.
+- Escolher o período
+
+## T13-05 · momento · a semana · a 1ª página, rolada até o fim
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período: 10/09 a 17/09/2026
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+- 10:40
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2216
+- Tratativa
+- Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre
+- 09:48
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-88207
+- Justificativa
+- Não-entrega justificada · Cliente ausente · R-014, parada 3
+- 09:12
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Rotas
+- R-008 · Betim industrial
+- Inativação
+- Status: Ativa → Inativa
+- a escala de hoje segue até o fim
+- 07:44
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2207
+- Tratativa
+- Justificada pela operação · abastecimento fora do polo, registrado no app
+- 05:54
+- 17/09/2026
+- CM
+- 20427 - Carla Menezes
+- App do funcionário
+- R-022 · 17/09
+- Troca
+- Auxiliar: 30125 - Bruno Costa → 30163 - Wesley Dias
+- no pátio do CD Contagem, antes da saída
+- 18:36
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 17/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 18:21
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-008 · 17/09
+- Alteração
+- Auxiliar: sem auxiliar → 30148 - Paulo Mendes
+- 17:42
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- R-008 · 16/09
+- Correção
+- Km realizado: 71,0 km → 66,4 km
+- trecho sem sinal na BR-381; a telemetria segue no histórico
+- 15:30
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Áreas
+- A-01 · Hipercentro BH
+- Alteração
+- Tolerância: 15 min → 10 min
+- lote 2 · Sábado
+- 14:05
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Parâmetros
+- VUC 3/4 · 2022 · Urbana
+- Alteração
+- Custo por km: R$ 2,85 → R$ 2,90
+- vale pras escalas geradas depois
+- 11:12
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-022 · Eixo Contagem
+- Alteração
+- Dias: seg, qua e sex → seg a sex
+- vale da escala de 17/09 em diante
+- 09:40
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-031 · Grande BH · norte
+- Alteração
+- Horário: 07:00–13:40 → 12:00–18:40
+- vale da escala de 17/09 em diante
+- 18:33
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 16/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 16:12
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2193
+- Tratativa
+- Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente
+- 10:47
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-87931
+- Justificativa
+- Não-entrega justificada · Estabelecimento fechado ·
+- R-014
+- , parada 5
+- 18:41
+- 14/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 15/09/2026
+- Publicação
+- 3 escalas publicadas pros aparelhos
+- 16:20
+- 14/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-031 · 15/09
+- Alteração
+- Funcionário: 20433 - Douglas Pinto → 20461 - Josué Martins
+- 05:49
+- 14/09/2026
+- AR
+- 20418 - Anderson Ribeiro
+- App do funcionário
+- R-014 · 14/09
+- Troca
+- Auxiliar: 30112 - Tiago Silva → 30163 - Wesley Dias
+- no pátio do CD Barreiro, antes da saída
+- 17:55
+- 12/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 13/09/2026
+- Publicação
+- 1 escala publicada pros aparelhos
+- 09:26
+- 12/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2178
+- Tratativa
+- Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app
+- 1–20
+- de 27 registros
+- 1
+- 2
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+
+No celular:
+
+- UC: BH
+- Filtros
+- Data e hora
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- Data e hora
+- Usuário
+- Detalhe
+- 20
+- Mostrar mais
+
+## T13-06 · momento · a semana · a 2ª página
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período: 10/09 a 17/09/2026
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+- 18:35
+- 11/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 12/09/2026
+- Publicação
+- 2 escalas publicadas pros aparelhos
+- 14:08
+- 11/09/2026
+- TL
+- Thacyo Lima
+- Parâmetros
+- Veículo quebrou
+- Alteração
+- Foto da situação: obrigatória → não pede
+- 09:58
+- 11/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- R-014 · 10/09
+- Correção
+- Km realizado: 148,3 km → 142,9 km
+- trecho sem sinal no Anel Rodoviário; a telemetria segue no histórico
+- 18:30
+- 10/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 11/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 16:05
+- 10/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2164
+- Tratativa
+- Justificada pela operação · entrega fora da janela a pedido do cliente
+- 11:34
+- 10/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-014 · BH Sul · carteira A
+- Alteração
+- Locais: 9 → 10
+- entrou a Conveniência Barro Preto · vale da escala de 11/09 em diante
+- 05:52
+- 10/09/2026
+- RS
+- 20445 - Rafael Souza
+- App do funcionário
+- R-008 · 10/09
+- Troca
+- Auxiliar: sem auxiliar → 30148 - Paulo Mendes
+- no pátio do CD Contagem, antes da saída
+- 21–27
+- de 27 registros
+- 1
+- 2
+
+No celular:
+
+- UC: BH
+- Filtros
+- OC-2216
+- 10:40
+- 17/09/2026
+- Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre
+- PED-88207
+- Justificativa
+- Data e hora
+- 09:48
+- 17/09/2026
+- Detalhe
+- Não-entrega justificada · Cliente ausente · R-014, parada 3
+- R-008 · Betim industrial
+- Inativação
+- Data e hora
+- 09:12
+- 17/09/2026
+- Usuário
+- Detalhe
+- Status: Ativa → Inativa
+- a escala de hoje segue até o fim
+- OC-2207
+- Violações e ocorrências
+- Tratativa
+- Data e hora
+- 07:44
+- 17/09/2026
+- Usuário
+- Detalhe
+- Justificada pela operação · abastecimento fora do polo, registrado no app
+- R-022 · 17/09
+- Data e hora
+- 05:54
+- 17/09/2026
+- Usuário
+- CM
+- 20427 - Carla Menezes
+- Detalhe
+- Auxiliar: 30125 - Bruno Costa → 30163 - Wesley Dias
+- no pátio do CD Contagem, antes da saída
+- 17/09/2026
+- Data e hora
+- 18:36
+- 16/09/2026
+- Usuário
+- Detalhe
+- R-008 · 17/09
+- Data e hora
+- 18:21
+- 16/09/2026
+- Usuário
+- Detalhe
+- R-008 · 16/09
+- Gestão de viagens
+- Data e hora
+- 17:42
+- 16/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Km realizado: 71,0 km → 66,4 km
+- trecho sem sinal na BR-381; a telemetria segue no histórico
+- A-01 · Hipercentro BH
+- Áreas
+- Data e hora
+- 15:30
+- 16/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Tolerância: 15 min → 10 min
+- lote 2 · Sábado
+- VUC 3/4 · 2022 · Urbana
+- Alteração
+- Data e hora
+- 14:05
+- 16/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Custo por km: R$ 2,85 → R$ 2,90
+- vale pras escalas geradas depois
+- R-022 · Eixo Contagem
+- Rotas
+- Alteração
+- Data e hora
+- 11:12
+- 16/09/2026
+- Usuário
+- BO
+- Bruno Oliveira
+- Detalhe
+- Dias: seg, qua e sex → seg a sex
+- vale da escala de 17/09 em diante
+- R-031 · Grande BH · norte
+- Rotas
+- Alteração
+- Data e hora
+- 09:40
+- 16/09/2026
+- Usuário
+- BO
+- Bruno Oliveira
+- Detalhe
+- Horário: 07:00–13:40 → 12:00–18:40
+- vale da escala de 17/09 em diante
+- 16/09/2026
+- Programação do dia
+- Data e hora
+- 18:33
+- 15/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- 4 escalas publicadas pros aparelhos
+- OC-2193
+- Violações e ocorrências
+- Tratativa
+- Data e hora
+- 16:12
+- 15/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente
+- PED-87931
+- Gestão de viagens
+- Justificativa
+- Data e hora
+- 10:47
+- 15/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Não-entrega justificada · Estabelecimento fechado ·
+- R-014
+- , parada 5
+- 15/09/2026
+- Programação do dia
+- Publicação
+- Data e hora
+- 18:41
+- 14/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- 3 escalas publicadas pros aparelhos
+- R-031 · 15/09
+- Programação do dia
+- Alteração
+- Data e hora
+- 16:20
+- 14/09/2026
+- Usuário
+- BO
+- Bruno Oliveira
+- Detalhe
+- Funcionário: 20433 - Douglas Pinto → 20461 - Josué Martins
+- R-014 · 14/09
+- App do funcionário
+- Troca
+- Data e hora
+- 05:49
+- 14/09/2026
+- Usuário
+- AR
+- 20418 - Anderson Ribeiro
+- Detalhe
+- Auxiliar: 30112 - Tiago Silva → 30163 - Wesley Dias
+- no pátio do CD Barreiro, antes da saída
+- 13/09/2026
+- Programação do dia
+- Publicação
+- Data e hora
+- 17:55
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- 1 escala publicada pros aparelhos
+- OC-2178
+- Violações e ocorrências
+- Tratativa
+- Data e hora
+- 09:26
+- 12/09/2026
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app
+- 12/09/2026
+- Programação do dia
+- Publicação
+- Data e hora
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Parâmetros
+- Alteração
+- Data e hora
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Gestão de viagens
+- Correção
+- Data e hora
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Programação do dia
+- Publicação
+- Data e hora
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- 4 escalas publicadas pros aparelhos
+- Violações e ocorrências
+- Tratativa
+- Data e hora
+- Usuário
+- TL
+- Thacyo Lima
+- Detalhe
+- Rotas
+- Alteração
+- Data e hora
+- Usuário
+- BO
+- Bruno Oliveira
+- Detalhe
+- App do funcionário
+- Troca
+- Data e hora
+- Usuário
+- Detalhe
+- Auxiliar: sem auxiliar → 30148 - Paulo Mendes
+- no pátio do CD Contagem, antes da saída
+- 27
+- registros
+
+## T13-07 · momento · os 90 dias · a 1ª página de 10, no topo
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período: 20/06 a 17/09/2026
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+- 10:40
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2216
+- Tratativa
+- Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre
+- 09:48
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-88207
+- Justificativa
+- Não-entrega justificada · Cliente ausente · R-014, parada 3
+- 09:12
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Rotas
+- R-008 · Betim industrial
+- Inativação
+- Status: Ativa → Inativa
+- a escala de hoje segue até o fim
+- 07:44
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2207
+- Tratativa
+- Justificada pela operação · abastecimento fora do polo, registrado no app
+- 05:54
+- 17/09/2026
+- CM
+- 20427 - Carla Menezes
+- App do funcionário
+- R-022 · 17/09
+- Troca
+- Auxiliar: 30125 - Bruno Costa → 30163 - Wesley Dias
+- no pátio do CD Contagem, antes da saída
+- 18:36
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 17/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 18:21
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-008 · 17/09
+- Alteração
+- Auxiliar: sem auxiliar → 30148 - Paulo Mendes
+- 17:42
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- R-008 · 16/09
+- Correção
+- Km realizado: 71,0 km → 66,4 km
+- trecho sem sinal na BR-381; a telemetria segue no histórico
+- 15:30
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Áreas
+- A-01 · Hipercentro BH
+- Alteração
+- Tolerância: 15 min → 10 min
+- lote 2 · Sábado
+- 14:05
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Parâmetros
+- VUC 3/4 · 2022 · Urbana
+- Alteração
+- Custo por km: R$ 2,85 → R$ 2,90
+- vale pras escalas geradas depois
+- 11:12
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-022 · Eixo Contagem
+- Alteração
+- Dias: seg, qua e sex → seg a sex
+- vale da escala de 17/09 em diante
+- 09:40
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-031 · Grande BH · norte
+- Alteração
+- Horário: 07:00–13:40 → 12:00–18:40
+- vale da escala de 17/09 em diante
+- 18:33
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 16/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 16:12
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2193
+- Tratativa
+- Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente
+- 10:47
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-87931
+- Justificativa
+- Não-entrega justificada · Estabelecimento fechado ·
+- R-014
+- , parada 5
+- 18:41
+- 14/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 15/09/2026
+- Publicação
+- 3 escalas publicadas pros aparelhos
+- 16:20
+- 14/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-031 · 15/09
+- Alteração
+- Funcionário: 20433 - Douglas Pinto → 20461 - Josué Martins
+- 05:49
+- 14/09/2026
+- AR
+- 20418 - Anderson Ribeiro
+- App do funcionário
+- R-014 · 14/09
+- Troca
+- Auxiliar: 30112 - Tiago Silva → 30163 - Wesley Dias
+- no pátio do CD Barreiro, antes da saída
+- 17:55
+- 12/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 13/09/2026
+- Publicação
+- 1 escala publicada pros aparelhos
+- 09:26
+- 12/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2178
+- Tratativa
+- Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app
+- 1–20
+- de 193 registros
+- 1
+- 2
+- 3
+- 4
+- 5
+- …
+- 10
+
+## T13-08 · momento · os 90 dias · a 1ª página rolada até o fim, o rodapé com as 10 páginas
+
+- Log
+- Unidade de controle: Operação Belo Horizonte
+- Período: 20/06 a 17/09/2026
+- Módulo
+- Ação
+- Usuário
+- Exportar
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe
+- 10:40
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2216
+- Tratativa
+- Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre
+- 09:48
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-88207
+- Justificativa
+- Não-entrega justificada · Cliente ausente · R-014, parada 3
+- 09:12
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Rotas
+- R-008 · Betim industrial
+- Inativação
+- Status: Ativa → Inativa
+- a escala de hoje segue até o fim
+- 07:44
+- 17/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2207
+- Tratativa
+- Justificada pela operação · abastecimento fora do polo, registrado no app
+- 05:54
+- 17/09/2026
+- CM
+- 20427 - Carla Menezes
+- App do funcionário
+- R-022 · 17/09
+- Troca
+- Auxiliar: 30125 - Bruno Costa → 30163 - Wesley Dias
+- no pátio do CD Contagem, antes da saída
+- 18:36
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 17/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 18:21
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-008 · 17/09
+- Alteração
+- Auxiliar: sem auxiliar → 30148 - Paulo Mendes
+- 17:42
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- R-008 · 16/09
+- Correção
+- Km realizado: 71,0 km → 66,4 km
+- trecho sem sinal na BR-381; a telemetria segue no histórico
+- 15:30
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Áreas
+- A-01 · Hipercentro BH
+- Alteração
+- Tolerância: 15 min → 10 min
+- lote 2 · Sábado
+- 14:05
+- 16/09/2026
+- TL
+- Thacyo Lima
+- Parâmetros
+- VUC 3/4 · 2022 · Urbana
+- Alteração
+- Custo por km: R$ 2,85 → R$ 2,90
+- vale pras escalas geradas depois
+- 11:12
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-022 · Eixo Contagem
+- Alteração
+- Dias: seg, qua e sex → seg a sex
+- vale da escala de 17/09 em diante
+- 09:40
+- 16/09/2026
+- BO
+- Bruno Oliveira
+- Rotas
+- R-031 · Grande BH · norte
+- Alteração
+- Horário: 07:00–13:40 → 12:00–18:40
+- vale da escala de 17/09 em diante
+- 18:33
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 16/09/2026
+- Publicação
+- 4 escalas publicadas pros aparelhos
+- 16:12
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2193
+- Tratativa
+- Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente
+- 10:47
+- 15/09/2026
+- TL
+- Thacyo Lima
+- Gestão de viagens
+- PED-87931
+- Justificativa
+- Não-entrega justificada · Estabelecimento fechado ·
+- R-014
+- , parada 5
+- 18:41
+- 14/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 15/09/2026
+- Publicação
+- 3 escalas publicadas pros aparelhos
+- 16:20
+- 14/09/2026
+- BO
+- Bruno Oliveira
+- Programação do dia
+- R-031 · 15/09
+- Alteração
+- Funcionário: 20433 - Douglas Pinto → 20461 - Josué Martins
+- 05:49
+- 14/09/2026
+- AR
+- 20418 - Anderson Ribeiro
+- App do funcionário
+- R-014 · 14/09
+- Troca
+- Auxiliar: 30112 - Tiago Silva → 30163 - Wesley Dias
+- no pátio do CD Barreiro, antes da saída
+- 17:55
+- 12/09/2026
+- TL
+- Thacyo Lima
+- Programação do dia
+- 13/09/2026
+- Publicação
+- 1 escala publicada pros aparelhos
+- 09:26
+- 12/09/2026
+- TL
+- Thacyo Lima
+- Violações e ocorrências
+- OC-2178
+- Tratativa
+- Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app
+- 1–20
+- de 193 registros
+- 1
+- 2
+- 3
+- 4
+- 5
+- …
+- 10
+- Data e hora
+- Usuário
+- Módulo
+- Registro
+- Ação
+- Detalhe

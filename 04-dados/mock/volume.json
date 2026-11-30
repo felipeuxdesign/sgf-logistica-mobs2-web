@@ -1,0 +1,4808 @@
+{
+ "_sobre": "Os casos de volume: o mesmo dia do mock com mais itens, pra ver onde a lista rola e onde pagina. Cada caso diz o que soma ao mock do dia; o resto fica como está. O protótipo abre pelo endereço, ?estado=REFERENCIA, e o palco lista em Estados os que têm quadro (o T08-13, o dia com 22 viagens, abre só pelo endereço). Sem o caso ligado, a tela mostra o mock do dia (6 áreas, 18 motivos, 10 ativos, 4 viagens, o Log de ontem e hoje).",
+ "_notas": "São dados de exemplo pedidos pelo diretor em 26 e 27/11/2026 pra desenhar a rolagem e a paginação com a lista cheia; não mudam o dia do mock. As formas das áreas novas usam [lat, lng], como areas.json. Os 14 ativos novos ficam no pátio da UO. As 166 alterações de antes de 10/09 saem de volume.py (regra fixa, nada sorteado) e ficam escritas aqui, pra o protótipo não gerar nada: publicação de segunda a sábado, no fim da tarde, e os outros quatro tipos espalhados pelos dias. As 18 viagens a mais do dia com 22 (03/12, pedido do Felipe) são de exemplo, uma em cada rota de exemplo do Replay, com 18 ativos e 18 motoristas de exemplo (V-081 a V-098, matrículas 20512 a 20633); a regra que as monta está no caso, em _regra.",
+ "casos": [
+  {
+   "id": "uc-com-18-areas",
+   "referencias": [
+    "T01-09",
+    "T01-10"
+   ],
+   "tela": "T01",
+   "descricao": "A UC Operação Belo Horizonte com 18 áreas: as 6 do mock e mais 12, pra a lista passar da altura do cartão e rolar embaixo do mapa.",
+   "o_que_muda": "Em areas.json, a lista areas ganha as 12 áreas de areas_a_mais (A-07 a A-18): CD Barreiro fica com 8 e CD Contagem com 10. Nenhuma das novas tem entrada nem saída hoje, então a T09 e a T10 não mudam. Quatro caem no recorte do mapa da T01 e são desenhadas (A-07, A-08, A-09 e A-10); as outras ficam fora do recorte, como a A-04 e a A-06. O T01-09 é a lista no topo e o T01-10 é a mesma lista rolada até o fim (rolagem de 621). O resto do mock não muda.",
+   "como_chegar": "?estado=T01-09 abre a lista no topo; ?estado=T01-10, rolada até o fim.",
+   "areas_a_mais": [
+    {
+     "codigo": "A-07",
+     "nome": "Padre Eustáquio",
+     "complemento": null,
+     "uo": "cd-contagem",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "raio",
+      "centro": [
+       -19.9165,
+       -43.9795
+      ],
+      "raio_m": 400
+     },
+     "versao": 1,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 2,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "entradas": 0
+     }
+    },
+    {
+     "codigo": "A-08",
+     "nome": "Área hospitalar",
+     "complemento": "Santa Efigênia",
+     "uo": "cd-barreiro",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "poligono",
+      "pontos": [
+       [
+        -19.9175,
+        -43.922
+       ],
+       [
+        -19.9157,
+        -43.9169
+       ],
+       [
+        -19.9182,
+        -43.913
+       ],
+       [
+        -19.9228,
+        -43.9136
+       ],
+       [
+        -19.9239,
+        -43.919
+       ],
+       [
+        -19.9213,
+        -43.9226
+       ]
+      ],
+      "area_km2": 0.7
+     },
+     "versao": 2,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 2,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      },
+      {
+       "numero": 2,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 2,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "entradas": 0
+     }
+    },
+    {
+     "codigo": "A-09",
+     "nome": "Jardim América",
+     "complemento": null,
+     "uo": "cd-barreiro",
+     "uso": "operacao",
+     "forma": {
+      "tipo": "poligono",
+      "pontos": [
+       [
+        -19.9496,
+        -43.9796
+       ],
+       [
+        -19.9479,
+        -43.9727
+       ],
+       [
+        -19.9498,
+        -43.9662
+       ],
+       [
+        -19.9552,
+        -43.9656
+       ],
+       [
+        -19.958,
+        -43.9715
+       ],
+       [
+        -19.9563,
+        -43.9787
+       ]
+      ],
+      "area_km2": 1.3
+     },
+     "versao": 1,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 3,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "saidas": 0
+     }
+    },
+    {
+     "codigo": "A-10",
+     "nome": "Novo Eldorado",
+     "complemento": null,
+     "uo": "cd-contagem",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "raio",
+      "centro": [
+       -19.9545,
+       -44.052
+      ],
+      "raio_m": 500
+     },
+     "versao": 2,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 1,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "entradas": 0
+     }
+    },
+    {
+     "codigo": "A-11",
+     "nome": "Centro de Betim",
+     "complemento": null,
+     "uo": "cd-contagem",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "poligono",
+      "pontos": null,
+      "area_km2": 1.8
+     },
+     "versao": 1,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 3,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "entradas": 0
+     }
+    },
+    {
+     "codigo": "A-12",
+     "nome": "Centro de Ibirité",
+     "complemento": null,
+     "uo": "cd-barreiro",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "raio",
+      "centro": null,
+      "raio_m": 600
+     },
+     "versao": 1,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 2,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "entradas": 0
+     }
+    },
+    {
+     "codigo": "A-13",
+     "nome": "Vila da Serra",
+     "complemento": "Nova Lima",
+     "uo": "cd-barreiro",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "poligono",
+      "pontos": null,
+      "area_km2": 1.1
+     },
+     "versao": 3,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 2,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      },
+      {
+       "numero": 2,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 1,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "entradas": 0
+     }
+    },
+    {
+     "codigo": "A-14",
+     "nome": "Distrito industrial Juatuba",
+     "complemento": null,
+     "uo": "cd-contagem",
+     "uso": "operacao",
+     "forma": {
+      "tipo": "raio",
+      "centro": null,
+      "raio_m": 950
+     },
+     "versao": 2,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 1,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "saidas": 0
+     }
+    },
+    {
+     "codigo": "A-15",
+     "nome": "Distrito industrial Sarzedo",
+     "complemento": null,
+     "uo": "cd-barreiro",
+     "uso": "operacao",
+     "forma": {
+      "tipo": "poligono",
+      "pontos": null,
+      "area_km2": 2.4
+     },
+     "versao": 1,
+     "vigencia": null,
+     "status": "ativa",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 2,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": {
+      "saidas": 0
+     }
+    },
+    {
+     "codigo": "A-16",
+     "nome": "Centro de Ribeirão das Neves",
+     "complemento": null,
+     "uo": "cd-contagem",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "raio",
+      "centro": null,
+      "raio_m": 700
+     },
+     "versao": 1,
+     "vigencia": null,
+     "status": "rascunho",
+     "lotes": [],
+     "envio": null,
+     "hoje": null
+    },
+    {
+     "codigo": "A-17",
+     "nome": "Centro de Sabará",
+     "complemento": null,
+     "uo": "cd-barreiro",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "raio",
+      "centro": null,
+      "raio_m": 450
+     },
+     "versao": 1,
+     "vigencia": {
+      "inicio": null,
+      "fim": "2026-06-30"
+     },
+     "status": "vigencia_vencida",
+     "lotes": [
+      {
+       "numero": 1,
+       "nome": null,
+       "ativos": null,
+       "ativos_qtd": 2,
+       "dias": null,
+       "dia_inteiro": null,
+       "das": null,
+       "ate": null,
+       "tolerancia_s": null,
+       "severidade": null
+      }
+     ],
+     "envio": null,
+     "hoje": null
+    },
+    {
+     "codigo": "A-18",
+     "nome": "Centro de Esmeraldas",
+     "complemento": null,
+     "uo": "cd-contagem",
+     "uso": "proibida",
+     "forma": {
+      "tipo": "poligono",
+      "pontos": null,
+      "area_km2": 3.1
+     },
+     "versao": 1,
+     "vigencia": null,
+     "status": "rascunho",
+     "lotes": [],
+     "envio": null,
+     "hoje": null
+    }
+   ]
+  },
+  {
+   "id": "motivos-com-26",
+   "referencias": [
+    "T04-19",
+    "T04-20"
+   ],
+   "tela": "T04",
+   "descricao": "Os Motivos com 26: os 18 do mock e mais 8 criados pelo cliente, pra a lista passar de uma página.",
+   "o_que_muda": "Em parametros.json, motivos.itens ganha os 8 de itens_a_mais; o primeiro é o novo_motivo_t04_04, já criado. A ordem continua a do grupo e, dentro dele, o mais usado nos últimos 30 dias primeiro. O rodapé mostra 1–20 de 26 motivos na 1ª página (T04-19, rolada até o fim) e 21–26 de 26 motivos na 2ª (T04-20). O resto do mock não muda.",
+   "como_chegar": "?estado=T04-19 abre a 1ª página rolada até o fim; ?estado=T04-20, a 2ª página.",
+   "itens_a_mais": [
+    {
+     "id": "recusa-produto-fora-da-validade",
+     "nome": "Recusa · produto fora da validade",
+     "grupo": "nao_entrega",
+     "do_cliente": true,
+     "foto_obrigatoria": true,
+     "quem_escolhe": "motorista",
+     "usos_30_dias": 8,
+     "status": "ativo"
+    },
+    {
+     "id": "recusa-pedido-em-duplicidade",
+     "nome": "Recusa · pedido em duplicidade",
+     "grupo": "nao_entrega",
+     "do_cliente": true,
+     "foto_obrigatoria": false,
+     "quem_escolhe": "motorista",
+     "usos_30_dias": 7,
+     "status": "ativo"
+    },
+    {
+     "id": "falta-de-nota-fiscal",
+     "nome": "Falta de nota fiscal",
+     "grupo": "nao_entrega",
+     "do_cliente": true,
+     "foto_obrigatoria": false,
+     "quem_escolhe": "motorista",
+     "usos_30_dias": 6,
+     "status": "ativo"
+    },
+    {
+     "id": "cliente-sem-espaco-pra-receber",
+     "nome": "Cliente sem espaço pra receber",
+     "grupo": "nao_entrega",
+     "do_cliente": true,
+     "foto_obrigatoria": true,
+     "quem_escolhe": "motorista",
+     "usos_30_dias": 5,
+     "status": "ativo"
+    },
+    {
+     "id": "fila-de-descarga-acima-de-1-hora",
+     "nome": "Fila de descarga acima de 1 hora",
+     "grupo": "nao_entrega",
+     "do_cliente": true,
+     "foto_obrigatoria": false,
+     "quem_escolhe": "motorista",
+     "usos_30_dias": 5,
+     "status": "ativo"
+    },
+    {
+     "id": "cliente-em-inventario",
+     "nome": "Cliente em inventário",
+     "grupo": "nao_entrega",
+     "do_cliente": true,
+     "foto_obrigatoria": false,
+     "quem_escolhe": "motorista",
+     "usos_30_dias": 1,
+     "status": "ativo"
+    },
+    {
+     "id": "troca-de-veiculo",
+     "nome": "Troca de veículo",
+     "grupo": "retorno_uo",
+     "do_cliente": true,
+     "foto_obrigatoria": false,
+     "quem_escolhe": "torre",
+     "usos_30_dias": 2,
+     "status": "ativo"
+    },
+    {
+     "id": "transito-parado",
+     "nome": "Trânsito parado",
+     "grupo": "ocorrencia",
+     "do_cliente": true,
+     "foto_obrigatoria": false,
+     "quem_escolhe": "motorista",
+     "usos_30_dias": 4,
+     "status": "ativo"
+    }
+   ]
+  },
+  {
+   "id": "frota-de-24-ativos",
+   "referencias": [
+    "T05-09",
+    "T05-10",
+    "T05-11"
+   ],
+   "tela": "T05",
+   "descricao": "A UC com 24 ativos: os 10 do mock e mais 14 parados no pátio, pra a lista do painel do Ao vivo passar da altura do painel e rolar.",
+   "o_que_muda": "Em base.json, ativos ganha os 14 de ativos_a_mais (6 do CD Barreiro e 8 do CD Contagem); em aovivo.json, ativos ganha as 14 posições de aovivo_a_mais, todos na UO, com a ignição desligada, fora de escala e sem funcionário logado, e contagem passa à de contagem. O painel abre como no T05-00, sem nada marcado: CD Barreiro e CD Contagem com 12 ativos cada, 2 e 1 com a ignição ligada, e 0 de 24 ativos no mapa. O T05-09 é a lista no topo; o T05-10, rolada 330, com a linha do CD Barreiro presa; o T05-11, rolada até o fim (913), com a do CD Contagem presa. Os ativos novos não têm rota, escala nem alerta: as outras telas não mudam.",
+   "como_chegar": "?estado=T05-09, ?estado=T05-10 e ?estado=T05-11.",
+   "ativos_a_mais": [
+    {
+     "codigo": "V-061",
+     "placa": "MOB-6R12",
+     "modelo": "VUC 3/4",
+     "ano": 2021,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-063",
+     "placa": "MOB-3T45",
+     "modelo": "Van",
+     "ano": 2022,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-066",
+     "placa": "MOB-9H27",
+     "modelo": "Toco",
+     "ano": 2019,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-068",
+     "placa": "MOB-1L83",
+     "modelo": "Truck",
+     "ano": 2018,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-070",
+     "placa": "MOB-5N06",
+     "modelo": "VUC 3/4",
+     "ano": 2020,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-073",
+     "placa": "MOB-7Q51",
+     "modelo": "Van",
+     "ano": 2021,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-062",
+     "placa": "MOB-4W60",
+     "modelo": "VUC 3/4",
+     "ano": 2021,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-064",
+     "placa": "MOB-6X18",
+     "modelo": "Van",
+     "ano": 2022,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-067",
+     "placa": "MOB-0Y72",
+     "modelo": "Toco",
+     "ano": 2020,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-069",
+     "placa": "MOB-2S94",
+     "modelo": "Truck",
+     "ano": 2019,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-071",
+     "placa": "MOB-3Z29",
+     "modelo": "VUC 3/4",
+     "ano": 2023,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-074",
+     "placa": "MOB-5B85",
+     "modelo": "Van",
+     "ano": 2020,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-076",
+     "placa": "MOB-8V37",
+     "modelo": "Toco",
+     "ano": 2017,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-079",
+     "placa": "MOB-9D41",
+     "modelo": "Truck",
+     "ano": 2021,
+     "uo": "cd-contagem"
+    }
+   ],
+   "aovivo_a_mais": [
+    {
+     "ativo": "V-061",
+     "uo": "cd-barreiro",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9768,
+      -44.0227
+     ],
+     "direcao": 90,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-063",
+     "uo": "cd-barreiro",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9764,
+      -44.0227
+     ],
+     "direcao": 200,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-066",
+     "uo": "cd-barreiro",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.976,
+      -44.0227
+     ],
+     "direcao": 315,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-068",
+     "uo": "cd-barreiro",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9756,
+      -44.0227
+     ],
+     "direcao": 45,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-070",
+     "uo": "cd-barreiro",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9768,
+      -44.0222
+     ],
+     "direcao": 160,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-073",
+     "uo": "cd-barreiro",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9764,
+      -44.0222
+     ],
+     "direcao": 270,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-062",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9109,
+      -44.0533
+     ],
+     "direcao": 20,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-064",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9105,
+      -44.0533
+     ],
+     "direcao": 90,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-067",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9101,
+      -44.0533
+     ],
+     "direcao": 200,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-069",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9097,
+      -44.0533
+     ],
+     "direcao": 315,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-071",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9109,
+      -44.0528
+     ],
+     "direcao": 45,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-074",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9105,
+      -44.0528
+     ],
+     "direcao": 160,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-076",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9101,
+      -44.0528
+     ],
+     "direcao": 270,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    },
+    {
+     "ativo": "V-079",
+     "uo": "cd-contagem",
+     "ignicao": "desligada",
+     "posicao": [
+      -19.9097,
+      -44.0528
+     ],
+     "direcao": 20,
+     "velocidade": 0,
+     "parado_desde": null,
+     "posicao_em": null,
+     "endereco": null,
+     "hodometro": null,
+     "na_uo": true,
+     "fora_de_escala": true,
+     "escala": null,
+     "rota": null,
+     "status_da_escala": null,
+     "etapa": null,
+     "progresso": null,
+     "proxima_parada": null,
+     "pontualidade": null,
+     "motorista": null,
+     "auxiliar": null,
+     "logado_no_app": false,
+     "logado_desde": null,
+     "selo_alerta": false,
+     "alertas_nao_tratados": [],
+     "linha_de_baixo": "na_uo",
+     "trecho_seguinte": null
+    }
+   ],
+   "contagem": [
+    {
+     "uo": "cd-barreiro",
+     "ativos": 12,
+     "ignicao_ligada": 2,
+     "ignicao_desligada": 9,
+     "sem_comunicacao": 1
+    },
+    {
+     "uo": "cd-contagem",
+     "ativos": 12,
+     "ignicao_ligada": 1,
+     "ignicao_desligada": 11,
+     "sem_comunicacao": 0
+    }
+   ],
+   "_nota_direcao": "a última direção dos parados (30/11) é de exemplo: o veículo mostra a seta na cor do estado (folha 11)."
+  },
+  {
+   "id": "log-de-90-dias",
+   "referencias": [
+    "T13-07",
+    "T13-08"
+   ],
+   "tela": "T13",
+   "descricao": "O Log com o período no limite, 90 dias (20/06 a 17/09/2026): 193 alterações, dez páginas de 20.",
+   "o_que_muda": "O chip do período passa a 20/06 a 17/09/2026. Em log.json, alteracoes soma as 12 de ontem e hoje, as 15 da semana (log-semana) e as 166 de alteracoes_a_mais, de 20/06 a 09/09: 70 publicações do dia, 40 tratativas, 30 justificativas, 14 trocas de auxiliar no app e 12 correções de km. São eventos do dia, que não mudam cadastro, então o resto do mock não muda. As 20 mais recentes são as mesmas da semana: a 1ª página dos 90 dias mostra as mesmas linhas, com o rodapé 1–20 de 193 registros e as dez páginas em sete lugares (1 2 3 4 5 … 10). O T13-07 é a página no topo e o T13-08, rolada até o fim.",
+   "como_chegar": "Na tela, trocando o período pra 20/06 a 17/09; ou ?estado=T13-07 e ?estado=T13-08.",
+   "periodo": {
+    "inicio": "2026-06-20",
+    "fim": "2026-09-17"
+   },
+   "total": 193,
+   "paginas": 10,
+   "alteracoes_a_mais": [
+    {
+     "id": "2026-09-09T18:28",
+     "data_hora": "2026-09-09T18:28",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-10"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-09T05:56",
+     "data_hora": "2026-09-09T05:56",
+     "usuario": "20433",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-09-09/R-031"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30148 - Paulo Mendes → 30112 - Tiago Silva · no pátio do CD Barreiro, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30148",
+      "depois": "30112"
+     }
+    },
+    {
+     "id": "2026-09-08T18:21",
+     "data_hora": "2026-09-08T18:21",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-09"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-08T05:55",
+     "data_hora": "2026-09-08T05:55",
+     "usuario": "20427",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-09-08/R-022"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30112 - Tiago Silva → 30137 - Leandro Reis · no pátio do CD Contagem, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30112",
+      "depois": "30137"
+     }
+    },
+    {
+     "id": "2026-09-07T18:39",
+     "data_hora": "2026-09-07T18:39",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-08"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-07T11:28",
+     "data_hora": "2026-09-07T11:28",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-82156",
+      "viagem": "2026-09-07/R-014",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Janela de entrega estourada · R-014, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-07T10:09",
+     "data_hora": "2026-09-07T10:09",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-82005",
+      "viagem": "2026-09-07/R-008",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Recusa · divergência de pedido · R-008, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-05T18:32",
+     "data_hora": "2026-09-05T18:32",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-06"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-05T16:43",
+     "data_hora": "2026-09-05T16:43",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1710"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-04T18:25",
+     "data_hora": "2026-09-04T18:25",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-05"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-04T11:54",
+     "data_hora": "2026-09-04T11:54",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1720"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-03T18:43",
+     "data_hora": "2026-09-03T18:43",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-04"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-03T14:08",
+     "data_hora": "2026-09-03T14:08",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-09-02/R-014"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 136,8 km → 133,6 km · trecho sem sinal no Anel Rodoviário; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 136.8,
+      "depois": 133.6
+     }
+    },
+    {
+     "id": "2026-09-03T14:05",
+     "data_hora": "2026-09-03T14:05",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1732"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-02T18:36",
+     "data_hora": "2026-09-02T18:36",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-03"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-02T05:48",
+     "data_hora": "2026-09-02T05:48",
+     "usuario": "20433",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-09-02/R-031"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30112 - Tiago Silva → 30137 - Leandro Reis · no pátio do CD Barreiro, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30112",
+      "depois": "30137"
+     }
+    },
+    {
+     "id": "2026-09-01T18:29",
+     "data_hora": "2026-09-01T18:29",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-02"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-09-01T15:34",
+     "data_hora": "2026-09-01T15:34",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-82318",
+      "viagem": "2026-09-01/R-022",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Recusa · divergência de pedido · R-022, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-31T18:22",
+     "data_hora": "2026-08-31T18:22",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-09-01"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-31T13:48",
+     "data_hora": "2026-08-31T13:48",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1741"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-31T09:53",
+     "data_hora": "2026-08-31T09:53",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-82524",
+      "viagem": "2026-08-31/R-008",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Janela de entrega estourada · R-008, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-29T18:40",
+     "data_hora": "2026-08-29T18:40",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-30"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-29T16:59",
+     "data_hora": "2026-08-29T16:59",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1751"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-28T18:33",
+     "data_hora": "2026-08-28T18:33",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-29"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-28T15:03",
+     "data_hora": "2026-08-28T15:03",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-27/R-008"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 81,3 km → 77,4 km · trecho sem sinal na BR-381; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 81.3,
+      "depois": 77.4
+     }
+    },
+    {
+     "id": "2026-08-28T11:10",
+     "data_hora": "2026-08-28T11:10",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1763"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-27T18:26",
+     "data_hora": "2026-08-27T18:26",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-28"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-27T05:53",
+     "data_hora": "2026-08-27T05:53",
+     "usuario": "20418",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-27/R-014"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30112 - Tiago Silva → 30137 - Leandro Reis · no pátio do CD Barreiro, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30112",
+      "depois": "30137"
+     }
+    },
+    {
+     "id": "2026-08-26T18:44",
+     "data_hora": "2026-08-26T18:44",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-27"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-26T13:59",
+     "data_hora": "2026-08-26T13:59",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-82664",
+      "viagem": "2026-08-26/R-031",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Recusa · divergência de pedido · R-031, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-25T18:37",
+     "data_hora": "2026-08-25T18:37",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-26"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-25T15:37",
+     "data_hora": "2026-08-25T15:37",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-83043",
+      "viagem": "2026-08-25/R-008",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Estabelecimento fechado · R-008, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-25T14:18",
+     "data_hora": "2026-08-25T14:18",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-82848",
+      "viagem": "2026-08-25/R-022",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Janela de entrega estourada · R-022, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-24T18:30",
+     "data_hora": "2026-08-24T18:30",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-25"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-24T13:04",
+     "data_hora": "2026-08-24T13:04",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1772"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-22T18:23",
+     "data_hora": "2026-08-22T18:23",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-23"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-22T16:15",
+     "data_hora": "2026-08-22T16:15",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1784"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-21T18:41",
+     "data_hora": "2026-08-21T18:41",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-22"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-21T15:35",
+     "data_hora": "2026-08-21T15:35",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-20/R-008"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 115,5 km → 111,6 km · trecho sem sinal no Anel Rodoviário; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 115.5,
+      "depois": 111.6
+     }
+    },
+    {
+     "id": "2026-08-21T11:26",
+     "data_hora": "2026-08-21T11:26",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1793"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-20T18:34",
+     "data_hora": "2026-08-20T18:34",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-21"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-20T05:45",
+     "data_hora": "2026-08-20T05:45",
+     "usuario": "20418",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-20/R-014"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30137 - Leandro Reis → 30163 - Wesley Dias · no pátio do CD Barreiro, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30137",
+      "depois": "30163"
+     }
+    },
+    {
+     "id": "2026-08-19T18:27",
+     "data_hora": "2026-08-19T18:27",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-20"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-19T13:02",
+     "data_hora": "2026-08-19T13:02",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-83422",
+      "viagem": "2026-08-19/R-022",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Estabelecimento fechado · R-022, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-19T12:43",
+     "data_hora": "2026-08-19T12:43",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-83249",
+      "viagem": "2026-08-19/R-031",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Janela de entrega estourada · R-031, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-18T18:20",
+     "data_hora": "2026-08-18T18:20",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-19"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-18T10:09",
+     "data_hora": "2026-08-18T10:09",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1804"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-17T18:38",
+     "data_hora": "2026-08-17T18:38",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-18"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-17T13:20",
+     "data_hora": "2026-08-17T13:20",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1816"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-15T18:31",
+     "data_hora": "2026-08-15T18:31",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-16"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-15T16:31",
+     "data_hora": "2026-08-15T16:31",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1825"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-15T16:30",
+     "data_hora": "2026-08-15T16:30",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-14/R-022"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 60,0 km → 55,4 km · trecho sem sinal na BR-381; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 60.0,
+      "depois": 55.4
+     }
+    },
+    {
+     "id": "2026-08-14T18:24",
+     "data_hora": "2026-08-14T18:24",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-15"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-14T05:50",
+     "data_hora": "2026-08-14T05:50",
+     "usuario": "20445",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-14/R-008"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30137 - Leandro Reis → 30163 - Wesley Dias · no pátio do CD Contagem, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30137",
+      "depois": "30163"
+     }
+    },
+    {
+     "id": "2026-08-13T18:42",
+     "data_hora": "2026-08-13T18:42",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-14"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-13T10:08",
+     "data_hora": "2026-08-13T10:08",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-83606",
+      "viagem": "2026-08-13/R-014",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Janela de entrega estourada · R-014, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-12T18:35",
+     "data_hora": "2026-08-12T18:35",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-13"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-12T15:14",
+     "data_hora": "2026-08-12T15:14",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1836"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-12T11:27",
+     "data_hora": "2026-08-12T11:27",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-83757",
+      "viagem": "2026-08-12/R-031",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Estabelecimento fechado · R-031, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-11T18:28",
+     "data_hora": "2026-08-11T18:28",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-12"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-11T10:25",
+     "data_hora": "2026-08-11T10:25",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1848"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-10T18:21",
+     "data_hora": "2026-08-10T18:21",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-11"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-10T17:25",
+     "data_hora": "2026-08-10T17:25",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-09/R-031"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 95,5 km → 90,2 km · trecho sem sinal na BR-040; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 95.5,
+      "depois": 90.2
+     }
+    },
+    {
+     "id": "2026-08-10T13:36",
+     "data_hora": "2026-08-10T13:36",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1857"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-08T18:39",
+     "data_hora": "2026-08-08T18:39",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-09"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-08T05:55",
+     "data_hora": "2026-08-08T05:55",
+     "usuario": "20427",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-08/R-022"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30137 - Leandro Reis → 30163 - Wesley Dias · no pátio do CD Contagem, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30137",
+      "depois": "30163"
+     }
+    },
+    {
+     "id": "2026-08-07T18:32",
+     "data_hora": "2026-08-07T18:32",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-08"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-07T15:33",
+     "data_hora": "2026-08-07T15:33",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-83919",
+      "viagem": "2026-08-07/R-008",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Janela de entrega estourada · R-008, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-06T18:25",
+     "data_hora": "2026-08-06T18:25",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-07"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-06T10:11",
+     "data_hora": "2026-08-06T10:11",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-84265",
+      "viagem": "2026-08-06/R-031",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Endereço não localizado · R-031, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-06T09:52",
+     "data_hora": "2026-08-06T09:52",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-84125",
+      "viagem": "2026-08-06/R-014",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Estabelecimento fechado · R-014, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-05T18:43",
+     "data_hora": "2026-08-05T18:43",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-06"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-05T15:30",
+     "data_hora": "2026-08-05T15:30",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1868"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-04T18:36",
+     "data_hora": "2026-08-04T18:36",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-05"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-04T10:41",
+     "data_hora": "2026-08-04T10:41",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1877"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-03T18:29",
+     "data_hora": "2026-08-03T18:29",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-04"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-03T17:57",
+     "data_hora": "2026-08-03T17:57",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-02/R-031"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 129,7 km → 124,4 km · trecho sem sinal na BR-381; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 129.7,
+      "depois": 124.4
+     }
+    },
+    {
+     "id": "2026-08-03T13:52",
+     "data_hora": "2026-08-03T13:52",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1888"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-01T18:22",
+     "data_hora": "2026-08-01T18:22",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-02"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-08-01T05:47",
+     "data_hora": "2026-08-01T05:47",
+     "usuario": "20427",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-08-01/R-022"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30163 - Wesley Dias → 30125 - Bruno Costa · no pátio do CD Contagem, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30163",
+      "depois": "30125"
+     }
+    },
+    {
+     "id": "2026-07-31T18:40",
+     "data_hora": "2026-07-31T18:40",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-08-01"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-31T15:36",
+     "data_hora": "2026-07-31T15:36",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-84611",
+      "viagem": "2026-07-31/R-014",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Endereço não localizado · R-014, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-31T14:17",
+     "data_hora": "2026-07-31T14:17",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-84416",
+      "viagem": "2026-07-31/R-008",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Estabelecimento fechado · R-008, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-30T18:33",
+     "data_hora": "2026-07-30T18:33",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-31"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-30T12:35",
+     "data_hora": "2026-07-30T12:35",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1901"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-29T18:26",
+     "data_hora": "2026-07-29T18:26",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-30"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-29T15:46",
+     "data_hora": "2026-07-29T15:46",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1910"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-28T18:44",
+     "data_hora": "2026-07-28T18:44",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-29"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-28T14:52",
+     "data_hora": "2026-07-28T14:52",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-27/R-014"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 74,2 km → 71,0 km · trecho sem sinal na BR-040; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 74.2,
+      "depois": 71.0
+     }
+    },
+    {
+     "id": "2026-07-28T10:57",
+     "data_hora": "2026-07-28T10:57",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1921"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-27T18:37",
+     "data_hora": "2026-07-27T18:37",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-28"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-27T05:52",
+     "data_hora": "2026-07-27T05:52",
+     "usuario": "20433",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-27/R-031"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30163 - Wesley Dias → 30125 - Bruno Costa · no pátio do CD Barreiro, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30163",
+      "depois": "30125"
+     }
+    },
+    {
+     "id": "2026-07-25T18:30",
+     "data_hora": "2026-07-25T18:30",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-26"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-25T12:42",
+     "data_hora": "2026-07-25T12:42",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-84817",
+      "viagem": "2026-07-25/R-022",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Estabelecimento fechado · R-022, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-24T18:23",
+     "data_hora": "2026-07-24T18:23",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-25"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-24T14:20",
+     "data_hora": "2026-07-24T14:20",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-85174",
+      "viagem": "2026-07-24/R-014",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Cliente ausente · R-014, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-24T13:01",
+     "data_hora": "2026-07-24T13:01",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-84990",
+      "viagem": "2026-07-24/R-008",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Endereço não localizado · R-008, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-23T18:41",
+     "data_hora": "2026-07-23T18:41",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-24"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-23T12:51",
+     "data_hora": "2026-07-23T12:51",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1934"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-22T18:34",
+     "data_hora": "2026-07-22T18:34",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-23"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-22T15:02",
+     "data_hora": "2026-07-22T15:02",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1945"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-21T18:27",
+     "data_hora": "2026-07-21T18:27",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-22"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-21T14:24",
+     "data_hora": "2026-07-21T14:24",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-20/R-014"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 108,4 km → 105,2 km · trecho sem sinal na BR-381; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 108.4,
+      "depois": 105.2
+     }
+    },
+    {
+     "id": "2026-07-21T10:13",
+     "data_hora": "2026-07-21T10:13",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1958"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-20T18:20",
+     "data_hora": "2026-07-20T18:20",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-21"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-20T05:56",
+     "data_hora": "2026-07-20T05:56",
+     "usuario": "20433",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-20/R-031"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30125 - Bruno Costa → 30148 - Paulo Mendes · no pátio do CD Barreiro, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30125",
+      "depois": "30148"
+     }
+    },
+    {
+     "id": "2026-07-18T18:38",
+     "data_hora": "2026-07-18T18:38",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-19"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-18T12:45",
+     "data_hora": "2026-07-18T12:45",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-85531",
+      "viagem": "2026-07-18/R-008",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Cliente ausente · R-008, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-18T11:26",
+     "data_hora": "2026-07-18T11:26",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-85369",
+      "viagem": "2026-07-18/R-022",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Endereço não localizado · R-022, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-17T18:31",
+     "data_hora": "2026-07-17T18:31",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-18"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-17T09:56",
+     "data_hora": "2026-07-17T09:56",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1968"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-16T18:24",
+     "data_hora": "2026-07-16T18:24",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-17"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-16T12:07",
+     "data_hora": "2026-07-16T12:07",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1979"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-15T18:42",
+     "data_hora": "2026-07-15T18:42",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-16"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-15T15:19",
+     "data_hora": "2026-07-15T15:19",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-14/R-008"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 143,9 km → 140,0 km · trecho sem sinal na BR-040; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 143.9,
+      "depois": 140.0
+     }
+    },
+    {
+     "id": "2026-07-15T15:18",
+     "data_hora": "2026-07-15T15:18",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-1992"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-14T18:35",
+     "data_hora": "2026-07-14T18:35",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-15"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-14T05:49",
+     "data_hora": "2026-07-14T05:49",
+     "usuario": "20418",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-14/R-014"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30125 - Bruno Costa → 30148 - Paulo Mendes · no pátio do CD Barreiro, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30125",
+      "depois": "30148"
+     }
+    },
+    {
+     "id": "2026-07-13T18:28",
+     "data_hora": "2026-07-13T18:28",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-14"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-13T09:51",
+     "data_hora": "2026-07-13T09:51",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-85704",
+      "viagem": "2026-07-13/R-031",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Endereço não localizado · R-031, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-11T18:21",
+     "data_hora": "2026-07-11T18:21",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-12"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-11T14:01",
+     "data_hora": "2026-07-11T14:01",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2002"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-11T10:10",
+     "data_hora": "2026-07-11T10:10",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-85844",
+      "viagem": "2026-07-11/R-022",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Cliente ausente · R-022, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-10T18:39",
+     "data_hora": "2026-07-10T18:39",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-11"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-10T09:12",
+     "data_hora": "2026-07-10T09:12",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2013"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-09T18:32",
+     "data_hora": "2026-07-09T18:32",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-10"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-09T16:14",
+     "data_hora": "2026-07-09T16:14",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-08/R-022"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 88,4 km → 83,8 km · trecho sem sinal no Anel Rodoviário; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 88.4,
+      "depois": 83.8
+     }
+    },
+    {
+     "id": "2026-07-09T12:23",
+     "data_hora": "2026-07-09T12:23",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2026"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-08T18:25",
+     "data_hora": "2026-07-08T18:25",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-09"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-08T05:54",
+     "data_hora": "2026-07-08T05:54",
+     "usuario": "20445",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-08/R-008"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30125 - Bruno Costa → 30148 - Paulo Mendes · no pátio do CD Contagem, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30125",
+      "depois": "30148"
+     }
+    },
+    {
+     "id": "2026-07-07T18:43",
+     "data_hora": "2026-07-07T18:43",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-08"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-07T14:16",
+     "data_hora": "2026-07-07T14:16",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-85995",
+      "viagem": "2026-07-07/R-014",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Endereço não localizado · R-014, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-06T18:36",
+     "data_hora": "2026-07-06T18:36",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-07"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-06T15:35",
+     "data_hora": "2026-07-06T15:35",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-86190",
+      "viagem": "2026-07-06/R-031",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Cliente ausente · R-031, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-06T09:54",
+     "data_hora": "2026-07-06T09:54",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-86396",
+      "viagem": "2026-07-06/R-022",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Recusa · divergência de pedido · R-022, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-04T18:29",
+     "data_hora": "2026-07-04T18:29",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-05"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-04T14:17",
+     "data_hora": "2026-07-04T14:17",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2036"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-03T18:22",
+     "data_hora": "2026-07-03T18:22",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-04"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-03T09:28",
+     "data_hora": "2026-07-03T09:28",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2049"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-02T18:40",
+     "data_hora": "2026-07-02T18:40",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-03"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-02T16:46",
+     "data_hora": "2026-07-02T16:46",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-01/R-022"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 122,6 km → 118,0 km · trecho sem sinal na BR-040; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 122.6,
+      "depois": 118.0
+     }
+    },
+    {
+     "id": "2026-07-02T12:39",
+     "data_hora": "2026-07-02T12:39",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2059"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-01T18:33",
+     "data_hora": "2026-07-01T18:33",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-02"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-07-01T05:46",
+     "data_hora": "2026-07-01T05:46",
+     "usuario": "20445",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-07-01/R-008"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30148 - Paulo Mendes → 30112 - Tiago Silva · no pátio do CD Contagem, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30148",
+      "depois": "30112"
+     }
+    },
+    {
+     "id": "2026-06-30T18:26",
+     "data_hora": "2026-06-30T18:26",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-07-01"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-30T14:19",
+     "data_hora": "2026-06-30T14:19",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-86720",
+      "viagem": "2026-06-30/R-031",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Recusa · divergência de pedido · R-031, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-30T13:00",
+     "data_hora": "2026-06-30T13:00",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-86536",
+      "viagem": "2026-06-30/R-014",
+      "parada": 1
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Cliente ausente · R-014, parada 1",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-29T18:44",
+     "data_hora": "2026-06-29T18:44",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-30"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-29T11:22",
+     "data_hora": "2026-06-29T11:22",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2071"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-27T18:37",
+     "data_hora": "2026-06-27T18:37",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-28"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-27T14:33",
+     "data_hora": "2026-06-27T14:33",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2084"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-26T18:30",
+     "data_hora": "2026-06-26T18:30",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-27"
+     },
+     "acao": "publicacao",
+     "detalhe": "2 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-26T17:41",
+     "data_hora": "2026-06-26T17:41",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-06-25/R-031"
+     },
+     "acao": "correcao",
+     "detalhe": "Km realizado: 67,1 km → 61,8 km · trecho sem sinal no Anel Rodoviário; a telemetria segue no histórico",
+     "mudanca": {
+      "campo": "km_realizado",
+      "antes": 67.1,
+      "depois": 61.8
+     }
+    },
+    {
+     "id": "2026-06-26T09:44",
+     "data_hora": "2026-06-26T09:44",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2094"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-25T18:23",
+     "data_hora": "2026-06-25T18:23",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-26"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-25T05:51",
+     "data_hora": "2026-06-25T05:51",
+     "usuario": "20427",
+     "origem": "app",
+     "modulo": "app-do-motorista",
+     "registro": {
+      "tipo": "viagem",
+      "id": "2026-06-25/R-022"
+     },
+     "acao": "troca",
+     "detalhe": "Auxiliar: 30148 - Paulo Mendes → 30112 - Tiago Silva · no pátio do CD Contagem, antes da saída",
+     "mudanca": {
+      "campo": "auxiliar",
+      "antes": "30148",
+      "depois": "30112"
+     }
+    },
+    {
+     "id": "2026-06-24T18:41",
+     "data_hora": "2026-06-24T18:41",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-25"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-24T11:25",
+     "data_hora": "2026-06-24T11:25",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-86915",
+      "viagem": "2026-06-24/R-008",
+      "parada": 7
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Cliente ausente · R-008, parada 7",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-23T18:34",
+     "data_hora": "2026-06-23T18:34",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-24"
+     },
+     "acao": "publicacao",
+     "detalhe": "4 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-23T16:27",
+     "data_hora": "2026-06-23T16:27",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2106"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-23T12:44",
+     "data_hora": "2026-06-23T12:44",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "gestao-de-viagens",
+     "registro": {
+      "tipo": "pedido",
+      "id": "PED-87077",
+      "viagem": "2026-06-23/R-014",
+      "parada": 4
+     },
+     "acao": "justificativa",
+     "detalhe": "Não-entrega justificada · Recusa · divergência de pedido · R-014, parada 4",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-22T18:27",
+     "data_hora": "2026-06-22T18:27",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-23"
+     },
+     "acao": "publicacao",
+     "detalhe": "3 escalas publicadas pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-22T11:38",
+     "data_hora": "2026-06-22T11:38",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2119"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-20T18:20",
+     "data_hora": "2026-06-20T18:20",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "programacao-do-dia",
+     "registro": {
+      "tipo": "programacao",
+      "id": "2026-06-21"
+     },
+     "acao": "publicacao",
+     "detalhe": "1 escala publicada pros aparelhos",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-20T14:49",
+     "data_hora": "2026-06-20T14:49",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2129"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+     "mudanca": null
+    },
+    {
+     "id": "2026-06-20T09:00",
+     "data_hora": "2026-06-20T09:00",
+     "usuario": "thacyo-lima",
+     "origem": "web",
+     "modulo": "violacoes-e-ocorrencias",
+     "registro": {
+      "tipo": "alerta",
+      "id": "OC-2141"
+     },
+     "acao": "tratativa",
+     "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+     "mudanca": null
+    }
+   ]
+  },
+  {
+   "id": "dia-com-22-viagens",
+   "referencias": [
+    "T08-13"
+   ],
+   "tela": "T08",
+   "descricao": "O dia 17/09 com 22 viagens na UC: as 4 do mock e mais 18 de exemplo, pra a lista da Gestão de viagens passar da altura e rolar dentro do cartão, em cima do detalhe, e passar de uma página.",
+   "o_que_muda": "Em viagens.json, viagens ganha as 18 de viagens_a_mais, todas de 17/09, uma em cada rota de exemplo do Replay (replay.json, rotas_de_exemplo), nove por CD; em base.json, ativos ganha os 18 de ativos_a_mais (V-081 a V-098, um por viagem) e pessoas ganha os 18 motoristas de pessoas_a_mais. As de exemplo não têm auxiliar, paradas, eventos, fotos nem mapa, como a R-008 e a R-031: o detalhe delas mostra o previsto × realizado e o mapa só com a UO. O resumo do dia passa a 11 em andamento, 5 concluídas, 3 não iniciadas e 3 estouraram. A lista tem duas páginas: 1–20 de 22 viagens (o CD Barreiro inteiro, com 11, e o CD Contagem até a R-041) e 21–22 (a R-059 e a R-062, com a linha do CD Contagem repetida). A tela abre como o T08-00, com a R-014 marcada. Nenhuma outra tela lê este caso.",
+   "como_chegar": "?estado=T08-13 (sem quadro).",
+   "_regra": "As 18 saem de uma regra fixa, nada sorteado, e ficam escritas aqui, pra o protótipo não gerar nada. Cada viagem tem a rota, o modelo do ativo (uma linha de modelos_de_ativo, pra o custo sair de km × custo por km, D-18), as entregas e as paradas previstas, o km previsto e a saída e a chegada previstas; o status é o das 11:20. Em andamento: saiu com o desvio da posição, fez a parte do caminho e das entregas do tempo que passou, e a próxima parada leva o atraso da posição. Concluída: chegou antes das 11:20 e encerrou de 2 a 5 min depois, com ida e volta ociosas. Estourou: passou da chegada prevista sem voltar à UO. Não iniciada: sai depois das 11:20, com o realizado vazio.",
+   "ativos_a_mais": [
+    {
+     "codigo": "V-081",
+     "placa": "MOB-3A72",
+     "modelo": "VUC 3/4",
+     "ano": 2022,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-082",
+     "placa": "MOB-6C19",
+     "modelo": "Van",
+     "ano": 2023,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-083",
+     "placa": "MOB-1E84",
+     "modelo": "VUC 3/4",
+     "ano": 2018,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-084",
+     "placa": "MOB-8G26",
+     "modelo": "Toco",
+     "ano": 2021,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-085",
+     "placa": "MOB-4H53",
+     "modelo": "VUC 3/4",
+     "ano": 2022,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-086",
+     "placa": "MOB-9J07",
+     "modelo": "Van",
+     "ano": 2023,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-087",
+     "placa": "MOB-2K68",
+     "modelo": "VUC 3/4",
+     "ano": 2022,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-088",
+     "placa": "MOB-7M31",
+     "modelo": "Truck",
+     "ano": 2020,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-089",
+     "placa": "MOB-5N90",
+     "modelo": "VUC 3/4",
+     "ano": 2018,
+     "uo": "cd-barreiro"
+    },
+    {
+     "codigo": "V-090",
+     "placa": "MOB-0P46",
+     "modelo": "VUC 3/4",
+     "ano": 2022,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-091",
+     "placa": "MOB-6Q15",
+     "modelo": "Van",
+     "ano": 2023,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-092",
+     "placa": "MOB-3R82",
+     "modelo": "VUC 3/4",
+     "ano": 2022,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-093",
+     "placa": "MOB-9S27",
+     "modelo": "Toco",
+     "ano": 2021,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-094",
+     "placa": "MOB-1T64",
+     "modelo": "VUC 3/4",
+     "ano": 2018,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-095",
+     "placa": "MOB-7U38",
+     "modelo": "Truck",
+     "ano": 2016,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-096",
+     "placa": "MOB-4V59",
+     "modelo": "Van",
+     "ano": 2023,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-097",
+     "placa": "MOB-8W03",
+     "modelo": "VUC 3/4",
+     "ano": 2022,
+     "uo": "cd-contagem"
+    },
+    {
+     "codigo": "V-098",
+     "placa": "MOB-2X71",
+     "modelo": "Toco",
+     "ano": 2021,
+     "uo": "cd-contagem"
+    }
+   ],
+   "pessoas_a_mais": [
+    {
+     "matricula": "20512",
+     "nome": "Aline Barbosa",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20519",
+     "nome": "Caio Ferreira",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20526",
+     "nome": "Cláudio Neves",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20534",
+     "nome": "Daniela Prado",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20541",
+     "nome": "Edson Moreira",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20547",
+     "nome": "Fábio Azevedo",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20555",
+     "nome": "Gilberto Campos",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20562",
+     "nome": "Helena Duarte",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20568",
+     "nome": "Igor Sampaio",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20576",
+     "nome": "Jéssica Moura",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20583",
+     "nome": "Kleber Santana",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20589",
+     "nome": "Luciana Freitas",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20597",
+     "nome": "Mateus Vieira",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20604",
+     "nome": "Nilton Araújo",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20611",
+     "nome": "Otávio Pires",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20618",
+     "nome": "Renata Carvalho",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20625",
+     "nome": "Sérgio Matos",
+     "papel": "motorista",
+     "cnh": "D"
+    },
+    {
+     "matricula": "20633",
+     "nome": "Wagner Fonseca",
+     "papel": "motorista",
+     "cnh": "D"
+    }
+   ],
+   "viagens_a_mais": [
+    {
+     "id": "2026-09-17/R-011",
+     "dia": "2026-09-17",
+     "rota": "R-011",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-081",
+     "motorista": "20512",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 16,
+      "feitas": 12,
+      "nao_entregues": 1,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 9,
+     "previsto": {
+      "saida_uo": "06:00",
+      "chegada_uo": "12:20",
+      "pausa": null,
+      "km": 118.0,
+      "custo": 342.2
+     },
+     "realizado": {
+      "saida_uo": "06:04",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 94.2,
+      "correcao_km": null,
+      "km_ocioso": 4.0,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 4.0,
+      "km_ocioso_volta": null,
+      "custo": 273.18
+     },
+     "pontualidade": {
+      "atraso_min": 6,
+      "parada": 8
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-019",
+     "dia": "2026-09-17",
+     "rota": "R-019",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "concluida",
+     "veiculo": "V-082",
+     "motorista": "20519",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 10,
+      "feitas": 9,
+      "nao_entregues": 1,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 8,
+     "previsto": {
+      "saida_uo": "06:15",
+      "chegada_uo": "11:00",
+      "pausa": null,
+      "km": 74.0,
+      "custo": 173.9
+     },
+     "realizado": {
+      "saida_uo": "06:17",
+      "chegada_uo": "10:54",
+      "encerrada": "10:57",
+      "pausa": null,
+      "km": 76.6,
+      "correcao_km": null,
+      "km_ocioso": 9.9,
+      "ocioso_trechos": [
+       "ida",
+       "volta"
+      ],
+      "km_ocioso_ida": 5.3,
+      "km_ocioso_volta": 4.6,
+      "custo": 180.01
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-025",
+     "dia": "2026-09-17",
+     "rota": "R-025",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-083",
+     "motorista": "20526",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 20,
+      "feitas": 14,
+      "nao_entregues": 0,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 11,
+     "previsto": {
+      "saida_uo": "06:30",
+      "chegada_uo": "13:10",
+      "pausa": null,
+      "km": 136.0,
+      "custo": 442.0
+     },
+     "realizado": {
+      "saida_uo": "06:39",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 95.5,
+      "correcao_km": null,
+      "km_ocioso": 6.6,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 6.6,
+      "km_ocioso_volta": null,
+      "custo": 310.38
+     },
+     "pontualidade": {
+      "atraso_min": 0,
+      "parada": 8
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-028",
+     "dia": "2026-09-17",
+     "rota": "R-028",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "nao_iniciada",
+     "veiculo": "V-084",
+     "motorista": "20534",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 22,
+      "feitas": 0,
+      "nao_entregues": 0,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 13,
+     "previsto": {
+      "saida_uo": "12:30",
+      "chegada_uo": "19:00",
+      "pausa": null,
+      "km": 164.0,
+      "custo": 565.8
+     },
+     "realizado": {
+      "saida_uo": null,
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": null,
+      "correcao_km": null,
+      "km_ocioso": null,
+      "ocioso_trechos": null,
+      "km_ocioso_ida": null,
+      "km_ocioso_volta": null,
+      "custo": null
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-044",
+     "dia": "2026-09-17",
+     "rota": "R-044",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-085",
+     "motorista": "20541",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 14,
+      "feitas": 11,
+      "nao_entregues": 1,
+      "em_atraso": 1
+     },
+     "paradas_previstas": 9,
+     "previsto": {
+      "saida_uo": "06:00",
+      "chegada_uo": "12:00",
+      "pausa": null,
+      "km": 102.0,
+      "custo": 295.8
+     },
+     "realizado": {
+      "saida_uo": "06:06",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 92.5,
+      "correcao_km": null,
+      "km_ocioso": 9.2,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 9.2,
+      "km_ocioso_volta": null,
+      "custo": 268.25
+     },
+     "pontualidade": {
+      "atraso_min": 2,
+      "parada": 8
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-047",
+     "dia": "2026-09-17",
+     "rota": "R-047",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-086",
+     "motorista": "20547",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 18,
+      "feitas": 13,
+      "nao_entregues": 0,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 12,
+     "previsto": {
+      "saida_uo": "07:00",
+      "chegada_uo": "13:00",
+      "pausa": null,
+      "km": 58.0,
+      "custo": 136.3
+     },
+     "realizado": {
+      "saida_uo": "07:03",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 39.7,
+      "correcao_km": null,
+      "km_ocioso": 10.5,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 10.5,
+      "km_ocioso_volta": null,
+      "custo": 93.3
+     },
+     "pontualidade": {
+      "atraso_min": -1,
+      "parada": 9
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-050",
+     "dia": "2026-09-17",
+     "rota": "R-050",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "concluida",
+     "veiculo": "V-087",
+     "motorista": "20555",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 12,
+      "feitas": 12,
+      "nao_entregues": 0,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 8,
+     "previsto": {
+      "saida_uo": "06:00",
+      "chegada_uo": "10:50",
+      "pausa": null,
+      "km": 66.0,
+      "custo": 191.4
+     },
+     "realizado": {
+      "saida_uo": "06:01",
+      "chegada_uo": "10:44",
+      "encerrada": "10:48",
+      "pausa": null,
+      "km": 69.3,
+      "correcao_km": null,
+      "km_ocioso": 8.6,
+      "ocioso_trechos": [
+       "ida",
+       "volta"
+      ],
+      "km_ocioso_ida": 4.0,
+      "km_ocioso_volta": 4.6,
+      "custo": 200.97
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-053",
+     "dia": "2026-09-17",
+     "rota": "R-053",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "estourou_horario",
+     "veiculo": "V-088",
+     "motorista": "20562",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 8,
+      "feitas": 5,
+      "nao_entregues": 0,
+      "em_atraso": 2
+     },
+     "paradas_previstas": 6,
+     "previsto": {
+      "saida_uo": "05:45",
+      "chegada_uo": "10:45",
+      "pausa": null,
+      "km": 92.0,
+      "custo": 377.2
+     },
+     "realizado": {
+      "saida_uo": "05:56",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 100.3,
+      "correcao_km": null,
+      "km_ocioso": 5.3,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 5.3,
+      "km_ocioso_volta": null,
+      "custo": 411.23
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-056",
+     "dia": "2026-09-17",
+     "rota": "R-056",
+     "uo": "cd-barreiro",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-089",
+     "motorista": "20568",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 15,
+      "feitas": 10,
+      "nao_entregues": 1,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 10,
+     "previsto": {
+      "saida_uo": "06:45",
+      "chegada_uo": "12:45",
+      "pausa": null,
+      "km": 84.0,
+      "custo": 273.0
+     },
+     "realizado": {
+      "saida_uo": "06:50",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 64.3,
+      "correcao_km": null,
+      "km_ocioso": 6.6,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 6.6,
+      "km_ocioso_volta": null,
+      "custo": 208.98
+     },
+     "pontualidade": {
+      "atraso_min": 4,
+      "parada": 8
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-002",
+     "dia": "2026-09-17",
+     "rota": "R-002",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-090",
+     "motorista": "20576",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 17,
+      "feitas": 14,
+      "nao_entregues": 0,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 10,
+     "previsto": {
+      "saida_uo": "06:00",
+      "chegada_uo": "12:15",
+      "pausa": null,
+      "km": 96.0,
+      "custo": 278.4
+     },
+     "realizado": {
+      "saida_uo": "06:07",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 83.3,
+      "correcao_km": null,
+      "km_ocioso": 7.9,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 7.9,
+      "km_ocioso_volta": null,
+      "custo": 241.57
+     },
+     "pontualidade": {
+      "atraso_min": 3,
+      "parada": 9
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-005",
+     "dia": "2026-09-17",
+     "rota": "R-005",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-091",
+     "motorista": "20583",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 13,
+      "feitas": 11,
+      "nao_entregues": 0,
+      "em_atraso": 1
+     },
+     "paradas_previstas": 9,
+     "previsto": {
+      "saida_uo": "06:30",
+      "chegada_uo": "12:00",
+      "pausa": null,
+      "km": 71.0,
+      "custo": 166.85
+     },
+     "realizado": {
+      "saida_uo": "06:30",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 59.9,
+      "correcao_km": null,
+      "km_ocioso": 9.2,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 9.2,
+      "km_ocioso_volta": null,
+      "custo": 140.77
+     },
+     "pontualidade": {
+      "atraso_min": 7,
+      "parada": 8
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-017",
+     "dia": "2026-09-17",
+     "rota": "R-017",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "concluida",
+     "veiculo": "V-092",
+     "motorista": "20589",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 11,
+      "feitas": 10,
+      "nao_entregues": 1,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 7,
+     "previsto": {
+      "saida_uo": "06:00",
+      "chegada_uo": "10:40",
+      "pausa": null,
+      "km": 54.0,
+      "custo": 156.6
+     },
+     "realizado": {
+      "saida_uo": "06:03",
+      "chegada_uo": "10:34",
+      "encerrada": "10:39",
+      "pausa": null,
+      "km": 57.5,
+      "correcao_km": null,
+      "km_ocioso": 15.1,
+      "ocioso_trechos": [
+       "ida",
+       "volta"
+      ],
+      "km_ocioso_ida": 10.5,
+      "km_ocioso_volta": 4.6,
+      "custo": 166.75
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-033",
+     "dia": "2026-09-17",
+     "rota": "R-033",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "estourou_horario",
+     "veiculo": "V-093",
+     "motorista": "20597",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 19,
+      "feitas": 17,
+      "nao_entregues": 0,
+      "em_atraso": 1
+     },
+     "paradas_previstas": 11,
+     "previsto": {
+      "saida_uo": "05:30",
+      "chegada_uo": "10:50",
+      "pausa": null,
+      "km": 128.0,
+      "custo": 441.6
+     },
+     "realizado": {
+      "saida_uo": "05:38",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 135.7,
+      "correcao_km": null,
+      "km_ocioso": 4.0,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 4.0,
+      "km_ocioso_volta": null,
+      "custo": 468.17
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-036",
+     "dia": "2026-09-17",
+     "rota": "R-036",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-094",
+     "motorista": "20604",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 21,
+      "feitas": 16,
+      "nao_entregues": 0,
+      "em_atraso": 1
+     },
+     "paradas_previstas": 12,
+     "previsto": {
+      "saida_uo": "06:15",
+      "chegada_uo": "13:00",
+      "pausa": null,
+      "km": 112.0,
+      "custo": 364.0
+     },
+     "realizado": {
+      "saida_uo": "06:17",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 85.5,
+      "correcao_km": null,
+      "km_ocioso": 5.3,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 5.3,
+      "km_ocioso_volta": null,
+      "custo": 277.88
+     },
+     "pontualidade": {
+      "atraso_min": 8,
+      "parada": 9
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-039",
+     "dia": "2026-09-17",
+     "rota": "R-039",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-095",
+     "motorista": "20611",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 9,
+      "feitas": 6,
+      "nao_entregues": 0,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 6,
+     "previsto": {
+      "saida_uo": "06:00",
+      "chegada_uo": "13:30",
+      "pausa": null,
+      "km": 148.0,
+      "custo": 688.2
+     },
+     "realizado": {
+      "saida_uo": "06:12",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 105.3,
+      "correcao_km": null,
+      "km_ocioso": 6.6,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 6.6,
+      "km_ocioso_volta": null,
+      "custo": 489.65
+     },
+     "pontualidade": {
+      "atraso_min": 1,
+      "parada": 5
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-041",
+     "dia": "2026-09-17",
+     "rota": "R-041",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "concluida",
+     "veiculo": "V-096",
+     "motorista": "20618",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 12,
+      "feitas": 11,
+      "nao_entregues": 1,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 8,
+     "previsto": {
+      "saida_uo": "06:00",
+      "chegada_uo": "11:10",
+      "pausa": null,
+      "km": 88.0,
+      "custo": 206.8
+     },
+     "realizado": {
+      "saida_uo": "06:04",
+      "chegada_uo": "10:58",
+      "encerrada": "11:03",
+      "pausa": null,
+      "km": 93.7,
+      "correcao_km": null,
+      "km_ocioso": 11.4,
+      "ocioso_trechos": [
+       "ida",
+       "volta"
+      ],
+      "km_ocioso_ida": 7.9,
+      "km_ocioso_volta": 3.5,
+      "custo": 220.2
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-059",
+     "dia": "2026-09-17",
+     "rota": "R-059",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "em_andamento",
+     "veiculo": "V-097",
+     "motorista": "20625",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 16,
+      "feitas": 10,
+      "nao_entregues": 1,
+      "em_atraso": 1
+     },
+     "paradas_previstas": 10,
+     "previsto": {
+      "saida_uo": "06:30",
+      "chegada_uo": "13:20",
+      "pausa": null,
+      "km": 134.0,
+      "custo": 388.6
+     },
+     "realizado": {
+      "saida_uo": "06:36",
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": 91.0,
+      "correcao_km": null,
+      "km_ocioso": 9.2,
+      "ocioso_trechos": [
+       "ida"
+      ],
+      "km_ocioso_ida": 9.2,
+      "km_ocioso_volta": null,
+      "custo": 263.9
+     },
+     "pontualidade": {
+      "atraso_min": 5,
+      "parada": 7
+     },
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    },
+    {
+     "id": "2026-09-17/R-062",
+     "dia": "2026-09-17",
+     "rota": "R-062",
+     "uo": "cd-contagem",
+     "origem": "rota_fixa",
+     "status": "nao_iniciada",
+     "veiculo": "V-098",
+     "motorista": "20633",
+     "auxiliar": null,
+     "entregas": {
+      "previstas": 23,
+      "feitas": 0,
+      "nao_entregues": 0,
+      "em_atraso": 0
+     },
+     "paradas_previstas": 13,
+     "previsto": {
+      "saida_uo": "12:00",
+      "chegada_uo": "18:50",
+      "pausa": null,
+      "km": 176.0,
+      "custo": 607.2
+     },
+     "realizado": {
+      "saida_uo": null,
+      "chegada_uo": null,
+      "encerrada": null,
+      "pausa": null,
+      "km": null,
+      "correcao_km": null,
+      "km_ocioso": null,
+      "ocioso_trechos": null,
+      "km_ocioso_ida": null,
+      "km_ocioso_volta": null,
+      "custo": null
+     },
+     "pontualidade": null,
+     "paradas": [],
+     "eventos": [],
+     "fotos": [],
+     "ocorrencias": [],
+     "mapa": null,
+     "encerramento": null,
+     "cancelamento": null,
+     "exemplo": true
+    }
+   ]
+  }
+ ]
+}

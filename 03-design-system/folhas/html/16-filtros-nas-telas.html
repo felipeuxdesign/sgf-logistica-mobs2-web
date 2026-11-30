@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>16 · Filtros nas telas</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../05-recursos/fontes/inter.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#e9eaf3;background:#0f1120;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#8b93f5}a:hover{color:#a6acf8}
+button,input{font:inherit;color:inherit}
+input::placeholder{color:#9ba1ba;opacity:1}
+.sec{display:flex;flex-direction:column;gap:20px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gt{margin:0;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.01em}
+.gd{font-size:13px;line-height:20px;color:#9ba1ba}
+.lab{font-size:12px;line-height:16px;color:#9ba1ba}
+.i16{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.i14{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid #2c3150;border-radius:6px;background:#191c2e;font-size:13px;color:#e9eaf3;white-space:nowrap;flex:0 0 auto;box-sizing:border-box;max-width:100%}
+.chip .i14{color:#9ba1ba}
+.chip b{font-weight:500;margin-left:-2px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chip.hv{background:#212540;border-color:#414870}
+.chip.op{background:#212540;border-color:#e9eaf3}
+.chip.on{background:#23264a;border-color:#8b93f5;color:#8b93f5}
+.chip.on .i14{color:#8b93f5}
+.chip.on.hv{background:#23264a;border-color:#a6acf8;color:#a6acf8}
+.chip.on.hv .i14{color:#a6acf8}
+.chip.off{opacity:0.5}
+.chip.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.chip.more{border-style:dashed;border-color:#414870;color:#9ba1ba;background:transparent;font-weight:500}
+.chip.more.on{border-style:solid;border-color:#8b93f5;background:#23264a;color:#8b93f5}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9999px;background:#8b93f5;color:#0b0d1a;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;font-size:13px;font-weight:500;white-space:nowrap;border:1px solid #2c3150;background:#191c2e;color:#e9eaf3;box-sizing:border-box}
+.btn.pri{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.btn.gh{background:transparent;border-color:transparent;color:#e9eaf3}
+.search{position:relative;display:block}
+.search .i16{position:absolute;left:10px;top:8px;color:#9ba1ba}
+.search input{width:100%;height:32px;box-sizing:border-box;padding:0 10px 0 34px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;color:#e9eaf3;font-size:13px;text-overflow:ellipsis}
+.search input::placeholder{text-overflow:ellipsis}
+.zn > .search{flex:1 1 0;min-width:0}
+[role=toolbar] > .search{flex:0 1 260px;min-width:200px}
+.st{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pop{width:340px;box-sizing:border-box;background:#191c2e;border:1px solid #2c3150;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35);display:flex;flex-direction:column;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 0;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.pb{padding:10px 8px 8px;display:flex;flex-direction:column;gap:2px}
+.pb .search{margin:0 6px 6px}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-top:1px solid #2c3150;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.opt{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:6px;font-size:13px;box-sizing:border-box}
+.opt > span:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt.sel{color:#8b93f5;font-weight:500}
+.opt.hv{background:#212540}
+.opt.dis{color:#6c7291}
+.cb{width:16px;height:16px;flex:0 0 16px;box-sizing:border-box;border:1.5px solid #6c7291;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
+.cb.on{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.cb.dis{border-color:#2c3150}
+.cal{display:grid;grid-template-columns:repeat(7,40px);row-gap:2px;justify-content:center}
+.wd{height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#9ba1ba}
+.d{height:32px;display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;color:#e9eaf3;border-radius:6px}
+.d.m{color:#6c7291}
+.d.t{box-shadow:inset 0 0 0 1px #8b93f5}
+.d.s{background:#8b93f5;color:#0b0d1a;font-weight:600}
+.d.r{background:#23264a;border-radius:0}
+.d.rs{background:#8b93f5;color:#0b0d1a;font-weight:600;border-radius:6px 0 0 6px}
+.d.re{background:#8b93f5;color:#0b0d1a;font-weight:600;border-radius:0 6px 6px 0}
+.mh{display:flex;align-items:center;justify-content:space-between;height:32px;font-size:13px;font-weight:600}
+.nav{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:6px;background:transparent;color:#e9eaf3}
+.at{height:32px;display:flex;align-items:center;padding:0 10px;border-radius:6px;font-size:13px;white-space:nowrap}
+.at.on{background:#23264a;color:#8b93f5;font-weight:500}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fl{font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.fsel{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;font-size:14px;box-sizing:border-box}
+.fsel span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsel .ph2{color:#9ba1ba}
+.tg{width:32px;height:18px;border-radius:9999px;background:#414870;position:relative;flex:0 0 32px}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:9999px;background:#e9eaf3}
+.tg.on{background:#8b93f5}
+.tg.on::after{left:16px;background:#0b0d1a}
+.rl{display:flex;gap:10px;font-size:13px;line-height:20px;padding:12px 0;border-bottom:1px solid #2c3150}
+.rl:last-child{border-bottom:0}
+.rl b{color:#8b93f5;font-weight:600;font-variant-numeric:tabular-nums;flex:0 0 24px}
+.rl span{color:#9ba1ba}
+.rl span em{font-style:normal;color:#e9eaf3;font-weight:500}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#8b93f5;color:#0b0d1a;font-size:11px;font-weight:700}
+.zn{position:relative;display:inline-flex;align-items:center;gap:8px}
+.zm{position:absolute;left:0;top:-28px}
+.pp{align-self:flex-start;font-size:11px;line-height:16px;font-weight:600;padding:1px 6px;border-radius:4px;background:#3a2a10;color:#f5c97a}
+.eb{font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8b93f5;padding-bottom:12px;border-bottom:1px solid #2c3150;margin-bottom:-24px}
+.cell{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage{padding:24px;background:#0a0c17;border-radius:8px}
+.note{display:flex;flex-direction:column;background:#191c2e;border:1px solid #2c3150;border-radius:8px;padding:4px 20px}
+.mx{display:grid;align-items:center;column-gap:24px;row-gap:16px}
+.wf{align-self:flex-start;font-size:11px;line-height:16px;font-weight:500;padding:0 6px;border:1px solid #414870;border-radius:4px;color:#9ba1ba}
+.cell>.lab{align-self:stretch;padding-top:8px;border-top:1px dashed #2c3150}
+.mx .h{font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.tab-num{font-variant-numeric:tabular-nums}
+/* botão */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;border:1px solid transparent;font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;cursor:default}
+.bt .i16{width:16px;height:16px}
+.bt.lead>.i16:first-child,.btn.lead>.i16:first-child{margin-left:-1px}
+.bt.lead.nar>.i16:first-child,.btn.lead.nar>.i16:first-child{margin-left:-2px}
+.bt.p{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.bt.p.hv{background:#a6acf8;border-color:#a6acf8}
+.bt.p.pr{background:#6e77ec;border-color:#6e77ec;transform:scale(0.97)}
+.bt.s{background:#191c2e;border-color:#2c3150;color:#e9eaf3}
+.bt.s .i16{color:#9ba1ba}
+.bt.s.hv{background:#212540;border-color:#414870}
+.bt.s.pr{background:#212540;border-color:#414870;transform:scale(0.97)}
+.bt.g{background:transparent;color:#e9eaf3}
+.bt.g.hv{background:#212540;color:#e9eaf3}
+.bt.g.pr{background:#212540;color:#e9eaf3;transform:scale(0.97)}
+.bt.dg{background:#f0605c;border-color:#f0605c;color:#0b0d1a}
+.bt.dg.hv{background:#f47d7a;border-color:#f47d7a}
+.bt.dg.pr{background:#d94b47;border-color:#d94b47;transform:scale(0.97)}
+.bt.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.bt.dg.fc{outline-color:#f0605c}
+.bt.ds{background:#212540;border-color:#212540;color:#6c7291}
+.bt.g.ds{background:transparent;border-color:transparent}
+.bt.ds .i16{color:#6c7291}
+/* carregando: com ícone, o spinner no lugar dele; sem ícone, no meio, com o texto transparente e a largura guardada */
+.bt.ld{cursor:progress}
+.bt .spin{animation:btspin 0.8s linear infinite}
+@keyframes btspin{to{transform:rotate(360deg)}}
+.bt.ld.ctr{position:relative}
+.bt.ld.ctr .lbl{color:transparent}
+.bt.ld.ctr .spin{position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px}
+.bt.sm{height:28px;padding:0 10px;gap:6px}
+.bt.lg{height:40px;padding:0 16px;font-size:14px}
+.bt.io{width:32px;padding:0}
+.bt.sm.io{width:28px}
+.bt.g.dng.hv{background:#3a1715;color:#f79d99}
+.bt .ct{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:rgba(11,13,26,0.18);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.lk{font-size:13px;line-height:20px;font-weight:500;color:#8b93f5;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(139,147,245,0.5)}
+/* tooltip */
+.tip{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.tt{max-width:260px;padding:6px 10px;border-radius:6px;background:#2c3150;border:1px solid #414870;color:#e9eaf3;font-size:12px;line-height:16px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35)}
+.tt.up{position:relative}
+.tt.up::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;margin-left:-4px;background:#2c3150;border-right:1px solid #414870;border-bottom:1px solid #414870;transform:rotate(45deg)}
+.tt.al::after{left:56px}
+/* menu */
+.mn{width:224px;padding:4px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35);display:flex;flex-direction:column}
+.mi{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:6px;font-size:13px;color:#e9eaf3}
+.mi .i16{color:#9ba1ba}
+.mi.hv{background:#212540}
+.mi.dng{color:#f79d99}.mi.dng .i16{color:#f79d99}
+.mi.ds{color:#6c7291}.mi.ds .i16{color:#6c7291}
+.mi kbd{margin-left:auto;font:inherit;font-size:12px;color:#6c7291}
+.msep{height:1px;background:#2c3150;margin:4px -4px}
+/* campo */
+.f{display:flex;flex-direction:column;gap:6px;width:280px}
+.fh{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.fh .rq{color:#f79d99}
+.fh .i14{width:14px;height:14px;color:#9ba1ba}
+.in{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;font-size:13px;line-height:20px;color:#e9eaf3;white-space:nowrap}
+.in>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.in .pl{color:#9ba1ba}
+.in .i16{color:#9ba1ba}
+.in.hv{border-color:#9ba1ba}
+.in.fc{border-color:#8b93f5;box-shadow:0 0 0 3px #23264a}
+.in.er{border-color:#f0605c}
+.in.er.fc{box-shadow:0 0 0 3px #3a1715}
+.in.ds{background:#212540;border-color:#2c3150;color:#6c7291}
+.in.ds .i16{color:#6c7291}
+.in.ro{background:transparent;border-color:#2c3150}
+.in .u{color:#9ba1ba;font-size:13px}
+.in>.u{flex:0 0 auto}
+.in .caret{display:inline-block;width:1px;height:16px;background:#e9eaf3;margin-left:1px;vertical-align:-3px}
+.hl{font-size:12px;line-height:16px;color:#9ba1ba}
+.hl.er{display:flex;align-items:flex-start;gap:6px;color:#f79d99}
+.hl.er .i14{color:#f79d99;margin-top:1px}
+.ta{height:88px;align-items:flex-start;padding:6px 10px;white-space:normal}
+.stp{display:inline-flex;align-items:stretch;height:32px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;overflow:hidden}
+.stp button{width:32px;border:0;background:transparent;color:#9ba1ba;display:inline-flex;align-items:center;justify-content:center}
+.stp button.ds{color:#2c3150}
+.stp .v{flex:1 1 auto;min-width:72px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-left:1px solid #2c3150;border-right:1px solid #2c3150;font-size:13px;font-variant-numeric:tabular-nums}
+.stp .v i{font-style:normal;color:#9ba1ba}
+/* lista do combobox */
+.lb{width:280px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35);display:flex;flex-direction:column;overflow:hidden}
+.lb .li{display:flex;align-items:center;gap:10px;height:32px;margin:0 4px;padding:0 8px;border-radius:6px;font-size:13px}
+.lb .li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .li.hv{background:#212540}
+.lb .li.sel{color:#8b93f5;font-weight:500}
+.lb .li.sel .i16{color:#8b93f5}
+.lb mark{background:transparent;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:#8b93f5;text-underline-offset:3px}
+.lb .lf{padding:8px 12px;border-top:1px solid #2c3150;font-size:12px;line-height:16px;color:#9ba1ba}
+.lb .le{padding:16px 12px;font-size:13px;color:#9ba1ba}
+.lb .lsub{font-size:12px;color:#9ba1ba}
+/* upload */
+.dz{width:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:136px;padding:16px;border:1.5px dashed #414870;border-radius:8px;background:transparent;text-align:center}
+.dz .i16{width:20px;height:20px;color:#9ba1ba}
+.dz b{font-size:13px;font-weight:500}
+.dz small{font-size:12px;line-height:16px;color:#9ba1ba}
+.dz.on{border-color:#8b93f5;background:#23264a}
+.dz.on .i16,.dz.on b{color:#8b93f5}
+.dz.er{border-color:#f0605c}
+.flr{width:360px;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #2c3150;border-radius:8px;background:#191c2e}
+.flr .fi{width:32px;height:32px;flex:0 0 32px;border-radius:6px;background:#212540;display:inline-flex;align-items:center;justify-content:center;color:#9ba1ba}
+.flr .fn{flex:1;min-width:0;display:flex;flex-direction:column}
+.flr .fn b{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flr .fn small{font-size:12px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+/* seleção */
+.ck{width:16px;height:16px;flex:0 0 16px;border:1.5px solid #6c7291;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#0b0d1a}
+.ck .i14{width:12px;height:12px;stroke-width:2.5}
+.ck.on,.ck.pt{background:#8b93f5;border-color:#8b93f5}
+.ck.pt::after{content:"";width:8px;height:2px;border-radius:1px;background:#0b0d1a}
+.ck.hv{border-color:#9ba1ba;background:#212540}
+.ck.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.ck.ds{border-color:#2c3150;background:transparent}
+.ck.ds.on{background:#2c3150;border-color:#2c3150;color:#6c7291}
+.rd{width:16px;height:16px;flex:0 0 16px;border:1.5px solid #6c7291;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center}
+.rd.on{border-color:#8b93f5}
+.rd.on::after{content:"";width:8px;height:8px;border-radius:9999px;background:#8b93f5}
+.rd.ds{border-color:#2c3150}
+.rd.ds.on::after{background:#2c3150}
+.ln{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:20px}
+.ln>.ck,.ln>.rd{margin-top:2px}
+.ln small{display:block;font-size:12px;line-height:16px;color:#9ba1ba}
+.ln.ds{color:#6c7291}
+.sw{width:32px;height:18px;flex:none;border-radius:9999px;background:#414870;position:relative}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:9999px;background:#e9eaf3}
+.sw.on{background:#8b93f5}
+.sw.on::after{left:16px;background:#0b0d1a}
+.sw.ds{background:#212540}.sw.ds::after{background:#6c7291}
+.sw.ds.on{background:#2c3150}
+.sw.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.rc{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #2c3150;border-radius:8px;background:#191c2e;min-width:0}
+.rc b{font-size:13px;line-height:20px;font-weight:600}
+.rc small{font-size:12px;line-height:16px;color:#9ba1ba}
+.rc.hv{border-color:#414870;background:#212540}
+.rc.on{border-color:#8b93f5;background:#23264a;box-shadow:inset 0 0 0 1px #8b93f5}
+.rc.on b{color:#8b93f5}
+.rc.ds{background:transparent;border-style:dashed}
+.rc.ds b,.rc.ds small{color:#6c7291}
+.rch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.oc{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #2c3150;border-radius:8px;background:#191c2e}
+.oc .oi{width:32px;height:32px;flex:0 0 32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.oc.on{border-color:#8b93f5;background:#23264a;box-shadow:inset 0 0 0 1px #8b93f5}
+.sg{display:inline-flex;gap:2px;padding:2px;border:1px solid #2c3150;border-radius:6px;background:#0f1120}
+.sg button{height:26px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#9ba1ba;font-size:13px}
+.sg button.on{background:#23264a;color:#8b93f5;font-weight:500}
+.sg button.hv{background:#212540;color:#e9eaf3}
+.sg button .i14{width:14px;height:14px}
+.tch{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:44px;padding:0 10px;border:1px solid #2c3150;border-radius:6px;background:#191c2e;font-size:13px;color:#e9eaf3}
+.tch.on{border-color:#8b93f5;background:#23264a;color:#8b93f5;font-weight:500}
+.tch.hv{background:#212540;border-color:#414870}
+/* navegação */
+.tabs{display:flex;gap:4px;height:48px;border-bottom:1px solid #2c3150;padding:0 4px}
+.tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;font-weight:500;color:#9ba1ba}
+.tab .i16{color:#9ba1ba}
+.tab .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:#212540;color:#9ba1ba;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.tab.on{color:#e9eaf3}
+.tab.on .i16{color:#8b93f5}
+.tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:#8b93f5}
+.tab.hv{color:#e9eaf3}
+.tab.hv::before{content:"";position:absolute;left:4px;right:4px;top:8px;bottom:8px;border-radius:6px;background:#212540;z-index:-1}
+.tab.ds{color:#6c7291}
+.ptabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:40px;border-bottom:1px solid #2c3150}
+.ptabs .tab{justify-content:center}
+.pg{display:flex;align-items:center;gap:12px;font-size:13px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.pg b{color:#e9eaf3;font-weight:500}
+.steps{display:flex;align-items:center;gap:12px}
+.stx{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#9ba1ba;white-space:nowrap}
+.stx i{width:24px;height:24px;flex:0 0 24px;border-radius:9999px;border:1.5px solid #414870;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#9ba1ba}
+.stx.on{color:#e9eaf3}
+.stx.on i{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.stx.dn{color:#e9eaf3}
+.stx.dn i{background:#23264a;border-color:#23264a;color:#8b93f5}
+.stx.dn i .i14{width:12px;height:12px;stroke-width:2.5}
+.ssep{flex:1;min-width:24px;height:1px;background:#2c3150}
+.ssep.dn{background:#8b93f5}
+/* status e etiqueta */
+.sts{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:#e9eaf3;white-space:nowrap}
+.sts i{width:8px;height:8px;flex:0 0 8px;border-radius:9999px;background:#6c7291}
+.tgx{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:9999px;background:#212540;color:#9ba1ba;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.tgx i{width:6px;height:6px;flex:0 0 6px;border-radius:9999px;background:currentColor}
+.tgx .i14{width:12px;height:12px}
+.tgx.inf{background:#0f2c42;color:#a5d6f5}
+.tgx.suc{background:#12301f;color:#8fe8b2}
+.tgx.wrn{background:#3a2a10;color:#f5c97a}
+.tgx.dst{background:#3a1715;color:#f79d99}
+.tgx.acc{background:#2a1740;color:#d9b6f2}
+.tgx.pri{background:#23264a;color:#b4b9fa}
+.nb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;border:1.5px solid #6c7291;color:#e9eaf3;background:#191c2e}
+.nb.suc{background:#2fcf74;border-color:#2fcf74;color:#0b0d1a}
+.nb.dst{background:#f0605c;border-color:#f0605c;color:#0b0d1a}
+.nb.out{border-color:#f0605c;color:#f79d99}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:#8b93f5;color:#0b0d1a;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.cnt.n{background:#212540;color:#9ba1ba}
+.rdy{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px}
+.rdy .i16{width:16px;height:16px}
+/* retorno */
+.bn{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid;font-size:13px;line-height:20px}
+.bn>.i16{margin-top:2px}
+.bn .bc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bn .bc b{font-weight:600;color:#e9eaf3}
+.bn .bc span{color:#e9eaf3}
+.bn .ba{display:flex;align-items:center;gap:4px;margin:-4px -8px -4px 0}
+.bn.inf{background:#0f2c42;border-color:#1d4a6b}.bn.inf>.i16{color:#4fb0ee}
+.bn.suc{background:#12301f;border-color:#1f5236}.bn.suc>.i16{color:#2fcf74}
+.bn.wrn{background:#3a2a10;border-color:#5c4419}.bn.wrn>.i16{color:#efae43}
+.bn.dst{background:#3a1715;border-color:#5e2725}.bn.dst>.i16{color:#f0605c}
+.bn .lk{white-space:nowrap}
+.bn.sb{background:#191c2e;border-color:#2c3150;border-left-width:3px;padding-left:14px}
+.bn.sb.inf{border-left-color:#4fb0ee}.bn.sb.suc{border-left-color:#2fcf74}
+.tch .i14{width:14px;height:14px;margin-left:-2px}
+.ts{width:360px;display:flex;gap:12px;align-items:flex-start;padding:12px 8px 12px 16px;background:#212540;border:1px solid #414870;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35)}
+.ts>.i16{margin-top:2px}
+.ts .bc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:20px}
+.ts .bc b{font-weight:600}
+.ts .bc span{color:#9ba1ba}
+.ts .bc .lk{margin-top:4px;align-self:flex-start}
+.blk{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#f5c97a}
+.blk .i14{width:14px;height:14px;color:#efae43}
+/* estados de conteúdo */
+.sx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+.sx .si{width:40px;height:40px;border-radius:9999px;background:#212540;display:inline-flex;align-items:center;justify-content:center;color:#9ba1ba;margin-bottom:4px}
+.sx b{font-size:14px;line-height:22px;font-weight:600}
+.sx span{font-size:13px;line-height:20px;color:#9ba1ba;max-width:300px}
+.sk{display:block;height:12px;border-radius:4px;background:#212540}
+/* modal */
+.scr{position:relative;border-radius:8px;background:#0a0c17;padding:40px;display:flex;justify-content:center}
+.md{background:#191c2e;border:1px solid #2c3150;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,0.6),0 4px 8px rgba(0,0,0,0.4);display:flex;flex-direction:column;overflow:hidden}
+.mdh{display:flex;align-items:flex-start;gap:12px;padding:20px 12px 16px 24px}
+.mdh .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mdh h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.mdh small{font-size:13px;line-height:20px;color:#9ba1ba}
+.mdb{padding:4px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.mdf{display:flex;align-items:center;gap:8px;padding:12px 24px;border-top:1px solid #2c3150;background:#191c2e}
+.mdf .sp{flex:1}
+/* dados */
+.tw{background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:20px}
+.tbl th{height:36px;padding:0 12px 1px;text-align:left;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba;background:#0f1120;border-bottom:1px solid #2c3150;white-space:nowrap}
+.tbl th .hc{display:inline-flex;align-items:center;gap:4px}
+.tbl th .i14{width:14px;height:14px}
+.tbl th.so{color:#e9eaf3}
+.tbl td{height:40px;padding:0 12px 1px;border-bottom:1px solid #2c3150;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0;padding-bottom:0}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .tn{font-variant-numeric:tabular-nums}
+.tbl .cc{width:44px;padding:0 0 1px 16px}
+.tbl .ca{width:48px;padding:0 8px 1px;text-align:right}
+.tbl .ca .bt{display:flex;margin-left:auto}
+.tbl .cc .ck{display:flex}
+.tbl tr.hv td{background:#212540}
+.tbl tr.sel td{background:#23264a}
+.tbl tr.grp td{height:36px;padding-bottom:1px;background:#0f1120;font-size:12px;font-weight:600;color:#9ba1ba}
+.tbl td.two{height:52px;line-height:18px}
+.tbl td.two small{display:block;font-size:12px;line-height:16px;color:#9ba1ba}
+.tbl b{font-weight:600}
+.bb{display:flex;align-items:center;gap:8px;height:48px;padding:1px 8px 0 16px;background:#23264a;border-bottom:1px solid #2c3150;font-size:13px}
+.bb b{color:#e9eaf3;font-weight:600;font-variant-numeric:tabular-nums}
+.tfoot{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 8px 1px 16px;border-top:1px solid #2c3150}
+.kp{display:flex;flex-direction:column;gap:6px;padding:16px 20px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;min-width:0}
+.kp .kl{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.kp .kl .i14{width:14px;height:14px}
+.kp .kv{display:flex;align-items:baseline;gap:8px;font-size:26px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.kp .kv small{font-size:13px;font-weight:500;color:#9ba1ba;letter-spacing:0}
+.kp .kd{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.kp .kd .up{color:#8fe8b2}.kp .kd .dn{color:#f79d99}
+.kp.cl.on{border-color:#8b93f5;box-shadow:inset 0 0 0 1px #8b93f5}
+.twn{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.twn .kl{font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.twn .tv{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.twn .tp{font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.twn .tp em{font-style:normal;font-weight:600}
+.kvl{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:16px;font-size:13px;line-height:20px}
+.kvl dt{color:#9ba1ba;padding:8px 0;border-bottom:1px solid #2c3150}
+.kvl dd{margin:0;padding:8px 0;border-bottom:1px solid #2c3150;font-variant-numeric:tabular-nums}
+.kvl dt:nth-last-child(2),.kvl dd:last-child{border-bottom:0}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;align-items:center;gap:12px;height:36px;padding:0 10px;border-radius:6px;font-size:13px}
+.br .bk{height:6px;border-radius:9999px;background:#212540;overflow:hidden}
+.br .bk i{display:block;height:100%;border-radius:9999px;background:#8b93f5}
+.br .bn2{text-align:right;font-variant-numeric:tabular-nums;color:#9ba1ba}
+.br.hv{background:#212540}
+.br.on{background:#23264a;color:#8b93f5;font-weight:500}
+.br.on .bn2{color:#8b93f5}
+.br.zr{color:#6c7291}.br.zr .bn2{color:#6c7291}
+.tl{display:flex;flex-direction:column}
+.tle{display:grid;grid-template-columns:56px 16px minmax(0,1fr);column-gap:12px;font-size:13px;line-height:20px}
+.tle .tt2{color:#9ba1ba;font-variant-numeric:tabular-nums;text-align:right}
+.tle .ax{display:flex;flex-direction:column;align-items:center}
+.tle .ax i{width:10px;height:10px;border-radius:9999px;margin-top:5px;flex:0 0 10px;background:#6c7291;box-shadow:0 0 0 3px #191c2e}
+.tle .ax s{flex:1;width:1px;background:#2c3150;margin:2px 0 -5px}
+.tle .tlc{padding-bottom:16px}
+.tle .tlc small{display:block;font-size:12px;line-height:16px;color:#9ba1ba}
+.av{width:28px;height:28px;flex:0 0 28px;border-radius:9999px;background:#23264a;color:#b4b9fa;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.av.lg{width:36px;height:36px;flex:0 0 36px;font-size:13px}
+.idp{display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px}
+.seg{white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:9999px}
+/* mapa */
+.map{position:relative;border-radius:8px;overflow:hidden;background:#212540}
+.gl{background:rgba(25,28,46,0.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.08);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,0.35)}
+.gz{display:flex;flex-direction:column;width:36px;overflow:hidden}
+.gz button{height:36px;border:0;background:transparent;color:#e9eaf3;display:inline-flex;align-items:center;justify-content:center}
+.gz button+button{height:37px;border-top:1px solid rgba(255,255,255,0.08)}
+.mh2{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9999px;font-size:13px;font-weight:500}
+.pv{display:grid;grid-template-columns:320px repeat(var(--n),minmax(0,1fr));gap:40px;padding:32px 0;border-top:1px solid #2c3150;align-items:start}
+.pv:first-of-type{border-top:0}
+.pq{display:flex;flex-direction:column;gap:8px}
+.pq .pn{font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8b93f5}
+.pq h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.pq p{margin:0;font-size:13px;line-height:20px;color:#9ba1ba}
+.pc{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ptg{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:9999px;font-size:12px;font-weight:600}
+.ptg.a{background:#212540;color:#9ba1ba}
+.ptg.s{background:#23264a;color:#b4b9fa}
+.alt-hd .tbl th{background:#0f1120}
+.alt-hv .tbl tr.hv td{background:#262a48}
+.alt-g .bt.g{color:#e9eaf3}
+.alt-g .bt.g.ds{color:#6c7291}
+.alt-p .bt.s.pr{background:#191c2e;border-color:#2c3150}
+.alt-p .bt.g.pr{background:transparent;color:#9ba1ba}
+.tt.dk{background:#2c3150;color:#e9eaf3;border:1px solid #414870}
+.tt.dk::after{background:#2c3150;border-right:1px solid #414870;border-bottom:1px solid #414870;bottom:-5px}
+.bn.sb{background:#191c2e;border-color:#2c3150;border-left-width:3px;padding-left:14px}
+.bn.sb.inf{border-left-color:#4fb0ee}.bn.sb.suc{border-left-color:#2fcf74}.bn.sb.wrn{border-left-color:#efae43}.bn.sb.dst{border-left-color:#f0605c}
+.tch .i14{width:14px;height:14px;margin-left:-2px}
+.dsg{display:inline-flex;gap:2px;padding:2px;border:1px solid #2c3150;border-radius:6px;background:#0f1120}
+.dsg button{height:26px;min-width:44px;padding:0 8px;border:0;border-radius:4px;background:transparent;color:#9ba1ba;font-size:13px}
+.dsg button.on{background:#23264a;color:#8b93f5;font-weight:500}
+.chart{display:flex;flex-direction:column;gap:12px;padding:16px 20px 14px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;min-width:0}
+.chart-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.chart-t{font-size:13px;line-height:18px;font-weight:600;color:#e9eaf3}
+.chart-s{font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.htip{position:absolute;transform:translate(-50%,-100%);padding:6px 10px;border-radius:6px;background:#2c3150;border:1px solid #414870;color:#e9eaf3;font-size:12px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px rgba(0,0,0,0.45)}
+.efl{display:flex;flex-direction:column;gap:2px}
+.efr{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;align-items:center;column-gap:14px;height:36px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#e9eaf3;font:inherit;font-size:13px;text-align:left}
+.efr.hv{background:#212540}
+.efr b{font-weight:600}
+.eft{position:relative;height:8px;border-radius:9999px;background:#212540}
+.eft i{position:absolute;left:0;top:0;bottom:0;border-radius:9999px}
+.efk{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;border-radius:1px;background:#6c7291}
+.efv{text-align:right;font-variant-numeric:tabular-nums}
+.eflg{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:10px;border-top:1px solid #2c3150;font-size:12px;line-height:16px;color:#9ba1ba}
+.eflg span{display:inline-flex;align-items:center;gap:6px}
+.eflg i{width:10px;height:10px;border-radius:9999px}
+.trn{display:flex;flex-direction:column;gap:8px;min-height:116px;padding:14px 16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;min-width:0}
+.trn-h{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px}
+.trn-h b{font-weight:600}
+.trn-h small{font-size:12px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.trn-v{display:flex;align-items:center;gap:10px}
+.trn-v b{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.trn-s{font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.rpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rpc{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;text-align:left;min-width:0}
+.rpc.hv{background:#212540;border-color:#414870}
+.rpc-h{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;font-weight:600;color:#e9eaf3}
+.rpc-i{width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:#212540;color:#b4b9fa;display:inline-flex;align-items:center;justify-content:center}
+.rpc-d{font-size:12px;line-height:16px;color:#9ba1ba}
+.rpc-f{display:flex;gap:6px}
+.phz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.phi{position:relative;border-radius:8px;overflow:hidden;background:#0a0c17}
+.phi svg{display:block;width:100%;height:472px}
+.phk{display:flex;gap:8px;overflow:hidden}
+.phc{position:relative;flex:0 0 96px;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.phc span{border-radius:6px;overflow:hidden;border:2px solid transparent;line-height:0}
+.phc.on span{border-color:#8b93f5}
+.phc svg{display:block;width:100%;height:65px}
+.fvl{display:flex;flex-direction:column;gap:10px;padding:16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.fvh{display:flex;align-items:center;justify-content:space-between;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.fvr{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:6px;font-size:13px;line-height:18px;color:#e9eaf3}
+.fvr-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fvr-r{font-size:12px;line-height:16px;color:#9ba1ba;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fvr-s{width:28px;height:28px;flex:0 0 28px;display:inline-flex;align-items:center;justify-content:center}
+.fvr.on{color:#8b93f5;font-weight:500}
+.fvr.on .fvr-s .i16{color:#8b93f5}
+.fvr.hv{background:#212540}
+.lte{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start;padding:14px 12px 14px 16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.lte-t{display:flex;align-items:center;gap:8px;min-height:22px;font-size:13px;line-height:20px}
+.lte-t b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lte-r{grid-column:1/-1;display:block;font-size:12px;line-height:16px;color:#9ba1ba;margin-top:2px;font-variant-numeric:tabular-nums}
+.lte-v{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lte-a{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;background:#212540;font-size:12px;line-height:16px;color:#e9eaf3;white-space:nowrap}
+.lte-x{display:flex;gap:2px;margin:-3px 0}
+.yfr{display:flex;flex-direction:column;gap:8px;min-width:0}
+.yfl{display:flex;align-items:baseline;gap:12px;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.yfl b{font-size:13px;line-height:20px;font-weight:600;color:#e9eaf3}
+.ytb{height:56px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:1px 20px 0;background:#0f1120;border-radius:8px;box-shadow:inset 0 0 0 1px #2c3150}
+.ytb > .search{flex:0 1 260px;min-width:200px}
+.ytb .sp{flex:1 1 0;min-width:0}
+.ytb .btn .i16{color:#9ba1ba}
+.ytb .btn.pri .i16{color:#0b0d1a}
+.ybd{display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;padding:9px 10px 9px 16px;border-radius:8px;border:1px solid;font-size:13px;line-height:20px}
+.ybd>.i16{flex:0 0 16px}
+.ybd>b{font-weight:600;color:#e9eaf3;white-space:nowrap}
+.ybd .yt{flex:1;min-width:0;color:#e9eaf3}
+.ybd .lk{white-space:nowrap;margin-right:6px}
+.ybd.wrn{background:#3a2a10;border-color:#5c4419}.ybd.wrn>.i16{color:#efae43}
+.ybd.rdy{background:#191c2e;border-color:#2c3150}.ybd.rdy>.i16{color:#2fcf74}
+.ybd.pub{background:#12301f;border-color:#1f5236}.ybd.pub>.i16{color:#2fcf74}
+.ydf{color:#f79d99}
+.tbl td.wrap{white-space:normal;height:auto;padding-top:10px;padding-bottom:11px;line-height:20px}
+.tbl td.two small.ycf{color:#f79d99}
+.ysh{display:flex;align-items:center;gap:8px;min-height:20px;font-size:13px;line-height:20px;font-weight:600;color:#e9eaf3}
+.ysh small{font-size:12px;line-height:16px;font-weight:400;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.ysh .sp{flex:1}
+.yas{display:flex;flex-direction:column;background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden}
+.yah{display:flex;align-items:center;gap:10px;height:40px;flex:0 0 40px;padding:0 16px;border-bottom:1px solid #2c3150;background:#0f1120;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.yah .sp{flex:1}
+.yal{display:inline-flex;align-items:center;gap:10px;color:#e9eaf3;font-weight:500}
+.yarw{flex:1;min-height:0;overflow:hidden}
+.yar{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:52px;padding:8px 16px;border-top:1px solid #2c3150;font-size:13px;line-height:20px}
+.yarw .yar:first-child,.yas>.yar{border-top:0}
+.yat{flex:1;min-width:0;display:flex;flex-direction:column}
+.yat>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yat small{font-size:12px;line-height:16px;color:#9ba1ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yar.hv{background:#212540}
+.yar.ds{color:#6c7291}
+.yar.ds .yat small{color:#6c7291}
+.yds{display:flex;flex-direction:column;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.ydr{display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 8px 8px 16px;border-top:1px solid #2c3150;font-size:13px;line-height:20px}
+.ydr:first-child{border-top:0}
+.ydr.hv{background:#212540}
+.yx{display:flex;gap:2px}
+.ysw{display:flex;flex-direction:column;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.ysr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #2c3150}
+.ysr:first-child{border-top:0}
+.yst{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px;line-height:20px}
+.yst>span{display:flex;align-items:center}
+.ywa{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;background:#0a0c17;border:1px solid #2c3150;border-radius:8px}
+.ywh{font-size:12px;line-height:16px;color:#9ba1ba}
+.ywb{align-self:flex-start;max-width:324px;padding:8px 10px 6px 12px;background:#191c2e;border-radius:2px 10px 10px 10px;font-size:13px;line-height:20px;color:#e9eaf3}
+.ywb p{margin:0}
+.ywb p+p{margin-top:6px}
+.ywb b{font-weight:600}
+.ytm{display:block;text-align:right;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums;margin-top:2px}
+.ywc{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;margin:6px -10px -6px -12px;border-top:1px solid #2c3150;font-size:13px;font-weight:500;color:#8b93f5}
+.ywc .i14{color:#8b93f5}
+.yv{background:#23264a;color:#b4b9fa;border-radius:3px;padding:0 2px;margin:0 -2px;white-space:nowrap}
+.yem{display:flex;flex-direction:column;background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden}
+.yeh{display:grid;grid-template-columns:56px minmax(0,1fr);row-gap:4px;margin:0;padding:12px 16px;border-bottom:1px solid #2c3150;font-size:12px;line-height:16px}
+.yeh dt{color:#9ba1ba}
+.yeh dd{margin:0;color:#e9eaf3}
+.yeb{display:flex;flex-direction:column;gap:12px;padding:16px;font-size:13px;line-height:20px}
+.chip.lead{padding-right:12px}
+.chip .badge:last-child{margin-right:1px}
+.ytx{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#9ba1ba;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ytx .i14{color:#9ba1ba}
+.chip.more.op{border-style:solid;border-color:#e9eaf3;background:#212540;color:#e9eaf3}
+.chip.more.op .i14{color:#e9eaf3}
+.chip.more.on.op{border-color:#8b93f5;background:#23264a;color:#8b93f5}
+.chip.more.on.op .i14{color:#8b93f5}
+.mf{width:340px}.mf .in.on{background:#23264a;border-color:#8b93f5;color:#8b93f5}.mf .in.on .fx{color:#8b93f5}
+.pop.mf{overflow:visible}
+.mfb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.mfb .f{width:auto;position:relative}
+.in .fx{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;margin-right:-4px;padding:0;border:0;border-radius:4px;background:transparent;color:#9ba1ba}
+.lsp{position:absolute;left:0;top:calc(100% + 4px);z-index:4;width:340px}
+.ls{display:flex;flex-direction:column;padding:4px 0}
+.ls .li{justify-content:space-between}
+.ls .li span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.skr{display:grid;gap:16px;align-items:center;height:40px;padding:0 16px;border-bottom:1px solid #2c3150}
+.skr span{height:8px;border-radius:4px;background:#2c3150}
+.skr.h{background:#212540}
+.skr.h span{background:#414870}
+.kp{display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.kp span{height:8px;border-radius:4px;background:#2c3150}
+.kp b{height:16px;width:56px;border-radius:4px;background:#414870}
+.ftb{width:100%;border-collapse:separate;border-spacing:0;background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden;font-size:13px;line-height:20px}
+.ftb th{text-align:left;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba;background:#212540;padding:10px 14px;border-bottom:1px solid #2c3150;white-space:nowrap}
+.ftb td{padding:10px 14px;border-bottom:1px solid #2c3150;vertical-align:top;color:#e9eaf3}
+.ftb tr:last-child td{border-bottom:0}
+.ftb td.m{color:#9ba1ba}
+.ftb td b{font-weight:600}
+.ftb tr.g td{padding:8px 14px;background:#0f1120;font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ba1ba}
+.ftb .tp{color:#9ba1ba}
+.ftb .nv{color:#6c7291}
+.st2{display:flex;flex-direction:column;gap:20px}
+.ytb.flat{border-radius:0;box-shadow:none;border-bottom:1px solid #2c3150;flex:0 0 56px}
+.bst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;align-items:start}
+.mfb .lsp{left:-15px}
+.search .srt{display:block;height:32px;box-sizing:border-box;padding:0 10px 0 34px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;font-size:13px;line-height:30px;color:#e9eaf3;white-space:nowrap}
+.search .srt .cr{display:inline-block;width:1px;height:16px;background:#e9eaf3;margin-left:1px;vertical-align:-3px}
+.opt mark{background:transparent;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:#8b93f5;text-underline-offset:3px}
+.pb .le{padding:12px 6px 4px;font-size:13px;line-height:20px;color:#9ba1ba}
+</style>
+<style data-peca="mesa-ds">.ds-caixa{display:flex;flex-direction:column;gap:20px;padding:24px;background:#0f1120;border-radius:12px}.sec:not(.ds-caixa .sec)>.gh .gt{color:#f5f5f5}.sec:not(.ds-caixa .sec)>.gh .gd{color:#bdbdbd}.part:not(.ds-caixa .part),.eb:not(.ds-caixa .eb){color:#a6acf8;border-bottom-color:#4d4d4d}</style>
+</helmet>
+<div style="width: 1920px; height: 6955px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 56px; background: #333333">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding-bottom: 32px; border-bottom: 1px solid #4d4d4d"><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a6acf8">Folha 16 · SGF Logística web</span><h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; color: #f5f5f5">Filtros nas telas</h1></div><p style="margin: 0; font-size: 14px; line-height: 22px; color: #bdbdbd; max-width: 760px">A toolbar quando não cabe, o Mais filtros por dentro e o filtro de cada tela, tirado do wireframe. Tela nenhuma inventa filtro: o que existe está aqui, e filtro novo entra aqui antes de ir pra tela. O chip e o calendário estão na 07; a casca e as larguras, na 04.</p></header>
+
+<div class="eb">Toolbar</div>
+<section class="sec">
+<div class="gh"><h2 class="gt">A toolbar quando não cabe</h2><span class="gd">Violações e ocorrências, a toolbar com mais recortes do produto, nas quatro larguras de desktop com sidebar · tamanho real</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: 1208px minmax(0, 1fr); gap: 64px; align-items: start"><div style="display: flex; flex-direction: column; gap: 24px"><div class="yfr"><span class="yfl"><b>1440</b>toolbar 1208 · 1168 úteis · os cinco recortes no Mais filtros, a Tratativa por último, já contando&nbsp;1; o estado à direita cabe inteiro</span><div role="toolbar" aria-label="Violações e ocorrências: filtros e ações" class="ytb" style="width: 1208px"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Buscar rota ou funcionário" aria-label="Buscar rota ou funcionário"></label><button class="chip on" aria-haspopup="listbox" title="UC: Operação Belo Horizonte" style="max-width: 280px">UC:<b>Operação Belo Horizonte</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on">UO:<b>CD Contagem</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Data:<b>17/09/2026</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip more lead on" aria-haspopup="dialog" aria-expanded="false"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">1</span></button><span class="ylugar" aria-hidden="true" style="flex: 0 0 68.75px"></span><span class="sp"></span><span class="ytx"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualiza a cada 30 s</span></div></div><div class="yfr"><span class="yfl"><b>1366</b>toolbar 1134 · 1094 úteis · o estado à direita virou ⟳&nbsp;30&nbsp;s</span><div role="toolbar" aria-label="Violações e ocorrências: filtros e ações" class="ytb" style="width: 1134px"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Buscar rota ou funcionário" aria-label="Buscar rota ou funcionário"></label><button class="chip on" aria-haspopup="listbox" title="UC: Operação Belo Horizonte" style="max-width: 280px">UC:<b>Operação Belo Horizonte</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on">UO:<b>CD Contagem</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Data:<b>17/09/2026</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip more lead on" aria-haspopup="dialog" aria-expanded="false"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">1</span></button><span class="ylugar" aria-hidden="true" style="flex: 0 0 68.75px"></span><span class="sp"></span><span class="ytx" title="Atualiza a cada 30 s"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>30 s</span></div></div><div class="yfr"><span class="yfl"><b>1280</b>toolbar 1048 · 1008 úteis · a busca em 200 e a UC encurtou, com o nome inteiro na dica</span><div role="toolbar" aria-label="Violações e ocorrências: filtros e ações" class="ytb" style="width: 1048px"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Buscar rota ou funcionário" aria-label="Buscar rota ou funcionário"></label><button class="chip on" aria-haspopup="listbox" title="UC: Operação Belo Horizonte" style="max-width: 168px">UC:<b>Operação Belo Horizonte</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on">UO:<b>CD Contagem</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Data:<b>17/09/2026</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip more lead on" aria-haspopup="dialog" aria-expanded="false"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">1</span></button><span class="ylugar" aria-hidden="true" style="flex: 0 0 68.75px"></span><span class="sp"></span><span class="ytx" title="Atualiza a cada 30 s"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>30 s</span></div></div><div class="yfr"><span class="yfl"><b>1200</b>toolbar 968 · 928 úteis · nem com a UC em 144 cabe: duas linhas, a busca inteira em cima</span><div role="toolbar" aria-label="Violações e ocorrências: filtros e ações" class="ytb" style="width: 968px; height: auto; flex-direction: column; align-items: stretch; padding: 12px 20px; gap: 8px"><div style="display: flex"><label class="search" style="flex: 1 1 auto"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Buscar rota ou funcionário" aria-label="Buscar rota ou funcionário"></label></div><div style="display: flex; align-items: center; gap: 8px"><button class="chip on" aria-haspopup="listbox" title="UC: Operação Belo Horizonte" style="max-width: 280px">UC:<b>Operação Belo Horizonte</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on">UO:<b>CD Contagem</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Data:<b>17/09/2026</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip more lead on" aria-haspopup="dialog" aria-expanded="false"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">1</span></button><span class="ylugar" aria-hidden="true" style="flex: 0 0 68.75px"></span><span class="sp"></span><span class="ytx" title="Atualiza a cada 30 s"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>30 s</span></div></div></div><div style="display: flex; gap: 48px; align-items: flex-start"><div class="cell"><div class="pop mf" role="dialog" aria-label="Mais filtros" style=""><div class="ph">Mais filtros</div><div class="mfb"><div class="f"><span class="fh">Rota</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Alerta</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Tratativa</span><div class="in"><span>2 selecionados</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Severidade</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Ativo</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div><div class="pf" style="min-height: 45px"><span>1 com valor</span></div></div><span class="lab">Mais filtros nas quatro larguras · os cinco, na ordem da barra; nada escolhido, e a Tratativa, que abre com valor, já conta&nbsp;1</span></div></div></div><div class="note"><div class="rl"><span><em>Busca · de 200 a 260.</em> Fica com o que sobra; o placeholder cabe inteiro em 200, uns 150 de texto.</span></div><div class="rl"><span><em>A UC abre a barra,</em> logo depois da busca, em toda tela (C-144). É chip de filtro como os outros: com valor fica azul, com o X, como todo chip preenchido; vazia, a tela pede a UC no lugar da lista. Nunca vai pro Mais filtros e é a última a ceder.</span></div><div class="rl"><span><em>Primeiro, a UC e a UO viram a sigla.</em> Com lugar, o chip mostra o nome inteiro (Unidade de controle: Operação Belo Horizonte, Unidade organizacional); faltou lugar, vira UC e UO, com o nome inteiro na dica e pro leitor de tela, antes de qualquer outro passo: encurtar o rótulo não tira função nenhuma (P14). As Violações já abrem com a sigla em 1440.</span></div><div class="rl"><span><em>Depois, o estado à direita encurta:</em> Atualiza a cada 30&nbsp;s vira ⟳&nbsp;30&nbsp;s, e o resumo do dia da Gestão de viagens vira a bolinha de cada status com o número, com o texto inteiro na dica.</span></div><div class="rl"><span><em>Depois, os recortes entram no Mais filtros,</em> do último pro primeiro. UC, UO e data nunca entram. O botão só aparece quando entra o primeiro.</span></div><div class="rl"><span><em>Recorte que abre com valor sai por último.</em> A Tratativa das Violações já abre filtrando (não tratado e em aberto); ela fica à vista até não ter jeito, e dentro do Mais filtros já entra contando.</span></div><div class="rl"><span><em>Depois, as ações secundárias vão juntas pro ⋯,</em> na ordem da barra; a primária nunca sai. A Programação do dia chega aqui em 1366.</span></div><div class="rl"><span><em>Depois, a UC encurta,</em> com reticências e o nome inteiro na dica, até 144 (UC: Operação…).</span></div><div class="rl"><span><em>Se nem assim couber, duas linhas,</em> com a busca inteira em cima, como no celular. As Violações chegam aqui em 1200.</span></div><div class="rl"><span><em>Passo que deixou de ser preciso volta.</em> Em 1440, com os cinco recortes dentro, o estado à direita cabe inteiro de novo.</span></div><div class="rl"><span><em>A conta é da largura, não do valor.</em> A divisão sai da tela como ela abre, com a UO escolhida, e só muda quando a largura muda. Escolher um valor nunca tira chip da barra: o chip cresce no espaço da busca e no vão antes das ações, e a UC encurta se faltar; o valor comprido corta com reticências.</span></div><div class="rl"><span><em>O Limpar não volta, e o lugar dele vira folga.</em> O Limpar da barra saiu em 28/10 (C-143) e não volta: desde 21/11 cada chip preenchido tem o X, que esvazia só ele, e o Limpar tudo fica no Mais filtros. O lugar que era dele fica como folga no fim dos chips, onde o valor escolhido cresce antes de a UC encurtar, e o do número no Mais filtros também: ligar um filtro não mexe em nada à esquerda.</span></div><div class="rl"><span><em>Abaixo de 1200, a sidebar vira gaveta</em> e a conta é a mesma com a largura que sobra. Em 1024 a barra tem mais folga que em 1200.</span></div></div></div>
+</div>
+</section>
+<section class="sec">
+<div class="gh"><h2 class="gt">O Mais filtros aberto</h2><span class="gd">no lugar e em tamanho real: aberto, com um filtro aberto dentro dele, sem espaço embaixo e com vários marcados · o recorte com valor tem a cara do chip, com só o X</span></div><div class="ds-caixa">
+<div style="display: flex; flex-direction: column; gap: 48px"><div style="display: grid; grid-template-columns: 1208px minmax(0, 1fr); gap: 64px; align-items: start"><div class="yfr"><span class="yfl"><b>Aberto</b>Violações e ocorrências em 1440</span><div class="cell"><div style="width: 1208px; height: 560px; box-sizing: border-box; display: flex; flex-direction: column; background: #0f1120; box-shadow: 0 0 0 1px #414870; border-radius: 8px; overflow: hidden"><header style="height: 56px; flex: 0 0 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 1px 20px 0; background: #191c2e; border-bottom: 1px solid #2c3150"><h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">Violações e ocorrências</h2><span style="flex: 1"></span></header><div role="toolbar" aria-label="Violações e ocorrências: filtros e ações" class="ytb flat" style="width: 1208px"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Buscar rota ou funcionário" aria-label="Buscar rota ou funcionário"></label><button class="chip on" aria-haspopup="listbox" title="UC: Operação Belo Horizonte" style="max-width: 280px">UC:<b>Operação Belo Horizonte</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on">UO:<b>CD Contagem</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Data:<b>17/09/2026</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span style="position: relative; display: inline-flex; flex: 0 0 auto"><button class="chip more lead on op" aria-haspopup="dialog" aria-expanded="true"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">2</span></button><div class="pop mf" role="dialog" aria-label="Mais filtros" style="position: absolute; left: 0; top: calc(100% + 4px); z-index: 3"><div class="ph">Mais filtros</div><div class="mfb"><div class="f"><span class="fh">Rota</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Alerta</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Tratativa</span><div class="in on"><span>2 selecionados</span><button class="fx" aria-label="Limpar Tratativa"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Severidade</span><div class="in on"><span>Alta</span><button class="fx" aria-label="Limpar Severidade"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Ativo</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div><div class="pf" style="min-height: 45px"><span>2 com valor</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar tudo</button></div></div></span><span class="ylugar" aria-hidden="true" style="flex: 0 0 68.75px"></span><span class="sp"></span><span class="ytx"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualiza a cada 30 s</span></div><div style="flex: 1; min-height: 0; padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div></div><div style="background: #191c2e; border: 1px solid #2c3150; border-radius: 8px; overflow: hidden"><div class="skr h" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 50%"></span><span style="width: 60%"></span><span style="width: 40%"></span><span style="width: 55%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div></div></div></div><span class="lab">Severidade: Alta escolhida lá dentro e a tela atrás já filtrou; o botão conta&nbsp;2, com a Tratativa · o painel abre pela esquerda do botão, como a regra</span></div></div><div class="bst"><div class="cell"><button class="chip more lead" aria-haspopup="dialog" aria-expanded="false"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros</button><span class="lab">fechado, vazio · tracejado, sem número</span></div><div class="cell"><button class="chip more lead on" aria-haspopup="dialog" aria-expanded="false"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">1</span></button><span class="lab">fechado, com valor · o número conta os de dentro</span></div><div class="cell"><button class="chip more lead op" aria-haspopup="dialog" aria-expanded="true"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros</button><span class="lab">aberto, vazio · borda foreground, como o chip vazio aberto</span></div><div class="cell"><button class="chip more lead on op" aria-haspopup="dialog" aria-expanded="true"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">1</span></button><span class="lab">aberto, com valor · continua primary, como o chip preenchido; o painel embaixo já mostra que abriu</span></div><div class="cell"><button class="chip more lead" aria-haspopup="dialog" aria-expanded="false"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros</button><span class="lab">foco do teclado · anel primary</span></div></div></div><div style="display: grid; grid-template-columns: 1208px minmax(0, 1fr); gap: 64px; align-items: start"><div class="yfr"><span class="yfl"><b>Com um filtro aberto dentro</b>a mesma tela, com o Ativo aberto no painel</span><div class="cell"><div style="width: 1208px; height: 910px; box-sizing: border-box; display: flex; flex-direction: column; background: #0f1120; box-shadow: 0 0 0 1px #414870; border-radius: 8px; overflow: hidden"><header style="height: 56px; flex: 0 0 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 1px 20px 0; background: #191c2e; border-bottom: 1px solid #2c3150"><h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">Violações e ocorrências</h2><span style="flex: 1"></span></header><div role="toolbar" aria-label="Violações e ocorrências: filtros e ações" class="ytb flat" style="width: 1208px"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Buscar rota ou funcionário" aria-label="Buscar rota ou funcionário"></label><button class="chip on" aria-haspopup="listbox" title="UC: Operação Belo Horizonte" style="max-width: 280px">UC:<b>Operação Belo Horizonte</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on">UO:<b>CD Contagem</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Data:<b>17/09/2026</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span style="position: relative; display: inline-flex; flex: 0 0 auto"><button class="chip more lead on op" aria-haspopup="dialog" aria-expanded="true"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">3</span></button><div class="pop mf" role="dialog" aria-label="Mais filtros" style="position: absolute; left: 0; top: calc(100% + 4px); z-index: 3"><div class="ph">Mais filtros</div><div class="mfb"><div class="f"><span class="fh">Rota</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Alerta</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Tratativa</span><div class="in on"><span>2 selecionados</span><button class="fx" aria-label="Limpar Tratativa"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Severidade</span><div class="in on"><span>Alta</span><button class="fx" aria-label="Limpar Severidade"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Ativo</span><div class="in on fc"><span>V-014 | MOB-4C21 | VUC 3/4 - 2022</span><button class="fx" aria-label="Limpar Ativo"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="pop lsp" role="dialog" aria-label="Ativo"><div class="pb" style="padding-bottom: 0"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><i aria-hidden="true" style="position: absolute; left: 34px; top: 8px; width: 1px; height: 16px; background: #e9eaf3"></i><input type="text" placeholder="Buscar código, placa ou modelo" aria-label="Buscar ativo"></label><div role="listbox" aria-multiselectable="true" aria-label="Ativo" style="height: 322px; overflow: hidden; display: flex; flex-direction: column; gap: 2px"><div class="opt" role="option" aria-selected="true" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-014 | MOB-4C21 | VUC 3/4 - 2022</span><span class="cb on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="opt hv" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-017 | MOB-3D90 | VUC 3/4 - 2022</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-022 | MOB-7A08 | Van - 2023</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-008 | MOB-9B13 | VUC 3/4 - 2022</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-031 | MOB-2E55 | Toco - 2021</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-044 | MOB-5F77 | Truck - 2020</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-019 | MOB-2G67 | VUC 3/4 - 2018</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-055 | MOB-1J30 | Van - 2023</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-057 | MOB-8K44 | Toco - 2021</span><span class="cb"></span></div></div></div><div class="pf"><span>1 selecionado</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar</button></div></div></div></div><div class="pf" style="min-height: 45px"><span>3 com valor</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar tudo</button></div></div></span><span class="ylugar" aria-hidden="true" style="flex: 0 0 68.75px"></span><span class="sp"></span><span class="ytx"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Atualiza a cada 30 s</span></div><div style="flex: 1; min-height: 0; padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div></div><div style="background: #191c2e; border: 1px solid #2c3150; border-radius: 8px; overflow: hidden"><div class="skr h" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 50%"></span><span style="width: 60%"></span><span style="width: 40%"></span><span style="width: 55%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div></div></div></div><span class="lab">V-014 marcado lá dentro: a tela atrás já filtrou e o botão conta&nbsp;3 · 8&nbsp;opções inteiras e a 9ª cortada, que mostra que rola · a lista cobre o rodapé do painel, que volta quando ela fecha</span></div></div><div class="note"><div class="rl"><span><em>O campo aberto</em> fica primary, com o anel; vazio, com a seta virada, como o chip aberto (07); com valor, com a cara do chip com valor e só o X. O foco vai pra busca da lista.</span></div><div class="rl"><span><em>A lista é a do próprio chip:</em> busca quando passa de 7 opções, caixa no fim (P5), até 8&nbsp;inteiras à vista e a 9ª cortada, que mostra que rola (07). O rodapé dela diz quantos e tem o Limpar só dela, que volta esse filtro pro jeito que a tela abre.</span></div><div class="rl"><span><em>Por cima do painel,</em> presa no campo, 4 abaixo, com os 340 do painel e nas bordas dele; o painel continua aberto atrás.</span></div><div class="rl"><span><em>Aplica na hora:</em> cada caixa filtra a tela atrás, e o número do botão e o rodapé do painel contam junto.</span></div><div class="rl"><span><em>Fecha em camadas:</em> Esc, clique no campo aberto (a seta junto) ou em outro lugar do painel recolhem só a lista, e o foco volta pro campo; clique em outro campo troca a lista num clique só. Outro Esc, clique fora do painel ou o próprio botão fecham o painel, e o foco volta pro botão.</span></div></div></div><div style="display: grid; grid-template-columns: 1208px minmax(0, 1fr); gap: 64px; align-items: start"><div class="yfr"><span class="yfl"><b>Sem espaço embaixo</b>Violações em 1280 × 720, janela de 600 de altura, com 5 filtros dentro</span><div class="cell"><div style="width: 1048px; height: 600px; box-sizing: border-box; display: flex; flex-direction: column; background: #0f1120; box-shadow: 0 0 0 1px #414870; border-radius: 8px; overflow: hidden"><header style="height: 56px; flex: 0 0 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 1px 20px 0; background: #191c2e; border-bottom: 1px solid #2c3150"><h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">Violações e ocorrências</h2><span style="flex: 1"></span></header><div role="toolbar" aria-label="Violações e ocorrências: filtros e ações" class="ytb flat" style="width: 1048px"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Buscar rota ou funcionário" aria-label="Buscar rota ou funcionário"></label><button class="chip on" aria-haspopup="listbox" title="UC: Operação Belo Horizonte" style="max-width: 168px">UC:<b>Operação Belo Horizonte</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on">UO:<b>CD Contagem</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button class="chip on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Data:<b>17/09/2026</b><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><span style="position: relative; display: inline-flex; flex: 0 0 auto"><button class="chip more lead on op" aria-haspopup="dialog" aria-expanded="true"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Mais filtros<span class="badge">3</span></button><div class="pop mf" role="dialog" aria-label="Mais filtros" style="position: absolute; right: 0; top: calc(100% + 4px); z-index: 3"><div class="ph">Mais filtros</div><div class="mfb"><div class="f"><span class="fh">Rota</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Alerta</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Tratativa</span><div class="in on"><span>2 selecionados</span><button class="fx" aria-label="Limpar Tratativa"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Severidade</span><div class="in on"><span>Alta</span><button class="fx" aria-label="Limpar Severidade"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Ativo</span><div class="in on fc"><span>V-014 | MOB-4C21 | VUC 3/4 - 2022</span><button class="fx" aria-label="Limpar Ativo"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="pop lsp" role="dialog" aria-label="Ativo" style="top: auto; bottom: calc(100% + 4px)"><div class="pb" style="padding-bottom: 0"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><i aria-hidden="true" style="position: absolute; left: 34px; top: 8px; width: 1px; height: 16px; background: #e9eaf3"></i><input type="text" placeholder="Buscar código, placa ou modelo" aria-label="Buscar ativo"></label><div role="listbox" aria-multiselectable="true" aria-label="Ativo" style="height: 204px; overflow: hidden; display: flex; flex-direction: column; gap: 2px"><div class="opt" role="option" aria-selected="true" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-014 | MOB-4C21 | VUC 3/4 - 2022</span><span class="cb on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="opt hv" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-017 | MOB-3D90 | VUC 3/4 - 2022</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-022 | MOB-7A08 | Van - 2023</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-008 | MOB-9B13 | VUC 3/4 - 2022</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-031 | MOB-2E55 | Toco - 2021</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-044 | MOB-5F77 | Truck - 2020</span><span class="cb"></span></div></div></div><div class="pf"><span>1 selecionado</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar</button></div></div></div></div><div class="pf" style="min-height: 45px"><span>3 com valor</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar tudo</button></div></div></span><span class="ylugar" aria-hidden="true" style="flex: 0 0 68.75px"></span><span class="sp"></span><span class="ytx" title="Atualiza a cada 30 s"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>30 s</span></div><div style="flex: 1; min-height: 0; padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div><div class="kp"><span style="width: 60%"></span><b></b></div></div><div style="background: #191c2e; border: 1px solid #2c3150; border-radius: 8px; overflow: hidden"><div class="skr h" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 50%"></span><span style="width: 60%"></span><span style="width: 40%"></span><span style="width: 55%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 50%"></span><span style="width: 80%"></span><span style="width: 60%"></span><span style="width: 70%"></span><span style="width: 40%"></span><span style="width: 65%"></span><span style="width: 35%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 45%"></span><span style="width: 75%"></span><span style="width: 55%"></span><span style="width: 60%"></span><span style="width: 45%"></span><span style="width: 70%"></span><span style="width: 30%"></span></div><div class="skr" style="grid-template-columns: repeat(7, minmax(0, 1fr))"><span style="width: 55%"></span><span style="width: 70%"></span><span style="width: 65%"></span><span style="width: 75%"></span><span style="width: 35%"></span><span style="width: 60%"></span><span style="width: 40%"></span></div></div></div></div><span class="lab">embaixo do Ativo sobram 109: a lista abre em cima, 4&nbsp;acima do rótulo, e para no topo do painel · encolheu pra 5&nbsp;opções e a 6ª cortada · o rótulo, o campo e o rodapé do painel seguem à vista · pela esquerda do botão o painel passaria da borda, então alinha pela direita dele</span></div></div><div class="note"><div class="rl"><span><em>Embaixo primeiro:</em> 4&nbsp;abaixo do campo, até 24&nbsp;do fim da janela.</span></div><div class="rl"><span><em>Sem espaço embaixo e com mais em cima,</em> abre em cima, 4&nbsp;acima do rótulo do campo, e para no topo do painel. Nunca cobre a toolbar nem a UC.</span></div><div class="rl"><span><em>Encolhe de opção inteira:</em> até 8&nbsp;inteiras e a 9ª cortada; sem espaço, perde opção inteira e a última continua cortada, de 12 a 24&nbsp;à vista.</span></div><div class="rl"><span><em>No código é o flip e o size</em> de qualquer biblioteca de posicionamento, com o limite indo do topo do painel até 24&nbsp;do fim da janela.</span></div></div></div><div style="display: grid; grid-template-columns: 1208px minmax(0, 1fr); gap: 64px; align-items: start"><div class="yfr"><span class="yfl"><b>Vários marcados e busca</b>o mesmo painel em 1440, com três ativos marcados · tamanho real</span><div style="display: flex; gap: 48px; align-items: flex-start"><div class="cell" style="width: 340px"><div style="position: relative; width: 340px; height: 782px"><div class="pop mf" role="dialog" aria-label="Mais filtros" style="position: relative"><div class="ph">Mais filtros</div><div class="mfb"><div class="f"><span class="fh">Rota</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Alerta</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Tratativa</span><div class="in on"><span>2 selecionados</span><button class="fx" aria-label="Limpar Tratativa"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Severidade</span><div class="in on"><span>Alta</span><button class="fx" aria-label="Limpar Severidade"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Ativo</span><div class="in on fc"><span>3 selecionados</span><button class="fx" aria-label="Limpar Ativo"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="pop lsp" role="dialog" aria-label="Ativo"><div class="pb" style="padding-bottom: 0"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><i aria-hidden="true" style="position: absolute; left: 34px; top: 8px; width: 1px; height: 16px; background: #e9eaf3"></i><input type="text" placeholder="Buscar código, placa ou modelo" aria-label="Buscar ativo"></label><div role="listbox" aria-multiselectable="true" aria-label="Ativo" style="height: 322px; overflow: hidden; display: flex; flex-direction: column; gap: 2px"><div class="opt" role="option" aria-selected="true" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-014 | MOB-4C21 | VUC 3/4 - 2022</span><span class="cb on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="opt" role="option" aria-selected="true" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-031 | MOB-2E55 | Toco - 2021</span><span class="cb on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="opt" role="option" aria-selected="true" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-055 | MOB-1J30 | Van - 2023</span><span class="cb on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-017 | MOB-3D90 | VUC 3/4 - 2022</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-022 | MOB-7A08 | Van - 2023</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-008 | MOB-9B13 | VUC 3/4 - 2022</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-044 | MOB-5F77 | Truck - 2020</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-019 | MOB-2G67 | VUC 3/4 - 2018</span><span class="cb"></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-057 | MOB-8K44 | Toco - 2021</span><span class="cb"></span></div></div></div><div class="pf"><span>3 selecionados</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar</button></div></div></div></div><div class="pf" style="min-height: 45px"><span>3 com valor</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar tudo</button></div></div></div><span class="lab">três marcados · o campo mostra a contagem e o botão conta&nbsp;2, um por filtro · ao abrir, os marcados vêm no topo</span></div><div class="cell" style="width: 340px"><div style="position: relative; width: 340px; height: 542px"><div class="pop mf" role="dialog" aria-label="Mais filtros" style="position: relative"><div class="ph">Mais filtros</div><div class="mfb"><div class="f"><span class="fh">Rota</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Alerta</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Tratativa</span><div class="in on"><span>2 selecionados</span><button class="fx" aria-label="Limpar Tratativa"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Severidade</span><div class="in on"><span>Alta</span><button class="fx" aria-label="Limpar Severidade"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Ativo</span><div class="in on fc"><span>3 selecionados</span><button class="fx" aria-label="Limpar Ativo"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="pop lsp" role="dialog" aria-label="Ativo"><div class="pb"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="srt" role="textbox" aria-label="Buscar ativo">MOB-2<i class="cr" aria-hidden="true"></i></span></label><div class="opt" role="option" aria-selected="true" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-031 - <mark>MOB-2</mark>E55 - Toco - 2021</span><span class="cb on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="opt" role="option" aria-selected="false" style="flex: 0 0 auto"><span style="font-variant-numeric: tabular-nums">V-019 - <mark>MOB-2</mark>G67 - VUC 3/4 - 2018</span><span class="cb"></span></div></div><div class="pf"><span>3 selecionados</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar</button></div></div></div></div><div class="pf" style="min-height: 45px"><span>3 com valor</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar tudo</button></div></div></div><span class="lab">busca digitada · o trecho fica sublinhado; os outros dois marcados saem da lista e seguem contando no rodapé</span></div><div class="cell" style="width: 340px"><div style="position: relative; width: 340px; height: 524px"><div class="pop mf" role="dialog" aria-label="Mais filtros" style="position: relative"><div class="ph">Mais filtros</div><div class="mfb"><div class="f"><span class="fh">Rota</span><div class="in"><span class="pl">Todas</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Alerta</span><div class="in"><span class="pl">Todos</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="f"><span class="fh">Tratativa</span><div class="in on"><span>2 selecionados</span><button class="fx" aria-label="Limpar Tratativa"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Severidade</span><div class="in on"><span>Alta</span><button class="fx" aria-label="Limpar Severidade"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="f"><span class="fh">Ativo</span><div class="in on fc"><span>3 selecionados</span><button class="fx" aria-label="Limpar Ativo"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="pop lsp" role="dialog" aria-label="Ativo"><div class="pb"><label class="search"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="srt" role="textbox" aria-label="Buscar ativo">MOB-9X<i class="cr" aria-hidden="true"></i></span></label><div class="le">Nenhum ativo com “MOB-9X”. Confira o código, a placa ou o modelo.</div></div><div class="pf"><span>3 selecionados</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar</button></div></div></div></div><div class="pf" style="min-height: 45px"><span>3 com valor</span><button class="btn gh" style="height: 28px; padding: 0 8px">Limpar tudo</button></div></div></div><span class="lab">busca sem resultado · diz o que procurou e onde conferir; o rodapé segue com os marcados e o Limpar</span></div></div></div><div class="note"><div class="rl"><span><em>Dois ou mais marcados,</em> o campo mostra a contagem, como o chip (07): 3&nbsp;selecionados, com o X que limpa só ele. O número do botão conta o filtro, não os itens: o Ativo com 3&nbsp;marcados soma&nbsp;1.</span></div><div class="rl"><span><em>Marcados primeiro, na lista com busca:</em> ao abrir, os marcados vêm no topo, na ordem da lista; com ela aberta, marcar e desmarcar não mudam nada de lugar. A lista curta, sem busca, fica na ordem dela.</span></div><div class="rl"><span><em>A busca só esconde:</em> o marcado que não bate com o texto sai da lista, mas continua marcado e contando no rodapé. Apagar a busca traz tudo de volta.</span></div><div class="rl"><span><em>Sem resultado,</em> a lista diz o que procurou e onde conferir; o rodapé segue com os marcados e o Limpar.</span></div></div></div></div>
+</div>
+</section>
+<section class="sec">
+<div class="gh"><h2 class="gt">Como funciona</h2><span class="gd">o que a toolbar faz com o Mais filtros; vale pra toda tela da tabela abaixo</span></div><div class="ds-caixa">
+<div class="note" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; padding: 16px 20px"><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Abre embaixo do botão,</em> alinhado pela esquerda dele; se passar da borda da janela, alinha pela direita. Tem 340, como todo popover de filtro da 07.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Um campo por recorte,</em> na ordem da barra: rótulo em cima e a lista de escolha do próprio chip, com busca quando passa de 7 opções, tique na única e caixa no fim na múltipla (P5). Campo de 32, como todo controle do desktop.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>A lista abre por cima do painel,</em> presa no campo, 4 abaixo, com os 340 do painel e nas bordas dele; o painel continua aberto atrás. Sem espaço embaixo, abre em cima e para no topo do painel. O X do campo limpa só ele.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Aplica na hora,</em> igual ao chip: a tela atrás já filtra com o painel aberto. No desktop não tem Aplicar; na folha do celular tem, porque o toque erra mais (07).</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Todo chip preenchido tem o X.</em> O X esvazia o chip, que volta a mostrar só o rótulo, e a lista atualiza na hora. Vale pra UC, pra data e pro recorte que abre com valor.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Sem o filtro que precisa, a tela pede.</em> Sem UC, toda tela pede a UC no lugar do conteúdo, a UO bloqueia e as ações que dependem dela apagam, dizendo o que falta; a Programação do dia e as telas do dia pedem a data; a consulta por período pede o período. A barra fica no lugar. Os quadros estão nos estados de cada tela.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>O número conta o que tem valor.</em> Cada recorte lá dentro com valor soma 1; Todos não conta. Recorte que abre com valor, como a Tratativa, já entra contando.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Rodapé:</em> quantos têm valor e Limpar tudo, que volta só os de dentro pro jeito que a tela abre e fecha o painel.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Fecha no clique fora, no Esc e no próprio botão;</em> o foco volta pro botão. Mudar a largura com ele aberto fecha o painel e refaz a barra.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Altura até 24 do fim da janela;</em> passou disso, rola por dentro, com o título e o rodapé parados.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Teclado e leitor:</em> o botão tem aria-haspopup=“dialog” e aria-expanded, e o nome leva o número (Mais filtros, 1 com valor). Tab percorre os campos na ordem.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>No código, a tela declara e a toolbar decide.</em> Cada tela passa a lista da tabela abaixo, na ordem, com tipo, padrão e opções; a toolbar mede e monta sozinha. Nenhuma tela monta toolbar à mão.</span></div></div>
+</div>
+</section>
+
+<div class="eb">Por tela</div>
+<section class="sec">
+<div class="gh"><h2 class="gt">O filtro de cada tela</h2><span class="gd">as 13 telas do menu · a lista que cada tela passa pra toolbar</span></div><div class="ds-caixa">
+<div style="display: flex; flex-direction: column; gap: 24px"><table class="ftb"><thead><tr><th style="width: 210px">Tela</th><th style="width: 200px">Busca</th><th style="width: 250px">UC, UO e data</th><th>Recortes, na ordem da barra</th><th style="width: 250px">À direita</th><th style="width: 250px">Vai pro Mais filtros</th></tr></thead><tbody><tr class="g"><td colspan="6">Planejamento</td></tr><tr><td><b>Áreas</b></td><td>Buscar área</td><td>UC · UO</td><td>Uso <span class="tp">(única)</span>, Status <span class="tp">(única)</span></td><td>Nova área <span class="tp">(primária)</span></td><td><b>1200</b>: Uso e Status</td></tr><tr><td><b>Rotas</b></td><td>Buscar código ou nome</td><td>UC · UO de saída</td><td>Programação <span class="tp">(única)</span>, Modelo do ativo, Status</td><td>Nova rota <span class="tp">(primária)</span></td><td><b>1440</b>: Modelo do ativo e Status<br><b>1366</b>: + Programação</td></tr><tr><td><b>Programação do dia</b></td><td>Buscar rota, ativo ou funcionário</td><td>UC · UO · Data <span class="tp">· dia, aceita futuro</span></td><td><span class="nv">nenhum</span></td><td>Importar, Escala avulsa<br><span class="tp">prontidão e Publicar o dia na barra do dia (14)</span></td><td><span class="nv">cabe em todas</span></td></tr><tr><td><b>Parâmetros · Motivos</b></td><td>Buscar motivo</td><td>UC</td><td>Grupo, Foto <span class="tp">(única)</span>, Status <span class="tp">(única)</span></td><td>Novo motivo <span class="tp">(primária)</span></td><td><span class="nv">cabe em todas</span></td></tr><tr><td><b>Parâmetros · as outras abas</b></td><td colspan="4" class="m">Modelos de ativo, Janelas de atividade, Notificações e Identidade e acesso não filtram: a barra tem a UC e a ação da aba (Nova linha, Nova janela, Editar), e a ajuda por ícone. A barra fica em cima das abas e muda com elas (08).</td><td class="m">cada aba mostra o dono, planejador ou admin</td></tr><tr class="g"><td colspan="6">Monitoramento</td></tr><tr><td><b>Ao vivo</b></td><td colspan="4" class="m">Sem toolbar. O painel abre com a UC e a busca (Buscar UO, ativo ou funcionário), como a barra de duas linhas; depois as abas Por UO e Por rota, e a caixa no fim de cada UO e de cada ativo (11). O mapa mostra só o que está marcado. A contagem do mapa não é barra e encurta na ordem dela: os rótulos dos estados primeiro e o “atualiza em” por último (11).</td><td class="m">sem Painel do CD à parte: a aba Por UO já agrupa os ativos de cada CD</td></tr><tr><td><b>Replay</b></td><td colspan="4" class="m">Sem toolbar. A UC abre o painel, numa faixa da altura da toolbar; depois Rotas (opcional, até 20), Ativos (até 20, com período de até 7 dias) e Ativos selecionados (12).</td><td class="m">o limite de 20 vale pra cada lista</td></tr><tr><td><b>Controle de passagem</b></td><td colspan="4" class="m">É consulta, não filtro: UO (obrigatória), local por endereço, local cadastrado ou clique no mapa, raio de 50 a 5.000 m (padrão 100), início e fim com data e hora, e Aplicar. Depois do Aplicar a consulta fecha num resumo com Editar, em cima da lista; o Editar reabre no lugar, com a lista apagada embaixo até aplicar de novo. Filtro de toolbar aplica na hora e não tem resumo, e o Replay também não: cada ativo entra com o seu período e a lista já é o resumo. Na toolbar, a UC, Meus favoritos e Salvar como favorito (13).</td><td class="m">a UC abre a toolbar, como em toda tela</td></tr><tr><td><b>Gestão de viagens</b></td><td><span class="nv">sem busca</span></td><td>UC · UO · Data <span class="tp">· dia</span></td><td>Rota, Status, Funcionário</td><td>1&nbsp;em andamento · 1&nbsp;concluída · 1&nbsp;não iniciada · 1&nbsp;estourou <span class="tp">· encurta pra bolinha e número de cada status</span><br><span class="tp">o resumo do dia</span></td><td><b>1280</b>: Status e Funcionário<br><b>1200</b>: + Rota</td></tr><tr><td><b>Violações e ocorrências</b></td><td>Buscar rota ou funcionário</td><td>UC · UO · Data <span class="tp">· dia</span></td><td>Rota, Alerta, Tratativa <span class="tp">· abre em não tratado e em aberto</span>, Severidade, Ativo</td><td>Atualiza a cada 30&nbsp;s <span class="tp">· encurta pra ⟳&nbsp;30&nbsp;s</span></td><td><b>1440</b>: Rota, Alerta, Tratativa, Severidade e Ativo</td></tr><tr><td><b>Registros de áreas</b></td><td><span class="nv">sem busca</span></td><td>UC · UO · Período <span class="tp">· período até 31 dias</span></td><td>Área, Uso <span class="tp">(única)</span>, Situação, Ativo</td><td><span class="nv">nada</span></td><td><b>1280</b>: Uso, Situação e Ativo<br><b>1200</b>: + Área</td></tr><tr><td><b>Indicadores operacionais</b></td><td><span class="nv">sem busca</span></td><td>UC · UO · Data <span class="tp">· dia</span></td><td>Rota, Modelo do ativo</td><td>Atualiza em 30&nbsp;s <span class="tp">· encurta pra ⟳&nbsp;30&nbsp;s</span></td><td><span class="nv">cabe em todas</span></td></tr><tr class="g"><td colspan="6">Análise</td></tr><tr><td><b>Relatórios</b></td><td>Buscar relatório</td><td>UC</td><td><span class="nv">nenhum</span><br><span class="tp">cada relatório filtra no próprio modal de exportação, com o limite de período dele (13)</span></td><td><span class="nv">nada</span></td><td><span class="nv">cabe em todas</span></td></tr><tr class="g"><td colspan="6">Configurações</td></tr><tr><td><b>Log</b></td><td><span class="nv">sem busca</span></td><td>UC · Período <span class="tp">· período até 90 dias, abre em ontem e hoje</span></td><td>Módulo, Ação, Usuário</td><td>Exportar</td><td><b>1200</b>: Ação e Usuário</td></tr></tbody></table><div class="note" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; padding: 16px 20px"><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Tirado do wireframe ativo,</em> tela por tela: os mesmos recortes, rótulos e opções. O que mudou é do DS: a ordem (UC, UO e data primeiro), a busca que cabe em 200 e o chip vazio só com o rótulo. A UC saiu da topbar pra barra em 28/10 e virou chip de filtro como os outros em 29/10 (C-144).</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Recorte é múltipla</em> quando não diz única. Todos abrem em Todos, menos a Tratativa das Violações.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>A última coluna é a conta da regra acima,</em> com a tela como abre e a UO escolhida. Cabe em todas: a tela não mostra o Mais filtros em nenhuma largura de desktop.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Filtro novo entra aqui antes de ir pra tela,</em> com rótulo, tipo, padrão e opções. A tela não inventa filtro.</span></div></div></div>
+</div>
+</section>
+
+</div>
+</x-dc>
+</body>
+</html>

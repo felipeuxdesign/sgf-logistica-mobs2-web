@@ -1,0 +1,530 @@
+{
+ "_sobre": "As áreas da UC Operação Belo Horizonte, com forma, versão, lotes, envio e status, e o assistente de Nova área passo a passo. Alimenta os quadros T01-00 a T01-06 e o estado T01-07 (pelo caso nenhuma-area-na-uc); a T05 (camada de áreas) e a T10 (nome, uso e regra do lote) leem daqui.",
+ "_notas": "Coordenada em [lat, lng]: polígono com a lista de pontos, raio com o centro e os metros (forma null onde o gerador não desenha). Ativos e lotes: lotes é o tamanho da lista e ativos é a soma dos ativos de cada lote (ativos_qtd quando os ativos não aparecem em quadro). hoje traz entradas na área proibida e saídas na de operação; null em rascunho (não alerta) e em vigência vencida (a linha mostra desde vigencia.fim). nome é o que vai no chip, na T09 e na T10; a lista da T01 mostra nome · complemento. Duração em segundos (_s). Achados em _notas/parametros-areas.md.",
+ "areas": [
+  {
+   "codigo": "A-01",
+   "nome": "Hipercentro BH",
+   "complemento": null,
+   "uo": "cd-barreiro",
+   "uso": "proibida",
+   "forma": {
+    "tipo": "poligono",
+    "pontos": [
+     [
+      -19.911,
+      -43.9455
+     ],
+     [
+      -19.9102,
+      -43.9378
+     ],
+     [
+      -19.9122,
+      -43.9322
+     ],
+     [
+      -19.9175,
+      -43.9318
+     ],
+     [
+      -19.9205,
+      -43.9372
+     ],
+     [
+      -19.9228,
+      -43.942
+     ],
+     [
+      -19.9218,
+      -43.9488
+     ],
+     [
+      -19.916,
+      -43.9505
+     ]
+    ],
+    "area_km2": 2.0
+   },
+   "versao": 2,
+   "vigencia": {
+    "inicio": "2026-02-01",
+    "fim": null
+   },
+   "status": "ativa",
+   "lotes": [
+    {
+     "numero": 1,
+     "nome": "Entregas do centro",
+     "ativos": [
+      "V-014",
+      "V-017",
+      "V-022"
+     ],
+     "dias": [
+      "seg",
+      "ter",
+      "qua",
+      "qui",
+      "sex"
+     ],
+     "dia_inteiro": false,
+     "das": "07:00",
+     "ate": "19:00",
+     "tolerancia_s": 300,
+     "severidade": "alta"
+    },
+    {
+     "numero": 2,
+     "nome": "Sábado",
+     "ativos": [
+      "V-031",
+      "V-044"
+     ],
+     "dias": [
+      "sab"
+     ],
+     "dia_inteiro": false,
+     "das": "08:00",
+     "ate": "14:00",
+     "tolerancia_s": 600,
+     "severidade": "media"
+    }
+   ],
+   "envio": {
+    "canais": [
+     "whatsapp",
+     "email"
+    ],
+    "pessoas": [
+     "thacyo-lima",
+     "bruno-oliveira",
+     "renata-alves"
+    ],
+    "listas": [],
+    "quando": null
+   },
+   "hoje": {
+    "entradas": 1,
+    "alertas_abertos": 0
+   },
+   "_notas": "Lotes da proposta_comp (A-01 com dois lotes) e do Log (16/09 15:30, Lote 2 · Sábado, tolerância 15 → 10 min). Envio como no painel da T01-01; o histórico da T04-07 e a T10 mandam o alerta da A-01 pra Torre BH, ver as notas."
+  },
+  {
+   "codigo": "A-02",
+   "nome": "Anel Rodoviário",
+   "complemento": "trecho Amazonas",
+   "uo": "cd-contagem",
+   "uso": "proibida",
+   "forma": {
+    "tipo": "raio",
+    "centro": [
+     -19.9372,
+     -43.9978
+    ],
+    "raio_m": 900
+   },
+   "versao": 1,
+   "vigencia": null,
+   "status": "ativa",
+   "lotes": [
+    {
+     "numero": 1,
+     "nome": "Frota pesada",
+     "ativos": [
+      "V-008",
+      "V-022",
+      "V-044"
+     ],
+     "dias": null,
+     "dia_inteiro": true,
+     "das": null,
+     "ate": null,
+     "tolerancia_s": 120,
+     "severidade": "alta"
+    }
+   ],
+   "envio": {
+    "canais": [
+     "whatsapp",
+     "email"
+    ],
+    "pessoas": [],
+    "listas": [
+     "torre-oeste"
+    ],
+    "quando": null
+   },
+   "hoje": {
+    "entradas": 4
+   },
+   "_notas": "Sem painel em quadro. Regra do lote da T10-01 (Frota pesada · 24h · tolerância 2 min), severidade da T09, ativos dos registros de hoje na T10 (os 3 ativos que entraram); os dias não aparecem. Envio do histórico da T04-07 e da T10."
+  },
+  {
+   "codigo": "A-03",
+   "nome": "Polo Contagem",
+   "complemento": null,
+   "uo": "cd-contagem",
+   "uso": "operacao",
+   "forma": {
+    "tipo": "poligono",
+    "pontos": [
+     [
+      -19.9372,
+      -44.033
+     ],
+     [
+      -19.9365,
+      -44.017
+     ],
+     [
+      -19.944,
+      -44.0118
+     ],
+     [
+      -19.952,
+      -44.019
+     ],
+     [
+      -19.949,
+      -44.032
+     ]
+    ],
+    "area_km2": 1.6
+   },
+   "versao": 1,
+   "vigencia": null,
+   "status": "ativa",
+   "lotes": [
+    {
+     "numero": 1,
+     "nome": null,
+     "ativos": [
+      "V-022"
+     ],
+     "dias": null,
+     "dia_inteiro": null,
+     "das": null,
+     "ate": null,
+     "tolerancia_s": 300,
+     "severidade": "media"
+    }
+   ],
+   "envio": {
+    "canais": [
+     "email"
+    ],
+    "pessoas": [],
+    "listas": [
+     "torre-oeste",
+     "gestores-de-frota"
+    ],
+    "quando": null
+   },
+   "hoje": {
+    "saidas": 1
+   },
+   "_notas": "Sem painel em quadro. Ativo do registro de hoje na T10, tolerância pela saída às 07:12 e o e-mail às 07:17, severidade da T09; nome, dias e horário do lote não aparecem. O polígono desenhado tem 2,85 km², a lista diz 1,6."
+  },
+  {
+   "codigo": "A-04",
+   "nome": "Distrito industrial Betim",
+   "complemento": null,
+   "uo": "cd-contagem",
+   "uso": "operacao",
+   "forma": {
+    "tipo": "raio",
+    "centro": null,
+    "raio_m": 800
+   },
+   "versao": 3,
+   "vigencia": null,
+   "status": "ativa",
+   "lotes": [
+    {
+     "numero": 1,
+     "nome": null,
+     "ativos": null,
+     "ativos_qtd": 2,
+     "dias": null,
+     "dia_inteiro": null,
+     "das": null,
+     "ate": null,
+     "tolerancia_s": null,
+     "severidade": null
+    }
+   ],
+   "envio": null,
+   "hoje": {
+    "saidas": 0
+   },
+   "_notas": "Sem desenho no gerador (Betim fica fora da base do mapa) e sem lote em quadro: só a contagem."
+  },
+  {
+   "codigo": "A-05",
+   "nome": "Praça da Liberdade",
+   "complemento": null,
+   "uo": "cd-barreiro",
+   "uso": "proibida",
+   "forma": {
+    "tipo": "raio",
+    "centro": [
+     -19.9392,
+     -43.9332
+    ],
+    "raio_m": 350
+   },
+   "versao": 1,
+   "vigencia": null,
+   "status": "rascunho",
+   "lotes": [],
+   "envio": null,
+   "hoje": null
+  },
+  {
+   "codigo": "A-06",
+   "nome": "Área restrita Betim",
+   "complemento": null,
+   "uo": "cd-contagem",
+   "uso": "proibida",
+   "forma": {
+    "tipo": "poligono",
+    "pontos": null,
+    "area_km2": 0.9
+   },
+   "versao": 4,
+   "vigencia": {
+    "inicio": null,
+    "fim": "2026-08-31"
+   },
+   "status": "vigencia_vencida",
+   "lotes": [
+    {
+     "numero": 1,
+     "nome": null,
+     "ativos": null,
+     "ativos_qtd": 2,
+     "dias": null,
+     "dia_inteiro": null,
+     "das": null,
+     "ate": null,
+     "tolerancia_s": null,
+     "severidade": null
+    }
+   ],
+   "envio": null,
+   "hoje": null,
+   "_notas": "Sem desenho no gerador e sem lote em quadro: só a contagem. A lista mostra Vigência vencida · desde 31/08/2026."
+  }
+ ],
+ "atalhos_de_regra": [
+  {
+   "rotulo": "Seg a sex, 06–20h",
+   "dias": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex"
+   ],
+   "dia_inteiro": false,
+   "das": "06:00",
+   "ate": "20:00"
+  },
+  {
+   "rotulo": "Todos os dias, 24h",
+   "dias": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex",
+    "sab",
+    "dom"
+   ],
+   "dia_inteiro": true,
+   "das": null,
+   "ate": null
+  },
+  {
+   "rotulo": "Noturno, 20–06h",
+   "dias": null,
+   "dia_inteiro": false,
+   "das": "20:00",
+   "ate": "06:00"
+  }
+ ],
+ "opcoes_de_envio": {
+  "agrupar_repeticoes_s": [
+   null,
+   300,
+   900,
+   1800
+  ]
+ },
+ "momentos": {
+  "T01-01": {
+   "area": "A-01"
+  },
+  "T01-06": {
+   "area": "A-01",
+   "versao_ao_salvar": 3
+  }
+ },
+ "nova_area": {
+  "uo": "cd-barreiro",
+  "nome": "Entorno da Savassi",
+  "uso": "proibida",
+  "forma": {
+   "tipo": "poligono",
+   "pontos": [
+    [
+     -19.9332,
+     -43.9418
+    ],
+    [
+     -19.9324,
+     -43.9292
+    ],
+    [
+     -19.9372,
+     -43.9238
+    ],
+    [
+     -19.9438,
+     -43.9284
+    ],
+    [
+     -19.945,
+     -43.9396
+    ]
+   ],
+   "area_km2": 0.8
+  },
+  "lotes": [
+   {
+    "numero": 1,
+    "nome": "Entregas do centro",
+    "ativos": [
+     "V-014",
+     "V-017",
+     "V-022"
+    ],
+    "dias": [
+     "seg",
+     "ter",
+     "qua",
+     "qui",
+     "sex"
+    ],
+    "dia_inteiro": false,
+    "das": "07:00",
+    "ate": "19:00",
+    "tolerancia_s": 300,
+    "severidade": "alta"
+   },
+   {
+    "numero": 2,
+    "nome": "Sábado",
+    "ativos": [
+     "V-031",
+     "V-044"
+    ],
+    "dias": [
+     "sab"
+    ],
+    "dia_inteiro": false,
+    "das": "08:00",
+    "ate": "14:00",
+    "tolerancia_s": 600,
+    "severidade": "media"
+   }
+  ],
+  "envio": {
+   "canais": [
+    "whatsapp",
+    "email"
+   ],
+   "template_whatsapp": "alerta_area_v2",
+   "pessoas": [
+    "thacyo-lima",
+    "bruno-oliveira",
+    "renata-alves"
+   ],
+   "listas": [],
+   "quando": {
+    "abertura": true,
+    "encerramento": true,
+    "escalonar": {
+     "ligado": false,
+     "depois_de_s": 1800,
+     "lista": "gestores-de-frota"
+    },
+    "agrupar_repeticoes_s": 900
+   }
+  },
+  "passo_a_passo": {
+   "T01-02": {
+    "passo": 1,
+    "forma_fechada": false
+   },
+   "T01-03": {
+    "passo": 2,
+    "ativos_no_filtro": [
+     {
+      "ativo": "V-008",
+      "motorista": "20445"
+     },
+     {
+      "ativo": "V-014",
+      "motorista": "20418"
+     },
+     {
+      "ativo": "V-017",
+      "motorista": "20491"
+     },
+     {
+      "ativo": "V-022",
+      "motorista": "20427"
+     },
+     {
+      "ativo": "V-031",
+      "motorista": "20433"
+     },
+     {
+      "ativo": "V-044",
+      "motorista": "20452"
+     },
+     {
+      "ativo": "V-057",
+      "motorista": "20486"
+     }
+    ],
+    "lotes_adicionados": [
+     1
+    ],
+    "lote_em_edicao": 2,
+    "marcados": [
+     "V-031",
+     "V-044"
+    ]
+   },
+   "T01-04": {
+    "passo": 3,
+    "previa": {
+     "aba": "whatsapp",
+     "ativo": "V-014",
+     "motorista": "20418",
+     "rota": "R-014",
+     "entrada": "10:16",
+     "lote": 1,
+     "envio": "10:21",
+     "violacao": "OC-2216"
+    }
+   },
+   "T01-05": {
+    "passo": 4
+   }
+  }
+ }
+}

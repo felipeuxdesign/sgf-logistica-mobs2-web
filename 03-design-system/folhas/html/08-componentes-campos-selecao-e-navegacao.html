@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>08 · Componentes · campos, seleção e navegação</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../05-recursos/fontes/inter.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#e9eaf3;background:#0f1120;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#8b93f5}a:hover{color:#a6acf8}
+button,input{font:inherit;color:inherit}
+input::placeholder{color:#9ba1ba;opacity:1}
+.sec{display:flex;flex-direction:column;gap:20px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gt{margin:0;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-0.01em}
+.gd{font-size:13px;line-height:20px;color:#9ba1ba}
+.lab{font-size:12px;line-height:16px;color:#9ba1ba}
+.i16{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.i14{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid #2c3150;border-radius:6px;background:#191c2e;font-size:13px;color:#e9eaf3;white-space:nowrap;flex:0 0 auto;box-sizing:border-box;max-width:100%}
+.chip .i14{color:#9ba1ba}
+.chip b{font-weight:500;margin-left:-2px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chip.hv{background:#212540;border-color:#414870}
+.chip.op{background:#212540;border-color:#e9eaf3}
+.chip.on{background:#23264a;border-color:#8b93f5;color:#8b93f5}
+.chip.on .i14{color:#8b93f5}
+.chip.on.hv{background:#23264a;border-color:#a6acf8;color:#a6acf8}
+.chip.on.hv .i14{color:#a6acf8}
+.chip.off{opacity:0.5}
+.chip.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.chip.more{border-style:dashed;border-color:#414870;color:#9ba1ba;background:transparent;font-weight:500}
+.chip.more.on{border-style:solid;border-color:#8b93f5;background:#23264a;color:#8b93f5}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9999px;background:#8b93f5;color:#0b0d1a;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;font-size:13px;font-weight:500;white-space:nowrap;border:1px solid #2c3150;background:#191c2e;color:#e9eaf3;box-sizing:border-box}
+.btn.pri{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.btn.gh{background:transparent;border-color:transparent;color:#e9eaf3}
+.search{position:relative;display:block}
+.search .i16{position:absolute;left:10px;top:8px;color:#9ba1ba}
+.search input{width:100%;height:32px;box-sizing:border-box;padding:0 10px 0 34px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;color:#e9eaf3;font-size:13px;text-overflow:ellipsis}
+.search input::placeholder{text-overflow:ellipsis}
+.zn > .search{flex:1 1 0;min-width:0}
+[role=toolbar] > .search{flex:0 1 260px;min-width:200px}
+.st{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pop{width:340px;box-sizing:border-box;background:#191c2e;border:1px solid #2c3150;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35);display:flex;flex-direction:column;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 0;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.pb{padding:10px 8px 8px;display:flex;flex-direction:column;gap:2px}
+.pb .search{margin:0 6px 6px}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-top:1px solid #2c3150;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.opt{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:6px;font-size:13px;box-sizing:border-box}
+.opt > span:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt.sel{color:#8b93f5;font-weight:500}
+.opt.hv{background:#212540}
+.opt.dis{color:#6c7291}
+.cb{width:16px;height:16px;flex:0 0 16px;box-sizing:border-box;border:1.5px solid #6c7291;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
+.cb.on{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.cb.dis{border-color:#2c3150}
+.cal{display:grid;grid-template-columns:repeat(7,40px);row-gap:2px;justify-content:center}
+.wd{height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#9ba1ba}
+.d{height:32px;display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;color:#e9eaf3;border-radius:6px}
+.d.m{color:#6c7291}
+.d.t{box-shadow:inset 0 0 0 1px #8b93f5}
+.d.s{background:#8b93f5;color:#0b0d1a;font-weight:600}
+.d.r{background:#23264a;border-radius:0}
+.d.rs{background:#8b93f5;color:#0b0d1a;font-weight:600;border-radius:6px 0 0 6px}
+.d.re{background:#8b93f5;color:#0b0d1a;font-weight:600;border-radius:0 6px 6px 0}
+.mh{display:flex;align-items:center;justify-content:space-between;height:32px;font-size:13px;font-weight:600}
+.nav{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:6px;background:transparent;color:#e9eaf3}
+.at{height:32px;display:flex;align-items:center;padding:0 10px;border-radius:6px;font-size:13px;white-space:nowrap}
+.at.on{background:#23264a;color:#8b93f5;font-weight:500}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fl{font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.fsel{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;font-size:14px;box-sizing:border-box}
+.fsel span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsel .ph2{color:#9ba1ba}
+.tg{width:32px;height:18px;border-radius:9999px;background:#414870;position:relative;flex:0 0 32px}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:9999px;background:#e9eaf3}
+.tg.on{background:#8b93f5}
+.tg.on::after{left:16px;background:#0b0d1a}
+.rl{display:flex;gap:10px;font-size:13px;line-height:20px;padding:12px 0;border-bottom:1px solid #2c3150}
+.rl:last-child{border-bottom:0}
+.rl b{color:#8b93f5;font-weight:600;font-variant-numeric:tabular-nums;flex:0 0 24px}
+.rl span{color:#9ba1ba}
+.rl span em{font-style:normal;color:#e9eaf3;font-weight:500}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#8b93f5;color:#0b0d1a;font-size:11px;font-weight:700}
+.zn{position:relative;display:inline-flex;align-items:center;gap:8px}
+.zm{position:absolute;left:0;top:-28px}
+.pp{align-self:flex-start;font-size:11px;line-height:16px;font-weight:600;padding:1px 6px;border-radius:4px;background:#3a2a10;color:#f5c97a}
+.eb{font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8b93f5;padding-bottom:12px;border-bottom:1px solid #2c3150;margin-bottom:-24px}
+.cell{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage{padding:24px;background:#0a0c17;border-radius:8px}
+.note{display:flex;flex-direction:column;background:#191c2e;border:1px solid #2c3150;border-radius:8px;padding:4px 20px}
+.mx{display:grid;align-items:center;column-gap:24px;row-gap:16px}
+.wf{align-self:flex-start;font-size:11px;line-height:16px;font-weight:500;padding:0 6px;border:1px solid #414870;border-radius:4px;color:#9ba1ba}
+.cell>.lab{align-self:stretch;padding-top:8px;border-top:1px dashed #2c3150}
+.mx .h{font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.tab-num{font-variant-numeric:tabular-nums}
+/* botão */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;border:1px solid transparent;font-size:13px;line-height:20px;font-weight:500;white-space:nowrap;cursor:default}
+.bt .i16{width:16px;height:16px}
+.bt.lead>.i16:first-child,.btn.lead>.i16:first-child{margin-left:-1px}
+.bt.lead.nar>.i16:first-child,.btn.lead.nar>.i16:first-child{margin-left:-2px}
+.bt.p{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.bt.p.hv{background:#a6acf8;border-color:#a6acf8}
+.bt.p.pr{background:#6e77ec;border-color:#6e77ec;transform:scale(0.97)}
+.bt.s{background:#191c2e;border-color:#2c3150;color:#e9eaf3}
+.bt.s .i16{color:#9ba1ba}
+.bt.s.hv{background:#212540;border-color:#414870}
+.bt.s.pr{background:#212540;border-color:#414870;transform:scale(0.97)}
+.bt.g{background:transparent;color:#e9eaf3}
+.bt.g.hv{background:#212540;color:#e9eaf3}
+.bt.g.pr{background:#212540;color:#e9eaf3;transform:scale(0.97)}
+.bt.dg{background:#f0605c;border-color:#f0605c;color:#0b0d1a}
+.bt.dg.hv{background:#f47d7a;border-color:#f47d7a}
+.bt.dg.pr{background:#d94b47;border-color:#d94b47;transform:scale(0.97)}
+.bt.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.bt.dg.fc{outline-color:#f0605c}
+.bt.ds{background:#212540;border-color:#212540;color:#6c7291}
+.bt.g.ds{background:transparent;border-color:transparent}
+.bt.ds .i16{color:#6c7291}
+/* carregando: com ícone, o spinner no lugar dele; sem ícone, no meio, com o texto transparente e a largura guardada */
+.bt.ld{cursor:progress}
+.bt .spin{animation:btspin 0.8s linear infinite}
+@keyframes btspin{to{transform:rotate(360deg)}}
+.bt.ld.ctr{position:relative}
+.bt.ld.ctr .lbl{color:transparent}
+.bt.ld.ctr .spin{position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px}
+.bt.sm{height:28px;padding:0 10px;gap:6px}
+.bt.lg{height:40px;padding:0 16px;font-size:14px}
+.bt.io{width:32px;padding:0}
+.bt.sm.io{width:28px}
+.bt.g.dng.hv{background:#3a1715;color:#f79d99}
+.bt .ct{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:rgba(11,13,26,0.18);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.lk{font-size:13px;line-height:20px;font-weight:500;color:#8b93f5;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(139,147,245,0.5)}
+/* tooltip */
+.tip{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.tt{max-width:260px;padding:6px 10px;border-radius:6px;background:#2c3150;border:1px solid #414870;color:#e9eaf3;font-size:12px;line-height:16px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35)}
+.tt.up{position:relative}
+.tt.up::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;margin-left:-4px;background:#2c3150;border-right:1px solid #414870;border-bottom:1px solid #414870;transform:rotate(45deg)}
+.tt.al::after{left:56px}
+/* menu */
+.mn{width:224px;padding:4px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35);display:flex;flex-direction:column}
+.mi{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:6px;font-size:13px;color:#e9eaf3}
+.mi .i16{color:#9ba1ba}
+.mi.hv{background:#212540}
+.mi.dng{color:#f79d99}.mi.dng .i16{color:#f79d99}
+.mi.ds{color:#6c7291}.mi.ds .i16{color:#6c7291}
+.mi kbd{margin-left:auto;font:inherit;font-size:12px;color:#6c7291}
+.msep{height:1px;background:#2c3150;margin:4px -4px}
+/* campo */
+.f{display:flex;flex-direction:column;gap:6px;width:280px}
+.fh{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.fh .rq{color:#f79d99}
+.fh .i14{width:14px;height:14px;color:#9ba1ba}
+.in{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;font-size:13px;line-height:20px;color:#e9eaf3;white-space:nowrap}
+.in>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.in .pl{color:#9ba1ba}
+.in .i16{color:#9ba1ba}
+.in.hv{border-color:#9ba1ba}
+.in.fc{border-color:#8b93f5;box-shadow:0 0 0 3px #23264a}
+.in.er{border-color:#f0605c}
+.in.er.fc{box-shadow:0 0 0 3px #3a1715}
+.in.ds{background:#212540;border-color:#2c3150;color:#6c7291}
+.in.ds .i16{color:#6c7291}
+.in.ro{background:transparent;border-color:#2c3150}
+.in .u{color:#9ba1ba;font-size:13px}
+.in>.u{flex:0 0 auto}
+.in .caret{display:inline-block;width:1px;height:16px;background:#e9eaf3;margin-left:1px;vertical-align:-3px}
+.hl{font-size:12px;line-height:16px;color:#9ba1ba}
+.hl.er{display:flex;align-items:flex-start;gap:6px;color:#f79d99}
+.hl.er .i14{color:#f79d99;margin-top:1px}
+.ta{height:88px;align-items:flex-start;padding:6px 10px;white-space:normal}
+.stp{display:inline-flex;align-items:stretch;height:32px;border:1px solid #6c7291;border-radius:6px;background:#191c2e;overflow:hidden}
+.stp button{width:32px;border:0;background:transparent;color:#9ba1ba;display:inline-flex;align-items:center;justify-content:center}
+.stp button.ds{color:#2c3150}
+.stp .v{flex:1 1 auto;min-width:72px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-left:1px solid #2c3150;border-right:1px solid #2c3150;font-size:13px;font-variant-numeric:tabular-nums}
+.stp .v i{font-style:normal;color:#9ba1ba}
+/* lista do combobox */
+.lb{width:280px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35);display:flex;flex-direction:column;overflow:hidden}
+.lb .li{display:flex;align-items:center;gap:10px;height:32px;margin:0 4px;padding:0 8px;border-radius:6px;font-size:13px}
+.lb .li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .li.hv{background:#212540}
+.lb .li.sel{color:#8b93f5;font-weight:500}
+.lb .li.sel .i16{color:#8b93f5}
+.lb mark{background:transparent;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:#8b93f5;text-underline-offset:3px}
+.lb .lf{padding:8px 12px;border-top:1px solid #2c3150;font-size:12px;line-height:16px;color:#9ba1ba}
+.lb .le{padding:16px 12px;font-size:13px;color:#9ba1ba}
+.lb .lsub{font-size:12px;color:#9ba1ba}
+/* upload */
+.dz{width:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:136px;padding:16px;border:1.5px dashed #414870;border-radius:8px;background:transparent;text-align:center}
+.dz .i16{width:20px;height:20px;color:#9ba1ba}
+.dz b{font-size:13px;font-weight:500}
+.dz small{font-size:12px;line-height:16px;color:#9ba1ba}
+.dz.on{border-color:#8b93f5;background:#23264a}
+.dz.on .i16,.dz.on b{color:#8b93f5}
+.dz.er{border-color:#f0605c}
+.flr{width:360px;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #2c3150;border-radius:8px;background:#191c2e}
+.flr .fi{width:32px;height:32px;flex:0 0 32px;border-radius:6px;background:#212540;display:inline-flex;align-items:center;justify-content:center;color:#9ba1ba}
+.flr .fn{flex:1;min-width:0;display:flex;flex-direction:column}
+.flr .fn b{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flr .fn small{font-size:12px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+/* seleção */
+.ck{width:16px;height:16px;flex:0 0 16px;border:1.5px solid #6c7291;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#0b0d1a}
+.ck .i14{width:12px;height:12px;stroke-width:2.5}
+.ck.on,.ck.pt{background:#8b93f5;border-color:#8b93f5}
+.ck.pt::after{content:"";width:8px;height:2px;border-radius:1px;background:#0b0d1a}
+.ck.hv{border-color:#9ba1ba;background:#212540}
+.ck.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.ck.ds{border-color:#2c3150;background:transparent}
+.ck.ds.on{background:#2c3150;border-color:#2c3150;color:#6c7291}
+.rd{width:16px;height:16px;flex:0 0 16px;border:1.5px solid #6c7291;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center}
+.rd.on{border-color:#8b93f5}
+.rd.on::after{content:"";width:8px;height:8px;border-radius:9999px;background:#8b93f5}
+.rd.ds{border-color:#2c3150}
+.rd.ds.on::after{background:#2c3150}
+.ln{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:20px}
+.ln>.ck,.ln>.rd{margin-top:2px}
+.ln small{display:block;font-size:12px;line-height:16px;color:#9ba1ba}
+.ln.ds{color:#6c7291}
+.sw{width:32px;height:18px;flex:none;border-radius:9999px;background:#414870;position:relative}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:9999px;background:#e9eaf3}
+.sw.on{background:#8b93f5}
+.sw.on::after{left:16px;background:#0b0d1a}
+.sw.ds{background:#212540}.sw.ds::after{background:#6c7291}
+.sw.ds.on{background:#2c3150}
+.sw.fc{outline:2px solid #8b93f5;outline-offset:2px}
+.rc{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #2c3150;border-radius:8px;background:#191c2e;min-width:0}
+.rc b{font-size:13px;line-height:20px;font-weight:600}
+.rc small{font-size:12px;line-height:16px;color:#9ba1ba}
+.rc.hv{border-color:#414870;background:#212540}
+.rc.on{border-color:#8b93f5;background:#23264a;box-shadow:inset 0 0 0 1px #8b93f5}
+.rc.on b{color:#8b93f5}
+.rc.ds{background:transparent;border-style:dashed}
+.rc.ds b,.rc.ds small{color:#6c7291}
+.rch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.oc{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #2c3150;border-radius:8px;background:#191c2e}
+.oc .oi{width:32px;height:32px;flex:0 0 32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.oc.on{border-color:#8b93f5;background:#23264a;box-shadow:inset 0 0 0 1px #8b93f5}
+.sg{display:inline-flex;gap:2px;padding:2px;border:1px solid #2c3150;border-radius:6px;background:#0f1120}
+.sg button{height:26px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#9ba1ba;font-size:13px}
+.sg button.on{background:#23264a;color:#8b93f5;font-weight:500}
+.sg button.hv{background:#212540;color:#e9eaf3}
+.sg button .i14{width:14px;height:14px}
+.tch{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:44px;padding:0 10px;border:1px solid #2c3150;border-radius:6px;background:#191c2e;font-size:13px;color:#e9eaf3}
+.tch.on{border-color:#8b93f5;background:#23264a;color:#8b93f5;font-weight:500}
+.tch.hv{background:#212540;border-color:#414870}
+/* navegação */
+.tabs{display:flex;gap:4px;height:48px;border-bottom:1px solid #2c3150;padding:0 4px}
+.tab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;font-weight:500;color:#9ba1ba}
+.tab .i16{color:#9ba1ba}
+.tab .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:#212540;color:#9ba1ba;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.tab.on{color:#e9eaf3}
+.tab.on .i16{color:#8b93f5}
+.tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:#8b93f5}
+.tab.hv{color:#e9eaf3}
+.tab.hv::before{content:"";position:absolute;left:4px;right:4px;top:8px;bottom:8px;border-radius:6px;background:#212540;z-index:-1}
+.tab.ds{color:#6c7291}
+.ptabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:40px;border-bottom:1px solid #2c3150}
+.ptabs .tab{justify-content:center}
+.pg{display:flex;align-items:center;gap:12px;font-size:13px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.pg b{color:#e9eaf3;font-weight:500}
+.steps{display:flex;align-items:center;gap:12px}
+.stx{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#9ba1ba;white-space:nowrap}
+.stx i{width:24px;height:24px;flex:0 0 24px;border-radius:9999px;border:1.5px solid #414870;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#9ba1ba}
+.stx.on{color:#e9eaf3}
+.stx.on i{background:#8b93f5;border-color:#8b93f5;color:#0b0d1a}
+.stx.dn{color:#e9eaf3}
+.stx.dn i{background:#23264a;border-color:#23264a;color:#8b93f5}
+.stx.dn i .i14{width:12px;height:12px;stroke-width:2.5}
+.ssep{flex:1;min-width:24px;height:1px;background:#2c3150}
+.ssep.dn{background:#8b93f5}
+/* status e etiqueta */
+.sts{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:#e9eaf3;white-space:nowrap}
+.sts i{width:8px;height:8px;flex:0 0 8px;border-radius:9999px;background:#6c7291}
+.tgx{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:9999px;background:#212540;color:#9ba1ba;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.tgx i{width:6px;height:6px;flex:0 0 6px;border-radius:9999px;background:currentColor}
+.tgx .i14{width:12px;height:12px}
+.tgx.inf{background:#0f2c42;color:#a5d6f5}
+.tgx.suc{background:#12301f;color:#8fe8b2}
+.tgx.wrn{background:#3a2a10;color:#f5c97a}
+.tgx.dst{background:#3a1715;color:#f79d99}
+.tgx.acc{background:#2a1740;color:#d9b6f2}
+.tgx.pri{background:#23264a;color:#b4b9fa}
+.nb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;border:1.5px solid #6c7291;color:#e9eaf3;background:#191c2e}
+.nb.suc{background:#2fcf74;border-color:#2fcf74;color:#0b0d1a}
+.nb.dst{background:#f0605c;border-color:#f0605c;color:#0b0d1a}
+.nb.out{border-color:#f0605c;color:#f79d99}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:#8b93f5;color:#0b0d1a;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.cnt.n{background:#212540;color:#9ba1ba}
+.rdy{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px}
+.rdy .i16{width:16px;height:16px}
+/* retorno */
+.bn{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid;font-size:13px;line-height:20px}
+.bn>.i16{margin-top:2px}
+.bn .bc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bn .bc b{font-weight:600;color:#e9eaf3}
+.bn .bc span{color:#e9eaf3}
+.bn .ba{display:flex;align-items:center;gap:4px;margin:-4px -8px -4px 0}
+.bn.inf{background:#0f2c42;border-color:#1d4a6b}.bn.inf>.i16{color:#4fb0ee}
+.bn.suc{background:#12301f;border-color:#1f5236}.bn.suc>.i16{color:#2fcf74}
+.bn.wrn{background:#3a2a10;border-color:#5c4419}.bn.wrn>.i16{color:#efae43}
+.bn.dst{background:#3a1715;border-color:#5e2725}.bn.dst>.i16{color:#f0605c}
+.bn .lk{white-space:nowrap}
+.bn.sb{background:#191c2e;border-color:#2c3150;border-left-width:3px;padding-left:14px}
+.bn.sb.inf{border-left-color:#4fb0ee}.bn.sb.suc{border-left-color:#2fcf74}
+.tch .i14{width:14px;height:14px;margin-left:-2px}
+.ts{width:360px;display:flex;gap:12px;align-items:flex-start;padding:12px 8px 12px 16px;background:#212540;border:1px solid #414870;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.35)}
+.ts>.i16{margin-top:2px}
+.ts .bc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:20px}
+.ts .bc b{font-weight:600}
+.ts .bc span{color:#9ba1ba}
+.ts .bc .lk{margin-top:4px;align-self:flex-start}
+.blk{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#f5c97a}
+.blk .i14{width:14px;height:14px;color:#efae43}
+/* estados de conteúdo */
+.sx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+.sx .si{width:40px;height:40px;border-radius:9999px;background:#212540;display:inline-flex;align-items:center;justify-content:center;color:#9ba1ba;margin-bottom:4px}
+.sx b{font-size:14px;line-height:22px;font-weight:600}
+.sx span{font-size:13px;line-height:20px;color:#9ba1ba;max-width:300px}
+.sk{display:block;height:12px;border-radius:4px;background:#212540}
+/* modal */
+.scr{position:relative;border-radius:8px;background:#0a0c17;padding:40px;display:flex;justify-content:center}
+.md{background:#191c2e;border:1px solid #2c3150;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,0.6),0 4px 8px rgba(0,0,0,0.4);display:flex;flex-direction:column;overflow:hidden}
+.mdh{display:flex;align-items:flex-start;gap:12px;padding:20px 12px 16px 24px}
+.mdh .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mdh h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.mdh small{font-size:13px;line-height:20px;color:#9ba1ba}
+.mdb{padding:4px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.mdf{display:flex;align-items:center;gap:8px;padding:12px 24px;border-top:1px solid #2c3150;background:#191c2e}
+.mdf .sp{flex:1}
+/* dados */
+.tw{background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:20px}
+.tbl th{height:36px;padding:0 12px 1px;text-align:left;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba;background:#0f1120;border-bottom:1px solid #2c3150;white-space:nowrap}
+.tbl th .hc{display:inline-flex;align-items:center;gap:4px}
+.tbl th .i14{width:14px;height:14px}
+.tbl th.so{color:#e9eaf3}
+.tbl td{height:40px;padding:0 12px 1px;border-bottom:1px solid #2c3150;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0;padding-bottom:0}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .tn{font-variant-numeric:tabular-nums}
+.tbl .cc{width:44px;padding:0 0 1px 16px}
+.tbl .ca{width:48px;padding:0 8px 1px;text-align:right}
+.tbl .ca .bt{display:flex;margin-left:auto}
+.tbl .cc .ck{display:flex}
+.tbl tr.hv td{background:#212540}
+.tbl tr.sel td{background:#23264a}
+.tbl tr.grp td{height:36px;padding-bottom:1px;background:#0f1120;font-size:12px;font-weight:600;color:#9ba1ba}
+.tbl td.two{height:52px;line-height:18px}
+.tbl td.two small{display:block;font-size:12px;line-height:16px;color:#9ba1ba}
+.tbl b{font-weight:600}
+.bb{display:flex;align-items:center;gap:8px;height:48px;padding:1px 8px 0 16px;background:#23264a;border-bottom:1px solid #2c3150;font-size:13px}
+.bb b{color:#e9eaf3;font-weight:600;font-variant-numeric:tabular-nums}
+.kp{display:flex;flex-direction:column;gap:6px;padding:16px 20px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;min-width:0}
+.kp .kl{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.kp .kl .i14{width:14px;height:14px}
+.kp .kv{display:flex;align-items:baseline;gap:8px;font-size:26px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.kp .kv small{font-size:13px;font-weight:500;color:#9ba1ba;letter-spacing:0}
+.kp .kd{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.kp .kd .up{color:#8fe8b2}.kp .kd .dn{color:#f79d99}
+.kp.cl.on{border-color:#8b93f5;box-shadow:inset 0 0 0 1px #8b93f5}
+.twn{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:#191c2e;border:1px solid #2c3150;border-radius:8px}
+.twn .kl{font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}
+.twn .tv{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.twn .tp{font-size:12px;line-height:16px;color:#9ba1ba;font-variant-numeric:tabular-nums}
+.twn .tp em{font-style:normal;font-weight:600}
+.kvl{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:16px;font-size:13px;line-height:20px}
+.kvl dt{color:#9ba1ba;padding:8px 0;border-bottom:1px solid #2c3150}
+.kvl dd{margin:0;padding:8px 0;border-bottom:1px solid #2c3150;font-variant-numeric:tabular-nums}
+.kvl dt:nth-last-child(2),.kvl dd:last-child{border-bottom:0}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;align-items:center;gap:12px;height:36px;padding:0 10px;border-radius:6px;font-size:13px}
+.br .bk{height:6px;border-radius:9999px;background:#212540;overflow:hidden}
+.br .bk i{display:block;height:100%;border-radius:9999px;background:#8b93f5}
+.br .bn2{text-align:right;font-variant-numeric:tabular-nums;color:#9ba1ba}
+.br.hv{background:#212540}
+.br.on{background:#23264a;color:#8b93f5;font-weight:500}
+.br.on .bn2{color:#8b93f5}
+.br.zr{color:#6c7291}.br.zr .bn2{color:#6c7291}
+.tl{display:flex;flex-direction:column}
+.tle{display:grid;grid-template-columns:56px 16px minmax(0,1fr);column-gap:12px;font-size:13px;line-height:20px}
+.tle .tt2{color:#9ba1ba;font-variant-numeric:tabular-nums;text-align:right}
+.tle .ax{display:flex;flex-direction:column;align-items:center}
+.tle .ax i{width:10px;height:10px;border-radius:9999px;margin-top:5px;flex:0 0 10px;background:#6c7291;box-shadow:0 0 0 3px #191c2e}
+.tle .ax s{flex:1;width:1px;background:#2c3150;margin:2px 0 -5px}
+.tle .tlc{padding-bottom:16px}
+.tle .tlc small{display:block;font-size:12px;line-height:16px;color:#9ba1ba}
+.av{width:28px;height:28px;flex:0 0 28px;border-radius:9999px;background:#23264a;color:#b4b9fa;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.av.lg{width:36px;height:36px;flex:0 0 36px;font-size:13px}
+.idp{display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px}
+.seg{white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:9999px}
+/* mapa */
+.map{position:relative;border-radius:8px;overflow:hidden;background:#212540}
+.gl{background:rgba(25,28,46,0.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.08);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,0.35)}
+.gz{display:flex;flex-direction:column;width:36px;overflow:hidden}
+.gz button{height:36px;border:0;background:transparent;color:#e9eaf3;display:inline-flex;align-items:center;justify-content:center}
+.gz button+button{height:37px;border-top:1px solid rgba(255,255,255,0.08)}
+.mh2{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9999px;font-size:13px;font-weight:500}
+.chip.lead{padding-right:12px}
+.chip .badge:last-child{margin-right:1px}
+.ytx{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#9ba1ba;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ytx .i14{color:#9ba1ba}
+.chip.more.op{border-style:solid;border-color:#e9eaf3;background:#212540;color:#e9eaf3}
+.chip.more.op .i14{color:#e9eaf3}
+.chip.more.on.op{border-color:#8b93f5;background:#23264a;color:#8b93f5}
+.chip.more.on.op .i14{color:#8b93f5}
+.mf{width:340px}
+.pop.mf{overflow:visible}
+.mfb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.mfb .f{width:auto;position:relative}
+.in .fx{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px;margin-right:-4px;padding:0;border:0;border-radius:4px;background:transparent;color:#9ba1ba}
+.lsp{position:absolute;left:0;top:calc(100% + 4px);z-index:4;width:340px}
+.ls{display:flex;flex-direction:column;padding:4px 0}
+.ls .li{justify-content:space-between}
+.ls .li span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpg{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px}.tpg .pga{display:flex;align-items:center;gap:8px}.tpg>.pg,.tpgm>.pg{display:block;white-space:nowrap}.tpgm{display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0 8px}.tpgm .bt{width:100%;height:40px}.tpg .pgs{display:flex;align-items:center;gap:4px}.bt.sm.pgn{min-width:28px;padding:0 8px;justify-content:center;font-variant-numeric:tabular-nums}.bt.g.pgn{color:#9ba1ba}.bt.g.pgn.on{background:#23264a;color:#8b93f5;font-weight:600}.tpg .pgr{min-width:20px;text-align:center;color:#9ba1ba}</style>
+<style data-peca="barra-de-rolagem">.brl{position:absolute;top:0;right:0;bottom:0;width:12px;z-index:3;pointer-events:none}.brl>i{position:absolute;right:2px;width:8px;border-radius:9999px;background:#6c7291}.brl.hv>i{background:#9ba1ba}.brl.h{top:auto;left:0;width:auto;height:12px}.brl.h>i{right:auto;bottom:2px;height:8px}.rb-am{position:relative;width:224px;height:184px;background:#191c2e;border:1px solid #2c3150;border-radius:8px;overflow:hidden}.rb-am.fc{outline:2px solid #8b93f5;outline-offset:2px}.rb-am .rb-ln{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-bottom:1px solid #2c3150}.rb-am .rb-ln i{display:block;height:8px;border-radius:9999px;background:#2c3150}.rb-am.cl{background:#ffffff;border-color:#e1e3ea}.rb-am.cl .rb-ln{border-bottom-color:#e1e3ea}.rb-am.cl .rb-ln i{background:#e1e3ea}.rb-am.cl .brl>i{background:#8b91a3}.rb-am.cl .brl.hv>i{background:#5f6578}.rb-am .rb-cols{display:flex;height:100%;width:420px}.rb-am .rb-cols>div{flex:0 0 105px;border-right:1px solid #2c3150}.rb-grp{font-size:12px;line-height:16px;font-weight:600;color:#9ba1ba}</style>
+<style data-peca="paginacao-seta">.bt.g.pgv{color:#9ba1ba}.bt.g.pgv.hv{color:#e9eaf3}.bt.g.pgv.ds{color:#6c7291}.tpg .pga.pgc{gap:4px}</style>
+<style data-peca="mesa-ds">.ds-caixa{display:flex;flex-direction:column;gap:20px;padding:24px;background:#0f1120;border-radius:12px}.sec:not(.ds-caixa .sec)>.gh .gt{color:#f5f5f5}.sec:not(.ds-caixa .sec)>.gh .gd{color:#bdbdbd}.part:not(.ds-caixa .part),.eb:not(.ds-caixa .eb){color:#a6acf8;border-bottom-color:#4d4d4d}</style>
+</helmet>
+<div style="width: 1920px; height: 6314px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 56px; background: #333333">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding-bottom: 32px; border-bottom: 1px solid #4d4d4d">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #a6acf8">Folha 08 · SGF Logística web</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; color: #f5f5f5">Componentes · campos, seleção e navegação</h1>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #bdbdbd; max-width: 760px">Campos, seleção e navegação: o campo de texto, o número, a data e a hora, a lista de escolha, o envio de arquivo, a caixa, a opção, o interruptor, os alternadores, as abas, a paginação, as etapas e a barra de rolagem. Filtros, botões e menus estão na 07. Mesmos tokens, mesmas leis; peça nova só entra aqui antes de ir pra tela.</p>
+</header>
+
+<div class="eb">Campos</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Campo de texto</h2><span class="gd">anatomia e estados · rótulo, campo, ajuda ou erro</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 56px; align-items: start"><div style="display: grid; grid-template-columns: repeat(4, 280px); gap: 32px; align-items: start; row-gap: 28px"><div class="cell"><div class="f"><span class="fh">Nome da área<span class="rq">*</span></span><div class="in "><span><span class="pl">Ex.: Hipercentro BH</span></span></div><span class="hl">Aparece no alerta e no Log.</span></div><span class="lab">vazio</span></div><div class="cell"><div class="f"><span class="fh">Nome da área<span class="rq">*</span></span><div class="in hv"><span><span class="pl">Ex.: Hipercentro BH</span></span></div><span class="hl">Aparece no alerta e no Log.</span></div><span class="lab">hover</span></div><div class="cell"><div class="f"><span class="fh">Nome da área<span class="rq">*</span></span><div class="in fc"><span>Hipercentro<i class="caret"></i></span></div><span class="hl">Aparece no alerta e no Log.</span></div><span class="lab">foco</span></div><div class="cell"><div class="f"><span class="fh">Nome da área<span class="rq">*</span></span><div class="in "><span>Hipercentro BH</span></div><span class="hl">Aparece no alerta e no Log.</span></div><span class="lab">preenchido</span></div><div class="cell"><div class="f"><span class="fh">Nome da área<span class="rq">*</span></span><div class="in er"><span>Hipercentro BH</span></div><span class="hl er"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span>Já existe uma área com esse nome.</span></span></div><span class="lab">erro · a mensagem ocupa o lugar da ajuda</span></div><div class="cell"><div class="f"><span class="fh">Código</span><div class="in ds"><span>A-07</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><span class="hl">Gerado ao salvar.</span></div><span class="lab">desabilitado</span></div><div class="cell"><div class="f"><span class="fh">UO</span><div class="in ro"><span>CD Contagem</span></div><span class="hl">A área pertence à UO da tela.</span></div><span class="lab">somente leitura</span></div><div class="cell"><div class="f"><span class="fh">Raio<span class="rq">*</span><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><div class="in "><span>500<span class="u">&nbsp;m</span></span></div><span class="hl">De 50 a 5.000 m.</span></div><span class="lab">com ajuda no rótulo</span></div></div><div class="note"><div class="rl"><span><em>Campo de 32,</em> contorno border-strong. No celular, 40 com texto 16.</span></div><div class="rl"><span><em>Rótulo em cima,</em> 12 · 600, sempre visível. Placeholder é exemplo, nunca rótulo, e cabe inteiro no campo: se não couber, encurta.</span></div><div class="rl"><span><em>Obrigatório tem *</em> no rótulo; o rodapé do formulário explica o * uma vez.</span></div><div class="rl"><span><em>O erro aparece ao sair do campo</em> ou ao salvar, nunca enquanto digita. Ele troca a ajuda no mesmo lugar, sem empurrar nada.</span></div><div class="rl"><span><em>O i do rótulo abre dica</em> no hover e no foco; o texto explica a regra, não repete o rótulo.</span></div><div class="rl"><span><em>A busca em foco</em> é o campo em foco, clicada ou pelo Tab: a borda em primary e o anel primary-soft de 3. O anel do teclado, de 2 com folga de 2, é dos botões, dos chips e da área que rola.</span></div></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Texto longo, número, data e hora</h2><span class="gd">mesma anatomia do campo de texto · número sempre tabular, à direita da unidade só o sufixo</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(6, 280px); gap: 16px; align-items: start"><div class="cell"><div class="f"><span class="fh">O que foi apurado</span><div class="in ta"><span>O funcionário entrou na área pra desviar de uma obra na Av. Amazonas. Combinado com a torre por rádio.</span></div><span class="hl">128 de 500</span></div><span class="lab">texto longo · cresce até 5 linhas, depois rola</span></div><div class="cell"><div class="f"><span class="fh">Velocidade máxima<span class="rq">*</span></span><div class="in "><span>80<span class="u">&nbsp;km/h</span></span></div><span class="hl">Ou o limite da via, se for menor.</span></div><span class="lab">número com unidade</span></div><div class="cell"><div class="f"><span class="fh">Custo por km<span class="rq">*</span></span><div class="in"><span class="u">R$</span><span>1,85</span><span class="u">/km</span></div><span class="hl">Entra no custo previsto da rota.</span></div><span class="lab">moeda · prefixo e sufixo</span></div><div class="cell"><div class="f"><span class="fh">Tolerância<span class="rq">*</span></span><div class="stp"><button aria-label="Diminuir"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="v">2<i>min</i></span><button aria-label="Aumentar"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div><span class="hl">De 0 a 30 min, de 1 em 1.</span></div><span class="lab">stepper · quando o passo é fixo</span></div><div class="cell"><div class="f"><span class="fh">Data inicial<span class="rq">*</span></span><div class="in tab-num"><span>17/09/2026</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></div><span class="hl">Abre o calendário de dia único.</span></div><span class="lab">data · digita ou escolhe</span></div><div class="cell"><div class="f"><span class="fh">Janela de atendimento<span class="rq">*</span></span><div style="display: flex; align-items: center; gap: 8px"><div class="in" style="flex: 1"><span class="tab-num">06:00</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="hl">até</span><div class="in" style="flex: 1"><span class="tab-num">11:30</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div><span class="hl">Horário de 24 h, de 15 em 15 min.</span></div><span class="lab">faixa de horário</span></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Hora</h2><span class="gd">digitada nas duas partes · sem lista (30/11)</span></div><div class="ds-caixa">
+<div style="display: flex; flex-direction: column; gap: 24px"><div style="display: grid; grid-template-columns: repeat(4, 220px); gap: 48px; align-items: start"><div class="cell"><div style="display: flex; flex-direction: column; gap: 4px"><div class="f"><span class="fh">Hora inicial<span class="rq">*</span></span><div class="in" style="width: 140px"><span class="tab-num"><span class="pl">--:--</span></span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div></div><span class="lab">vazia · --:-- em cinza</span></div><div class="cell"><div style="display: flex; flex-direction: column; gap: 4px"><div class="f"><span class="fh">Hora inicial<span class="rq">*</span></span><div class="in fc" style="width: 140px"><span class="tab-num"><span style="background: #375478; border-radius: 2px">--</span>:--</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div></div><span class="lab">clicou na hora · a parte marcada</span></div><div class="cell"><div style="display: flex; flex-direction: column; gap: 4px"><div class="f"><span class="fh">Hora inicial<span class="rq">*</span></span><div class="in fc" style="width: 140px"><span class="tab-num">08:<span style="background: #375478; border-radius: 2px">--</span></span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div></div><span class="lab">digitou 8 · pulou pros minutos</span></div><div class="cell"><div style="display: flex; flex-direction: column; gap: 4px"><div class="f"><span class="fh">Hora inicial<span class="rq">*</span></span><div class="in" style="width: 140px"><span class="tab-num">08:45</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div></div><span class="lab">digitou 45 e saiu · confirma</span></div></div><div class="note" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; padding: 16px 20px"><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Só digitada, sem lista;</em> a hora tem duas partes, a hora e os minutos, e o clique escolhe a parte. No campo vazio, o clique começa pela hora.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Digitar troca a parte marcada:</em> o 2º dígito, ou um que não cabe como dezena, pula pros minutos. Sair sem os minutos fecha em 00 (8 vira 08:00).</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>As setas pra cima e pra baixo somam e tiram 1;</em> Tab e as setas do lado andam entre as partes; o Esc volta pra hora de antes.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Campo de 140,</em> cabe 00:00 e o relógio; vazio, mostra --:-- em cinza. A parte marcada é a seleção do navegador.</span></div><div class="rl" style="border-bottom: 0; padding: 4px 0"><span><em>Faixa de horário são dois campos</em> com “até” no meio; o segundo não aceita hora antes do primeiro, exceto quando a janela vira a noite.</span></div></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Lista de escolha</h2><span class="gd">select com busca · o mesmo componente pra modelo, funcionário, UO, motivo</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(5, 280px) minmax(0, 1fr); gap: 24px; align-items: start"><div class="cell"><div class="f"><span class="fh">Modelo<span class="rq">*</span></span><div class="in "><span><span class="pl">Escolha o modelo</span></span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><span class="lab">fechado, vazio</span></div><div class="cell"><div class="f"><span class="fh">Modelo<span class="rq">*</span></span><div class="in "><span>VUC 3/4</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><span class="lab">preenchido</span></div><div class="cell"><div style="display: flex; flex-direction: column; gap: 4px"><div class="f"><span class="fh">Modelo<span class="rq">*</span></span><div class="in fc"><span>VUC 3/4</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></div></div><div class="lb" role="listbox"><div style="height: 4px"></div><div class="li sel"><span>VUC 3/4</span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><div class="li hv"><span>Van</span></div><div class="li"><span>Toco</span></div><div class="li"><span>Truck</span></div><div style="height: 4px"></div><div class="lf tab-num">4 opções</div></div></div><span class="lab">aberto · o escolhido tem o tique</span></div><div class="cell"><div style="display: flex; flex-direction: column; gap: 4px"><div class="f"><span class="fh">Funcionário<span class="rq">*</span></span><div class="in fc"><span>Ri<i class="caret"></i></span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></div></div><div class="lb" role="listbox"><div style="height: 4px"></div><div class="li hv"><span>20418 - Anderson <mark>Ri</mark>beiro</span></div><div class="li"><span>20474 - P<mark>ri</mark>scila Rocha</span></div><div style="height: 4px"></div><div class="lf tab-num">2 de 10 funcionários</div></div></div><span class="lab">digitando filtra · o trecho fica sublinhado</span></div><div class="cell"><div style="display: flex; flex-direction: column; gap: 4px"><div class="f"><span class="fh">Funcionário<span class="rq">*</span></span><div class="in fc"><span>Joaquim<i class="caret"></i></span><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></div></div><div class="lb" role="listbox"><div class="le">Nenhum funcionário com “Joaquim”. Confira a matrícula ou o nome.</div></div></div><span class="lab">sem resultado</span></div><div class="note"><div class="rl"><span><em>Todo select é combobox:</em> digita pra filtrar, setas navegam, Enter escolhe. A tela não ensina isso (P15): o rodapé só conta, e a instrução fica na descrição do campo, pro leitor de tela.</span></div><div class="rl"><span><em>A lista tem a largura do campo</em> e abre 4 abaixo, até 24 do fim da janela. Sem espaço embaixo, vira pra cima, 4 acima do rótulo.</span></div><div class="rl"><span><em>Até 8 itens inteiros e o 9º cortado,</em> que mostra que rola. Sem espaço, perde item inteiro e o último segue cortado. O rodapé mostra quantos tem.</span></div><div class="rl"><span><em>Pessoa e ativo no formato da P3:</em> busca pela matrícula, pelo nome, pelo código e pela placa.</span></div><div class="rl"><span><em>Seleção múltipla em formulário</em> usa a lista do filtro, com a caixa no fim (P5).</span></div></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Envio de arquivo</h2><span class="gd">importar rotas, locais e programação · sempre com o modelo pra baixar ao lado</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(4, 360px); gap: 32px; align-items: start"><div class="cell"><div class="dz"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><b>Arraste a planilha ou clique pra escolher</b><small>CSV ou XLSX · uma linha por escala · até 5 MB</small></div><span class="lab">padrão</span></div><div class="cell"><div class="dz on"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><b>Solte pra importar</b><small>programacao-18-09.xlsx</small></div><span class="lab">arrastando por cima</span></div><div class="cell"><div class="flr"><span class="fi"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><span class="fn"><b>programacao-18-09.xlsx</b><small>48 linhas · 32 KB</small></span><button class="bt s sm">Trocar</button></div><span class="lab">arquivo escolhido</span></div><div class="cell"><div style="display: flex; flex-direction: column; gap: 6px"><div class="dz er"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><b>Arraste a planilha ou clique pra escolher</b><small>CSV ou XLSX · uma linha por escala · até 5 MB</small></div><span class="hl er"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span>Faltam as colunas rota e início. <a class="lk" style="font-size: 12px">Baixar modelo</a></span></span></div><span class="lab">arquivo recusado · diz o que falta</span></div></div>
+</div>
+</section>
+
+<div class="eb">Seleção</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Caixa, opção, interruptor e alternadores</h2><span class="gd">tudo que marca e desmarca</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; align-items: start; row-gap: 48px"><div class="sec">
+<div class="gh"><h2 class="gt">Caixa de seleção</h2><span class="gd">16 · contorno subtle, marcada em primary · parcial no “selecionar tudo”</span></div>
+<div class="row" style="gap: 28px; align-items: flex-start"><div class="cell" style="align-items: center"><span class="ck "></span><span class="lab">desmarcada</span></div><div class="cell" style="align-items: center"><span class="ck hv"></span><span class="lab">hover</span></div><div class="cell" style="align-items: center"><span class="ck on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="lab">marcada</span></div><div class="cell" style="align-items: center"><span class="ck pt"></span><span class="lab">parcial</span></div><div class="cell" style="align-items: center"><span class="ck fc"></span><span class="lab">foco</span></div><div class="cell" style="align-items: center"><span class="ck ds"></span><span class="lab">desabilitada</span></div><div class="cell" style="align-items: center"><span class="ck ds on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="lab">desab. marcada</span></div></div><div style="height: 8px"></div><div style="display: flex; flex-direction: column; gap: 14px"><label class="ln"><span class="ck on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Exigir foto da situação<small>O funcionário só fecha a parada depois da foto.</small></span></label><label class="ln"><span class="ck "></span><span>Ativo no app<small>Aparece na lista de motivos do funcionário.</small></span></label><label class="ln ds"><span class="ck ds"></span><span>Paradas da rota<small>Escolha uma rota pra ver as paradas.</small></span></label></div>
+</div>
+<div class="sec">
+<div class="gh"><h2 class="gt">Opção única</h2><span class="gd">radio · até 4 opções curtas; mais que isso vira lista de escolha</span></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><span class="fh">Fim da rota<span class="rq">*</span></span><label class="ln"><span class="rd on"></span><span>Volta à UO</span></label><label class="ln"><span class="rd"></span><span>Último local de entrega</span></label><label class="ln ds"><span class="rd ds"></span><span>Residência do condutor<small>O condutor não tem endereço cadastrado.</small></span></label></div>
+</div>
+<div class="sec">
+<div class="gh"><h2 class="gt">Interruptor</h2><span class="gd">32 × 18 · liga na hora, sem botão de salvar</span></div>
+<div class="row" style="gap: 28px; align-items: flex-start"><div class="cell" style="align-items: center"><span class="sw "></span><span class="lab">desligado</span></div><div class="cell" style="align-items: center"><span class="sw on"></span><span class="lab">ligado</span></div><div class="cell" style="align-items: center"><span class="sw fc on"></span><span class="lab">foco</span></div><div class="cell" style="align-items: center"><span class="sw ds"></span><span class="lab">desabilitado</span></div><div class="cell" style="align-items: center"><span class="sw ds on"></span><span class="lab">desab. ligado</span></div></div><div style="height: 8px"></div><div style="width: 360px; display: flex; flex-direction: column; background: #191c2e; border: 1px solid #2c3150; border-radius: 8px"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #2c3150"><span style="flex: 1; display: flex; flex-direction: column; font-size: 13px; line-height: 20px">WhatsApp<small class="hl">Template alerta_area_v2</small></span><span class="sw on"></span></div><div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px"><span style="flex: 1; display: flex; flex-direction: column; font-size: 13px; line-height: 20px">E-mail<small class="hl">3 destinatários</small></span><span class="sw"></span></div></div>
+</div>
+<div class="sec">
+<div class="gh"><h2 class="gt">Cartão de opção</h2><span class="gd">opção única que precisa de explicação · selecionado: borda de 2 em primary</span></div>
+<div class="cell"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%"><div class="rc on"><div class="rch"><b>Volta à UO</b><span class="rd on"></span></div><small>A rota termina onde começou.</small></div><div class="rc hv"><div class="rch"><b>Último local</b><span class="rd"></span></div><small>Termina na última entrega.</small></div><div class="rc ds"><div class="rch"><b>Residência</b><span class="rd ds"></span></div><small>Sem endereço do condutor.</small></div></div><span class="lab">marcado · hover · indisponível</span></div><div style="height: 4px"></div><div class="cell"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%"><div class="oc on"><span class="oi" style="background: #0f2c42; color: #4fb0ee"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span style="display: flex; flex-direction: column; font-size: 13px; line-height: 20px"><b style="font-weight: 600; color: #8b93f5">Área de operação</b><span class="hl">O ativo precisa ficar dentro. Alerta quando sai.</span></span></div><div class="oc"><span class="oi" style="background: #3a1715; color: #f0605c"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></span><span style="display: flex; flex-direction: column; font-size: 13px; line-height: 20px"><b style="font-weight: 600">Área proibida</b><span class="hl">O ativo não pode entrar. Alerta quando entra.</span></span></div></div><span class="lab">com ícone, quando a opção tem natureza (área)</span></div>
+</div>
+<div style="grid-column: 2 / 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<div class="sec">
+<div class="gh"><h2 class="gt">Alternador</h2><span class="gd">2 ou 3 vistas da mesma coisa, sem explicação · 32 de altura</span></div>
+<div class="row" style="gap: 32px; align-items: flex-start"><div class="cell"><div class="sg" role="radiogroup"><button class="on">Polígono</button><button>Raio</button></div><span class="lab">desenho da área</span></div><div class="cell"><div class="sg"><button class="on">Mapa</button><button class="hv">Satélite</button></div><span class="lab">base do mapa · hover em Satélite</span></div><div class="cell"><div class="sg"><button class="on">Dia</button><button>Semana</button><button>Mês</button></div><span class="lab">recorte de tempo</span></div></div>
+</div>
+<div class="sec">
+<div class="gh"><h2 class="gt">Chip de escolha</h2><span class="gd">várias escolhas rápidas · diferente do chip de filtro, não abre nada</span></div>
+<div class="cell"><div class="row" style="gap: 6px"><span class="tch ">Dom</span><span class="tch on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Seg</span><span class="tch on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ter</span><span class="tch on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Qua</span><span class="tch on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Qui</span><span class="tch on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sex</span><span class="tch ">Sáb</span></div><span class="lab">dias da semana · começam no domingo, como o calendário · segunda a sexta marcados</span></div><div class="cell"><div class="row" style="gap: 6px"><span class="tch on"><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Seg a sex · 06–20h</span><span class="tch hv">Todos os dias · 24h</span><span class="tch">Noturno · 20–06h</span></div><span class="lab">atalhos que preenchem os campos de horário</span></div>
+</div>
+<div class="note" style="grid-column: 1 / -1"><div class="rl"><span><em>Caixa salva com o formulário;</em> interruptor vale na hora. Se tem botão de salvar, é caixa.</span></div><div class="rl"><span><em>Na lista de escolha múltipla</em> a caixa fica no fim do nome (P5). No formulário e na tabela, vem antes do texto.</span></div><div class="rl"><span><em>Opção desabilitada</em> diz por que embaixo, no lugar da descrição.</span></div><div class="rl"><span><em>Alvo de clique é a linha inteira,</em> não só a caixa. No celular, 44 de altura.</span></div></div>
+</div></div>
+</div>
+</section>
+
+<div class="eb">Navegação</div>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Abas, paginação e etapas</h2><span class="gd">navegar dentro da tela</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: 1168px minmax(0, 1fr); gap: 56px; align-items: start"><div style="display: flex; flex-direction: column; gap: 32px"><div class="cell"><div style="width: 1168px; background: #191c2e; border: 1px solid #2c3150; border-radius: 8px; overflow: hidden; isolation: isolate"><div class="tabs"><span class="tab on">Modelos de ativo<span class="n">12</span></span><span class="tab hv">Motivos<span class="n">8</span></span><span class="tab">Janelas de atividade</span><span class="tab">Notificações</span><span class="tab ds">Identidade e acesso</span></div><div style="height: 64px"></div></div><span class="lab">abas da página · 48 · ativa com traço de 2 · contagem opcional · Parâmetros</span></div><div class="row" style="gap: 48px; align-items: flex-start"><div class="cell"><div style="width: 360px; background: #191c2e; border: 1px solid #2c3150; border-radius: 8px; overflow: hidden; isolation: isolate"><div class="ptabs"><span class="tab on">Por UO</span><span class="tab">Por rota</span></div><div style="height: 64px"></div></div><span class="lab">abas do painel · largura igual · Ao vivo</span></div><div style="display: flex; flex-direction: column; gap: 20px"><div class="cell"><div style="width: 640px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>1–20</b> de 45 escalas</span><span class="pga pgc"><button class="bt g sm io pgv ds" aria-label="Página anterior" title="Esta é a primeira página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn on" aria-current="page" aria-label="Página 1, a atual">1</button><button class="bt g sm pgn" aria-label="Página 2">2</button><button class="bt g sm pgn" aria-label="Página 3">3</button></span><button class="bt g sm io pgv" aria-label="Próxima página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div><span class="lab">paginação · primeira página · a seta de voltar apaga e diz por quê na dica</span></div><div class="cell"><div style="width: 640px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>21–40</b> de 45 escalas</span><span class="pga pgc"><button class="bt g sm io pgv" aria-label="Página anterior"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn" aria-label="Página 1">1</button><button class="bt g sm pgn on" aria-current="page" aria-label="Página 2, a atual">2</button><button class="bt g sm pgn" aria-label="Página 3">3</button></span><button class="bt g sm io pgv" aria-label="Próxima página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div><span class="lab">paginação · no meio · as duas setas ligadas</span></div><div class="cell"><div style="width: 640px; padding-top: 36px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>21–40</b> de 45 escalas</span><span class="pga pgc"><button class="bt g sm io pgv" aria-label="Página anterior"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn" aria-label="Página 1">1</button><button class="bt g sm pgn on" aria-current="page" aria-label="Página 2, a atual">2</button><button class="bt g sm pgn" aria-label="Página 3">3</button></span><span style="position: relative; display: inline-flex"><button class="bt g sm io pgv hv" aria-label="Próxima página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><span class="tip" style="position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 9px"><span class="tt up" style="white-space: nowrap">Próxima página</span></span></span></span></div></div><span class="lab">paginação · mouse em cima da seta · o fundo do botão fantasma e a dica com o nome</span></div><div class="cell"><div style="width: 640px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>41–45</b> de 45 escalas</span><span class="pga pgc"><button class="bt g sm io pgv" aria-label="Página anterior"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn" aria-label="Página 1">1</button><button class="bt g sm pgn" aria-label="Página 2">2</button><button class="bt g sm pgn on" aria-current="page" aria-label="Página 3, a atual">3</button></span><button class="bt g sm io pgv ds" aria-label="Próxima página" title="Esta é a última página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div><span class="lab">paginação · última página · a seta de avançar apaga; as linhas acabam e o rodapé sobe junto</span></div><div class="cell"><div style="width: 640px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>101–120</b> de 237 registros</span><span class="pga pgc"><button class="bt g sm io pgv" aria-label="Página anterior"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn" aria-label="Página 1">1</button><span class="pgr" aria-hidden="true">…</span><button class="bt g sm pgn" aria-label="Página 5">5</button><button class="bt g sm pgn on" aria-current="page" aria-label="Página 6, a atual">6</button><button class="bt g sm pgn" aria-label="Página 7">7</button><span class="pgr" aria-hidden="true">…</span><button class="bt g sm pgn" aria-label="Página 12">12</button></span><button class="bt g sm io pgv" aria-label="Próxima página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div><span class="lab">paginação · muitas páginas, no meio · a primeira, a última e as vizinhas da atual: sempre 7 lugares</span></div><div class="cell"><div style="width: 640px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>1–20</b> de 237 registros</span><span class="pga pgc"><button class="bt g sm io pgv ds" aria-label="Página anterior" title="Esta é a primeira página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn on" aria-current="page" aria-label="Página 1, a atual">1</button><button class="bt g sm pgn" aria-label="Página 2">2</button><button class="bt g sm pgn" aria-label="Página 3">3</button><button class="bt g sm pgn" aria-label="Página 4">4</button><button class="bt g sm pgn" aria-label="Página 5">5</button><span class="pgr" aria-hidden="true">…</span><button class="bt g sm pgn" aria-label="Página 12">12</button></span><button class="bt g sm io pgv" aria-label="Próxima página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div><span class="lab">paginação · muitas páginas, no começo · as cinco primeiras e a última</span></div><div class="cell"><div style="width: 640px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>221–237</b> de 237 registros</span><span class="pga pgc"><button class="bt g sm io pgv" aria-label="Página anterior"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn" aria-label="Página 1">1</button><span class="pgr" aria-hidden="true">…</span><button class="bt g sm pgn" aria-label="Página 8">8</button><button class="bt g sm pgn" aria-label="Página 9">9</button><button class="bt g sm pgn" aria-label="Página 10">10</button><button class="bt g sm pgn" aria-label="Página 11">11</button><button class="bt g sm pgn on" aria-current="page" aria-label="Página 12, a atual">12</button></span><button class="bt g sm io pgv ds" aria-label="Próxima página" title="Esta é a última página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div><span class="lab">paginação · muitas páginas, no fim · a primeira e as cinco últimas</span></div><div class="cell"><div style="width: 640px"><div class="tpg" role="navigation" aria-label="Paginação"><span class="pg" aria-live="polite"><b>981–1.000</b> de 1.987 registros</span><span class="pga pgc"><button class="bt g sm io pgv" aria-label="Página anterior"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="pgs"><button class="bt g sm pgn" aria-label="Página 1">1</button><span class="pgr" aria-hidden="true">…</span><button class="bt g sm pgn" aria-label="Página 49">49</button><button class="bt g sm pgn on" aria-current="page" aria-label="Página 50, a atual">50</button><button class="bt g sm pgn" aria-label="Página 51">51</button><span class="pgr" aria-hidden="true">…</span><button class="bt g sm pgn" aria-label="Página 100">100</button></span><button class="bt g sm io pgv" aria-label="Próxima página"><svg class="i16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div><span class="lab">paginação · 100 páginas · os mesmos 7 lugares; só o número cresce com os dígitos</span></div><div class="cell"><div style="width: 640px"><div class="tpg"><span class="pg"><b>5</b> escalas</span></div></div><span class="lab">paginação · uma página só · só o total, sem seta nem número</span></div><div class="cell"><div style="width: 358px"><div class="tpgm"><span class="pg" aria-live="polite"><b>20</b> de 45 escalas</span><button class="bt s">Mostrar mais</button></div></div><span class="lab">celular · no fim da lista · o que já veio e o Mostrar mais, que traz mais 20</span></div><div class="cell"><div style="width: 358px"><div class="tpgm"><span class="pg"><b>45</b> escalas</span></div></div><span class="lab">celular · tudo à vista · só o total</span></div></div></div><div class="cell"><div class="steps" style="width: 720px"><span class="stx dn"><i><svg class="i14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>Local</span><span class="ssep dn"></span><span class="stx on"><i>2</i>Ativos e regras</span><span class="ssep"></span><span class="stx"><i>3</i>Envio de alertas</span><span class="ssep"></span><span class="stx"><i>4</i>Revisão</span></div><span class="lab">etapas do assistente · feita, atual, próximas · Nova área</span></div></div><div class="note"><div class="rl"><span><em>A barra vem antes das abas.</em> Busca, UC e filtros em cima; as abas embaixo, logo antes do conteúdo. A barra é a da aba aberta: muda com ela (Parâmetros, e o painel do Ao vivo).</span></div><div class="rl"><span><em>Aba troca a vista, não salva nada.</em> A aba ativa vai pra URL e volta igual.</span></div><div class="rl"><span><em>Até 6 abas.</em> Mais que isso é outra tela na sidebar.</span></div><div class="rl"><span><em>Toda tabela de tela de lista abre paginada, de 20 em 20.</em> O rodapé fica embaixo do cartão, a 16: a faixa e o total à esquerda; à direita, os números das páginas, com a atual marcada, e uma seta de cada lado; numa página só, só o total. No celular, o Mostrar mais traz mais 20 no fim da lista. Lista presa no mapa, tabela dos Indicadores e tabela de modal rolam, sem rodapé (10).</span></div><div class="rl"><span><em>As setas do rodapé são botão fantasma de 28,</em> do tamanho do número e a 4 dele. A dica diz o nome, Página anterior e Próxima página; na primeira e na última página, a seta do lado que acabou apaga e a dica diz por quê (P7). Com mais de 7 páginas, sempre 7 lugares: a primeira, a última e as vizinhas da atual.</span></div><div class="rl"><span><em>Etapa feita é clicável</em> e volta pra ela; a próxima só abre depois da atual estar válida.</span></div></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="gh"><h2 class="gt">Barra de rolagem</h2><span class="gd">onde a área rola (P12) · trilho 12 · polegar 8, a 2 da borda · mínimo 32</span></div><div class="ds-caixa">
+<div style="display: grid; grid-template-columns: 1168px minmax(0, 1fr); gap: 56px; align-items: start"><div style="display: flex; flex-direction: column; gap: 32px"><div style="display: flex; flex-direction: column; gap: 12px"><span class="rb-grp">Os estados</span><div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start"><div class="cell" style="width: 224px"><div class="rb-am"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl" aria-hidden="true"><i style="top: 2px; height: 81px"></i></div></div><span class="lab">repouso · polegar em input, sem trilho pintado</span></div><div class="cell" style="width: 224px"><div class="rb-am"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl hv" aria-hidden="true"><i style="top: 50px; height: 81px"></i></div></div><span class="lab">mouse em cima ou arrastando · muted-foreground</span></div><div class="cell" style="width: 224px"><div class="rb-am fc"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl" aria-hidden="true"><i style="top: 50px; height: 81px"></i></div></div><span class="lab">foco do teclado · o anel de sempre, na área que rola</span></div><div class="cell" style="width: 224px"><div class="rb-am"><div class="rb-cols"><div><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div></div><div><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div></div><div><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div></div><div><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div></div></div><div class="brl h" aria-hidden="true"><i style="left: 2px; width: 115px"></i></div></div><span class="lab">de lado · no pé da área, com as mesmas medidas</span></div><div class="cell" style="width: 224px"><div class="rb-am"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div></div><span class="lab">tudo à vista · sem barra, e nada muda de lugar</span></div></div></div><div style="display: flex; flex-direction: column; gap: 12px"><span class="rb-grp">O tamanho do polegar diz quanto está à vista</span><div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start"><div class="cell" style="width: 224px"><div class="rb-am"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl" aria-hidden="true"><i style="top: 2px; height: 137px"></i></div></div><span class="lab">quase tudo à vista · polegar comprido</span></div><div class="cell" style="width: 224px"><div class="rb-am"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl" aria-hidden="true"><i style="top: 69px; height: 44px"></i></div></div><span class="lab">um quarto à vista · o polegar tem um quarto do trilho</span></div><div class="cell" style="width: 224px"><div class="rb-am"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl" aria-hidden="true"><i style="top: 62px; height: 32px"></i></div></div><span class="lab">lista longa · o polegar para em 32</span></div></div></div><div style="display: flex; flex-direction: column; gap: 12px"><span class="rb-grp">No claro, dos mesmos tokens</span><div style="display: flex; gap: 12px; padding: 16px; background: #f5f6f8; border-radius: 8px; align-self: flex-start"><div class="cell" style="width: 224px"><div class="rb-am cl"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl" aria-hidden="true"><i style="top: 2px; height: 81px"></i></div></div><span class="lab" style="color: #5f6578; border-top-color: #e1e3ea">no claro · repouso, em input</span></div><div class="cell" style="width: 224px"><div class="rb-am cl"><div class="rb-ln"><i style="width: 96px"></i><i style="width: 56px"></i></div><div class="rb-ln"><i style="width: 72px"></i><i style="width: 40px"></i></div><div class="rb-ln"><i style="width: 112px"></i><i style="width: 48px"></i></div><div class="rb-ln"><i style="width: 64px"></i><i style="width: 64px"></i></div><div class="rb-ln"><i style="width: 88px"></i><i style="width: 40px"></i></div><div class="brl hv" aria-hidden="true"><i style="top: 50px; height: 81px"></i></div></div><span class="lab" style="color: #5f6578; border-top-color: #e1e3ea">no claro · mouse em cima ou arrastando</span></div></div></div></div><div class="note"><div class="rl"><span><em>É a barra do navegador, pintada.</em> A roda, o teclado e o toque continuam os dele, e o trilho inteiro, de 12, pega o clique.</span></div><div class="rl"><span><em>Só aparece quando a área não cabe.</em> Com tudo à vista, a barra some e o conteúdo fica onde estava: o respiro da direita já era dela.</span></div><div class="rl"><span><em>Trilho de 12, polegar de 8, a 2 da borda.</em> Fica no respiro da direita da área que rola, e no pé quando rola de lado. O polegar é redondo e nunca fica menor que 32.</span></div><div class="rl"><span><em>A barra fica no que anda.</em> Na borda da janela quando a página inteira rola; dentro da peça quando só ela rola: o cartão da lista, o painel, a coluna da sequência, o corpo do modal e a lista de escolha. O trilho tem a altura do que rola: começa embaixo do que fica preso em cima e acaba em cima do que fica preso embaixo.</span></div><div class="rl"><span><em>O conteúdo fica a pelo menos 4 do trilho.</em> A área que rola tem 16 ou mais de respiro à direita, e a barra ocupa os 12 de fora. Na tabela que rola dentro do cartão, a coluna da ação tem 56, com o ⋯ a 16 da borda, com ou sem barra.</span></div><div class="rl"><span><em>O polegar diz quanto falta.</em> O tamanho é a parte que está à vista; a posição, onde a pessoa está na lista.</span></div><div class="rl"><span><em>Repouso em input; com o mouse em cima e arrastando, em muted-foreground.</em> A cor troca em 120 ms (dur-fast). Sem setas e sem trilho pintado.</span></div><div class="rl"><span><em>A área que rola recebe o foco do teclado.</em> Setas, Page Up, Page Down, Home e End rolam, e o anel de foco é o de sempre.</span></div><div class="rl"><span><em>A roda rola a área embaixo do ponteiro e para no fim dela.</em> A página de trás não continua; com modal aberto, ela não rola, e a barra dela fica como estava, por baixo do véu.</span></div><div class="rl"><span><em>O que fica preso não rola junto.</em> O cabeçalho da tabela, as abas, o título e o rodapé de painel, de modal e de lista de escolha. Em lista agrupada, a linha do grupo fica presa no topo enquanto as linhas dele passam, com um fio embaixo, e dá lugar à do grupo seguinte.</span></div><div class="rl"><span><em>Na lista de escolha que rola, os itens ficam 4 mais curtos,</em> pra barra caber no respiro de 8 da lista.</span></div><div class="rl"><span><em>No toque, a barra é a do sistema.</em> Aparece no gesto e some. O aviso de que tem mais é o conteúdo cortado: a linha pela metade, o 9º item da lista, a coluna cortada na borda do cartão.</span></div></div></div>
+</div>
+</section>
+
+</div>
+</x-dc>
+</body>
+</html>

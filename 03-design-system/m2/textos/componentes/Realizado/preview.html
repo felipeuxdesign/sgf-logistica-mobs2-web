@@ -1,0 +1,71 @@
+<!-- @dsCard group="Mapa" height=612 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Realizado</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  var PP = function (l) { return l.map(function (q) { return P(q[0], q[1]); }); };
+  // a R-014 do Ao vivo (aovivo.json, rota_marcada): o percorrido numa linha só, da saída da UO até o V-014 às 11:20
+  var RM = M.mock.aovivo.rota_marcada;
+  var PREVISTO = PP(M.mock.rotas.tracados['r014-plano']);
+  var REALIZADO = M.geometria.juntaTrechos(PP(RM.ocioso), PP(RM.realizado));
+  var V014 = M.mock.aovivo.ativos.filter(function (a) { return a.ativo === 'V-014'; })[0];
+  var CARRO = P(V014.posicao[0], V014.posicao[1]);
+  // pro Replay: até a parada 4 é o percorrido, o resto ainda vai ser feito no período (fica apagado)
+  var CORTE = RM.realizado.findIndex(function (q) { return q[0] === RM.paradas[3].ponto[0] && q[1] === RM.paradas[3].ponto[1]; });
+  var FEITO = M.geometria.juntaTrechos(PP(RM.ocioso), PP(RM.realizado.slice(0, CORTE + 1)));
+  var FALTA = PP(RM.realizado.slice(CORTE));
+  var P4 = FEITO[FEITO.length - 1];
+  // o rumo do último trecho feito (graus, 0 pra cima), como o player calcula a seta
+  var ANTES = FEITO[FEITO.length - 2];
+  var RUMO = Math.atan2(P4[0] - ANTES[0], ANTES[1] - P4[1]) * 180 / Math.PI;
+  var xs = REALIZADO.map(function (q) { return q[0]; }); var ys = REALIZADO.map(function (q) { return q[1]; });
+  var MEIO = [(Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2];
+
+  function Quadro(p) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0, gridColumn: p.largo ? '1 / -1' : undefined } },
+      h(M.Mapa, { camera: { cx: p.centro[0], cy: p.centro[1], z: p.z }, interativo: false, semNomes: true, controles: null, borda: true,
+        rotulo: 'Mapa: ' + p.legenda, estilo: { height: p.altura || 128 }, camadas: p.camadas }),
+      h('span', { className: 'it' }, p.legenda),
+      h('span', { style: { font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, p.nota));
+  }
+
+  var grade = { gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', padding: 'var(--space-4)' };
+  var cabeca = { gridColumn: '1 / -1' };
+  // os dois mapas da rota inteira lado a lado: cada um com a proporção da rota, que no mapa da largura toda ficava pequena
+  var dupla = { gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)' };
+  var F = React.Fragment;
+
+  function Previa() {
+    return h('div', { className: 'lg', style: grade },
+      h('span', { className: 'gh', style: cabeca }, 'Rota · o realizado'),
+      h('div', { style: dupla },
+        h(Quadro, { centro: MEIO, z: 0.5, altura: 264, legenda: 'Realizado na cor do ativo', nota: 'R-014 · da saída da UO até o instante',
+          camadas: h(F, null, h(M.Realizado, { pontos: REALIZADO }), h(M.Veiculo, { x: CARRO[0], y: CARRO[1], estado: 'ok', direcao: V014.direcao })) }),
+        h(Quadro, { centro: MEIO, z: 0.5, altura: 264, legenda: 'Replay: o que falta, apagado', nota: 'até a parada 4 feito · o resto apagado',
+          camadas: h(F, null, h(M.Previsto, { pontos: PREVISTO }), h(M.Realizado, { pontos: FALTA, cor: 'var(--series-1)', apagado: true, base: 6 }),
+            h(M.Realizado, { pontos: FEITO, cor: 'var(--series-1)', base: 6 }), h(M.Veiculo, { x: P4[0], y: P4[1], cor: 'var(--series-1)', direcao: RUMO })) })),
+      h('span', { className: 'gh', style: cabeca }, 'Rota · a cor e a largura'),
+      h(Quadro, { centro: CARRO, z: 1, legenda: 'Sobre o previsto', nota: 'cor="var(--realizado)" · 4 sobre 8',
+        camadas: h(F, null, h(M.Previsto, { pontos: PREVISTO }), h(M.Realizado, { pontos: REALIZADO, base: 6 })) }),
+      h(Quadro, { centro: CARRO, z: 1, legenda: 'Na cor da série (Replay)', nota: 'cor="var(--series-2)"',
+        camadas: h(M.Realizado, { pontos: REALIZADO, cor: 'var(--series-2)' }) }),
+      h(Quadro, { centro: CARRO, z: 1, legenda: 'Trajeto (Controle de passagem)', nota: 'largura 3,5 · contorno 7,5',
+        camadas: h(M.Realizado, { pontos: REALIZADO, cor: 'var(--series-1)', largura: 3.5, contorno: 7.5 }) }),
+      h(Quadro, { centro: CARRO, z: 2, legenda: 'Aproximado', nota: 'zoom 2 · o mesmo 4 px',
+        camadas: h(M.Realizado, { pontos: REALIZADO }) }));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

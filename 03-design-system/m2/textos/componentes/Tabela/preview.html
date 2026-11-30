@@ -1,0 +1,200 @@
+<!-- @dsCard group="Dados" height=1040 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Tabela</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var F = M2.formatos;
+  var useState = React.useState;
+  var useRef = React.useRef;
+  var useEffect = React.useEffect;
+  var MOCK = M2.mock;
+
+  var por = function (lista, chave) { var o = {}; lista.forEach(function (x) { o[x[chave]] = x; }); return o; };
+  var ROTAS = por(MOCK.rotas.rotas, 'codigo');
+  var UOS = por(MOCK.base.uos, 'id');
+  var VIAGENS = por(MOCK.viagens.viagens, 'id');
+  var USUARIOS = por(MOCK.base.usuarios, 'id');
+  var PESSOAS = por(MOCK.base.pessoas, 'matricula');
+  var ORDEM_UOS = MOCK.base.uos.map(function (u) { return u.id; });
+
+  // ---------- 1. a Programação do dia em 17/09 (T03): grupo por UO, seleção, ordem pela Rota, linha que abre ----------
+  var ORIGEM = { rota_fixa: 'Rota fixa', dia_unico: 'Dia único', importada: 'Importada', avulsa: 'Avulsa' };
+  var STATUS = {
+    nao_iniciada: { rotulo: 'Não iniciada', cor: 'var(--neutral-dot)' },
+    em_andamento: { rotulo: 'Em andamento', cor: 'var(--info)' },
+    concluida: { rotulo: 'Concluída', cor: 'var(--success)' },
+    nao_finalizada: { rotulo: 'Não finalizada', cor: 'var(--warning)' },
+    estourou_horario: { rotulo: 'Estourou horário', cor: 'var(--destructive)' }
+  };
+  var DICA_KM = 'Km da rota quando a escala foi gerada. Mudança na rota vale da próxima escala em diante.';
+  var ESCALAS = MOCK.programacao.dias['2026-09-17'].escalas;
+  var uoDaEscala = function (x) { return ROTAS[x.rota].uo; };
+  // a ordem da tela: o grupo da UO na ordem do cadastro, e a Rota de A a Z dentro dele (o clique inverte)
+  function ordena(lista, desc) {
+    return lista.slice().sort(function (a, b) {
+      var g = ORDEM_UOS.indexOf(uoDaEscala(a)) - ORDEM_UOS.indexOf(uoDaEscala(b));
+      if (g) return g;
+      var r = a.rota.localeCompare(b.rota, 'pt-BR', { numeric: true });
+      return desc ? -r : r;
+    });
+  }
+  var COLUNAS_ESCALA = [
+    { id: 'rota', rotulo: 'Rota', ordena: true, tdClasse: 'two', celula: function (x) { return [e('b', { key: 'b' }, x.rota), e('small', { key: 's' }, ROTAS[x.rota].nome)]; } },
+    { id: 'origem', rotulo: 'Origem', celula: function (x) { return e('span', { className: 'tgx ' }, ORIGEM[x.origem]); } },
+    { id: 'faixa', rotulo: 'Início–fim', tdClasse: 'tn', celula: function (x) { return F.faixa(x.inicio, x.fim); } },
+    { id: 'locais', rotulo: 'Locais', alinha: 'r', tdClasse: 'tn', celula: function (x) { return x.qtd_locais; } },
+    { id: 'km', rotulo: 'Km previsto', alinha: 'r', dica: DICA_KM, iconeDica: I.Info, celula: function (x) { return F.numero(x.km_previsto, 1); } },
+    { id: 'status', rotulo: 'Status', celula: function (x) { var s = STATUS[VIAGENS[x.viagem].status]; return e('span', { className: 'sts' }, e('i', { style: { background: s.cor } }), s.rotulo); } }
+  ];
+
+  function ProgramacaoDoDia() {
+    var a = useState(false); var desc = a[0]; var setDesc = a[1];
+    var b = useState(function () { return new Set(['2026-09-17/R-031']); }); var selecao = b[0]; var setSelecao = b[1];
+    var c = useState(null); var aberta = c[0]; var setAberta = c[1];
+    var linhas = ordena(ESCALAS, desc);
+    // a caixa da linha marca uma; a do cabeçalho marca a página (ou desmarca, se estava inteira), como o T03
+    var aoSelecionar = function (id, idsPagina, tudo) {
+      setSelecao(function (s) {
+        var n = new Set(s);
+        if (id === '__pagina') { idsPagina.forEach(function (x) { if (tudo) n.delete(x); else n.add(x); }); return n; }
+        if (n.has(id)) n.delete(id); else n.add(id);
+        return n;
+      });
+    };
+    var k = selecao.size;
+    // o vão de 16 entre o cartão e o rodapé é o da área de conteúdo (.tcont, gap: var(--space-4))
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' } },
+      e('div', { className: 'ttw' },
+        k ? e('div', { className: 'bb', role: 'region', 'aria-label': 'Escalas marcadas' },
+          e('b', { 'aria-live': 'polite' }, k + ' ' + (k === 1 ? 'selecionada' : 'selecionadas')),
+          e('button', { type: 'button', className: 'bt g sm', onClick: function () { setSelecao(new Set()); } }, 'Desmarcar')) : null,
+        e(M2.Tabela, {
+          colunas: COLUNAS_ESCALA, linhas: linhas, grupoDe: uoDaEscala,
+          rotuloGrupo: function (g, n) { return UOS[g].nome + ' · ' + n + ' ' + (n === 1 ? 'escala' : 'escalas'); },
+          ordem: { col: 'rota', dir: desc ? 'desc' : 'asc' }, aoOrdenar: function () { setDesc(!desc); },
+          selecao: selecao, aoSelecionar: aoSelecionar, aoAbrir: function (x) { setAberta(x.rota); },
+          linhaClasse: function (x) { return aberta === x.rota && !selecao.has(x.id) ? 'sel' : ''; },
+          pagina: 1, rotulo: 'Escalas do dia', fixo: false
+        })),
+      e(M2.Rodape, { total: linhas.length, ini: 1, fim: linhas.length, pagina: 1, paginas: 1, nome: 'escalas', aoPagina: function () {} }));
+  }
+
+  // ---------- 2. o Log dos 90 dias (T13): 193 registros, 20 por página, Data e hora decrescente, cabeçalho preso ----------
+  var LOG = MOCK.log;
+  var VOLUME = MOCK.volume.casos.find(function (x) { return x.id === 'log-de-90-dias'; });
+  var TODAS = LOG.alteracoes.concat(VOLUME.alteracoes_a_mais).filter(function (x) { var d = x.data_hora.slice(0, 10); return d >= VOLUME.periodo.inicio && d <= VOLUME.periodo.fim; });
+  var MODULO = {}; LOG.modulos.forEach(function (m) { MODULO[m.id] = m.nome; });
+  var ACAO = {}; LOG.acoes.forEach(function (x) { ACAO[x.id] = x.nome; });
+  var LINHAS_DE_MODELO = por(MOCK.parametros.modelos_de_ativo.linhas, 'id');
+  var OPERACOES = {}; MOCK.parametros.modelos_de_ativo.operacoes.forEach(function (o) { OPERACOES[o.id] = o.nome; });
+  var MOTIVOS = {}; MOCK.parametros.motivos.itens.forEach(function (m) { MOTIVOS[m.id] = m.nome; });
+  var AREAS = por(MOCK.areas.areas, 'codigo');
+  // a coluna Registro escreve cada tipo como a tela dele chama (textoDoRegistro, T13.jsx)
+  function textoDoRegistro(r) {
+    switch (r.tipo) {
+      case 'rota': return r.id + ' · ' + ((ROTAS[r.id] && ROTAS[r.id].nome) || '');
+      case 'area': return r.id + ' · ' + ((AREAS[r.id] && AREAS[r.id].nome) || '');
+      case 'viagem': case 'escala': { var p = r.id.split('/'); return p[1] + ' · ' + F.dataCurta(p[0]); }
+      case 'programacao': return F.data(r.id);
+      case 'linha_de_modelo': { var l = LINHAS_DE_MODELO[r.id]; return l ? l.modelo + ' · ' + l.ano + ' · ' + OPERACOES[l.operacao] : r.id; }
+      case 'motivo': return MOTIVOS[r.id] || r.id;
+      default: return r.id;
+    }
+  }
+  // quem fez (T13.jsx, Quem): o usuário da web pelo e-mail, que não se repete, e o funcionário do app como
+  // matrícula - nome (C-15), sem a rodela das iniciais
+  function Quem(props) {
+    var u = USUARIOS[props.id];
+    var p = PESSOAS[props.id];
+    if (u) return e(M2.TextoCortado, { texto: u.email || u.nome, linhas: 1, classe: 'lg-email' });
+    return e(React.Fragment, null, e('span', { className: 'seg' }, props.id), ' - ', e('span', { className: 'seg' }, p ? p.nome : ''));
+  }
+  // os blocos que não quebram no meio (lei P4), como o Log monta o Detalhe (src/dados/blocos.jsx): "matrícula - nome",
+  // o código da rota e do ativo e a placa ficam inteiros, cada um num .seg, e a última palavra não fica sozinha na linha
+  // de baixo
+  var BLOCO = /(\d{5}) - ([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+(?: (?:d[aeo]s? )?[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+)*)|\b((?:R|V)-\d{3}|MOB-\d[A-Z]\d{2})\b/g;
+  function blocos(texto, semViuva) {
+    var partes = []; var ult = 0; var m; BLOCO.lastIndex = 0;
+    while ((m = BLOCO.exec(texto))) {
+      if (m.index > ult) partes.push(texto.slice(ult, m.index));
+      partes.push(m[3] ? e('span', { key: partes.length, className: 'seg' }, m[3])
+        : e(React.Fragment, { key: partes.length }, e('span', { className: 'seg' }, m[1]), ' - ', e('span', { className: 'seg' }, m[2])));
+      ult = m.index + m[0].length;
+    }
+    if (ult < texto.length) partes.push(texto.slice(ult));
+    var i = partes.length - 1; var j = semViuva !== false && typeof partes[i] === 'string' ? partes[i].lastIndexOf(' ') : -1;
+    if (j > 0) partes[i] = partes[i].slice(0, j) + '\u00a0' + partes[i].slice(j + 1);
+    return partes;
+  }
+  // a mudança como o Log mostra (T13.jsx, partesDaMudanca e Detalhe): o campo, o antes apagado e riscado, a seta e o depois
+  // em destaque, cada valor inteiro; embaixo, a nota, apagada. O leitor de tela ouve "de" e "para" no lugar do risco e da
+  // seta. Sem mudança, o texto corrido em blocos. O TextoCortado mostra o texto montado (children) e guarda o corrido pra dica
+  var MUDANCA = /^([^:]+): (.+?) → (.+?)(?: · (.+))?$/;
+  function detalhe(a) {
+    var x = a.mudanca ? a.detalhe.match(MUDANCA) : null;
+    if (!x) return blocos(a.detalhe);
+    return [
+      e('span', { key: 'm' },
+        e('span', null, x[1] + ':'), ' ',
+        e('span', { className: 'ocultar-leitor' }, 'de '),
+        e('s', { style: { color: 'var(--muted-foreground)', whiteSpace: 'nowrap' } }, blocos(x[2], false)),
+        e('span', { style: { color: 'var(--muted-foreground)' }, 'aria-hidden': 'true' }, ' → '),
+        e('span', { className: 'ocultar-leitor' }, ' para '),
+        e('span', { style: { color: 'var(--foreground)', fontWeight: 500, whiteSpace: 'nowrap' } }, blocos(x[3], false))),
+      x[4] ? e(React.Fragment, { key: 'n' }, e('br'), e('small', { style: { color: 'var(--muted-foreground)', font: 'var(--text-meta)' } }, blocos(x[4]))) : null
+    ];
+  }
+  var COLUNAS_LOG = [
+    { id: 'quando', rotulo: 'Data e hora', largura: 112, ordena: true, tdClasse: 'two tn', celula: function (x) { return [F.hora(x.data_hora), e('small', { key: 's' }, F.data(x.data_hora))]; } },
+    { id: 'usuario', rotulo: 'Usuário', largura: 224, celula: function (x) { return e(Quem, { id: x.usuario }); } },
+    { id: 'registro', rotulo: 'Registro', largura: 200, tdClasse: 'two', celula: function (x) { return [e(M2.TextoCortado, { key: 't', texto: textoDoRegistro(x.registro), linhas: 1 }), e('small', { key: 's' }, MODULO[x.modulo])]; } },
+    { id: 'acao', rotulo: 'Ação', largura: 112, celula: function (x) { return e('span', { className: 'tgx ' }, ACAO[x.acao]); } },
+    { id: 'detalhe', rotulo: 'Detalhe', tdClasse: 'wrap', celula: function (x) { return e(M2.TextoCortado, { texto: x.detalhe }, detalhe(x)); } }
+  ];
+
+  function LogPaginado() {
+    var a = useState(false); var asc = a[0]; var setAsc = a[1];
+    var b = useState(1); var pagina = b[0]; var setPagina = b[1];
+    var rolagem = useRef(null);
+    // o cartão recorta o canto sem virar área que rola, pro cabeçalho grudar na página: a tela põe overflow: clip no
+    // cartão (T13.css:9, T02.css:8, T03.css:13); aqui, pela ref do cartão
+    var cartao = useRef(null);
+    React.useLayoutEffect(function () { if (cartao.current) cartao.current.style.overflow = 'clip'; });
+    var linhas = M2.ordenar(TODAS, { col: 'quando', dir: asc ? 'asc' : 'desc' }, function (l) { return l.data_hora; });
+    var pag = M2.paginar(linhas, null, pagina);
+    // trocar de página leva a lista pro topo, com o cabeçalho à vista; ordenar volta pra página 1
+    var anterior = useRef(pagina);
+    useEffect(function () { if (anterior.current !== pagina && rolagem.current) rolagem.current.scrollTop = 0; anterior.current = pagina; }, [pagina]);
+    // a área de conteúdo da tela, como no T13: .tcont.rola.so-y, com o respiro de 20 e o vão de 16 até o rodapé
+    return e('div', { ref: rolagem, className: 'tcont rola so-y com-respiro', style: { height: 520, flex: 'none', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' } },
+      e(M2.Tabela, {
+        colunas: COLUNAS_LOG, linhas: linhas, pagina: pag.pagina, rotulo: 'Alterações', cabecalhoPreso: true, refWrap: cartao,
+        ordem: { col: 'quando', dir: asc ? 'asc' : 'desc' }, aoOrdenar: function () { setAsc(!asc); setPagina(1); }
+      }),
+      e(M2.Rodape, { total: pag.total, ini: pag.ini, fim: pag.fim, pagina: pag.pagina, paginas: pag.paginas, nome: 'registros', aoPagina: setPagina }));
+  }
+
+  function Bloco(props) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } }, e('span', { className: 'fh' }, props.legenda), props.children);
+  }
+
+  function Vitrine() {
+    return e('div', { style: { padding: 'var(--space-4)', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+      e(Bloco, { legenda: 'Programação do dia em 17/09: grupo por UO, seleção, Rota ordenada e a linha que abre' }, e(ProgramacaoDoDia)),
+      e(Bloco, { legenda: 'Log dos 90 dias: 20 por página, Data e hora decrescente, o cabeçalho preso na área que rola' }, e(LogPaginado)));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,854 @@
+{
+ "_sobre": "Indicadores operacionais do dia 17/09 em parcial até 11:20: os cinco números com a comparação e as linhas de baixo, os quatro turnos, a eficiência por rota (gráfico, pior pra melhor, e tabela agrupada por UO), as não-entregas por motivo e o Como é calculado. Alimenta T11-00, T11-01 e T11-02; T11-03 e T11-04 saem dos casos. A chave eventos_de_conducao é a aba Eventos de condução: o recorte de abertura alimenta T11-05, T11-06 e T11-07 (com os eventos do V-014 um a um), e o recorte sem evento alimenta o T11-08.",
+ "_notas": "Só conta o que já deveria ter acontecido: vencidas é o número de entregas com horário previsto até 11:20 (35 das 63). Percentual com uma casa, como a tela mostra; nivel sai dos limiares de \"niveis\". Os números por rota são o recorte da T11 e fecham com viagens.json (R-014 14 de 18, R-022 11 de 12, R-008 7 de 9 com 1 em atraso, R-031 0 de 24) e com a T09 (alertas por rota). Motivo pelo id de parametros.json. null é célula sem valor (meia-risca na tela).",
+ "dia": "2026-09-17",
+ "parcial_ate": "11:20",
+ "fecha_as": "23:59",
+ "entregas_previstas_no_dia": 63,
+ "entregas_vencidas": 35,
+ "niveis": [
+  {
+   "id": "critica",
+   "nome": "Crítica",
+   "de": null,
+   "abaixo_de": 60
+  },
+  {
+   "id": "atencao",
+   "nome": "Atenção",
+   "de": 60,
+   "abaixo_de": 85
+  },
+  {
+   "id": "adequada",
+   "nome": "Adequada",
+   "de": 85,
+   "abaixo_de": null
+  }
+ ],
+ "indicadores": {
+  "eficiencia_geral": {
+   "valor": 77.1,
+   "nivel": "atencao",
+   "no_prazo": 27,
+   "vencidas": 35,
+   "comparacao": {
+    "contra": "2026-09-10",
+    "rotulo": "quinta passada",
+    "diferenca_pontos": -6.2
+   }
+  },
+  "entregas_realizadas": {
+   "feitas": 32,
+   "vencidas": 35,
+   "nao_entregas": 2,
+   "em_atraso": 1
+  },
+  "saida_pontual_da_uo": {
+   "valor": 66.7,
+   "pontuais": 2,
+   "deveriam_ter_saido": 3,
+   "tolerancia_s": 600
+  },
+  "alertas_nao_tratados": {
+   "valor": 5,
+   "fora_de_escala": 1,
+   "comparacao": {
+    "contra": "2026-09-10",
+    "rotulo": "quinta passada",
+    "diferenca": 2
+   }
+  },
+  "km_ocioso": {
+   "valor": 7.7,
+   "ocioso_km": 23.5,
+   "rodado_km": 304.0
+  }
+ },
+ "turnos": [
+  {
+   "id": "madrugada",
+   "nome": "Madrugada",
+   "faixa": [
+    "00:00",
+    "06:00"
+   ],
+   "status": "sem_operacao_prevista",
+   "eficiencia": null,
+   "nivel": null,
+   "realizadas_pct": null,
+   "feitas": null,
+   "vencidas": null
+  },
+  {
+   "id": "manha",
+   "nome": "Manhã",
+   "faixa": [
+    "06:00",
+    "12:00"
+   ],
+   "status": "em_andamento",
+   "eficiencia": 77.1,
+   "nivel": "atencao",
+   "realizadas_pct": 91.4,
+   "feitas": 32,
+   "vencidas": 35
+  },
+  {
+   "id": "tarde",
+   "nome": "Tarde",
+   "faixa": [
+    "12:00",
+    "18:00"
+   ],
+   "status": "nao_iniciado",
+   "eficiencia": null,
+   "nivel": null,
+   "realizadas_pct": null,
+   "feitas": null,
+   "vencidas": null
+  },
+  {
+   "id": "noite",
+   "nome": "Noite",
+   "faixa": [
+    "18:00",
+    "00:00"
+   ],
+   "status": "nao_iniciado",
+   "eficiencia": null,
+   "nivel": null,
+   "realizadas_pct": null,
+   "feitas": null,
+   "vencidas": null
+  }
+ ],
+ "eficiencia_por_rota": {
+  "ordem": "pior_pra_melhor",
+  "grafico": [
+   "R-008",
+   "R-014",
+   "R-022",
+   "R-031"
+  ],
+  "tabela_por_uo": [
+   {
+    "uo": "cd-barreiro",
+    "rotas": [
+     "R-014",
+     "R-031"
+    ]
+   },
+   {
+    "uo": "cd-contagem",
+    "rotas": [
+     "R-008",
+     "R-022"
+    ]
+   }
+  ],
+  "sem_numero_vai_pro_fim": true
+ },
+ "por_rota": [
+  {
+   "rota": "R-014",
+   "uo": "cd-barreiro",
+   "viagem": "2026-09-17/R-014",
+   "motorista": "20418",
+   "status_da_viagem": "em_andamento",
+   "entregas": {
+    "feitas": 14,
+    "previstas": 18,
+    "a_fazer": 3
+   },
+   "vencidas": 15,
+   "no_prazo": 12,
+   "nao_entregas": 1,
+   "em_atraso": 0,
+   "saida_da_uo": {
+    "prevista": "06:00",
+    "realizada": "06:42",
+    "atraso_s": 2520,
+    "pontual": false
+   },
+   "km_previsto": 142.0,
+   "km_rodado": 128.4,
+   "km_ocioso": 9.2,
+   "alertas": {
+    "total": 2,
+    "nao_tratados": 1
+   },
+   "eficiencia": 80.0,
+   "nivel": "atencao"
+  },
+  {
+   "rota": "R-031",
+   "uo": "cd-barreiro",
+   "viagem": "2026-09-17/R-031",
+   "motorista": "20433",
+   "status_da_viagem": "nao_iniciada",
+   "entregas": {
+    "feitas": 0,
+    "previstas": 24,
+    "a_fazer": 24
+   },
+   "vencidas": 0,
+   "no_prazo": null,
+   "nao_entregas": 0,
+   "em_atraso": 0,
+   "saida_da_uo": {
+    "prevista": "12:00",
+    "realizada": null,
+    "atraso_s": null,
+    "pontual": null
+   },
+   "km_previsto": 187.0,
+   "km_rodado": null,
+   "km_ocioso": null,
+   "alertas": {
+    "total": 0,
+    "nao_tratados": 0
+   },
+   "eficiencia": null,
+   "nivel": null
+  },
+  {
+   "rota": "R-008",
+   "uo": "cd-contagem",
+   "viagem": "2026-09-17/R-008",
+   "motorista": "20445",
+   "status_da_viagem": "estourou_horario",
+   "entregas": {
+    "feitas": 7,
+    "previstas": 9,
+    "a_fazer": 2
+   },
+   "vencidas": 8,
+   "no_prazo": 4,
+   "nao_entregas": 0,
+   "em_atraso": 1,
+   "saida_da_uo": {
+    "prevista": "06:00",
+    "realizada": "06:08",
+    "atraso_s": 480,
+    "pontual": true
+   },
+   "km_previsto": 64.0,
+   "km_rodado": 71.9,
+   "km_ocioso": 6.9,
+   "alertas": {
+    "total": 4,
+    "nao_tratados": 1
+   },
+   "eficiencia": 50.0,
+   "nivel": "critica"
+  },
+  {
+   "rota": "R-022",
+   "uo": "cd-contagem",
+   "viagem": "2026-09-17/R-022",
+   "motorista": "20427",
+   "status_da_viagem": "concluida",
+   "entregas": {
+    "feitas": 11,
+    "previstas": 12,
+    "a_fazer": 0
+   },
+   "vencidas": 12,
+   "no_prazo": 11,
+   "nao_entregas": 1,
+   "em_atraso": 0,
+   "saida_da_uo": {
+    "prevista": "06:00",
+    "realizada": "06:05",
+    "atraso_s": 300,
+    "pontual": true
+   },
+   "km_previsto": 96.0,
+   "km_rodado": 103.7,
+   "km_ocioso": 7.4,
+   "alertas": {
+    "total": 3,
+    "nao_tratados": 2
+   },
+   "eficiencia": 91.7,
+   "nivel": "adequada"
+  }
+ ],
+ "nao_entregas_por_motivo": {
+  "ate": "11:20",
+  "total": 2,
+  "grupo_de_motivo": "nao_entrega",
+  "motivos": [
+   {
+    "motivo": "cliente-ausente",
+    "quantidade": 1,
+    "entregas": [
+     {
+      "viagem": "2026-09-17/R-014",
+      "parada": 3,
+      "pedido": "PED-88207"
+     }
+    ]
+   },
+   {
+    "motivo": "estabelecimento-fechado",
+    "quantidade": 1,
+    "entregas": [
+     {
+      "viagem": "2026-09-17/R-022",
+      "parada": 7,
+      "pedido": "PED-88731"
+     }
+    ]
+   }
+  ]
+ },
+ "como_e_calculado": [
+  {
+   "indicador": "eficiencia",
+   "nome": "Eficiência",
+   "texto": "Entregas no prazo sobre as previstas até agora. No prazo é dentro da janela do cliente.",
+   "conta": {
+    "numerador": 27,
+    "denominador": 35,
+    "resultado": 77.1
+   }
+  },
+  {
+   "indicador": "realizadas",
+   "nome": "Realizadas",
+   "texto": "Entregas feitas sobre as previstas até agora. Não-entrega tem desfecho, mas não conta como entrega.",
+   "conta": {
+    "numerador": 32,
+    "denominador": 35,
+    "resultado": 91.4
+   }
+  },
+  {
+   "indicador": "saida_pontual",
+   "nome": "Saída pontual",
+   "texto": "Rotas que passaram pela cerca da UO até 10 min do previsto, sobre as que já deveriam ter saído.",
+   "conta": {
+    "numerador": 2,
+    "denominador": 3,
+    "resultado": 66.7
+   }
+  },
+  {
+   "indicador": "km_ocioso",
+   "nome": "Km ocioso",
+   "texto": "Km da UO até a 1ª entrega e dos retornos à UO, sobre o km rodado.",
+   "conta": {
+    "numerador": 23.5,
+    "denominador": 304.0,
+    "resultado": 7.7
+   }
+  },
+  {
+   "indicador": "turno",
+   "nome": "Turno",
+   "texto": "Cada entrega conta no turno do horário previsto dela.",
+   "conta": null
+  }
+ ],
+ "como_e_calculado_rodape": "Crítica abaixo de 60%, atenção de 60% a 85%, adequada 85% ou mais.",
+ "momentos": {
+  "T11-01": {
+   "rota_em_hover": "R-008",
+   "rolado_ate": "tabela_por_rota"
+  },
+  "T11-02": {
+   "aberto": "como_e_calculado"
+  }
+ },
+ "eventos_de_conducao": {
+  "_sobre": "A aba Eventos de condução dos Indicadores (T11-05 a T11-08): os tipos de evento, as regionais e as UOs da aba, o recorte de abertura (17/08 a 16/09/2026, a UC inteira e os três tipos) com o total, o EPK geral e a variação contra o período anterior, um indicador por tipo, a tabela por regional, os rankings de UOs e de motoristas e a tabela de veículos (T11-05 e T11-06), os eventos do V-014 um a um, com a hora, o tipo, o local, a velocidade e o limite da via (T11-07), e o recorte sem evento do T11-08.",
+  "_notas": "Número cru, como o contrato pede; a tela formata (1.080, 86.705 km, EPK 1,25). variacao_pct guarda o sinal (cair é negativo) e a tela escreve como o quadro: a seta e o número, sem o menos na queda (↓ 1,5%) e com o mais na subida (↑ +3,4%); a cor diz se é bom, e em evento de condução cair é bom (regra 9). O EPK é a quantidade de eventos a cada 100 km rodados (regra 10) e vai guardado como a tela mostra, com duas casas: a tela não recalcula. A regional e a base do EPK estão em aberto no canvas (marcador âmbar, que não entra no app): até decidir, a regional agrupa UOs e o EPK conta os eventos a cada 100 km rodados (epk_a_cada_km). Fora da base, com o texto do quadro: as três regionais (cadastro novo, a confirmar), as UOs CD Uberlândia, CD Neves, CD Cariacica e CD Linhares (a base só tem CD Barreiro e CD Contagem, na UC Operação Belo Horizonte), o ativo V-053 - MOB-6H12 e o motorista 20503 - Hélio Batista; quando a base não tem, uo e motorista e ativo ficam null e o texto do quadro vai em uo_nome, motorista_texto e ativo_texto. A UO de cada linha é a do recorte de eventos, como o quadro mostra: na base, o V-057 é do CD Contagem e o V-017 e o V-059 são do CD Barreiro, e o V-059 é Truck 2016 (o quadro diz 2020); pro ativo vale a base. Num recorte, uo e uo_nome null quer dizer a UO vazia, e regionais, tipos e motoristas null quer dizer Todas ou Todos. O período anterior é o de mesmo tamanho, logo antes (regra 9). O limite de 31 dias é o do relatório Eventos de condução, que exporta o mesmo recorte (T12-10). Dos 73 eventos do V-014 no período, o quadro mostra os 6 primeiros, todos de 16/09: os outros 67 não estão em quadro nenhum e não entram (regra 7 do divergencias.md). Velocidade e limite da via só no evento de velocidade; nos outros, null (meia-risca). O texto do vazio do T11-08 é o do textos.md, montado com a UO, o tipo e o período do recorte.",
+  "tipos": [
+   {
+    "id": "velocidade",
+    "nome": "Velocidade",
+    "na_linha": "velocidade"
+   },
+   {
+    "id": "aceleracao_brusca",
+    "nome": "Aceleração brusca",
+    "na_linha": "aceleração"
+   },
+   {
+    "id": "frenagem_brusca",
+    "nome": "Frenagem brusca",
+    "na_linha": "frenagem"
+   }
+  ],
+  "epk_a_cada_km": 100,
+  "limite_dias": 31,
+  "regionais": [
+   {
+    "id": "triangulo",
+    "nome": "Triângulo"
+   },
+   {
+    "id": "metropolitana-bh",
+    "nome": "Metropolitana BH"
+   },
+   {
+    "id": "espirito-santo",
+    "nome": "Espírito Santo"
+   }
+  ],
+  "uos": [
+   {
+    "uo": null,
+    "uo_nome": "CD Uberlândia",
+    "regional": "triangulo"
+   },
+   {
+    "uo": "cd-barreiro",
+    "uo_nome": null,
+    "regional": "metropolitana-bh"
+   },
+   {
+    "uo": "cd-contagem",
+    "uo_nome": null,
+    "regional": "metropolitana-bh"
+   },
+   {
+    "uo": null,
+    "uo_nome": "CD Neves",
+    "regional": "metropolitana-bh"
+   },
+   {
+    "uo": null,
+    "uo_nome": "CD Cariacica",
+    "regional": "espirito-santo"
+   },
+   {
+    "uo": null,
+    "uo_nome": "CD Linhares",
+    "regional": "espirito-santo"
+   }
+  ],
+  "recorte_de_abertura": "abertura",
+  "recortes": [
+   {
+    "id": "abertura",
+    "quadros": [
+     "T11-05",
+     "T11-06",
+     "T11-07"
+    ],
+    "uc": "uc-bh",
+    "uo": null,
+    "uo_nome": null,
+    "periodo": {
+     "inicio": "2026-08-17",
+     "fim": "2026-09-16"
+    },
+    "regionais": null,
+    "tipos": null,
+    "motoristas": null,
+    "comparacao": {
+     "contra": {
+      "inicio": "2026-07-17",
+      "fim": "2026-08-16"
+     },
+     "rotulo": "período anterior"
+    },
+    "total": {
+     "eventos": 1080,
+     "variacao_pct": -1.5,
+     "km_rodado": 86705,
+     "epk": 1.25
+    },
+    "indicadores_por_tipo": [
+     {
+      "tipo": "velocidade",
+      "eventos": 393,
+      "variacao_pct": -2.5,
+      "epk": 0.45
+     },
+     {
+      "tipo": "aceleracao_brusca",
+      "eventos": 369,
+      "variacao_pct": 3.4,
+      "epk": 0.43
+     },
+     {
+      "tipo": "frenagem_brusca",
+      "eventos": 318,
+      "variacao_pct": -5.4,
+      "epk": 0.37
+     }
+    ],
+    "por_regional": [
+     {
+      "regional": "triangulo",
+      "por_tipo": {
+       "velocidade": 112,
+       "aceleracao_brusca": 86,
+       "frenagem_brusca": 74
+      },
+      "total": 272,
+      "km_rodado": 18420,
+      "epk": 1.48
+     },
+     {
+      "regional": "metropolitana-bh",
+      "por_tipo": {
+       "velocidade": 163,
+       "aceleracao_brusca": 194,
+       "frenagem_brusca": 167
+      },
+      "total": 524,
+      "km_rodado": 47725,
+      "epk": 1.1
+     },
+     {
+      "regional": "espirito-santo",
+      "por_tipo": {
+       "velocidade": 118,
+       "aceleracao_brusca": 89,
+       "frenagem_brusca": 77
+      },
+      "total": 284,
+      "km_rodado": 20560,
+      "epk": 1.38
+     }
+    ],
+    "uos_com_mais_eventos": [
+     {
+      "uo": "cd-barreiro",
+      "uo_nome": null,
+      "eventos": 290,
+      "epk": 1.31
+     },
+     {
+      "uo": null,
+      "uo_nome": "CD Uberlândia",
+      "eventos": 272,
+      "epk": 1.48
+     },
+     {
+      "uo": null,
+      "uo_nome": "CD Cariacica",
+      "eventos": 229,
+      "epk": 1.73
+     },
+     {
+      "uo": "cd-contagem",
+      "uo_nome": null,
+      "eventos": 134,
+      "epk": 0.84
+     },
+     {
+      "uo": null,
+      "uo_nome": "CD Neves",
+      "eventos": 100,
+      "epk": 1.04
+     },
+     {
+      "uo": null,
+      "uo_nome": "CD Linhares",
+      "eventos": 55,
+      "epk": 0.75
+     }
+    ],
+    "motoristas_com_mais_eventos": [
+     {
+      "motorista": "20418",
+      "motorista_texto": null,
+      "uo": "cd-barreiro",
+      "uo_nome": null,
+      "por_tipo": {
+       "velocidade": 12,
+       "aceleracao_brusca": 34,
+       "frenagem_brusca": 27
+      },
+      "total": 73
+     },
+     {
+      "motorista": "20474",
+      "motorista_texto": null,
+      "uo": null,
+      "uo_nome": "CD Uberlândia",
+      "por_tipo": {
+       "velocidade": 31,
+       "aceleracao_brusca": 22,
+       "frenagem_brusca": 18
+      },
+      "total": 71
+     },
+     {
+      "motorista": "20491",
+      "motorista_texto": null,
+      "uo": null,
+      "uo_nome": "CD Cariacica",
+      "por_tipo": {
+       "velocidade": 28,
+       "aceleracao_brusca": 19,
+       "frenagem_brusca": 16
+      },
+      "total": 63
+     },
+     {
+      "motorista": "20427",
+      "motorista_texto": null,
+      "uo": "cd-contagem",
+      "uo_nome": null,
+      "por_tipo": {
+       "velocidade": 14,
+       "aceleracao_brusca": 13,
+       "frenagem_brusca": 11
+      },
+      "total": 38
+     },
+     {
+      "motorista": "20461",
+      "motorista_texto": null,
+      "uo": null,
+      "uo_nome": "CD Neves",
+      "por_tipo": {
+       "velocidade": 9,
+       "aceleracao_brusca": 8,
+       "frenagem_brusca": 10
+      },
+      "total": 27
+     },
+     {
+      "motorista": null,
+      "motorista_texto": "20503 - Hélio Batista",
+      "uo": null,
+      "uo_nome": "CD Linhares",
+      "por_tipo": {
+       "velocidade": 7,
+       "aceleracao_brusca": 6,
+       "frenagem_brusca": 5
+      },
+      "total": 18
+     }
+    ],
+    "veiculos_com_mais_eventos": [
+     {
+      "ativo": "V-014",
+      "ativo_texto": null,
+      "uo": "cd-barreiro",
+      "uo_nome": null,
+      "motorista": "20418",
+      "motorista_texto": null,
+      "por_tipo": {
+       "velocidade": 12,
+       "aceleracao_brusca": 34,
+       "frenagem_brusca": 27
+      },
+      "total": 73,
+      "km_rodado": 2890,
+      "epk": 2.53
+     },
+     {
+      "ativo": null,
+      "ativo_texto": "V-053 - MOB-6H12 - VUC 3/4 - 2022",
+      "uo": null,
+      "uo_nome": "CD Uberlândia",
+      "motorista": "20474",
+      "motorista_texto": null,
+      "por_tipo": {
+       "velocidade": 31,
+       "aceleracao_brusca": 22,
+       "frenagem_brusca": 18
+      },
+      "total": 71,
+      "km_rodado": 2140,
+      "epk": 3.32
+     },
+     {
+      "ativo": "V-057",
+      "ativo_texto": null,
+      "uo": null,
+      "uo_nome": "CD Cariacica",
+      "motorista": "20491",
+      "motorista_texto": null,
+      "por_tipo": {
+       "velocidade": 28,
+       "aceleracao_brusca": 19,
+       "frenagem_brusca": 16
+      },
+      "total": 63,
+      "km_rodado": 1980,
+      "epk": 3.18
+     },
+     {
+      "ativo": "V-022",
+      "ativo_texto": null,
+      "uo": "cd-contagem",
+      "uo_nome": null,
+      "motorista": "20427",
+      "motorista_texto": null,
+      "por_tipo": {
+       "velocidade": 14,
+       "aceleracao_brusca": 13,
+       "frenagem_brusca": 11
+      },
+      "total": 38,
+      "km_rodado": 1760,
+      "epk": 2.16
+     },
+     {
+      "ativo": "V-017",
+      "ativo_texto": null,
+      "uo": null,
+      "uo_nome": "CD Neves",
+      "motorista": "20461",
+      "motorista_texto": null,
+      "por_tipo": {
+       "velocidade": 9,
+       "aceleracao_brusca": 8,
+       "frenagem_brusca": 10
+      },
+      "total": 27,
+      "km_rodado": 1320,
+      "epk": 2.05
+     },
+     {
+      "ativo": "V-059",
+      "ativo_texto": null,
+      "uo": null,
+      "uo_nome": "CD Linhares",
+      "motorista": null,
+      "motorista_texto": "20503 - Hélio Batista",
+      "por_tipo": {
+       "velocidade": 7,
+       "aceleracao_brusca": 6,
+       "frenagem_brusca": 5
+      },
+      "total": 18,
+      "km_rodado": 1150,
+      "epk": 1.57
+     }
+    ]
+   },
+   {
+    "id": "cd-linhares-aceleracao-10-a-16-09",
+    "quadros": [
+     "T11-08"
+    ],
+    "uc": "uc-bh",
+    "uo": null,
+    "uo_nome": "CD Linhares",
+    "periodo": {
+     "inicio": "2026-09-10",
+     "fim": "2026-09-16"
+    },
+    "regionais": null,
+    "tipos": [
+     "aceleracao_brusca"
+    ],
+    "motoristas": null,
+    "comparacao": null,
+    "total": {
+     "eventos": 0,
+     "variacao_pct": null,
+     "km_rodado": null,
+     "epk": null
+    },
+    "indicadores_por_tipo": [],
+    "por_regional": [],
+    "uos_com_mais_eventos": [],
+    "motoristas_com_mais_eventos": [],
+    "veiculos_com_mais_eventos": []
+   }
+  ],
+  "eventos_do_veiculo": [
+   {
+    "ativo": "V-014",
+    "recorte": "abertura",
+    "quadro": "T11-07",
+    "uo": "cd-barreiro",
+    "motorista": "20418",
+    "km_rodado": 2890,
+    "total": 73,
+    "epk": 2.53,
+    "indicadores_por_tipo": [
+     {
+      "tipo": "velocidade",
+      "eventos": 12,
+      "epk": 0.42
+     },
+     {
+      "tipo": "aceleracao_brusca",
+      "eventos": 34,
+      "epk": 1.18
+     },
+     {
+      "tipo": "frenagem_brusca",
+      "eventos": 27,
+      "epk": 0.93
+     }
+    ],
+    "eventos": [
+     {
+      "data_hora": "2026-09-16T07:42",
+      "tipo": "velocidade",
+      "local": "Av. Amazonas, 4200",
+      "velocidade_kmh": 78,
+      "limite_da_via_kmh": 60
+     },
+     {
+      "data_hora": "2026-09-16T09:15",
+      "tipo": "frenagem_brusca",
+      "local": "BR-040, km 538",
+      "velocidade_kmh": null,
+      "limite_da_via_kmh": null
+     },
+     {
+      "data_hora": "2026-09-16T10:03",
+      "tipo": "aceleracao_brusca",
+      "local": "Av. Teresa Cristina, 900",
+      "velocidade_kmh": null,
+      "limite_da_via_kmh": null
+     },
+     {
+      "data_hora": "2026-09-16T11:48",
+      "tipo": "velocidade",
+      "local": "Anel Rodoviário, km 12",
+      "velocidade_kmh": 92,
+      "limite_da_via_kmh": 80
+     },
+     {
+      "data_hora": "2026-09-16T14:27",
+      "tipo": "frenagem_brusca",
+      "local": "R. Pernambuco, 1200",
+      "velocidade_kmh": null,
+      "limite_da_via_kmh": null
+     },
+     {
+      "data_hora": "2026-09-16T16:09",
+      "tipo": "velocidade",
+      "local": "Av. Nossa Senhora do Carmo",
+      "velocidade_kmh": 71,
+      "limite_da_via_kmh": 60
+     }
+    ]
+   }
+  ],
+  "momentos": {
+   "T11-05": {
+    "aba": "eventos_de_conducao",
+    "recorte": "abertura"
+   },
+   "T11-06": {
+    "aba": "eventos_de_conducao",
+    "recorte": "abertura",
+    "rolado_ate": "veiculos_com_mais_eventos",
+    "linha_em_hover": "V-014"
+   },
+   "T11-07": {
+    "aba": "eventos_de_conducao",
+    "recorte": "abertura",
+    "aberto": "eventos_do_veiculo",
+    "ativo": "V-014"
+   }
+  }
+ }
+}

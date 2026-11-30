@@ -1,0 +1,66 @@
+<!-- @dsCard group="Mapa" height=492 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Area</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  // as áreas da UC (04-dados/mock/areas.json): o polígono em pontos da base, ou o círculo com o raio em metros (64 por km)
+  var AREAS = M.mock.areas.areas;
+  function area(cod) { return AREAS.filter(function (a) { return a.codigo === cod; })[0]; }
+  function forma(cod) {
+    var f = area(cod).forma;
+    if (f.tipo === 'raio') { var c = P(f.centro[0], f.centro[1]); return { centro: c, raio: (f.raio_m / 1000) * 64, meio: c }; }
+    var pts = f.pontos.map(function (q) { return P(q[0], q[1]); });
+    var xs = pts.map(function (q) { return q[0]; }); var ys = pts.map(function (q) { return q[1]; });
+    return { pontos: pts, meio: [(Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2] };
+  }
+
+  // um mapa pequeno centrado na área, sem nomes nem controles, e a legenda embaixo (a .lg do Ao vivo)
+  function Quadro(p) {
+    var a = area(p.cod); var f = forma(p.cod);
+    var props = Object.assign({ uso: a.uso, pontos: f.pontos, centro: f.centro, raio: f.raio }, p.props);
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0 } },
+      h(M.Mapa, { camera: { cx: f.meio[0], cy: f.meio[1], z: p.z || 1 }, interativo: false, semNomes: true, controles: null, borda: true,
+        rotulo: 'Mapa: ' + p.legenda, estilo: { height: 128 }, camadas: h(M.Area, props) }),
+      h('span', { className: 'it' }, p.legenda),
+      h('span', { style: { font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, a.codigo + ' · ' + a.nome + (p.nota ? ' · ' + p.nota : '')));
+  }
+
+  // o vivo: a área clicável; o clique marca e desmarca, como a lista e o mapa das Áreas
+  function Vivo() {
+    var s = React.useState(false); var marcada = s[0]; var setMarcada = s[1];
+    var a = area('A-01');
+    return h(Quadro, { cod: 'A-01', props: { marcada: marcada, aoClicar: function () { setMarcada(function (v) { return !v; }); }, rotulo: a.codigo + ' · ' + a.nome },
+      legenda: marcada ? 'Vivo: marcada (clique solta)' : 'Vivo: clique e marca' });
+  }
+
+  var grade = { gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', padding: 'var(--space-4)' };
+  var cabeca = { gridColumn: '1 / -1' };
+
+  function Previa() {
+    return h('div', { className: 'lg', style: grade },
+      h('span', { className: 'gh', style: cabeca }, 'Área · o uso'),
+      h(Quadro, { cod: 'A-03', z: 0.75, legenda: 'De operação' }),
+      h(Quadro, { cod: 'A-01', legenda: 'Proibida' }),
+      h(Quadro, { cod: 'A-02', z: 0.75, legenda: 'Proibida em raio', nota: '900\u00a0m' }),
+      h('span', { className: 'gh', style: cabeca }, 'Área · o estado'),
+      h(Quadro, { cod: 'A-03', z: 0.75, props: { marcada: true }, legenda: 'De operação marcada' }),
+      h(Quadro, { cod: 'A-01', props: { marcada: true }, legenda: 'Proibida marcada' }),
+      h(Quadro, { cod: 'A-05', z: 1.5, props: { rascunho: true }, legenda: 'Rascunho (desenhando)', nota: '350\u00a0m' }),
+      h(Quadro, { cod: 'A-01', props: { apagada: true }, legenda: 'Apagada' }),
+      h(Vivo));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

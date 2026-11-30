@@ -1,0 +1,86 @@
+<!-- @dsCard group="Mapa" height=508 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Mapa</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  var mock = M.mock;
+
+  // o dado: a R-014 de hoje às 11:20, em andamento (viagens.json, 2026-09-17/R-014), o V-014 do Ao vivo (aovivo.json,
+  // ativos[0]), o CD Barreiro (base.json) e a área A-01 Hipercentro BH (areas.json)
+  var viagem = mock.viagens.viagens.filter(function (v) { return v.id === '2026-09-17/R-014'; })[0];
+  var v014 = mock.aovivo.ativos.filter(function (a) { return a.ativo === 'V-014'; })[0];
+  var uo = mock.base.uos.filter(function (u) { return u.id === viagem.uo; })[0];
+  var a01 = mock.areas.areas.filter(function (a) { return a.codigo === 'A-01'; })[0];
+  var rota = mock.rotas.rotas.filter(function (r) { return r.codigo === viagem.rota; })[0];
+  var previsto = mock.rotas.tracados[rota.plano.tracado].map(function (p) { return P(p[0], p[1]); });
+  var realizado = M.geometria.juntaTrechos(viagem.mapa.ocioso.map(function (p) { return P(p[0], p[1]); }), viagem.mapa.realizado.map(function (p) { return P(p[0], p[1]); }));
+  var pUo = P(uo.ponto[0], uo.ponto[1]);
+  var pVei = P(v014.posicao[0], v014.posicao[1]);
+
+  // o estado da parada na peça Parada: entregue (ok), não entregue (erro), próxima e fora da janela (pendente com erro)
+  function propsDaParada(s) {
+    if (s === 'nao_entregue') return { estado: 'erro' };
+    if (s === 'proxima') return { proxima: true };
+    if (s === 'fora_da_janela') return { pendente: true, estado: 'erro' };
+    if (s === 'pendente') return { pendente: true };
+    return { estado: 'ok' };
+  }
+
+  // o rastro e a rota como obstáculo dos nomes, como obstaculosDaLinha (src/mapa/Mapa.jsx:318): caixas ao longo da linha
+  function obstaculos(pts, passo, meia) {
+    var out = [];
+    for (var i = 1; i < pts.length; i += 1) {
+      var a = pts[i - 1]; var b = pts[i];
+      var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / passo));
+      for (var k = 0; k < n; k += 1) { var u = k / n; out.push([a[0] + (b[0] - a[0]) * u - meia, a[1] + (b[1] - a[1]) * u - meia, 2 * meia, 2 * meia]); }
+    }
+    return out;
+  }
+  var obs = obstaculos(realizado, 12, 6).concat(obstaculos(previsto, 12, 10));
+
+  // a câmera da referência: o centro da rota, no degrau 0,75 (a UO, as dez paradas e a área cabem)
+  var REF = { cx: 772, cy: 780, z: 0.75 };
+
+  function Previa() {
+    var c = React.useState({ cx: REF.cx, cy: REF.cy, z: REF.z, chave: 0 });
+    var camera = c[0]; var setCamera = c[1];
+    var v = React.useState(null);
+    var vista = v[0]; var setVista = v[1];
+    var camadas = h(React.Fragment, null,
+      h(M.Area, { uso: 'proibida', pontos: a01.forma.pontos.map(function (p) { return P(p[0], p[1]); }) }),
+      h(M.Previsto, { pontos: previsto }),
+      h(M.Realizado, { pontos: realizado, base: 6 }),
+      h(M.Uo, { x: pUo[0], y: pUo[1], nome: uo.nome }),
+      viagem.paradas.map(function (p) {
+        var xy = P(p.ponto[0], p.ponto[1]);
+        return h(M.Parada, Object.assign({ key: p.numero, x: xy[0], y: xy[1], n: p.numero }, propsDaParada(p.status)));
+      }),
+      h(M.Veiculo, { x: pVei[0], y: pVei[1], estado: 'ok', direcao: v014.direcao })
+    );
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', padding: 'var(--space-4)' } },
+      h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 'var(--space-3)', flexWrap: 'wrap' } },
+        h('span', { className: 'fh' }, 'R-014 · V-014 · 17/09/2026, 11:20'),
+        h('span', { className: 'hl tab-num' }, vista ? ('zoom ' + String(vista.z.toFixed(2)).replace('.', ',') + ' · centro ' + Math.round(vista.cx) + ', ' + Math.round(vista.cy)) : 'Arraste, use a roda ou os botões; o Centralizar volta à referência')),
+      h(M.Mapa, {
+        camera: camera, aoMudarCamera: setVista, obstaculos: obs, borda: true, rotulo: 'Mapa da R-014',
+        estilo: { width: '100%', height: 440 },
+        aoCentralizar: function () { setCamera(function (k) { return { cx: REF.cx, cy: REF.cy, z: REF.z, chave: k.chave + 1 }; }); },
+        camadas: camadas
+      })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

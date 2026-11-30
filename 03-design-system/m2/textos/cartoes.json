@@ -1,0 +1,344 @@
+[
+ {
+  "nome": "Botao",
+  "grupo": "Ações",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.bt)"
+ },
+ {
+  "nome": "Menu",
+  "grupo": "Ações",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.mn, .mi e .msep, linhas 139 a 148), sobre o Ancorado"
+ },
+ {
+  "nome": "Etiqueta",
+  "grupo": "Dados",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.tgx, linhas 271 a 281)"
+ },
+ {
+  "nome": "CampoTexto",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx"
+ },
+ {
+  "nome": "TextoLongo",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx"
+ },
+ {
+  "nome": "Stepper",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx"
+ },
+ {
+  "nome": "CampoData",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx, src/ds/Calendario.jsx"
+ },
+ {
+  "nome": "CampoHora",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx"
+ },
+ {
+  "nome": "CampoEscolha",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx, src/ds/Lista.jsx"
+ },
+ {
+  "nome": "Opcoes",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Lista.jsx"
+ },
+ {
+  "nome": "CalendarioPeriodo",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Calendario.jsx"
+ },
+ {
+  "nome": "Alternador",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx"
+ },
+ {
+  "nome": "Interruptor",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx"
+ },
+ {
+  "nome": "Caixa",
+  "grupo": "Campos",
+  "noPacote": true,
+  "fonte": "src/ds/Campos.jsx"
+ },
+ {
+  "nome": "CampoArquivo",
+  "grupo": "Campos",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.dz e .flr, linhas 188 a 199; .zvl e .zsum, linhas 623 a 626)"
+ },
+ {
+  "nome": "Toolbar",
+  "grupo": "Filtros",
+  "noPacote": true,
+  "fonte": "src/ds/Filtros.jsx"
+ },
+ {
+  "nome": "Chip",
+  "grupo": "Filtros",
+  "noPacote": true,
+  "fonte": "src/ds/Filtros.jsx"
+ },
+ {
+  "nome": "Atualiza",
+  "grupo": "Filtros",
+  "noPacote": true,
+  "fonte": "src/ds/Filtros.jsx"
+ },
+ {
+  "nome": "Abas",
+  "grupo": "Navegação",
+  "noPacote": true,
+  "fonte": "src/ds/Abas.jsx"
+ },
+ {
+  "nome": "Sidebar",
+  "grupo": "Navegação",
+  "noPacote": true,
+  "fonte": "src/casca/Casca.jsx"
+ },
+ {
+  "nome": "Topo",
+  "grupo": "Navegação",
+  "noPacote": true,
+  "fonte": "src/casca/Casca.jsx"
+ },
+ {
+  "nome": "Gaveta",
+  "grupo": "Navegação",
+  "noPacote": true,
+  "fonte": "src/casca/Casca.jsx"
+ },
+ {
+  "nome": "BarraDeRolagem",
+  "grupo": "Navegação",
+  "noPacote": false,
+  "fonte": "src/ds/app.css (.rola, linhas 20 a 51)"
+ },
+ {
+  "nome": "Tabela",
+  "grupo": "Dados",
+  "noPacote": true,
+  "fonte": "src/ds/Tabela.jsx"
+ },
+ {
+  "nome": "Rodape",
+  "grupo": "Dados",
+  "noPacote": true,
+  "fonte": "src/ds/Tabela.jsx"
+ },
+ {
+  "nome": "MostrarMais",
+  "grupo": "Dados",
+  "noPacote": true,
+  "fonte": "src/ds/Tabela.jsx"
+ },
+ {
+  "nome": "Sigla",
+  "grupo": "Dados",
+  "noPacote": true,
+  "fonte": "src/ds/Sigla.jsx"
+ },
+ {
+  "nome": "TextoCortado",
+  "grupo": "Dados",
+  "noPacote": true,
+  "fonte": "src/ds/TextoCortado.jsx"
+ },
+ {
+  "nome": "ListaDeValores",
+  "grupo": "Dados",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.kvl, linhas 367 a 370)"
+ },
+ {
+  "nome": "LinhaDoTempo",
+  "grupo": "Dados",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.tl, .tle, .tt2, .ax e .tlc, linhas 380 a 387)"
+ },
+ {
+  "nome": "Indicador",
+  "grupo": "Dados",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.kp, linhas 353 a 361; .trn, linhas 522 a 528)"
+ },
+ {
+  "nome": "Grafico",
+  "grupo": "Dados",
+  "noPacote": false,
+  "fonte": "src/ds/pecas.css (.br, linhas 371 a 379; .chart, .htip e .efl, linhas 506 a 521) e src/telas/T09-violacoes-e-ocorrencias/pecas/PorHora.jsx"
+ },
+ {
+  "nome": "ToastHost",
+  "grupo": "Retorno",
+  "noPacote": true,
+  "fonte": "src/ds/Toast.jsx"
+ },
+ {
+  "nome": "Estado",
+  "grupo": "Retorno",
+  "noPacote": true,
+  "fonte": "src/ds/Estados.jsx"
+ },
+ {
+  "nome": "Pedido",
+  "grupo": "Retorno",
+  "noPacote": true,
+  "fonte": "src/ds/Estados.jsx"
+ },
+ {
+  "nome": "DicaHost",
+  "grupo": "Retorno",
+  "noPacote": true,
+  "fonte": "src/ds/Dica.jsx"
+ },
+ {
+  "nome": "Modal",
+  "grupo": "Camadas",
+  "noPacote": true,
+  "fonte": "src/ds/Camadas.jsx"
+ },
+ {
+  "nome": "PainelLateral",
+  "grupo": "Camadas",
+  "noPacote": true,
+  "fonte": "src/ds/Camadas.jsx"
+ },
+ {
+  "nome": "FolhaDeBaixo",
+  "grupo": "Camadas",
+  "noPacote": true,
+  "fonte": "src/ds/Camadas.jsx"
+ },
+ {
+  "nome": "SairSemSalvar",
+  "grupo": "Camadas",
+  "noPacote": true,
+  "fonte": "src/ds/Camadas.jsx"
+ },
+ {
+  "nome": "Ancorado",
+  "grupo": "Camadas",
+  "noPacote": true,
+  "fonte": "src/ds/Ancorado.jsx"
+ },
+ {
+  "nome": "Mapa",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/Mapa.jsx, src/mapa/BaseDoMapa.jsx"
+ },
+ {
+  "nome": "ZoomDoMapa",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/ControlesDoMapa.jsx"
+ },
+ {
+  "nome": "BotaoDoMapa",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/ControlesDoMapa.jsx"
+ },
+ {
+  "nome": "TipoDeMapa",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/ControlesDoMapa.jsx"
+ },
+ {
+  "nome": "PainelDeCamadas",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/ControlesDoMapa.jsx"
+ },
+ {
+  "nome": "Veiculo",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/marcadores.jsx"
+ },
+ {
+  "nome": "Parada",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/marcadores.jsx"
+ },
+ {
+  "nome": "Uo",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/marcadores.jsx"
+ },
+ {
+  "nome": "Agrupamento",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/marcadores.jsx"
+ },
+ {
+  "nome": "Area",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/marcadores.jsx"
+ },
+ {
+  "nome": "Previsto",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/marcadores.jsx"
+ },
+ {
+  "nome": "Realizado",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/marcadores.jsx"
+ },
+ {
+  "nome": "CartaoNoMapa",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/CartaoNoMapa.jsx, src/mapa/ParadaNoCartao.jsx"
+ },
+ {
+  "nome": "BarraDoPlayer",
+  "grupo": "Mapa",
+  "noPacote": true,
+  "fonte": "src/mapa/BarraDoPlayer.jsx"
+ },
+ {
+  "nome": "Logo",
+  "grupo": "Marca",
+  "noPacote": true,
+  "fonte": "src/casca/Logo.jsx"
+ },
+ {
+  "nome": "Icone",
+  "grupo": "Marca",
+  "noPacote": true,
+  "fonte": "src/ds/Icone.jsx"
+ }
+]

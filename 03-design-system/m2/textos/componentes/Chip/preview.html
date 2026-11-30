@@ -1,0 +1,67 @@
+<!-- @dsCard group="Filtros" height=290 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Chip</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var B = M.mock.base;
+  var UCS = B.ucs.map(function (u) { return { valor: u.id, rotulo: u.nome, curto: u.sigla }; });
+  var UOS = B.uos.map(function (u) { return { valor: u.id, rotulo: u.nome }; });
+  // os status da Gestão de viagens, na ordem do filtro (T08, src/telas/T08-gestao-de-viagens/dados.js:24-34)
+  var STATUS = [['nao_iniciada', 'Não iniciada'], ['em_andamento', 'Em andamento'], ['concluida', 'Concluída'], ['nao_finalizada', 'Não finalizada'], ['estourou_horario', 'Estourou horário'], ['cancelada', 'Cancelada']]
+    .map(function (s) { return { valor: s[0], rotulo: s[1] }; });
+  var ROTAS = M.mock.rotas.rotas.slice(0, 6).map(function (r) { return { valor: r.codigo, rotulo: r.codigo + ' · ' + r.nome, chip: r.codigo }; });
+
+  // um chip parado, num estado
+  function Parado(p) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0, gridColumn: p.largo ? 'span 2' : undefined } },
+      h('span', { className: 'fh' }, p.legenda),
+      h('div', { style: { display: 'flex' } },
+        h(M.Chip, { f: p.f, aoMudar: function () {}, aberto: !!p.aberto, setAberto: function () {}, curta: p.curta, sigla: p.sigla !== false })));
+  }
+
+  // um chip vivo: o chip, o popover ancorado nele e o conteúdo do tipo, como o ChipComPop da barra (Filtros.jsx:129-140), com a lista na largura do que mostra
+  function Vivo(p) {
+    var a = React.useState(false); var aberto = a[0]; var setAberto = a[1];
+    var v = React.useState(p.f.valor); var valor = v[0]; var setValor = v[1];
+    var ref = React.useRef(null);
+    var f = Object.assign({}, p.f, { valor: valor });
+    var muda = function (id, x) { setValor(x); };
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0 } },
+      h('span', { className: 'fh' }, p.legenda),
+      h('div', { style: { display: 'flex' } },
+        h(M.Chip, { f: f, aoMudar: muda, aberto: aberto, setAberto: setAberto, refChip: ref }),
+        h(M.Ancorado, { alvo: ref, aberto: aberto, aoFechar: function () { setAberto(false); }, className: 'pop', ajusta: true, rotulo: p.f.rotulo },
+          h(M.ConteudoDoFiltro, { f: f, aoMudar: muda, aoFechar: function () { setAberto(false); } }))));
+  }
+
+  var grade = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--space-4) var(--space-3)', padding: 'var(--space-4)', alignItems: 'start' };
+
+  function Previa() {
+    return h('div', { style: grade },
+      h(Parado, { legenda: 'Vazio', f: { id: 'rota', rotulo: 'Rota', tipo: 'multipla', valor: [], opcoes: ROTAS } }),
+      h(Parado, { legenda: 'Com valor', f: { id: 'status', rotulo: 'Status', tipo: 'multipla', valor: ['concluida'], opcoes: STATUS } }),
+      h(Parado, { legenda: 'Múltipla com mais de um', f: { id: 'status2', rotulo: 'Status', tipo: 'multipla', valor: ['em_andamento', 'concluida'], opcoes: STATUS } }),
+      h(Parado, { legenda: 'Aberto', aberto: true, f: { id: 'rota2', rotulo: 'Rota', tipo: 'multipla', valor: [], opcoes: ROTAS } }),
+      h(Parado, { legenda: 'Data com valor', f: { id: 'data', rotulo: 'Data', tipo: 'data', valor: '2026-09-17' } }),
+      h(Parado, { legenda: 'Período com valor', largo: true, f: { id: 'periodo', rotulo: 'Período', tipo: 'periodo', valor: { ini: '2026-09-16', fim: '2026-09-17' } } }),
+      h(Parado, { legenda: 'Bloqueado', f: { id: 'uo', rotulo: 'UO', tipo: 'uo', valor: null, opcoes: UOS, bloqueado: 'Escolha a unidade de controle primeiro' } }),
+      h(Parado, { legenda: 'UC com o nome inteiro (na barra, quando cabe)', largo: true, sigla: false, f: { id: 'uc', rotulo: 'UC', tipo: 'uc', valor: UCS[0].valor, opcoes: UCS } }),
+      h(Parado, { legenda: 'UC com a sigla', f: { id: 'uc2', rotulo: 'UC', tipo: 'uc', valor: UCS[0].valor, opcoes: UCS } }),
+      h(Parado, { legenda: 'UC curta (celular)', curta: true, f: { id: 'uc3', rotulo: 'UC', tipo: 'uc', valor: UCS[0].valor, opcoes: UCS } }),
+      h(Vivo, { legenda: 'Vivo: clique e escolha', f: { id: 'uso', rotulo: 'Uso', tipo: 'unica', valor: null, opcoes: [{ valor: 'operacao', rotulo: 'Área de operação' }, { valor: 'proibida', rotulo: 'Área proibida' }] } })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

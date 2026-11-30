@@ -1,0 +1,52 @@
+<!-- @dsCard group="Marca" height=172 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Logo</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+
+  // a Logo relê as cores quando o endereço muda (no app, o tema mora no endereço); aqui o tema vem do data-theme da
+  // página, então a prévia remonta a peça quando ele troca
+  function useTema() {
+    var s = useState(document.documentElement.getAttribute('data-theme') || 'escuro');
+    useEffect(function () {
+      var r = document.documentElement;
+      var o = new MutationObserver(function () { s[1](r.getAttribute('data-theme') || 'escuro'); });
+      o.observe(r, { attributes: true, attributeFilter: ['data-theme'] });
+      return function () { o.disconnect(); };
+    }, []);
+    return s[0];
+  }
+
+  // a faixa do topo da sidebar (232) e da gaveta (264), como a Sidebar monta (casca/Casca.jsx)
+  function Faixa(props) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } },
+      e('span', { className: 'lab' }, props.rotulo),
+      e('div', { className: 'sb-raiz', style: { width: props.largura, flex: 'none', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', overflow: 'hidden' } },
+        e('div', { className: 'sb-logo', style: { borderBottom: 0 } }, e(M2.Logo, { key: props.tema }))));
+  }
+
+  function Vitrine() {
+    var tema = useTema();
+    return e('div', { style: { padding: 'var(--space-6)', background: 'var(--background)', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' } },
+      e('div', { style: { display: 'flex', gap: 'var(--space-6)', flexWrap: 'wrap', alignItems: 'flex-start' } },
+        e(Faixa, { rotulo: 'Sidebar · 232', largura: 'var(--sidebar-w)', tema: tema }),
+        e(Faixa, { rotulo: 'Gaveta · 264', largura: '264px', tema: tema })),
+      e('span', { className: 'gd' }, 'A marca mobs2 em --logo-mark · 88 de largura · alt "mobs2"')
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

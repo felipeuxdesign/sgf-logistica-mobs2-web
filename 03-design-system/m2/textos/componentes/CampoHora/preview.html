@@ -1,0 +1,50 @@
+<!-- @dsCard group="Campos" height=284 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>CampoHora</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  // a R-014 (BH Sul · carteira A) sai às 06:00 e volta até 12:40 (rotas.json)
+  var ROTA = M2.mock.rotas.rotas[0];
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  function Vitrine() {
+    var a = useState(ROTA.inicio); var inicio = a[0], setInicio = a[1];
+    var b = useState('05:30'); var fim = b[0], setFim = b[1];
+    var c = useState(null); var horario = c[0], setHorario = c[1];
+    var d = useState(null); var replay = d[0], setReplay = d[1];
+    var erroFim = fim && inicio && fim <= inicio ? 'O fim vem depois do início' : null;
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-6) var(--space-5)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'Preenchido, com a ajuda' },
+        h(M2.CampoHora, { rotulo: 'Início', obrigatorio: true, valor: inicio, aoMudar: setInicio, ajuda: 'Saída da unidade organizacional. Os horários dos locais partem daqui.' })),
+      h(Exemplo, { legenda: 'Erro de comparação, vindo da tela' },
+        h(M2.CampoHora, { rotulo: 'Fim', obrigatorio: true, valor: fim, aoMudar: setFim, erro: erroFim, ajuda: erroFim ? null : 'Retorno limite à unidade organizacional.' })),
+      h(Exemplo, { legenda: 'Vazio: --:--' },
+        h(M2.CampoHora, { rotulo: 'Horário', valor: horario, aoMudar: setHorario })),
+      h(Exemplo, { legenda: 'Foco: a hora marcada' },
+        h(M2.Campo, { rotulo: 'Hora inicial', obrigatorio: true, id: 'hora-replay' },
+          h(M2.EntradaDeHora, { id: 'hora-replay', valor: replay, obrigatorio: true, relogioAntes: true, focoInicial: true,
+            aoConfirmar: function (n) { if (n && n !== replay) setReplay(n); } }))),
+      h(Exemplo, { legenda: 'Desligado' },
+        h(M2.CampoHora, { rotulo: 'Hora final', valor: '23:59', desligado: true }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

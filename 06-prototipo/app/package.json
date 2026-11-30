@@ -1,0 +1,28 @@
+{
+  "name": "sgf-logistica-web-prototipo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "amostras": "node scripts/copiar-recursos.mjs",
+    "dev": "npm run amostras && vite",
+    "build": "npm run amostras && vite build",
+    "preview": "vite preview --port 4173",
+    "gate": "node ../../04-dados/gate/gate.mjs",
+    "varredura": "node testes/varredura-tokens.mjs",
+    "fidelidade": "node testes/fidelidade.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.460.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.2",
+    "read-excel-file": "5.8.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "pngjs": "7.0.0",
+    "vite": "5.4.21"
+  }
+}

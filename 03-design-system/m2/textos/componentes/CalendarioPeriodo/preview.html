@@ -1,0 +1,64 @@
+<!-- @dsCard group="Campos" height=1210 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>CalendarioPeriodo</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+  var useRef = React.useRef;
+  var R = M2.relogio;
+  var LOG = M2.mock.log;
+  // a largura do período aberto (LARGURA_DO_PERIODO, Calendario.jsx:90): os atalhos 160 e o mês 280 com 20 de cada lado, e a borda
+  var LARGURA = 482;
+
+  function Exemplo(props) {
+    return h('div', { ref: props.refRaiz, style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  // a camada como o Ancorado monta (className "pop", role dialog, a largura do período), aqui presa na página
+  function Camada(props) {
+    return h('div', { className: 'pop', role: 'dialog', 'aria-label': 'Período', style: { width: props.largura } }, props.children);
+  }
+
+  function Vitrine() {
+    // o Log abre em ontem e hoje, até 90 dias (log.json, periodo_padrao)
+    var a = useState({ ini: LOG.periodo_padrao.inicio, fim: LOG.periodo_padrao.fim }); var log = a[0], setLog = a[1];
+    // o Replay: até 7 dias, de hoje (T06)
+    var b = useState({ ini: R.HOJE, fim: R.HOJE }); var rep = b[0], setRep = b[1];
+    var c = useState({ ini: R.somaDias(R.HOJE, -6), fim: R.HOJE }); var cel = c[0], setCel = c[1];
+    var refMeio = useRef(null);
+    // o primeiro clique do Replay, num dia 12 dias antes de hoje: o rodapé pede o último dia e o limite risca o que passa de 7
+    useEffect(function () {
+      var t = setTimeout(function () {
+        var d = refMeio.current && refMeio.current.querySelector('[aria-label="' + M2.formatos.data(R.somaDias(R.HOJE, -12)) + '"]');
+        if (d) d.click();
+      }, 30);
+      return function () { clearTimeout(t); };
+    }, []);
+    var nada = function () {};
+    return h('div', { style: { padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+      h(Exemplo, { legenda: 'Log, até 90 dias: os seis atalhos, o intervalo marcado e o rodapé que confirma' },
+        h(Camada, { largura: LARGURA }, h(M2.CalendarioPeriodo, { valor: log, aoMudar: setLog, aoFechar: nada, limiteDias: LOG.periodo_padrao.limite_dias }))),
+      h(Exemplo, { legenda: 'Replay, até 7 dias, depois do primeiro clique: só os atalhos que cabem no limite', refRaiz: refMeio },
+        h(Camada, { largura: LARGURA }, h(M2.CalendarioPeriodo, { valor: rep, aoMudar: setRep, aoFechar: nada, limiteDias: M2.mock.replay.limites.dias }))),
+      h(Exemplo, { legenda: 'Onde os atalhos não cabem do lado (abaixo de 480, a folha do celular): eles sobem' },
+        h('div', { style: { width: 343, padding: 'var(--space-4)', boxSizing: 'border-box' }, className: 'pop' },
+          h(M2.CalendarioPeriodo, { valor: cel, aoMudar: setCel, aoFechar: nada, limiteDias: LOG.periodo_padrao.limite_dias })))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

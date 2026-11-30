@@ -1,0 +1,40 @@
+<!-- @dsCard group="Navegação" height=924 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Gaveta</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+
+  // abre a gaveta ao montar, pra prévia mostrar ela aberta; o X, o véu e o Esc fecham, e o menu da topbar abre de novo
+  function AbreAoMontar() {
+    var g = M.useGlobal();
+    React.useEffect(function () { g.setGavetaAberta(true); }, []);
+    return null;
+  }
+
+  // a casca do tablet (App.jsx:66-85): a topbar com o menu antes do nome, e a gaveta por cima, com o véu.
+  // O transform segura a gaveta (position: fixed) dentro da moldura da prévia; a legenda fica fora dela, longe do véu.
+  function Previa() {
+    return h('div', { style: { height: '100vh', display: 'flex', flexDirection: 'column' } },
+      h('div', { style: { padding: 'var(--space-3) var(--space-4)', display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' } },
+        h('span', { className: 'fh' }, 'Abaixo de 1200 a sidebar vive na gaveta, por cima do conteúdo'),
+        h('span', { className: 'hl' }, 'O X, o véu e o Esc fecham; o menu antes do nome abre de novo.')),
+      h('div', { className: 'tela dtab', style: { flex: '1 1 0', minHeight: 0, height: 'auto', transform: 'translateZ(0)' } },
+        h('div', { className: 'tmain' }, h(M.Topo, { titulo: 'Ao vivo' })),
+        h(M.Gaveta, {}),
+        h(AbreAoMontar))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, { rota: '/ao-vivo' }, h(Previa)));
+})();
+</script>
+</body>
+</html>

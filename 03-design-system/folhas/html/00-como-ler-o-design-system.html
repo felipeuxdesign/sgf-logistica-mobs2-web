@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>00 · Como ler o design system</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../../05-recursos/fontes/inter.css">
+<style data-peca="leia-me">
+body{margin:0}
+.fl{box-sizing:border-box;padding:64px;background:#333333;color:#e9eaf3;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.fl *{box-sizing:border-box}
+.d0{display:flex;flex-direction:column;gap:56px}
+.d0-top{display:flex;flex-direction:column;gap:12px;padding-bottom:40px;border-bottom:1px solid #4d4d4d}
+.d0-eb{display:block;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#a6acf8}
+.d0-h1{margin:0;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.02em;color:#f5f5f5}
+.d0-lead{margin:4px 0 0;max-width:1100px;font-size:20px;line-height:30px;color:#bdbdbd}
+.d0-s{display:flex;flex-direction:column;gap:16px}
+.d0-n{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;color:#a6acf8}
+.d0-h{margin:-12px 0 0;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-.01em;color:#f5f5f5}
+.d0-p{margin:0;max-width:1100px;font-size:17px;line-height:28px;color:#e9eaf3}
+.d0-rows{margin:0;padding:0;list-style:none;border:1px solid #2c3150;border-radius:12px;background:#191c2e;overflow:hidden}
+.d0-rows>li,.d0-rows>div{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;padding:11px 24px;border-bottom:1px solid #2c3150;font-size:15px;line-height:24px}
+.d0-rows>li:last-child,.d0-rows>div:last-child{border-bottom:0}
+.d0-rows dt,.d0-rows b{font-weight:600;color:#e9eaf3}
+.d0-rows dd,.d0-rows span{margin:0;color:#9ba1ba}
+.d0-rows.t3>li{grid-template-columns:64px 460px minmax(0,1fr)}
+.d0-rows .cod{font-weight:700;color:#8b93f5;font-variant-numeric:tabular-nums}
+.d0-rows .grp{display:block;padding:10px 24px;background:#212540;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9ba1ba}
+.d0-passos{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.d0-passos li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;max-width:1100px;font-size:15px;line-height:24px;color:#9ba1ba}
+.d0-passos li b{color:#e9eaf3;font-weight:600}
+.d0-passos .k{width:28px;height:28px;border-radius:999px;background:rgba(139,147,245,.16);color:#8b93f5;font:700 13px/28px Inter,system-ui,sans-serif;text-align:center;margin-top:-2px}
+</style>
+<style data-peca="mesa-ds">.ds-caixa{display:flex;flex-direction:column;gap:16px;padding:24px;background:#0f1120;border-radius:12px}</style>
+</helmet>
+<div class="fl" style="width: 1920px; height: 2588px;"><div class="d0">
+
+<header class="d0-top">
+<span class="d0-eb">Folha 00 · SGF Logística web</span>
+<h1 class="d0-h1">Como ler o design system</h1>
+<p class="d0-lead">As peças, os tokens e as leis do SGF Logística web. Tudo é desenhado no escuro, que é a cara do produto, e o claro sai dos mesmos tokens.</p>
+</header>
+
+<section class="d0-s">
+<span class="d0-n">01</span>
+<h2 class="d0-h">O que tem nesta página</h2>
+<div class="ds-caixa">
+<p class="d0-p">As folhas ficam em duas fileiras, lidas da esquerda para a direita: em cima o sistema, que vale para qualquer tela; embaixo o produto. O número de cada folha segue essa ordem, e elas se juntam em quatro famílias:</p>
+<dl class="d0-rows">
+<div><dt>Base · 01 a 06</dt><dd>o que vale em toda tela: os tokens, o tema claro com o contraste, os ícones, a casca das telas e as leis</dd></div>
+<div><dt>Componentes · 07 a 10</dt><dd>as peças de uso geral: filtros, botões e menus; campos, seleção e navegação; status, retorno e sobreposições; tabelas e dados</dd></div>
+<div><dt>Peças do produto · 11 a 15</dt><dd>o que só o SGF Logística tem: o mapa, os indicadores, os relatórios, a Programação e o assistente de Nova área</dd></div>
+<div><dt>Aplicação · 16 a 21</dt><dd>o sistema em uso: o filtro de cada tela, o tablet e o celular, os documentos em PDF, os dois temas lado a lado e o movimento</dd></div>
+</dl>
+<p class="d0-p">Comece pelas leis, na 06: quando surgir dúvida no desenho ou no código, a lei decide. As telas estão nas páginas Web · Telas, que abre com a T00, e Web · Responsivo, que abre com a R00.</p>
+<p class="d0-p">Para quem lê o código das folhas, inclusive a IA antes de desenhar uma tela: o cinza da folha e o texto fora das caixas, inclusive o azul do número da folha, são do canvas, não do produto. As cores do produto estão nos tokens da 01 e dentro das caixas; é delas que a tela sai.</p>
+</div>
+</section>
+
+<section class="d0-s">
+<span class="d0-n">02</span>
+<h2 class="d0-h">As folhas, na ordem</h2>
+<div class="ds-caixa">
+<ul class="d0-rows t3">
+<li class="grp">Base</li>
+<li><span class="cod">01</span><b>Fundamentos e tokens</b><span>as cores por papel, o tipo, o espaço, as medidas, o raio, a sombra, o vidro e o movimento</span></li>
+<li><span class="cod">02</span><b>Tema claro e contraste</b><span>a paleta no claro, o mesmo trecho nos dois temas e o contraste de cada par que aparece em tela</span></li>
+<li><span class="cod">03</span><b>Iconografia</b><span>as regras e os ícones de navegação, ação, interface, domínio, mapa e replay, e retorno</span></li>
+<li><span class="cod">04</span><b>Layout · quadros e casca no computador</b><span>os quadros de desenho, o que muda entre eles, onde rola, a casca em 1440 × 1024, a sidebar, a topbar de detalhe e o menu da conta</span></li>
+<li><span class="cod">05</span><b>Layout · casca no tablet e no celular, e em uso</b><span>a casca no tablet e no celular, e cada peça dela nos quatro estados</span></li>
+<li><span class="cod">06</span><b>Leis</b><span>as leis visuais e as de produto, cada uma com o porquê, e o vocabulário</span></li>
+<li class="grp">Componentes</li>
+<li><span class="cod">07</span><b>Componentes · filtros, botões e menus</b><span>a toolbar, o chip, data e período, o Mais filtros, o botão e os menus</span></li>
+<li><span class="cod">08</span><b>Componentes · campos, seleção e navegação</b><span>os campos, a hora, a lista de escolha, o envio de arquivo, a seleção, as abas, a paginação, as etapas e a barra de rolagem</span></li>
+<li><span class="cod">09</span><b>Componentes · status, retorno e sobreposições</b><span>o status, a etiqueta, o aviso, o toast, a dica, os estados do conteúdo, o modal e o painel lateral</span></li>
+<li><span class="cod">10</span><b>Componentes · tabelas e dados</b><span>a tabela, a altura das linhas, a tabela na tela de lista e a paginação, a tabela no celular, os indicadores e as listas de leitura</span></li>
+<li class="grp">Peças do produto</li>
+<li><span class="cod">11</span><b>Mapa</b><span>o mapa ao vivo em Belo Horizonte, os marcadores, as camadas, a legenda, o painel do CD, os estados e o estilo no Google Maps</span></li>
+<li><span class="cod">12</span><b>Mapa nas telas</b><span>o mapa no Replay, no Controle de passagem, em painel, no trecho do alerta, na sequência da rota e nas áreas</span></li>
+<li><span class="cod">13</span><b>Peças · indicadores, relatórios e fotos</b><span>os gráficos, o cartão de turno, o cartão de relatório, as fotos da entrega, os favoritos, os locais salvos e o lote</span></li>
+<li><span class="cod">14</span><b>Peças · Programação e importação</b><span>a barra do dia, o conflito na escala e a validação da importação</span></li>
+<li><span class="cod">15</span><b>Peças · Nova área e marcas de campo</b><span>os passos do assistente de Nova área e as marcas de informado e corrigido e de sugestão de condutor</span></li>
+<li class="grp">Aplicação</li>
+<li><span class="cod">16</span><b>Filtros nas telas</b><span>a toolbar quando não cabe, o Mais filtros aberto, o filtro de cada tela e o pedido do filtro que falta</span></li>
+<li><span class="cod">17</span><b>Tablet e celular</b><span>a mesma tela em 1024 × 768 e em 390 × 844: o toque, o que cada peça vira, o que fica no computador e a lista e o filtro no celular</span></li>
+<li><span class="cod">18</span><b>Documentos</b><span>os PDFs dos Relatórios: o relatório em tabela, o boletim de viagem e as regras do papel</span></li>
+<li><span class="cod">19</span><b>Claro e escuro · o mapa e as peças</b><span>o mapa nos dois temas, o que vai por cima, o que a conferência mudou, a sombra, o vidro e o véu</span></li>
+<li><span class="cod">20</span><b>Claro e escuro · as telas inteiras</b><span>as telas inteiras nos dois temas, lado a lado, e o que o código precisa para trocar o tema</span></li>
+<li><span class="cod">21</span><b>Movimento</b><span>as leis do movimento, os tokens, doze amostras ao vivo, a tabela peça por peça, o que não anima e o que o código precisa</span></li>
+</ul>
+</div>
+</section>
+
+<section class="d0-s">
+<span class="d0-n">03</span>
+<h2 class="d0-h">Como a página cresce</h2>
+<div class="ds-caixa">
+<ol class="d0-passos">
+<li><span class="k" aria-hidden="true">1</span><span><b>Peça nova entra na folha da família dela</b>, antes de ir para a tela.</span></li>
+<li><span class="k" aria-hidden="true">2</span><span><b>Folha que passa de 7.000 de altura vira duas, pelo assunto</b>, cada uma com o nome do que tem. Nunca "parte 2". O canvas aceita até 8.000; a folga é para a próxima peça.</span></li>
+<li><span class="k" aria-hidden="true">3</span><span><b>Folha nova entra no fim da família dela.</b> Se o número sair da ordem, as folhas seguintes e as citações, como "na 16", mudam junto.</span></li>
+<li><span class="k" aria-hidden="true">4</span><span><b>Cinza em volta, produto dentro.</b> O título e o nome de cada grupo ficam no cinza, em cor neutra; o resto do grupo vai para a caixa com o fundo do produto.</span></li>
+</ol>
+</div>
+</section>
+
+</div></div>
+</x-dc>
+</body>
+</html>

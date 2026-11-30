@@ -1,0 +1,180 @@
+/* T05 · Ao vivo: o painel de 320 colado na esquerda e o mapa sangrando (tela.md, Chrome; folha 11). As medidas são as dos
+   quadros (02-telas/T05-ao-vivo/quadros); toda cor, espaço, raio, sombra e duração vem dos tokens. Todo seletor começa
+   pela raiz da tela (.t05), porque o CSS de uma tela fica carregado quando se vai pra outra. */
+
+/* ---------- o painel ---------- */
+.t05 .t05-painel { width: 320px; flex: 0 0 320px; min-height: 0; overflow: hidden; }
+.t05 .t05-cabeca { flex: 0 0 auto; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+.t05 .t05-busca input { padding-right: 30px; }
+.t05 .t05-busca-x { position: absolute; right: var(--space-1); top: var(--space-1); width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--muted-foreground); cursor: pointer; }
+@media (hover: hover) { .t05 .t05-busca-x:hover { background: var(--surface-muted); color: var(--foreground); } }
+
+/* as abas: a linha de 48 do quadro, com o traço que desliza (movimento.md · Abas: 180) */
+.t05 .t05-abas { position: relative; }
+.t05 .t05-abas > .tab { margin: 0; border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+.t05 .t05-abas > .tab.on::after { display: none; }
+.t05 .t05-traco { left: var(--space-2); width: calc(50% - var(--space-4)); }
+
+/* a lista que rola (C-211): a barra do navegador, pintada, dentro do painel; o respiro da direita cede a largura dela */
+.t05 .t05-lista { flex: 1; min-height: 0; position: relative; }
+.t05 .t05-lista .trow, .t05 .t05-lista .tgrp { padding-right: calc(var(--space-4) - var(--t05-barra, 0px)); }
+/* a linha do grupo presa no topo enquanto os ativos dele passam, com o fio embaixo só enquanto presa (C-215) */
+.t05 .t05-grupo > .tgrp { position: sticky; top: 0; z-index: 2; background: var(--surface); cursor: pointer; }
+.t05 .t05-grupo > .tgrp.presa { border-top-width: 0; }
+.t05 .t05-grupo > .tgrp.presa::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--border); }
+.t05 .t05-seta { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+
+/* a linha do ativo: a linha inteira abre o cartão; a caixa marca */
+.t05 .t05-linha { cursor: pointer; }
+.t05 .t05-linha-alvo { display: block; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.t05 .t05-linha-alvo:focus-visible { outline: none; }
+.t05 .t05-linha:has(.t05-linha-alvo:focus-visible) { outline: var(--focus-ring); outline-offset: -2px; }
+@media (hover: hover) {
+  .t05 .t05-linha:hover { background: var(--surface-muted); }
+  .t05 .t05-linha.on:hover { background: var(--primary-soft); }
+}
+
+/* a caixa como botão, com a cara do quadro */
+.t05 button.ck { padding: 0; background: transparent; cursor: pointer; }
+.t05 button.ck.on, .t05 button.ck.pt { background: var(--primary); }
+@media (hover: hover) { .t05 button.ck.on:hover, .t05 button.ck.pt:hover { background: var(--primary); border-color: var(--primary); } }
+
+/* o rodapé da contagem */
+.t05 .t05-rodape { margin-top: auto; display: flex; align-items: center; justify-content: space-between; height: 48px; flex: 0 0 48px; padding: 1px var(--space-2) 0 var(--space-4); border-top: 1px solid var(--border); font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.t05 .t05-rodape b { color: var(--foreground); font-weight: 600; }
+
+/* ---------- o mapa e o que vai por cima ---------- */
+.t05-desk { --t05-reserva: 160px; }
+.t05-tab { --t05-reserva: 150px; }
+.t05-mob { --t05-reserva: 128px; }
+.t05 .t05-sobre { position: absolute; inset: 0; pointer-events: none; }
+.t05 .t05-sobre > * { pointer-events: auto; }
+.t05 .t05-sobre > .t05-nada-reserva, .t05 .t05-sobre > .t05-folha-reserva, .t05 .t05-sobre > .t05-medidores { pointer-events: none; }
+
+/* a contagem: numa linha (computador e tablet) ou quebrada (celular) */
+.t05 .t05-cont { position: absolute; left: var(--space-4); top: var(--space-4); display: flex; align-items: center; gap: 14px; height: 38px; padding: 0 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.t05 .t05-sep { width: 1px; height: 16px; background: var(--glass-divider); }
+.t05 .t05-atualiza { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); }
+/* quebrada, a contagem para a 8 do cartão Camadas (o arranjo do Replay, piloto 33); no celular, a 62 da coluna */
+.t05 .t05-cont-quebrada { left: var(--space-4); right: var(--t05-cont-dir, calc(62px + 224px + var(--space-2))); height: auto; flex-wrap: wrap; column-gap: var(--space-3); row-gap: var(--space-1); padding: var(--space-2) var(--space-3); line-height: 20px; }
+.t05-mob .t05-cont-quebrada { left: var(--space-3); right: 62px; top: var(--space-3); }
+.t05 .t05-quebra { flex: 0 0 100%; height: 0; }
+.t05 .t05-medidores { position: absolute; left: -9999px; top: 0; visibility: hidden; }
+.t05 .t05-medidores .t05-cont { position: static; display: inline-flex; width: max-content; }
+.t05 .t05-aviso { position: absolute; box-sizing: border-box; padding: var(--space-2) var(--space-3); box-shadow: var(--shadow-sm); }
+/* da largura da contagem, que encolhe em degraus: quando estreita, o texto quebra entre as duas frases, nunca no meio */
+.t05 .t05-aviso .t05-frase { display: inline-block; }
+
+/* os botões do mapa medem 38 (C-21), em primary enquanto o que abrem está aberto. No computador e no tablet, o arranjo
+   do Replay (C-226, piloto 33): o Painel do CD no canto de cima, o cartão Camadas ao lado dele, e no pé o zoom com a mira
+   na borda (C-228), com a Legenda e o Mapa | Satélite ao lado. No celular, a coluna de sempre (folha 17) */
+/* o botão é a peça comum (BotaoDoMapa, .bt-mapa no ds/extras.css, C-228): o desenho, o aceso, o hover e o alvo de toque;
+   aqui, só o lugar */
+.t05 .t05-bt { position: absolute; right: var(--space-4); }
+.t05 .t05-bt-cd { top: var(--t05-par, var(--space-4)); }
+.t05 .t05-camadas-m2 { right: 62px; top: var(--t05-par, var(--space-4)); }
+.t05 .t05-zoom { position: absolute; right: var(--space-4); bottom: var(--space-10); }
+.t05 .t05-pe { position: absolute; right: 62px; bottom: var(--space-10); display: flex; align-items: flex-end; gap: var(--space-2); pointer-events: none; }
+.t05 .t05-pe > * { pointer-events: auto; }
+.t05 .t05-pe > .tipo-mapa { position: static; }
+.t05-mob .t05-bt { right: var(--space-3); }
+.t05-mob .t05-bt-cd { top: 182px; }
+.t05-mob .t05-bt-camadas { top: 134px; }
+
+/* a legenda: o botão embaixo à direita, a 40 da borda, e o cartão aberto em cima dele */
+/* a caixa da legenda tem 4 a mais à esquerda e em cima: é a que os nomes do mapa evitam (calibrada nos quadros do tablet) */
+.t05 .t05-sobre > .t05-legenda-caixa { position: absolute; right: var(--space-4); bottom: var(--space-10); padding: var(--space-1) 0 0 var(--space-1); pointer-events: none; }
+.t05-mob .t05-sobre > .t05-legenda-caixa { right: var(--space-3); bottom: calc(var(--t05-folha) + 34px); }
+.t05 .t05-legenda-caixa > * { pointer-events: auto; }
+.t05 .t05-legenda-bt { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); height: 38px; margin: 0; padding: 0 var(--space-3); font-size: 13px; font-weight: 500; color: var(--foreground); cursor: pointer; }
+.t05 .t05-legenda { position: relative; width: 392px; padding: 6px 14px var(--space-3); display: flex; flex-direction: column; gap: 2px; }
+.t05 .t05-atrib-reserva { position: absolute; right: var(--space-2); bottom: 20px; width: 163px; height: var(--space-1); pointer-events: none; }
+.t05-mob .t05-atrib-reserva { bottom: calc(var(--t05-folha) + 20px); }
+.t05 .t05-legenda-cabeca { display: flex; align-items: center; justify-content: space-between; height: 32px; margin: 0 -6px 0 0; padding: 0; border: 0; background: transparent; color: var(--foreground); font-size: 13px; font-weight: 600; cursor: pointer; }
+.t05-mob .mapa-atribuicao { bottom: calc(var(--t05-folha) + 6px); }
+
+/* o cartão do ativo: 288, preso embaixo à esquerda (C-22) */
+.t05 .t05-cartao { position: absolute; left: var(--space-4); bottom: var(--space-10); width: 288px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); display: flex; flex-direction: column; }
+.t05 .t05-cartao-cabeca { display: flex; align-items: flex-start; gap: 10px; }
+.t05 .t05-cartao-quem { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; }
+.t05 .t05-cartao-motorista { color: var(--foreground); display: inline-flex; align-items: center; gap: 6px; }
+.t05 .t05-cartao-kvl { grid-template-columns: 96px minmax(0, 1fr); margin: 0; padding: 0 var(--space-3); font-size: 12px; line-height: 16px; }
+.t05 .t05-cartao-pe { display: flex; gap: var(--space-2); padding: var(--space-3); border-top: 1px solid var(--border); margin-top: var(--space-1); }
+.t05 .t05-alerta { margin: var(--space-3) var(--space-3) 0; padding: var(--space-2) var(--space-3); }
+.t05 .t05-cartao-mob { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); border: 1px solid var(--border); border-radius: 16px 16px 0 0; box-shadow: var(--shadow-md); display: flex; flex-direction: column; }
+.t05 .t05-alca-cartao { display: flex; justify-content: center; padding: var(--space-2) 0 0; }
+.t05 .t05-alca-cartao i { width: 36px; height: 4px; border-radius: var(--radius-full); background: var(--border-strong); }
+
+/* o Painel do CD: embaixo do botão do canto, a 8 dele */
+.t05 .t05-cd { position: absolute; right: var(--space-4); top: calc(var(--t05-par, var(--space-4)) + 46px); width: 320px; display: flex; flex-direction: column; }
+.t05 .t05-cd-item { display: flex; flex-direction: column; gap: 2px; padding: 10px var(--space-3) var(--space-3); border-top: 1px solid var(--glass-brd); font-size: 13px; line-height: 18px; }
+.t05 .t05-cd-item .lo > svg { display: inline; }
+.t05 .t05-cd-patio { padding: 10px var(--space-3) var(--space-3); border-top: 1px solid var(--glass-brd); }
+.t05 .sg button[aria-disabled="true"] { cursor: default; }
+
+/* nada no mapa, carregando, o cartão da parada */
+.t05 .t05-nada, .t05 .t05-nada-reserva { position: absolute; left: 50%; top: calc((100% - var(--t05-folha, 0px) - var(--t05-reserva)) / 2); transform: translateX(-50%); width: 320px; }
+.t05 .t05-nada { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--space-5); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.t05 .t05-nada b { font-size: 14px; line-height: 22px; font-weight: 600; }
+.t05 .t05-nada span { font-size: 13px; line-height: 20px; color: var(--muted-foreground); }
+.t05 .t05-nada-reserva { height: var(--t05-reserva); }
+.t05-mob .t05-nada, .t05-mob .t05-nada-reserva { left: 24px; right: 74px; width: auto; transform: none; }
+.t05 .t05-carregando { position: absolute; left: 50%; top: calc((100% - var(--t05-folha, 0px) - 36px) / 2); transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--space-2); height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+.t05 .cartao-mapa { z-index: 3; }
+.t05 .t05-folha-reserva { position: absolute; left: 0; right: 0; bottom: 0; height: var(--t05-folha); }
+
+/* os marcadores: o veículo desliza em --dur-marker, linear, e gira pro rumo novo (P-09); o véu claro no mouse em cima;
+   o anel do foco do teclado; o alvo de toque de 44 com pointer: coarse (09-interacao/mapa.md) */
+.t05 .t05-vei, .t05 .t05-seta-vei { transition: transform var(--dur-marker) linear; }
+.t05 .t05-alvo-mapa { cursor: pointer; outline: none; }
+.t05 .t05-veu { display: none; }
+@media (hover: hover) { .t05 .t05-alvo-mapa:hover .t05-veu { display: inline; } }
+.t05 .t05-anel { display: none; fill: none; stroke: var(--primary); stroke-width: 2; }
+.t05 .t05-alvo-mapa:focus-visible .t05-anel { display: inline; }
+/* com o foco, o código do veículo sobe por cima do anel do foco (o do escolhido já está em cima do anel da seleção) */
+.t05 .t05-alvo-mapa:focus-visible .t05-nome:not(.alto) { transform: translateY(calc(-1 * var(--space-2))); }
+.t05 .t05-toque { display: none; fill: transparent; }
+
+/* ---------- o celular: o mapa inteiro e o painel na folha de baixo (folha 17) ---------- */
+.t05-mob .t05-painel { width: 100%; height: 100%; flex: none; background: transparent; border: 0; }
+.t05-mob .t05-folha-painel { transition: height var(--dur-slow) var(--ease); }
+.t05-mob .t05-folha-painel.arrastando { transition: none; }
+.t05 .t05-alca { width: 100%; margin: 0; border: 0; background: transparent; cursor: grab; touch-action: none; }
+.t05 .t05-alca-cima { cursor: grab; touch-action: none; }
+.t05 .t05-folha-cima { z-index: 7; }
+.t05 .t05-x-folha { width: 44px; height: 44px; }
+
+/* o alvo de toque (lei 8 do protótipo): 44 sem mudar o desenho */
+@media (pointer: coarse) {
+  .t05 .t05-toque { display: inline; }
+  .t05 .t05-seta::before { content: ""; position: absolute; inset: -14px; }
+  .t05 .t05-legenda-bt::before, .t05 .t05-legenda-cabeca::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
+  .t05 .t05-legenda-cabeca { position: relative; }
+  .t05 .t05-busca::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px; }
+  .t05 .t05-busca-x::before { content: ""; position: absolute; inset: -10px; }
+}
+
+/* ---------- a altura curta e o mapa estreito (10-responsividade/regras.md, A altura; C-22, C-35) ----------
+   o que abre por cima do mapa nunca passa dele: o cartão fica entre a contagem e a borda de baixo, com o meio rolando;
+   a legenda aberta, o Painel do CD e as Camadas rolam por dentro; no celular, as folhas não passam do teto (a coluna de
+   controles e a Legenda ficam sempre à vista) */
+.t05 .t05-cartao { max-height: calc(100% - var(--t05-topo, 16px) - var(--space-10)); }
+.t05 .t05-cartao > :not(.t05-cartao-kvl), .t05 .t05-cartao-mob > :not(.t05-cartao-kvl) { flex-shrink: 0; }
+.t05 .t05-cartao-kvl { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.t05 .t05-legenda { max-height: calc(100dvh - var(--bar-h) - var(--t05-topo, 16px) - var(--space-10) - var(--space-1)); overflow-y: auto; overscroll-behavior: contain; }
+.t05 .t05-cd { max-height: calc(100dvh - var(--bar-h) - var(--t05-par, var(--space-4)) - 46px - var(--space-4)); overflow-y: auto; overscroll-behavior: contain; }
+.t05-mob .t05-cartao-mob, .t05-mob .t05-folha-cima { max-height: var(--t05-teto); }
+.t05-mob .t05-folha-cima .shb { overflow-y: auto; overscroll-behavior: contain; }
+
+/* o celular deitado (até 480 de altura): a folha do painel à esquerda, com 360, e as que sobem por cima dela, da mesma
+   largura; o que vai por cima do mapa começa depois dela */
+.t05-lateral .t05-folha-painel, .t05-lateral .t05-folha-cima, .t05-lateral .t05-cartao-mob { right: auto; width: 360px; }
+.t05-lateral .t05-cont-quebrada { left: calc(var(--t05-folha-l) + var(--space-3)); }
+.t05-lateral .t05-nada, .t05-lateral .t05-nada-reserva { left: calc(var(--t05-folha-l) + 24px); }
+.t05-lateral .t05-carregando { left: calc(var(--t05-folha-l) + (100% - var(--t05-folha-l)) / 2); }
+.t05-lateral .t05-folha-reserva { top: 0; right: auto; width: var(--t05-folha-l); height: auto; }
+.t05-lateral .t05-nada, .t05-lateral .t05-nada-reserva { top: calc((100% - var(--t05-reserva)) / 2); }
+/* no celular, com a folha alta, a Legenda e a marca do Google vão pro lado da coluna de controles (nunca por cima dela) */
+.t05-junto .t05-sobre > .t05-legenda-caixa { right: 62px; }
+.t05-junto .map .mapa-atribuicao { right: 62px; }
+.t05-junto .t05-atrib-reserva { right: 62px; }

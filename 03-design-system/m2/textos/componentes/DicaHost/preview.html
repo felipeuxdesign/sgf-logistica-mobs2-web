@@ -1,0 +1,81 @@
+<!-- @dsCard group="Retorno" height=340 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Dica</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var useState = React.useState;
+  var DICA_KM = 'Km da rota quando a escala foi gerada. Mudança na rota vale da próxima escala em diante.';
+  var DETALHE = M2.mock.log.alteracoes[0].detalhe;
+
+  // o zoom do mapa (ZoomDoMapa, src/mapa/ControlesDoMapa.jsx): o Mais apaga no zoom máximo, e a dica diz por quê
+  function Zoom() {
+    var s = useState(2); var z = s[0]; var setZ = s[1];
+    var noMax = z >= 3; var noMin = z <= 0;
+    var dMais = M2.useDica(noMax ? 'Este é o zoom máximo' : 'Aproximar');
+    var dMenos = M2.useDica(noMin ? 'Este é o zoom mínimo' : 'Afastar');
+    var dCentro = M2.useDica('Centralizar');
+    return e('div', { className: 'gl', style: { alignSelf: 'flex-start' } },
+      e('div', { className: 'gz' },
+        e('button', Object.assign({ type: 'button', 'aria-label': 'Aproximar', 'aria-disabled': noMax || undefined, onClick: function () { if (!noMax) setZ(z + 1); } }, dMais), e(Icone, { de: I.Plus })),
+        e('button', Object.assign({ type: 'button', 'aria-label': 'Afastar', 'aria-disabled': noMin || undefined, onClick: function () { if (!noMin) setZ(z - 1); } }, dMenos), e(Icone, { de: I.Minus })),
+        e('button', Object.assign({ type: 'button', 'aria-label': 'Centralizar', onClick: function () { setZ(2); } }, dCentro), e(Icone, { de: I.Crosshair }))));
+  }
+
+  // o botão do lote apagado (T03): o clique não age, e a dica explica (P7)
+  function BotaoLote(props) {
+    var dica = M2.useDica(props.bloqueio || '');
+    return e('button', Object.assign({ type: 'button', className: 'bt s sm' + (props.bloqueio ? ' ds' : ''), 'aria-disabled': props.bloqueio ? 'true' : undefined },
+      props.bloqueio ? dica : {}), props.rotulo);
+  }
+
+  // o ícone de ajuda do cabeçalho da tabela (Tabela.jsx, .cab-i): focável, com o texto como nome
+  function AjudaDoCabecalho() {
+    var dica = M2.useDica(DICA_KM);
+    return e('span', { className: 'hc' }, 'Km previsto',
+      e('span', Object.assign({ className: 'cab-i', tabIndex: 0, 'aria-label': DICA_KM }, dica), e(Icone, { de: I.Info, t: 14 })));
+  }
+
+  function Grupo(props) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', minWidth: 0 } }, e('span', { className: 'fh' }, props.legenda), props.children);
+  }
+
+  function Vitrine() {
+    var pag = M2.paginar(new Array(193).fill(0), null, 1);
+    return e('div', { style: { padding: 'var(--space-4)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 'var(--space-6)', alignItems: 'start' } },
+      e(Grupo, { legenda: 'A aparência (fixa, pra ver)' },
+        // a bolha fica centrada em cima do alvo (Dica.jsx:51-55)
+        e('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', alignSelf: 'flex-start', gap: 'var(--space-1)' } },
+          e('div', { className: 'dica', role: 'tooltip' }, 'Este é o zoom máximo'),
+          e('div', { className: 'gl' }, e('div', { className: 'gz' },
+            e('button', { type: 'button', 'aria-label': 'Aproximar', 'aria-disabled': true }, e(Icone, { de: I.Plus })))))),
+      e(Grupo, { legenda: 'O zoom do mapa: o nome; no máximo, o porquê' }, e(Zoom)),
+      e(Grupo, { legenda: 'O bloqueado explica: o clique abre a dica' },
+        e('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' } },
+          e(BotaoLote, { rotulo: 'Trocar veículo', bloqueio: 'Escala que já saiu é só leitura' }),
+          e(BotaoLote, { rotulo: 'Trocar funcionário', bloqueio: 'Escala que já saiu é só leitura' }))),
+      e(Grupo, { legenda: 'A sigla e o ícone de ajuda do cabeçalho' },
+        e('div', { className: 'tw' }, e('table', { className: 'tbl' }, e('thead', null, e('tr', null,
+          e('th', null, e(M2.Sigla, { s: 'UO' })), e('th', { className: 'r' }, e(AjudaDoCabecalho))))))),
+      e(Grupo, { legenda: 'O texto cortado: a dica só quando cortou' },
+        e('div', { className: 'tw' }, e('table', { className: 'tbl', style: { tableLayout: 'fixed' } },
+          e('thead', null, e('tr', null, e('th', null, 'Detalhe'))),
+          e('tbody', null, e('tr', null, e('td', { className: 'wrap' }, e(M2.TextoCortado, { texto: DETALHE }))))))),
+      e(Grupo, { legenda: 'As setas: o nome, ou o lado que acabou' },
+        e('div', { style: { width: 230 } }, e(M2.Rodape, { total: pag.total, ini: pag.ini, fim: pag.fim, pagina: 1, paginas: pag.paginas, nome: 'registros', aoPagina: function () {} }))));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

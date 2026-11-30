@@ -1,0 +1,40 @@
+<!-- @dsCard group="Navegação" height=440 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Topo</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+
+  function Legenda(p) { return h('span', { className: 'fh' }, p.children); }
+
+  // a topbar dentro da casca, com a classe da faixa que o App põe na .tela (App.jsx:66): dtab no tablet, dmob no celular.
+  // O transform segura a gaveta (position: fixed) dentro da moldura de cada exemplo.
+  function Casca(p) {
+    return h('div', { className: 'tela ' + p.faixa, style: { height: 'auto', width: p.largura, maxWidth: '100%', transform: 'translateZ(0)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' } },
+      h('div', { className: 'tmain' }, h(M.Topo, { titulo: p.titulo }), h('div', { style: { height: 'var(--space-10)' } })));
+  }
+
+  function Previa() {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', padding: 'var(--space-4)' } },
+      h(Legenda, null, 'Tablet (.tela.dtab): o menu antes do nome; no computador, o menu não existe e o nome começa a 20 da borda'),
+      h(Casca, { faixa: 'dtab', titulo: 'Gestão de viagens' }),
+      h(Legenda, null, 'Celular (.tela.dmob): o nome em 16 e com a sobra da linha'),
+      h(Casca, { faixa: 'dmob', titulo: 'Violações e ocorrências', largura: 390 }),
+      h(Legenda, null, 'Celular, nome longo: corta com reticências'),
+      h(Casca, { faixa: 'dmob', titulo: 'Indicadores operacionais', largura: 240 }),
+      h(M.Gaveta, {})
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, { rota: '/gestao-de-viagens' }, h(Previa)));
+})();
+</script>
+</body>
+</html>

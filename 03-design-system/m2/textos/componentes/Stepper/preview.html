@@ -1,0 +1,39 @@
+<!-- @dsCard group="Campos" height=148 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Stepper</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  // a Tolerância da janela de atividade do CD Barreiro: 600 s, 10 min (parametros.json)
+  var TOL = Math.round(M2.mock.parametros.janelas_de_atividade.itens[0].tolerancia_s / 60);
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  function Vitrine() {
+    var a = useState(TOL); var tol = a[0], setTol = a[1];
+    var b = useState(0); var zero = b[0], setZero = b[1];
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 340px)', gap: 'var(--space-6) var(--space-5)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'No meio da faixa: o menos e o mais andam um passo' },
+        h(M2.Stepper, { rotulo: 'Tolerância', ajuda: 'Atraso aceito antes de virar alerta.', valor: tol, aoMudar: setTol, sufixo: 'min' })),
+      h(Exemplo, { legenda: 'No mínimo: o Diminuir apaga, e a dica diz o menor valor' },
+        h(M2.Stepper, { rotulo: 'Tolerância', ajuda: 'Atraso aceito antes de virar alerta.', valor: zero, aoMudar: setZero, sufixo: 'min' }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

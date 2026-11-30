@@ -1,0 +1,482 @@
+{
+ "Marca/logo-logistica-escuro.svg": {
+  "blob": "bdb5b04fe11120cd67764b89c66f18da",
+  "size": 10785,
+  "type": "image/svg+xml"
+ },
+ "Marca/logo-logistica-claro.svg": {
+  "blob": "486e359afd6ad2f15b1ee7929961fbb0",
+  "size": 10785,
+  "type": "image/svg+xml"
+ },
+ "Marca/mobs2-marca-escuro.svg": {
+  "blob": "0ceada7369fc573a99d4bf1fa031d50f",
+  "size": 4172,
+  "type": "image/svg+xml"
+ },
+ "Marca/mobs2-marca-claro.svg": {
+  "blob": "dd31cb401bc176d7bae3e8e2b9c66f77",
+  "size": 4172,
+  "type": "image/svg+xml"
+ },
+ "Icones/arrow-down.svg": {
+  "blob": "c51a1c66f473df4606ebb5c961643db2",
+  "size": 281,
+  "type": "image/svg+xml"
+ },
+ "Icones/arrow-up-down.svg": {
+  "blob": "84606b732cc2f12e69ab173e4f5c5d37",
+  "size": 339,
+  "type": "image/svg+xml"
+ },
+ "Icones/arrow-up.svg": {
+  "blob": "648f26a13e1d2dac953c5d6e6b4a3a82",
+  "size": 278,
+  "type": "image/svg+xml"
+ },
+ "Icones/ban.svg": {
+  "blob": "964c2c4d3b692ffd9117d4ffc8596bf3",
+  "size": 292,
+  "type": "image/svg+xml"
+ },
+ "Icones/bell.svg": {
+  "blob": "5202dd2a2bcc073eba18cb31cfec0d85",
+  "size": 324,
+  "type": "image/svg+xml"
+ },
+ "Icones/building-2.svg": {
+  "blob": "f1e85055e173df046f9d5d528f2204d1",
+  "size": 499,
+  "type": "image/svg+xml"
+ },
+ "Icones/calendar-clock.svg": {
+  "blob": "7dc6deb663b7f5f383d0e62ddaab2c4b",
+  "size": 457,
+  "type": "image/svg+xml"
+ },
+ "Icones/calendar-range.svg": {
+  "blob": "b3b4d3e1a4769f5ea1f1a627740f5496",
+  "size": 465,
+  "type": "image/svg+xml"
+ },
+ "Icones/calendar-x.svg": {
+  "blob": "a43589360e01869a92cd898313d8106b",
+  "size": 409,
+  "type": "image/svg+xml"
+ },
+ "Icones/calendar.svg": {
+  "blob": "3231b65686eee0713234263fd8f97200",
+  "size": 351,
+  "type": "image/svg+xml"
+ },
+ "Icones/camera.svg": {
+  "blob": "dc94e22010a09774ad1055ce4f7f6592",
+  "size": 366,
+  "type": "image/svg+xml"
+ },
+ "Icones/check.svg": {
+  "blob": "5c56c475bcc3af380814fe7ceb6d4289",
+  "size": 251,
+  "type": "image/svg+xml"
+ },
+ "Icones/chevron-down.svg": {
+  "blob": "cb9f9fc15465ee6a6574719f9a4b7736",
+  "size": 255,
+  "type": "image/svg+xml"
+ },
+ "Icones/chevron-left.svg": {
+  "blob": "fc430c5359da5c576903a38752850421",
+  "size": 257,
+  "type": "image/svg+xml"
+ },
+ "Icones/chevron-right.svg": {
+  "blob": "5dea8a3f193b6eeae27f6f9772b48a51",
+  "size": 257,
+  "type": "image/svg+xml"
+ },
+ "Icones/chevron-up.svg": {
+  "blob": "1b4ea30c4f5939272a24d876b8c7c1a4",
+  "size": 255,
+  "type": "image/svg+xml"
+ },
+ "Icones/chevrons-up-down.svg": {
+  "blob": "4195fb24995a30af1748f6f2995da54d",
+  "size": 290,
+  "type": "image/svg+xml"
+ },
+ "Icones/circle-alert.svg": {
+  "blob": "79f74c1eed49c28ea2c9bf04c72c47cc",
+  "size": 357,
+  "type": "image/svg+xml"
+ },
+ "Icones/circle-check.svg": {
+  "blob": "045935c974497126a7cb2c6defd6ba15",
+  "size": 296,
+  "type": "image/svg+xml"
+ },
+ "Icones/circle-off.svg": {
+  "blob": "a0df12b2ff481cf76f71219e857506ac",
+  "size": 354,
+  "type": "image/svg+xml"
+ },
+ "Icones/circle-x.svg": {
+  "blob": "6145ff88d5df41224891a88fb11fd6b7",
+  "size": 314,
+  "type": "image/svg+xml"
+ },
+ "Icones/clock-alert.svg": {
+  "blob": "383e435510b43c7bdd92510092bd9920",
+  "size": 359,
+  "type": "image/svg+xml"
+ },
+ "Icones/clock.svg": {
+  "blob": "ff6ed10ecdb50d543b792b1e8a7b97c6",
+  "size": 305,
+  "type": "image/svg+xml"
+ },
+ "Icones/copy.svg": {
+  "blob": "e0993c1c2bce27749941dbf08155b7f8",
+  "size": 352,
+  "type": "image/svg+xml"
+ },
+ "Icones/crosshair.svg": {
+  "blob": "c6bfb16374f0df5cdcf2af30a81557b9",
+  "size": 438,
+  "type": "image/svg+xml"
+ },
+ "Icones/download.svg": {
+  "blob": "c1b35a106927589aa2921456cce99f1c",
+  "size": 371,
+  "type": "image/svg+xml"
+ },
+ "Icones/ellipsis.svg": {
+  "blob": "b9a63cfc17a31c24f2ec57fa65591dc8",
+  "size": 337,
+  "type": "image/svg+xml"
+ },
+ "Icones/eye-off.svg": {
+  "blob": "df174c667981ff599dd217ac0e2e9894",
+  "size": 524,
+  "type": "image/svg+xml"
+ },
+ "Icones/eye.svg": {
+  "blob": "8945382a9b6d090ac100eac82f13f2e0",
+  "size": 374,
+  "type": "image/svg+xml"
+ },
+ "Icones/file-chart-column.svg": {
+  "blob": "32bd193caaae9d36247daa34db0fb3e8",
+  "size": 427,
+  "type": "image/svg+xml"
+ },
+ "Icones/file-spreadsheet.svg": {
+  "blob": "ac0bceb5a0d9343474c078c2db1b43a6",
+  "size": 448,
+  "type": "image/svg+xml"
+ },
+ "Icones/file-text.svg": {
+  "blob": "69b6c48344243a0106a848e46a7c3709",
+  "size": 416,
+  "type": "image/svg+xml"
+ },
+ "Icones/gauge.svg": {
+  "blob": "b8db2e3164dbbb8e4db60f08f8d922d7",
+  "size": 292,
+  "type": "image/svg+xml"
+ },
+ "Icones/grip-vertical.svg": {
+  "blob": "c12db7f85dc667b0e349c56f3479dc33",
+  "size": 455,
+  "type": "image/svg+xml"
+ },
+ "Icones/history.svg": {
+  "blob": "1f936d00a9b31123884494993c363789",
+  "size": 342,
+  "type": "image/svg+xml"
+ },
+ "Icones/image-off.svg": {
+  "blob": "b1eb9cdc1f9b05e77ba390d4f2d8dc2c",
+  "size": 543,
+  "type": "image/svg+xml"
+ },
+ "Icones/info.svg": {
+  "blob": "084d00b754dd9ad1d84eb33257828c3a",
+  "size": 311,
+  "type": "image/svg+xml"
+ },
+ "Icones/layers.svg": {
+  "blob": "e2381711933a2c2bc68fba177baea986",
+  "size": 469,
+  "type": "image/svg+xml"
+ },
+ "Icones/layout-dashboard.svg": {
+  "blob": "a9a1ba4905f75450887941687b073bdb",
+  "size": 445,
+  "type": "image/svg+xml"
+ },
+ "Icones/list-filter.svg": {
+  "blob": "5fc74bf885956de50d67957173852bb4",
+  "size": 301,
+  "type": "image/svg+xml"
+ },
+ "Icones/loader-circle.svg": {
+  "blob": "5c24b40c35c8e2fa8b36a74de3427e66",
+  "size": 271,
+  "type": "image/svg+xml"
+ },
+ "Icones/locate-fixed.svg": {
+  "blob": "f9782ce17b197815df2a6f3a06e0094a",
+  "size": 479,
+  "type": "image/svg+xml"
+ },
+ "Icones/lock.svg": {
+  "blob": "e12f2b64d3947f468d676f0b41d68577",
+  "size": 322,
+  "type": "image/svg+xml"
+ },
+ "Icones/log-out.svg": {
+  "blob": "c996b87f3805d33d2321327c86079629",
+  "size": 368,
+  "type": "image/svg+xml"
+ },
+ "Icones/mail.svg": {
+  "blob": "ea0b7346415934985723fa4dadffb21b",
+  "size": 331,
+  "type": "image/svg+xml"
+ },
+ "Icones/map-pin.svg": {
+  "blob": "bef47140e641ee494f867addb8381fe9",
+  "size": 377,
+  "type": "image/svg+xml"
+ },
+ "Icones/map-pinned.svg": {
+  "blob": "dc8b161b785e1ee408a737101ef1eec9",
+  "size": 506,
+  "type": "image/svg+xml"
+ },
+ "Icones/map.svg": {
+  "blob": "f469a189ce613de88ced6f32ee21d740",
+  "size": 530,
+  "type": "image/svg+xml"
+ },
+ "Icones/maximize-2.svg": {
+  "blob": "55300af3404a4b84cd18f93dfb034940",
+  "size": 400,
+  "type": "image/svg+xml"
+ },
+ "Icones/menu.svg": {
+  "blob": "cb44018f9a9c4f9bc0298f4859cf38db",
+  "size": 347,
+  "type": "image/svg+xml"
+ },
+ "Icones/milestone.svg": {
+  "blob": "b47e26caeafc7d49f89be53182d9ee6f",
+  "size": 408,
+  "type": "image/svg+xml"
+ },
+ "Icones/minimize-2.svg": {
+  "blob": "50ae0104f869aaaf3cd1632854e86f49",
+  "size": 404,
+  "type": "image/svg+xml"
+ },
+ "Icones/minus.svg": {
+  "blob": "724b47ac4ebc0750f5fa6f2d1ff5fecf",
+  "size": 244,
+  "type": "image/svg+xml"
+ },
+ "Icones/monitor.svg": {
+  "blob": "1ba0190d48f22b06de955ff2f44849de",
+  "size": 364,
+  "type": "image/svg+xml"
+ },
+ "Icones/moon.svg": {
+  "blob": "1eae37c23300129e5e575265cfb97325",
+  "size": 269,
+  "type": "image/svg+xml"
+ },
+ "Icones/navigation.svg": {
+  "blob": "ce2f65c2699fd17a885cf13471369550",
+  "size": 278,
+  "type": "image/svg+xml"
+ },
+ "Icones/octagon-pause.svg": {
+  "blob": "54bf405e4d1cca2a621857c86c05d44b",
+  "size": 530,
+  "type": "image/svg+xml"
+ },
+ "Icones/package.svg": {
+  "blob": "b776d48aa5c878743696a3629b516aea",
+  "size": 480,
+  "type": "image/svg+xml"
+ },
+ "Icones/pause.svg": {
+  "blob": "dde230eaa87e27c805e415df34ee4b69",
+  "size": 327,
+  "type": "image/svg+xml"
+ },
+ "Icones/pencil.svg": {
+  "blob": "e1c1f84d026e00861f5d413248899870",
+  "size": 392,
+  "type": "image/svg+xml"
+ },
+ "Icones/play.svg": {
+  "blob": "051ec8f30ee67d13502ff45b1728984a",
+  "size": 264,
+  "type": "image/svg+xml"
+ },
+ "Icones/plus.svg": {
+  "blob": "d300e6bcd32d297795f4099af477db35",
+  "size": 269,
+  "type": "image/svg+xml"
+ },
+ "Icones/power.svg": {
+  "blob": "9b5bd2b454541d21f2caea316dc8a033",
+  "size": 290,
+  "type": "image/svg+xml"
+ },
+ "Icones/radio.svg": {
+  "blob": "1e54fb638957319e46ff2bfb06f2541f",
+  "size": 454,
+  "type": "image/svg+xml"
+ },
+ "Icones/refresh-cw.svg": {
+  "blob": "75fb30e99846f560370431c06115c32b",
+  "size": 415,
+  "type": "image/svg+xml"
+ },
+ "Icones/rotate-ccw.svg": {
+  "blob": "2faad22e8c346f4a14ce98a04f092f96",
+  "size": 316,
+  "type": "image/svg+xml"
+ },
+ "Icones/route-off.svg": {
+  "blob": "64d3fe51545e1f993c2467934b6cd08a",
+  "size": 498,
+  "type": "image/svg+xml"
+ },
+ "Icones/route.svg": {
+  "blob": "3d14de5957388e7c17e00b46a3219ad9",
+  "size": 364,
+  "type": "image/svg+xml"
+ },
+ "Icones/ruler.svg": {
+  "blob": "8c2c88011700591f9175cd4bf35e4651",
+  "size": 481,
+  "type": "image/svg+xml"
+ },
+ "Icones/scroll-text.svg": {
+  "blob": "d57f1b26641578c08ab3d5b527821a14",
+  "size": 443,
+  "type": "image/svg+xml"
+ },
+ "Icones/search-x.svg": {
+  "blob": "fda0f2b16f186600175b573561ccde3b",
+  "size": 353,
+  "type": "image/svg+xml"
+ },
+ "Icones/search.svg": {
+  "blob": "33579e44852770a5e44c3e2d71584c4c",
+  "size": 290,
+  "type": "image/svg+xml"
+ },
+ "Icones/skip-back.svg": {
+  "blob": "56813adc016fe5a9714b9c6c01f1e814",
+  "size": 314,
+  "type": "image/svg+xml"
+ },
+ "Icones/skip-forward.svg": {
+  "blob": "ce40b6e0888a984c51597ad1d78d8bba",
+  "size": 316,
+  "type": "image/svg+xml"
+ },
+ "Icones/sliders-horizontal.svg": {
+  "blob": "081439d827a0b026f4715e3a329f6cad",
+  "size": 624,
+  "type": "image/svg+xml"
+ },
+ "Icones/smartphone.svg": {
+  "blob": "c4cfeaca41f38928a4540eb9530eba41",
+  "size": 313,
+  "type": "image/svg+xml"
+ },
+ "Icones/square.svg": {
+  "blob": "878da97ce8dda04c5bf02ff9d99ce271",
+  "size": 274,
+  "type": "image/svg+xml"
+ },
+ "Icones/star.svg": {
+  "blob": "d2035f79c5a5e77a8128efaa6d89c035",
+  "size": 599,
+  "type": "image/svg+xml"
+ },
+ "Icones/sun.svg": {
+  "blob": "1d26b67f0328295d65046c7cd7132e1a",
+  "size": 513,
+  "type": "image/svg+xml"
+ },
+ "Icones/target.svg": {
+  "blob": "8c29ea1415105f78c66482d88cec9efc",
+  "size": 337,
+  "type": "image/svg+xml"
+ },
+ "Icones/ticket-x.svg": {
+  "blob": "df5b4131815d1c3a7899f9376921d6e9",
+  "size": 401,
+  "type": "image/svg+xml"
+ },
+ "Icones/trash-2.svg": {
+  "blob": "6bc8e271ca70ea604ba7b20edf5fa015",
+  "size": 441,
+  "type": "image/svg+xml"
+ },
+ "Icones/triangle-alert.svg": {
+  "blob": "7302caccd71f341d0e61841cbbba9189",
+  "size": 370,
+  "type": "image/svg+xml"
+ },
+ "Icones/truck.svg": {
+  "blob": "7350d247d09c521ed4ba8eda30ac4df8",
+  "size": 493,
+  "type": "image/svg+xml"
+ },
+ "Icones/upload.svg": {
+  "blob": "dfb718b01d6bef22e8990dda112daac0",
+  "size": 366,
+  "type": "image/svg+xml"
+ },
+ "Icones/user-check.svg": {
+  "blob": "a33910667b5f084bdd605f618c55fa0c",
+  "size": 366,
+  "type": "image/svg+xml"
+ },
+ "Icones/user-x.svg": {
+  "blob": "0db729161d89f691e8332699bfbfb92a",
+  "size": 403,
+  "type": "image/svg+xml"
+ },
+ "Icones/users.svg": {
+  "blob": "aa7a6dfee93ec919a3da87b95e537d26",
+  "size": 401,
+  "type": "image/svg+xml"
+ },
+ "Icones/warehouse.svg": {
+  "blob": "da8af039fa1f42e41fbe082d008c92c2",
+  "size": 454,
+  "type": "image/svg+xml"
+ },
+ "Icones/x.svg": {
+  "blob": "887352e036127b06ff47b2ad1d535606",
+  "size": 270,
+  "type": "image/svg+xml"
+ },
+ "Icones/zoom-in.svg": {
+  "blob": "911a84f568551d6f854dbf98429456bc",
+  "size": 398,
+  "type": "image/svg+xml"
+ },
+ "Icones/zoom-out.svg": {
+  "blob": "88ee806a05b4afc01dcbc703386e7614",
+  "size": 355,
+  "type": "image/svg+xml"
+ }
+}

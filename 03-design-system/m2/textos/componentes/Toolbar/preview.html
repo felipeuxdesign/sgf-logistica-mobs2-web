@@ -1,0 +1,94 @@
+<!-- @dsCard group="Filtros" height=308 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Toolbar</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var B = M.mock.base;
+  var Plus = M.Icones.Plus;
+
+  // as opções da UC e da UO como src/dados/opcoes.js monta: as do cadastro e, no fim, as de exemplo
+  function opcoesDeUc() {
+    return B.ucs.map(function (u) { return { valor: u.id, rotulo: u.nome, curto: u.sigla }; })
+      .concat((B.ucs_a_mais ? B.ucs_a_mais.itens : []).map(function (u) { return { valor: u.id, rotulo: u.nome, curto: u.sigla, exemplo: true }; }));
+  }
+  function opcoesDeUo(uc) {
+    return B.uos.filter(function (u) { return !uc || u.uc === uc; }).map(function (u) { return { valor: u.id, rotulo: u.nome }; })
+      .concat((B.uos_a_mais ? B.uos_a_mais.itens : []).filter(function (u) { return !uc || u.uc === uc; }).map(function (u) { return { valor: u.id, rotulo: u.nome, exemplo: true }; }));
+  }
+  // os status de área que o dado tem (T01.jsx, statusNoDado; dados.js, STATUS)
+  var STATUS = { ativa: 'Ativa', rascunho: 'Rascunho', vigencia_vencida: 'Vigência vencida' };
+
+  // a barra das Áreas, declarada como a T01.jsx declara (linhas 247 a 254)
+  function BarraDasAreas(props) {
+    var s = React.useState({ uc: props.semUc ? null : B.ucs[0].id, uo: null, uso: props.uso || null, status: null, busca: '' });
+    var r = s[0]; var set = s[1];
+    var muda = function (id, v) {
+      if (id === 'uc') { set({ uc: v, uo: null, uso: null, status: null, busca: '' }); return; } // trocar a UC volta a tela como abre (C-71)
+      set(function (x) { var n = Object.assign({}, x); n[id] = v || null; return n; });
+    };
+    var filtros = [
+      { id: 'uc', rotulo: 'UC', tipo: 'uc', valor: r.uc, opcoes: opcoesDeUc() },
+      { id: 'uo', rotulo: 'UO', tipo: 'uo', valor: r.uo, opcoes: opcoesDeUo(r.uc || B.ucs[0].id), bloqueado: r.uc ? null : 'Escolha a unidade de controle primeiro' },
+      { id: 'uso', rotulo: 'Uso', tipo: 'unica', valor: r.uso, opcoes: [{ valor: 'operacao', rotulo: 'Área de operação' }, { valor: 'proibida', rotulo: 'Área proibida' }] },
+      { id: 'status', rotulo: 'Status', tipo: 'unica', valor: r.status, opcoes: ['ativa', 'rascunho', 'vigencia_vencida'].map(function (k) { return { valor: k, rotulo: STATUS[k] }; }) },
+    ];
+    var acoes = [{ id: 'nova', rotulo: 'Nova área', icone: Plus, primario: true, estreito: true, bloqueado: r.uc ? null : 'Escolha a unidade de controle primeiro', aoClicar: function () {} }];
+    return h(M.Toolbar, {
+      rotulo: 'Áreas: filtros e ações',
+      busca: { placeholder: 'Buscar área', valor: r.busca, aoMudar: function (v) { set(function (x) { return Object.assign({}, x, { busca: v }); }); } },
+      filtros: filtros, aoMudar: muda,
+      aoLimparTudo: function (ids) { set(function (x) { var n = Object.assign({}, x); ids.forEach(function (i) { n[i] = null; }); return n; }); },
+      acoes: acoes, larguraFixa: props.largura,
+    });
+  }
+
+  // a barra dos Parâmetros na aba Motivos, declarada como a T04.jsx declara (linhas 189 a 212, 234 e 295-296)
+  var GRUPOS = M.mock.parametros.motivos.grupos;
+  function BarraDosMotivos() {
+    var s = React.useState({ uc: B.ucs[0].id, grupo: [], foto: null, status: null, busca: '' });
+    var r = s[0]; var set = s[1];
+    var muda = function (id, v) {
+      if (id === 'uc') { set({ uc: v, grupo: [], foto: null, status: null, busca: '' }); return; }
+      set(function (x) { var n = Object.assign({}, x); n[id] = v; return n; });
+    };
+    var filtros = [
+      { id: 'uc', rotulo: 'UC', tipo: 'uc', valor: r.uc, opcoes: opcoesDeUc() },
+      { id: 'grupo', rotulo: 'Grupo', tipo: 'multipla', valor: r.grupo, opcoes: GRUPOS.map(function (g) { return { valor: g.id, rotulo: g.nome }; }) },
+      { id: 'foto', rotulo: 'Foto', tipo: 'unica', valor: r.foto, opcoes: [{ valor: 'obrigatória', rotulo: 'obrigatória' }, { valor: 'não pede', rotulo: 'não pede' }] },
+      { id: 'status', rotulo: 'Status', tipo: 'unica', valor: r.status, opcoes: [{ valor: 'ativo', rotulo: 'Ativo' }, { valor: 'inativo', rotulo: 'Inativo' }] },
+    ];
+    return h(M.Toolbar, {
+      rotulo: 'Parâmetros · Motivos: filtros e ações',
+      busca: { placeholder: 'Buscar motivo', valor: r.busca, aoMudar: function (v) { set(function (x) { return Object.assign({}, x, { busca: v }); }); } },
+      filtros: filtros, aoMudar: muda,
+      aoLimparTudo: function (ids) { set(function (x) { var n = Object.assign({}, x); ids.forEach(function (i) { n[i] = i === 'grupo' ? [] : null; }); return n; }); },
+      acoes: [{ id: 'novo-motivo', rotulo: 'Novo motivo', icone: Plus, primario: true, estreito: true, bloqueado: r.uc ? null : 'Escolha a unidade de controle primeiro', aoClicar: function () {} }],
+    });
+  }
+
+  function Legenda(p) { return h('span', { className: 'fh' }, p.children); }
+
+  function Previa() {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', padding: 'var(--space-4)' } },
+      h(Legenda, null, 'Áreas: a barra mede a largura e escolhe o degrau sozinha (o nome inteiro, a sigla, o Mais filtros, duas linhas)'),
+      h(BarraDasAreas, {}),
+      h(Legenda, null, 'Parâmetros, aba Motivos: os recortes que não cabem vão pro Mais filtros, do último pro primeiro'),
+      h(BarraDosMotivos, {}),
+      h(Legenda, null, 'Áreas sem UC: a UO e o Nova área apagam e dizem o porquê na dica'),
+      h(BarraDasAreas, { semUc: true })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

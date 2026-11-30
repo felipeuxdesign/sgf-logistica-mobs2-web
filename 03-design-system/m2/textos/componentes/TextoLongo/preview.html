@@ -1,0 +1,59 @@
+<!-- @dsCard group="Campos" height=448 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>TextoLongo</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  // o rascunho da correção de km da R-022 (viagens.json, acoes_de_excecao)
+  var RASCUNHO = M2.mock.viagens.acoes_de_excecao[0].rascunho;
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  // a montagem das telas: a Justificativa da Gestão de viagens (CampoJustificativa, T08 pecas/Excecao.jsx:35),
+  // com as regras de .t08-modal .t08-ta (T08.css:142) postas no style
+  function Justificativa(props) {
+    var id = 'just-t08';
+    return h('div', { className: 'f', style: { width: '100%' } },
+      h('label', { className: 'fh', htmlFor: id }, 'Justificativa', h('span', { className: 'rq' }, '*')),
+      h('textarea', { id: id, className: 'in ta' + (props.erro ? ' er' : ''), value: props.valor, 'aria-required': 'true', 'aria-invalid': props.erro ? true : undefined,
+        style: { display: 'block', width: '100%', height: 72, resize: 'none', fontFamily: 'inherit', overflow: 'auto' },
+        onChange: function (e) { props.aoMudar(e.target.value); } }),
+      props.erro
+        ? h('span', { className: 'hl er', role: 'alert' }, h(M2.Icone, { de: M2.Icones.CircleX, t: 14 }), props.erro)
+        : h('span', { className: 'hl' }, props.ajuda));
+  }
+
+  function Vitrine() {
+    var a = useState(RASCUNHO.justificativa); var just = a[0], setJust = a[1];
+    var t = useState(RASCUNHO.justificativa); var tela = t[0], setTela = t[1];
+    var b = useState(''); var desc = b[0], setDesc = b[1];
+    var c = useState(''); var vazio = c[0], setVazio = c[1];
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 'var(--space-6) var(--space-5)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'Preenchido, com o contador e a ajuda' },
+        h(M2.TextoLongo, { rotulo: 'Justificativa', obrigatorio: true, ajuda: 'Aparece no histórico da viagem e no Log.', valor: just, aoMudar: setJust })),
+      h(Exemplo, { legenda: 'Gestão de viagens: altura 72, sem contador' },
+        h(Justificativa, { valor: tela, aoMudar: setTela, ajuda: 'Aparece no histórico da viagem e no Log.', erro: null })),
+      h(Exemplo, { legenda: 'Vazio, com o exemplo' },
+        h(M2.TextoLongo, { rotulo: 'Descrição', obrigatorio: true, placeholder: 'O que foi apurado e o que foi feito', valor: desc, aoMudar: setDesc })),
+      h(Exemplo, { legenda: 'Com erro, depois de tentar salvar' },
+        h(M2.TextoLongo, { rotulo: 'Justificativa', obrigatorio: true, valor: vazio, aoMudar: setVazio, erro: vazio.trim() ? null : 'Escreva a justificativa.' }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

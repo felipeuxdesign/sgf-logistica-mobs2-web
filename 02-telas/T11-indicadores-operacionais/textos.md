@@ -1,0 +1,1649 @@
+# Textos · T11 Indicadores operacionais
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado).
+
+## T11-00 · tela · o dia em parcial
+
+- Indicadores operacionais
+- Unidade de controle: Operação Belo Horizonte
+- Unidade organizacional
+- Data: 17/09/2026
+- Rota
+- Modelo do ativo
+- Atualiza em 30 s
+- Operação
+- Eventos de condução
+- Parcial até 11:20
+- 35 das 63 entregas previstas no dia já deveriam ter acontecido, e só elas contam. Os números fecham às 23:59.
+- Como é calculado
+- Eficiência geral
+- 77,1%
+- Atenção
+- ↓ −6,2 pontos
+- vs. quinta passada
+- 27 de 35 no prazo
+- Entregas realizadas
+- 32
+- de 35
+- 2 não-entregas
+- 1 em atraso
+- Saída pontual da UO
+- 66,7%
+- 2 de 3 rotas até 10 min do previsto
+- Alertas não tratados
+- 5
+- ↑ +2
+- vs. quinta passada
+- 1 deles fora de escala
+- Km ocioso
+- 7,7%
+- 23,5 de 304,0 km rodados
+- Madrugada
+- 00h–06h
+- Sem operação prevista
+- Manhã
+- 06h–12h
+- Em andamento
+- 77,1%
+- Atenção
+- Realizadas 91,4% · 32 de 35 entregas
+- Tarde
+- 12h–18h
+- Não iniciado
+- Noite
+- 18h–00h
+- Não iniciado
+- Eficiência por rota
+- Pior → melhor
+- R-008
+- 50,0%
+- R-014
+- 80,0%
+- R-022
+- 91,7%
+- R-031
+- não iniciada · sai às 12:00 e entra quando tiver entrega prevista
+- –
+- Crítica · abaixo de 60%
+- Atenção · de 60% a 85%
+- Adequada · 85% ou mais
+- Não-entregas por motivo
+- 2 até 11:20
+- Cliente ausente
+- 1
+- Estabelecimento fechado
+- 1
+- Motivos do grupo Não-entrega, de Parâmetros · Motivos. Só entram os usados no dia.
+- Por rota
+- a linha abre a viagem na Gestão de viagens
+- Rota · funcionário
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- Eficiência
+- CD Barreiro · 2 rotas
+- R-014
+- · BH Sul · carteira A
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 3 a fazer
+- 12 de 15
+- 1
+- 06:42
+- 42 min depois
+- 128,4 km
+- previsto 142,0
+- 9,2 km
+- 2
+- 1 não tratado
+- 80,0%
+- Atenção
+- R-031
+- · Grande BH · norte
+- 20433 - Douglas Pinto
+- 0 de 24
+- sai às 12:00
+- –
+- 0
+- –
+- prevista 12:00
+- –
+- previsto 187,0
+- –
+- 0
+- –
+- CD Contagem · 2 rotas
+- R-008
+- · Betim industrial
+- 20445 - Rafael Souza
+- 7 de 9
+- 2 a fazer
+- 4 de 8
+- 0
+- 06:08
+- 8 min depois
+- 71,9 km
+- previsto 64,0
+- 6,9 km
+- 4
+- 1 não tratado
+- 50,0%
+- Crítica
+- R-022
+- · Eixo Contagem
+- 20427 - Carla Menezes
+- 11 de 12
+- concluída
+- 11 de 12
+- 1
+- 06:05
+- 5 min depois
+- 103,7 km
+- previsto 96,0
+- 7,4 km
+- 3
+- 2 não tratados
+- 91,7%
+- Adequada
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- o cartão abre a viagem
+- 20418 -
+- Anderson Ribeiro
+- 20433 -
+- Douglas Pinto
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- 20445 -
+- Rafael Souza
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- 20427 -
+- Carla Menezes
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+
+## T11-01 · momento · rolado até a tabela por rota
+
+- Indicadores operacionais
+- Unidade de controle: Operação Belo Horizonte
+- Unidade organizacional
+- Data: 17/09/2026
+- Rota
+- Modelo do ativo
+- Atualiza em 30 s
+- Operação
+- Eventos de condução
+- Parcial até 11:20
+- 35 das 63 entregas previstas no dia já deveriam ter acontecido, e só elas contam. Os números fecham às 23:59.
+- Como é calculado
+- Eficiência geral
+- 77,1%
+- Atenção
+- ↓ −6,2 pontos
+- vs. quinta passada
+- 27 de 35 no prazo
+- Entregas realizadas
+- 32
+- de 35
+- 2 não-entregas
+- 1 em atraso
+- Saída pontual da UO
+- 66,7%
+- 2 de 3 rotas até 10 min do previsto
+- Alertas não tratados
+- 5
+- ↑ +2
+- vs. quinta passada
+- 1 deles fora de escala
+- Km ocioso
+- 7,7%
+- 23,5 de 304,0 km rodados
+- Madrugada
+- 00h–06h
+- Sem operação prevista
+- Manhã
+- 06h–12h
+- Em andamento
+- 77,1%
+- Atenção
+- Realizadas 91,4% · 32 de 35 entregas
+- Tarde
+- 12h–18h
+- Não iniciado
+- Noite
+- 18h–00h
+- Não iniciado
+- Eficiência por rota
+- Pior → melhor
+- R-008
+- 50,0%
+- R-014
+- 80,0%
+- R-022
+- 91,7%
+- R-031
+- não iniciada · sai às 12:00 e entra quando tiver entrega prevista
+- –
+- Crítica · abaixo de 60%
+- Atenção · de 60% a 85%
+- Adequada · 85% ou mais
+- Não-entregas por motivo
+- 2 até 11:20
+- Cliente ausente
+- 1
+- Estabelecimento fechado
+- 1
+- Motivos do grupo Não-entrega, de Parâmetros · Motivos. Só entram os usados no dia.
+- Por rota
+- a linha abre a viagem na Gestão de viagens
+- Rota · funcionário
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- Eficiência
+- CD Barreiro · 2 rotas
+- R-014
+- · BH Sul · carteira A
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 3 a fazer
+- 12 de 15
+- 1
+- 06:42
+- 42 min depois
+- 128,4 km
+- previsto 142,0
+- 9,2 km
+- 2
+- 1 não tratado
+- 80,0%
+- Atenção
+- R-031
+- · Grande BH · norte
+- 20433 - Douglas Pinto
+- 0 de 24
+- sai às 12:00
+- –
+- 0
+- –
+- prevista 12:00
+- –
+- previsto 187,0
+- –
+- 0
+- –
+- CD Contagem · 2 rotas
+- R-008
+- · Betim industrial
+- 20445 - Rafael Souza
+- 7 de 9
+- 2 a fazer
+- 4 de 8
+- 0
+- 06:08
+- 8 min depois
+- 71,9 km
+- previsto 64,0
+- 6,9 km
+- 4
+- 1 não tratado
+- 50,0%
+- Crítica
+- R-022
+- · Eixo Contagem
+- 20427 - Carla Menezes
+- 11 de 12
+- concluída
+- 11 de 12
+- 1
+- 06:05
+- 5 min depois
+- 103,7 km
+- previsto 96,0
+- 7,4 km
+- 3
+- 2 não tratados
+- 91,7%
+- Adequada
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- o cartão abre a viagem
+- 20418 -
+- Anderson Ribeiro
+- 20433 -
+- Douglas Pinto
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- 20445 -
+- Rafael Souza
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- 20427 -
+- Carla Menezes
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+
+## T11-02 · momento · como é calculado
+
+- Indicadores operacionais
+- Unidade de controle: Operação Belo Horizonte
+- Unidade organizacional
+- Data: 17/09/2026
+- Rota
+- Modelo do ativo
+- Atualiza em 30 s
+- Operação
+- Eventos de condução
+- Parcial até 11:20
+- 35 das 63 entregas previstas no dia já deveriam ter acontecido, e só elas contam. Os números fecham às 23:59.
+- Como é calculado
+- Eficiência geral
+- 77,1%
+- Atenção
+- ↓ −6,2 pontos
+- vs. quinta passada
+- 27 de 35 no prazo
+- Entregas realizadas
+- 32
+- de 35
+- 2 não-entregas
+- 1 em atraso
+- Saída pontual da UO
+- 66,7%
+- 2 de 3 rotas até 10 min do previsto
+- Alertas não tratados
+- 5
+- ↑ +2
+- vs. quinta passada
+- 1 deles fora de escala
+- Km ocioso
+- 7,7%
+- 23,5 de 304,0 km rodados
+- Madrugada
+- 00h–06h
+- Sem operação prevista
+- Manhã
+- 06h–12h
+- Em andamento
+- 77,1%
+- Atenção
+- Realizadas 91,4% · 32 de 35 entregas
+- Tarde
+- 12h–18h
+- Não iniciado
+- Noite
+- 18h–00h
+- Não iniciado
+- Eficiência por rota
+- Pior → melhor
+- R-008
+- 50,0%
+- R-014
+- 80,0%
+- R-022
+- 91,7%
+- R-031
+- não iniciada · sai às 12:00 e entra quando tiver entrega prevista
+- –
+- Crítica · abaixo de 60%
+- Atenção · de 60% a 85%
+- Adequada · 85% ou mais
+- Não-entregas por motivo
+- 2 até 11:20
+- Cliente ausente
+- 1
+- Estabelecimento fechado
+- 1
+- Motivos do grupo Não-entrega, de Parâmetros · Motivos. Só entram os usados no dia.
+- Por rota
+- a linha abre a viagem na Gestão de viagens
+- Rota · funcionário
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- Eficiência
+- CD Barreiro · 2 rotas
+- R-014
+- · BH Sul · carteira A
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 3 a fazer
+- 12 de 15
+- 1
+- 06:42
+- 42 min depois
+- 128,4 km
+- previsto 142,0
+- 9,2 km
+- 2
+- 1 não tratado
+- 80,0%
+- Atenção
+- R-031
+- · Grande BH · norte
+- 20433 - Douglas Pinto
+- 0 de 24
+- sai às 12:00
+- –
+- 0
+- –
+- prevista 12:00
+- –
+- previsto 187,0
+- –
+- 0
+- –
+- CD Contagem · 2 rotas
+- R-008
+- · Betim industrial
+- 20445 - Rafael Souza
+- 7 de 9
+- 2 a fazer
+- 4 de 8
+- 0
+- 06:08
+- 8 min depois
+- 71,9 km
+- previsto 64,0
+- 6,9 km
+- 4
+- 1 não tratado
+- 50,0%
+- Crítica
+- R-022
+- · Eixo Contagem
+- 20427 - Carla Menezes
+- 11 de 12
+- concluída
+- 11 de 12
+- 1
+- 06:05
+- 5 min depois
+- 103,7 km
+- previsto 96,0
+- 7,4 km
+- 3
+- 2 não tratados
+- 91,7%
+- Adequada
+- Como é calculado
+- Eficiência
+- Entregas no prazo sobre as previstas até agora. No prazo é dentro da janela do cliente.
+- Realizadas
+- Entregas feitas sobre as previstas até agora. Não-entrega tem desfecho, mas não conta como entrega.
+- Saída pontual
+- Rotas que passaram pela cerca da UO até 10 min do previsto, sobre as que já deveriam ter saído.
+- Km ocioso
+- Km da UO até a 1ª entrega e dos retornos à UO, sobre o km rodado.
+- Turno
+- Cada entrega conta no turno do horário previsto dela.
+- Crítica abaixo de 60%, atenção de 60% a 85%, adequada 85% ou mais.
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- o cartão abre a viagem
+- 20418 -
+- Anderson Ribeiro
+- 20433 -
+- Douglas Pinto
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Alertas
+- 20445 -
+- Rafael Souza
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- 20427 -
+- Carla Menezes
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- Km ocioso
+
+## T11-03 · estado · o dia antes da primeira entrega
+
+- Indicadores operacionais
+- Unidade de controle: Operação Belo Horizonte
+- Unidade organizacional
+- Data: 17/09/2026
+- Rota
+- Modelo do ativo
+- Atualiza em 30 s
+- Operação
+- Eventos de condução
+- O dia ainda não começou
+- Nenhuma das 63 entregas previstas venceu ainda. Cada uma entra na conta no horário dela, e os números fecham às 23:59.
+- Como é calculado
+- Eficiência geral
+- –
+- nenhuma entrega vencida
+- Entregas realizadas
+- –
+- nenhuma vencida ainda
+- Saída pontual da UO
+- –
+- a primeira sai às 06:00
+- Alertas não tratados
+- 0
+- nenhum no dia
+- Km ocioso
+- –
+- nada rodado ainda
+- Madrugada
+- 00h–06h
+- Em andamento
+- Sem operação prevista
+- Manhã
+- 06h–12h
+- Não iniciado
+- Tarde
+- 12h–18h
+- Não iniciado
+- Noite
+- 18h–00h
+- Não iniciado
+- Eficiência por rota
+- Pior → melhor
+- R-008
+- não iniciada · sai às 06:00
+- –
+- R-014
+- não iniciada · sai às 06:00
+- –
+- R-022
+- não iniciada · sai às 06:00
+- –
+- R-031
+- não iniciada · sai às 12:00
+- –
+- Crítica · abaixo de 60%
+- Atenção · de 60% a 85%
+- Adequada · 85% ou mais
+- Não-entregas por motivo
+- nenhuma até 05:50
+- Nenhuma não-entrega ainda.
+- Motivos do grupo Não-entrega, de Parâmetros · Motivos. Só entram os usados no dia.
+- Por rota
+- a linha abre a viagem na Gestão de viagens
+- Rota · funcionário
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- Eficiência
+- CD Barreiro · 2 rotas
+- R-014
+- · BH Sul · carteira A
+- 20418 - Anderson Ribeiro
+- 0 de 18
+- sai às 06:00
+- –
+- 0
+- –
+- prevista 06:00
+- –
+- previsto 142,0
+- –
+- 0
+- –
+- R-031
+- · Grande BH · norte
+- 20433 - Douglas Pinto
+- 0 de 24
+- sai às 12:00
+- –
+- 0
+- –
+- prevista 12:00
+- –
+- previsto 187,0
+- –
+- 0
+- –
+- CD Contagem · 2 rotas
+- R-008
+- · Betim industrial
+- 20445 - Rafael Souza
+- 0 de 9
+- sai às 06:00
+- –
+- 0
+- –
+- prevista 06:00
+- –
+- previsto 64,0
+- –
+- 0
+- –
+- R-022
+- · Eixo Contagem
+- 20427 - Carla Menezes
+- 0 de 12
+- sai às 06:00
+- –
+- 0
+- –
+- prevista 06:00
+- –
+- previsto 96,0
+- –
+- 0
+- –
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+- o cartão abre a viagem
+- 20418 -
+- Anderson Ribeiro
+- 20433 -
+- Douglas Pinto
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- 20445 -
+- Rafael Souza
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- 20427 -
+- Carla Menezes
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+
+## T11-04 · estado · carregando
+
+- Indicadores operacionais
+- Unidade de controle: Operação Belo Horizonte
+- Unidade organizacional
+- Data: 17/09/2026
+- Rota
+- Modelo do ativo
+- Atualiza em 30 s
+- Operação
+- Eventos de condução
+- Eficiência geral
+- Entregas realizadas
+- Saída pontual da UO
+- Alertas não tratados
+- Km ocioso
+- Madrugada
+- 00h–06h
+- Manhã
+- 06h–12h
+- Tarde
+- 12h–18h
+- Noite
+- 18h–00h
+- Eficiência por rota
+- Pior → melhor
+- Não-entregas por motivo
+- Por rota
+- a linha abre a viagem na Gestão de viagens
+- Rota · funcionário
+- Entregas
+- No prazo
+- Não-entregas
+- Saída da UO
+- Km rodado
+- Km ocioso
+- Alertas
+- Eficiência
+
+No tablet:
+
+- 30 s
+
+No celular:
+
+- UC: BH
+- Filtros
+
+## T11-05 · tela · Eventos de condução: da regional à UO
+
+- Indicadores operacionais
+- UC: Operação Belo Horizonte
+- UO
+- Período: 17/08 a 16/09/2026
+- Mais filtros
+- Enviar por e-mail
+- Exportar
+- Operação
+- Eventos de condução
+- Da visão geral ao detalhe
+- Regional, UO, veículo e funcionário, nessa ordem. O mesmo recorte vira o PDF que chega por e-mail, sem ninguém extrair nada da plataforma.
+- Eventos no período
+- 1.080
+- ↓ 1,5%
+- vs. período anterior
+- 86.705 km rodados
+- EPK geral
+- 1,25
+- eventos a cada 100 km
+- Velocidade
+- 393
+- ↓ 2,5%
+- vs. período anterior
+- EPK 0,45
+- Aceleração brusca
+- 369
+- ↑ +3,4%
+- vs. período anterior
+- EPK 0,43
+- Frenagem brusca
+- 318
+- ↓ 5,4%
+- vs. período anterior
+- EPK 0,37
+- Por regional
+- Regional
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Total
+- Km
+- EPK
+- Triângulo
+- CD Uberlândia
+- 112
+- 86
+- 74
+- 272
+- 18.420
+- 1,48
+- Metropolitana BH
+- CD Barreiro · CD Contagem · CD Neves
+- 163
+- 194
+- 167
+- 524
+- 47.725
+- 1,10
+- Espírito Santo
+- CD Cariacica · CD Linhares
+- 118
+- 89
+- 77
+- 284
+- 20.560
+- 1,38
+- UOs com mais eventos
+- 6 UOs
+- CD Barreiro
+- EPK 1,31
+- 290
+- CD Uberlândia
+- EPK 1,48
+- 272
+- CD Cariacica
+- EPK 1,73
+- 229
+- CD Contagem
+- EPK 0,84
+- 134
+- CD Neves
+- EPK 1,04
+- 100
+- CD Linhares
+- EPK 0,75
+- 55
+- Pelo total dos tipos marcados no filtro. O EPK ao lado mostra quem tem mais evento pra cada km que roda.
+- Funcionários com mais eventos
+- os tipos na linha de baixo
+- 1º
+- 20418 - Anderson Ribeiro
+- CD Barreiro · velocidade 12 · aceleração 34 · frenagem 27
+- 73
+- 2º
+- 20474 - Priscila Rocha
+- CD Uberlândia · velocidade 31 · aceleração 22 · frenagem 18
+- 71
+- 3º
+- 20491 - Everton Cruz
+- CD Cariacica · velocidade 28 · aceleração 19 · frenagem 16
+- 63
+- 4º
+- 20427 - Carla Menezes
+- CD Contagem · velocidade 14 · aceleração 13 · frenagem 11
+- 38
+- 5º
+- 20461 - Josué Martins
+- CD Neves · velocidade 9 · aceleração 8 · frenagem 10
+- 27
+- 6º
+- 20503 - Hélio Batista
+- CD Linhares · velocidade 7 · aceleração 6 · frenagem 5
+- 18
+- Veículos com mais eventos
+- a linha abre os eventos do veículo, um a um
+- Ativo
+- UO
+- Funcionário
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Total
+- Km
+- EPK
+- V-014 | MOB-4C21
+- VUC 3/4 - 2022
+- CD Barreiro
+- 20418 - Anderson Ribeiro
+- 12
+- 34
+- 27
+- 73
+- 2.890
+- 2,53
+- V-053 | MOB-6H12
+- VUC 3/4 - 2022
+- CD Uberlândia
+- 20474 - Priscila Rocha
+- 31
+- 22
+- 18
+- 71
+- 2.140
+- 3,32
+- V-057 | MOB-8K44
+- Toco - 2021
+- CD Cariacica
+- 20491 - Everton Cruz
+- 28
+- 19
+- 16
+- 63
+- 1.980
+- 3,18
+- V-022 | MOB-7A08
+- Van - 2023
+- CD Contagem
+- 20427 - Carla Menezes
+- 14
+- 13
+- 11
+- 38
+- 1.760
+- 2,16
+- V-017 | MOB-3D90
+- VUC 3/4 - 2022
+- CD Neves
+- 20461 - Josué Martins
+- 9
+- 8
+- 10
+- 27
+- 1.320
+- 2,05
+- V-059 | MOB-4P19
+- Truck - 2020
+- CD Linhares
+- 20503 - Hélio Batista
+- 7
+- 6
+- 5
+- 18
+- 1.150
+- 1,57
+
+Marcador do canvas, que não entra no app (lei P9): `A confirmar · base do EPK` · `A confirmar · regional` · `Decisão a confirmar` · `Regional e a base do EPK ainda não fecharam.` · `Até fechar: a regional é um agrupamento de UOs, e o EPK conta os eventos a cada 100 km rodados.`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Regional, UO, veículo e funcionário. O mesmo recorte vira o PDF que chega por e-mail.
+- eventos · EPK 1,48
+- eventos · EPK 1,10
+- eventos · EPK 1,38
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- o cartão abre os eventos
+- - VUC 3/4 - 2022
+- CD Barreiro · 20418 - Anderson Ribeiro
+- eventos · EPK 2,53
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - VUC 3/4 - 2022
+- CD Uberlândia · 20474 - Priscila Rocha
+- eventos · EPK 3,32
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Toco - 2021
+- CD Cariacica · 20491 - Everton Cruz
+- eventos · EPK 3,18
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Van - 2023
+- CD Contagem · 20427 - Carla Menezes
+- eventos · EPK 2,16
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - VUC 3/4 - 2022
+- CD Neves · 20461 - Josué Martins
+- eventos · EPK 2,05
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Truck - 2020
+- CD Linhares · 20503 - Hélio Batista
+- eventos · EPK 1,57
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+
+## T11-06 · momento · rolado até os funcionários e os veículos
+
+- Indicadores operacionais
+- UC: Operação Belo Horizonte
+- UO
+- Período: 17/08 a 16/09/2026
+- Mais filtros
+- Enviar por e-mail
+- Exportar
+- Operação
+- Eventos de condução
+- Da visão geral ao detalhe
+- Regional, UO, veículo e funcionário, nessa ordem. O mesmo recorte vira o PDF que chega por e-mail, sem ninguém extrair nada da plataforma.
+- Eventos no período
+- 1.080
+- ↓ 1,5%
+- vs. período anterior
+- 86.705 km rodados
+- EPK geral
+- 1,25
+- eventos a cada 100 km
+- Velocidade
+- 393
+- ↓ 2,5%
+- vs. período anterior
+- EPK 0,45
+- Aceleração brusca
+- 369
+- ↑ +3,4%
+- vs. período anterior
+- EPK 0,43
+- Frenagem brusca
+- 318
+- ↓ 5,4%
+- vs. período anterior
+- EPK 0,37
+- Por regional
+- Regional
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Total
+- Km
+- EPK
+- Triângulo
+- CD Uberlândia
+- 112
+- 86
+- 74
+- 272
+- 18.420
+- 1,48
+- Metropolitana BH
+- CD Barreiro · CD Contagem · CD Neves
+- 163
+- 194
+- 167
+- 524
+- 47.725
+- 1,10
+- Espírito Santo
+- CD Cariacica · CD Linhares
+- 118
+- 89
+- 77
+- 284
+- 20.560
+- 1,38
+- UOs com mais eventos
+- 6 UOs
+- CD Barreiro
+- EPK 1,31
+- 290
+- CD Uberlândia
+- EPK 1,48
+- 272
+- CD Cariacica
+- EPK 1,73
+- 229
+- CD Contagem
+- EPK 0,84
+- 134
+- CD Neves
+- EPK 1,04
+- 100
+- CD Linhares
+- EPK 0,75
+- 55
+- Pelo total dos tipos marcados no filtro. O EPK ao lado mostra quem tem mais evento pra cada km que roda.
+- Funcionários com mais eventos
+- os tipos na linha de baixo
+- 1º
+- 20418 - Anderson Ribeiro
+- CD Barreiro · velocidade 12 · aceleração 34 · frenagem 27
+- 73
+- 2º
+- 20474 - Priscila Rocha
+- CD Uberlândia · velocidade 31 · aceleração 22 · frenagem 18
+- 71
+- 3º
+- 20491 - Everton Cruz
+- CD Cariacica · velocidade 28 · aceleração 19 · frenagem 16
+- 63
+- 4º
+- 20427 - Carla Menezes
+- CD Contagem · velocidade 14 · aceleração 13 · frenagem 11
+- 38
+- 5º
+- 20461 - Josué Martins
+- CD Neves · velocidade 9 · aceleração 8 · frenagem 10
+- 27
+- 6º
+- 20503 - Hélio Batista
+- CD Linhares · velocidade 7 · aceleração 6 · frenagem 5
+- 18
+- Veículos com mais eventos
+- a linha abre os eventos do veículo, um a um
+- Ativo
+- UO
+- Funcionário
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Total
+- Km
+- EPK
+- V-014 | MOB-4C21
+- VUC 3/4 - 2022
+- CD Barreiro
+- 20418 - Anderson Ribeiro
+- 12
+- 34
+- 27
+- 73
+- 2.890
+- 2,53
+- V-053 | MOB-6H12
+- VUC 3/4 - 2022
+- CD Uberlândia
+- 20474 - Priscila Rocha
+- 31
+- 22
+- 18
+- 71
+- 2.140
+- 3,32
+- V-057 | MOB-8K44
+- Toco - 2021
+- CD Cariacica
+- 20491 - Everton Cruz
+- 28
+- 19
+- 16
+- 63
+- 1.980
+- 3,18
+- V-022 | MOB-7A08
+- Van - 2023
+- CD Contagem
+- 20427 - Carla Menezes
+- 14
+- 13
+- 11
+- 38
+- 1.760
+- 2,16
+- V-017 | MOB-3D90
+- VUC 3/4 - 2022
+- CD Neves
+- 20461 - Josué Martins
+- 9
+- 8
+- 10
+- 27
+- 1.320
+- 2,05
+- V-059 | MOB-4P19
+- Truck - 2020
+- CD Linhares
+- 20503 - Hélio Batista
+- 7
+- 6
+- 5
+- 18
+- 1.150
+- 1,57
+
+Marcador do canvas, que não entra no app (lei P9): `A confirmar · base do EPK` · `A confirmar · regional` · `Decisão a confirmar` · `Regional e a base do EPK ainda não fecharam.` · `Até fechar: a regional é um agrupamento de UOs, e o EPK conta os eventos a cada 100 km rodados.`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Regional, UO, veículo e funcionário. O mesmo recorte vira o PDF que chega por e-mail.
+- eventos · EPK 1,48
+- eventos · EPK 1,10
+- eventos · EPK 1,38
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- o cartão abre os eventos
+- - VUC 3/4 - 2022
+- CD Barreiro · 20418 - Anderson Ribeiro
+- eventos · EPK 2,53
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - VUC 3/4 - 2022
+- CD Uberlândia · 20474 - Priscila Rocha
+- eventos · EPK 3,32
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Toco - 2021
+- CD Cariacica · 20491 - Everton Cruz
+- eventos · EPK 3,18
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Van - 2023
+- CD Contagem · 20427 - Carla Menezes
+- eventos · EPK 2,16
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - VUC 3/4 - 2022
+- CD Neves · 20461 - Josué Martins
+- eventos · EPK 2,05
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Truck - 2020
+- CD Linhares · 20503 - Hélio Batista
+- eventos · EPK 1,57
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+
+## T11-07 · momento · os eventos do veículo, um a um
+
+- Indicadores operacionais
+- UC: Operação Belo Horizonte
+- UO
+- Período: 17/08 a 16/09/2026
+- Mais filtros
+- Enviar por e-mail
+- Exportar
+- Operação
+- Eventos de condução
+- Da visão geral ao detalhe
+- Regional, UO, veículo e funcionário, nessa ordem. O mesmo recorte vira o PDF que chega por e-mail, sem ninguém extrair nada da plataforma.
+- Eventos no período
+- 1.080
+- ↓ 1,5%
+- vs. período anterior
+- 86.705 km rodados
+- EPK geral
+- 1,25
+- eventos a cada 100 km
+- Velocidade
+- 393
+- ↓ 2,5%
+- vs. período anterior
+- EPK 0,45
+- Aceleração brusca
+- 369
+- ↑ +3,4%
+- vs. período anterior
+- EPK 0,43
+- Frenagem brusca
+- 318
+- ↓ 5,4%
+- vs. período anterior
+- EPK 0,37
+- Por regional
+- Regional
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Total
+- Km
+- EPK
+- Triângulo
+- CD Uberlândia
+- 112
+- 86
+- 74
+- 272
+- 18.420
+- 1,48
+- Metropolitana BH
+- CD Barreiro · CD Contagem · CD Neves
+- 163
+- 194
+- 167
+- 524
+- 47.725
+- 1,10
+- Espírito Santo
+- CD Cariacica · CD Linhares
+- 118
+- 89
+- 77
+- 284
+- 20.560
+- 1,38
+- UOs com mais eventos
+- 6 UOs
+- CD Barreiro
+- EPK 1,31
+- 290
+- CD Uberlândia
+- EPK 1,48
+- 272
+- CD Cariacica
+- EPK 1,73
+- 229
+- CD Contagem
+- EPK 0,84
+- 134
+- CD Neves
+- EPK 1,04
+- 100
+- CD Linhares
+- EPK 0,75
+- 55
+- Pelo total dos tipos marcados no filtro. O EPK ao lado mostra quem tem mais evento pra cada km que roda.
+- Funcionários com mais eventos
+- os tipos na linha de baixo
+- 1º
+- 20418 - Anderson Ribeiro
+- CD Barreiro · velocidade 12 · aceleração 34 · frenagem 27
+- 73
+- 2º
+- 20474 - Priscila Rocha
+- CD Uberlândia · velocidade 31 · aceleração 22 · frenagem 18
+- 71
+- 3º
+- 20491 - Everton Cruz
+- CD Cariacica · velocidade 28 · aceleração 19 · frenagem 16
+- 63
+- 4º
+- 20427 - Carla Menezes
+- CD Contagem · velocidade 14 · aceleração 13 · frenagem 11
+- 38
+- 5º
+- 20461 - Josué Martins
+- CD Neves · velocidade 9 · aceleração 8 · frenagem 10
+- 27
+- 6º
+- 20503 - Hélio Batista
+- CD Linhares · velocidade 7 · aceleração 6 · frenagem 5
+- 18
+- Veículos com mais eventos
+- a linha abre os eventos do veículo, um a um
+- Ativo
+- UO
+- Funcionário
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Total
+- Km
+- EPK
+- V-014 | MOB-4C21
+- VUC 3/4 - 2022
+- CD Barreiro
+- 20418 - Anderson Ribeiro
+- 12
+- 34
+- 27
+- 73
+- 2.890
+- 2,53
+- V-053 | MOB-6H12
+- VUC 3/4 - 2022
+- CD Uberlândia
+- 20474 - Priscila Rocha
+- 31
+- 22
+- 18
+- 71
+- 2.140
+- 3,32
+- V-057 | MOB-8K44
+- Toco - 2021
+- CD Cariacica
+- 20491 - Everton Cruz
+- 28
+- 19
+- 16
+- 63
+- 1.980
+- 3,18
+- V-022 | MOB-7A08
+- Van - 2023
+- CD Contagem
+- 20427 - Carla Menezes
+- 14
+- 13
+- 11
+- 38
+- 1.760
+- 2,16
+- V-017 | MOB-3D90
+- VUC 3/4 - 2022
+- CD Neves
+- 20461 - Josué Martins
+- 9
+- 8
+- 10
+- 27
+- 1.320
+- 2,05
+- V-059 | MOB-4P19
+- Truck - 2020
+- CD Linhares
+- 20503 - Hélio Batista
+- 7
+- 6
+- 5
+- 18
+- 1.150
+- 1,57
+- Eventos de V-014 | MOB-4C21 | VUC 3/4 - 2022
+- CD Barreiro · Metropolitana BH · 20418 - Anderson Ribeiro · 2.890 km no período · 73 eventos · EPK 2,53
+- Velocidade
+- 12
+- EPK 0,42
+- Aceleração brusca
+- 34
+- EPK 1,18
+- Frenagem brusca
+- 27
+- EPK 0,93
+- Quando
+- Tipo
+- Onde
+- Velocidade
+- Limite da via
+- 16/09 07:42
+- Velocidade
+- Av. Amazonas, 4200
+- 78 km/h
+- 60 km/h
+- Replay
+- 16/09 09:15
+- Frenagem brusca
+- BR-040, km 538
+- –
+- –
+- Replay
+- 16/09 10:03
+- Aceleração brusca
+- Av. Teresa Cristina, 900
+- –
+- –
+- Replay
+- 16/09 11:48
+- Velocidade
+- Anel Rodoviário, km 12
+- 92 km/h
+- 80 km/h
+- Replay
+- 16/09 14:27
+- Frenagem brusca
+- R. Pernambuco, 1200
+- –
+- –
+- Replay
+- 16/09 16:09
+- Velocidade
+- Av. Nossa Senhora do Carmo
+- 71 km/h
+- 60 km/h
+- Replay
+- Os 6 primeiros dos 73 eventos do período. O limite da via vem do serviço de limite, com vigência e origem declarada, e o Replay abre no instante do evento.
+- Fechar
+- Abrir no Replay
+
+Marcador do canvas, que não entra no app (lei P9): `A confirmar · base do EPK` · `A confirmar · regional` · `Decisão a confirmar` · `Regional e a base do EPK ainda não fecharam.` · `Até fechar: a regional é um agrupamento de UOs, e o EPK conta os eventos a cada 100 km rodados.`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Regional, UO, veículo e funcionário. O mesmo recorte vira o PDF que chega por e-mail.
+- eventos · EPK 1,48
+- eventos · EPK 1,10
+- eventos · EPK 1,38
+- Km
+- o cartão abre os eventos
+- - VUC 3/4 - 2022
+- CD Barreiro · 20418 - Anderson Ribeiro
+- eventos · EPK 2,53
+- Km
+- - VUC 3/4 - 2022
+- CD Uberlândia · 20474 - Priscila Rocha
+- eventos · EPK 3,32
+- Aceleração brusca
+- Km
+- - Toco - 2021
+- CD Cariacica · 20491 - Everton Cruz
+- eventos · EPK 3,18
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Van - 2023
+- CD Contagem · 20427 - Carla Menezes
+- eventos · EPK 2,16
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - VUC 3/4 - 2022
+- CD Neves · 20461 - Josué Martins
+- eventos · EPK 2,05
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- - Truck - 2020
+- CD Linhares · 20503 - Hélio Batista
+- eventos · EPK 1,57
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Km
+- CD Barreiro · 20418 - Anderson Ribeiro · 2.890 km · 73 eventos · EPK 2,53
+- Velocidade
+- Aceleração brusca
+- Frenagem brusca
+- Velocidade
+- Av. Amazonas, 4200 · 78 km/h, limite de 60
+- Frenagem brusca
+- Aceleração brusca
+- Velocidade
+- Anel Rodoviário, km 12 · 92 km/h, limite de 80
+- Frenagem brusca
+- Velocidade
+- Av. Nossa Senhora do Carmo · 71 km/h, limite de 60
+
+## T11-08 · estado · Eventos de condução sem evento no recorte
+
+- Indicadores operacionais
+- UC: Operação Belo Horizonte
+- UO: CD Linhares
+- Período: 10/09 a 16/09/2026
+- Mais filtros
+- 1
+- Enviar por e-mail
+- Exportar
+- Operação
+- Eventos de condução
+- Da visão geral ao detalhe
+- Regional, UO, veículo e funcionário, nessa ordem. O mesmo recorte vira o PDF que chega por e-mail, sem ninguém extrair nada da plataforma.
+- Nenhum evento de condução no recorte
+- O CD Linhares não teve aceleração brusca na semana de 10/09 a 16/09. Mude o período ou o tipo de evento.
+- Limpar filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 3
+- Regional, UO, veículo e funcionário. O mesmo recorte vira o PDF que chega por e-mail.
+- O CD Linhares não teve aceleração brusca de 10/09 a 16/09. Mude o período ou o tipo de evento.
+
+## T11-09 · estado · sem UC · a aba pede a UC
+
+- Indicadores operacionais
+- Unidade de controle
+- Unidade organizacional
+- Data: 17/09/2026
+- Rota
+- Modelo do ativo
+- Atualiza em 30 s
+- Operação
+- Eventos de condução
+- Escolha a unidade de controle
+- Os indicadores contam a unidade de controle escolhida.
+- Escolher a unidade de controle
+
+## T11-10 · estado · sem data · a aba pede o dia
+
+- Indicadores operacionais
+- Unidade de controle: Operação Belo Horizonte
+- Unidade organizacional
+- Data
+- Rota
+- Modelo do ativo
+- Atualiza em 30 s
+- Operação
+- Eventos de condução
+- Escolha a data
+- Os indicadores contam o dia escolhido.
+- Escolher a data

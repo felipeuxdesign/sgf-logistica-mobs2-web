@@ -1,0 +1,190 @@
+<!-- @dsCard group="Dados" height=997 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Linha do tempo</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var useRef = React.useRef;
+  var useLayoutEffect = React.useLayoutEffect;
+  var M2 = window.M2;
+  var F = M2.formatos;
+  var MOCK = M2.mock;
+
+  // a linha do tempo, como a peça das Violações e dos Registros de áreas monta (src/telas/T09-violacoes-e-ocorrencias/pecas/LinhaDoTempo.jsx:19-38):
+  // a hora, o eixo com o ponto e o traço (o último sem traço e sem o vão embaixo), o título com o detalhe embaixo. O vão entre os
+  // eventos é o do .tlc (16); a Gestão de viagens escreve 8 no style (src/telas/T08-gestao-de-viagens/pecas/Detalhe.jsx:185), e o `vao` repete isso
+  function LinhaDoTempo(p) {
+    var evs = p.eventos;
+    if (!evs || !evs.length) return null;
+    return e('div', { className: 'tl' }, evs.map(function (ev, i) {
+      var ultimo = i === evs.length - 1;
+      return e('div', { className: 'tle', key: ev.hora + '-' + i },
+        e('span', { className: 'tt2' }, ev.hora),
+        e('span', { className: 'ax' }, e('i', { style: { background: ev.cor } }), ultimo ? null : e('s')),
+        e('span', { className: 'tlc', style: ultimo ? { paddingBottom: 0 } : (p.vao ? { paddingBottom: p.vao } : undefined) },
+          ev.titulo, ev.detalhe ? e('small', null, ev.detalhe) : null));
+    }));
+  }
+
+  // ---------- o alerta e o registro de área: o papel pelo título (src/telas/T09-violacoes-e-ocorrencias/pecas/LinhaDoTempo.jsx:7-17)
+  var COR_T09 = {
+    'Entrada na área': 'var(--destructive)', 'Entrada detectada': 'var(--destructive)', 'Tolerância vencida': 'var(--destructive)',
+    Alerta: 'var(--warning)', 'Parada não prevista': 'var(--warning)', 'Em aberto': 'var(--info)', Tratado: 'var(--success)', 'WhatsApp lido': 'var(--success)'
+  };
+  var corT09 = function (t) { return COR_T09[t] || (/^Entrada na /.test(t) ? 'var(--destructive)' : 'var(--neutral-dot)'); };
+  var doAlerta = function (ev) { return { hora: ev.hora, titulo: ev.titulo, detalhe: ev.detalhe, cor: corT09(ev.titulo) }; };
+  // os alertas do mock que têm linha do tempo, e o registro de área em curso (o T10-01)
+  var CASOS_ALERTA = MOCK.alertas.alertas.filter(function (x) { return x.linha_do_tempo && x.linha_do_tempo.length; }).map(function (x) {
+    return { valor: x.id, rotulo: (x.rota || x.ativo) + ' · ' + F.hora(x.inicio), eventos: x.linha_do_tempo.map(doAlerta) };
+  });
+  var REG = MOCK.registros.detalhe_em_curso;
+  CASOS_ALERTA.push({ valor: REG.registro, rotulo: REG.registro, eventos: REG.linha_do_tempo.map(doAlerta) });
+
+  // ---------- a viagem: o papel pelo tipo (src/telas/T08-gestao-de-viagens/pecas/Detalhe.jsx:144-148) e o texto de cada evento (src/telas/T08-gestao-de-viagens/pecas/Detalhe.jsx:150-171),
+  // nos tipos que o mock traz (nenhuma viagem do mock tem correção de km, justificativa ou cancelamento nos eventos)
+  var COR_T08 = {
+    troca: 'var(--info)', saida_uo: 'var(--neutral-dot)', inicio_entregas: 'var(--info)', pausa: 'var(--neutral-dot)', retomada: 'var(--info)',
+    fim_entregas: 'var(--success)', ocorrencia_aberta: 'var(--warning)', chegada_uo: 'var(--success)',
+    correcao_km: 'var(--info)', justificativa: 'var(--info)', cancelamento: 'var(--neutral-dot)'
+  };
+  var PESSOAS = {};
+  MOCK.base.pessoas.forEach(function (x) { PESSOAS[x.matricula] = x; });
+  // a pessoa em blocos, como a PessoaSeg (src/dados/blocos.jsx:38-41)
+  function pessoaSeg(mat, chave) {
+    return e(React.Fragment, { key: chave }, e('span', { className: 'seg' }, mat), ' - ', e('span', { className: 'seg' }, PESSOAS[mat] ? PESSOAS[mat].nome : ''));
+  }
+  function textoDaViagem(ev, v) {
+    var local = function (n) { var x = (v.paradas || []).find(function (q) { return q.numero === n; }); return x ? x.local : null; };
+    switch (ev.tipo) {
+      case 'troca': return ['Troca de ' + (ev.papel || 'auxiliar') + ' pelo app', [pessoaSeg(ev.de, 'de'), ' ' + F.SETA + ' ', pessoaSeg(ev.para, 'para'), ev.onde ? ' · ' + ev.onde : '']];
+      case 'saida_uo': return ['Saída da UO', ev.onde || null];
+      case 'inicio_entregas': return ['Início das entregas', ev.parada != null ? 'parada ' + ev.parada : null];
+      case 'pausa': {
+        var pa = v.realizado && v.realizado.pausa;
+        var dur = pa && pa[0] && pa[1] ? (M2.relogio.minutos(pa[1]) - M2.relogio.minutos(pa[0])) + ' min' : null;
+        return [ev.finalidade ? 'Pausa pra ' + ev.finalidade : 'Pausa', [ev.aberta_pelo ? 'aberta pelo ' + ev.aberta_pelo : null, dur].filter(Boolean).join(' · ') || null];
+      }
+      case 'retomada': return ['Retomada', ev.proxima_parada != null ? 'próxima ' + ev.proxima_parada + (local(ev.proxima_parada) ? ' · ' + local(ev.proxima_parada) : '') : null];
+      case 'fim_entregas': return ['Fim das entregas', ev.parada != null ? 'parada ' + ev.parada : null];
+      case 'ocorrencia_aberta': return ['Ocorrência aberta', ev.relato || null];
+      case 'chegada_uo': return ['Chegada na UO', v.realizado && v.realizado.encerrada ? 'viagem encerrada às ' + v.realizado.encerrada : null];
+      default: return [ev.tipo, null];
+    }
+  }
+  // só as viagens com eventos; a tela ordena pela hora, e o empate fica na ordem do mock (src/telas/T08-gestao-de-viagens/pecas/Detalhe.jsx:174)
+  var CASOS_VIAGEM = MOCK.viagens.viagens.filter(function (v) { return v.eventos && v.eventos.length; }).map(function (v) {
+    var evs = v.eventos.map(function (ev, i) { return { ev: ev, i: i }; })
+      .sort(function (x, y) { return x.ev.hora.localeCompare(y.ev.hora) || x.i - y.i; }).map(function (x) { return x.ev; });
+    return { valor: v.id, rotulo: v.rota + ' · ' + F.dataCurta(v.dia), eventos: evs.map(function (ev) {
+      var t = textoDaViagem(ev, v);
+      return { hora: ev.hora, titulo: t[0], detalhe: t[1], cor: COR_T08[ev.tipo] || 'var(--neutral-dot)' };
+    }) };
+  });
+
+  // ---------- o dia do veículo (Controle de passagem): o papel pelo tipo (src/telas/T07-controle-de-passagem/dados.js:356-360)
+  var COR_T07 = {
+    saida_da_uo: 'var(--success)', inicio_das_entregas: 'var(--success)', entrada_em_residencia: 'var(--destructive)',
+    saida_da_residencia: 'var(--neutral-dot)', desvio_de_rota: 'var(--warning)', devolucao_por_falta_de_tempo: 'var(--destructive)', retorno_a_uo: 'var(--neutral-dot)'
+  };
+  var DIA = MOCK.passagem.tripulacoes.linha_do_tempo;
+
+  // ---------- trocar de caso: os casos na mesma célula da grade, e o cartão fica com a altura do maior (trocar não empurra a página);
+  // o escolhido acende em --dur-fast, como o conteúdo que troca no lugar (useTroca, src/telas/T08-gestao-de-viagens/pecas/Detalhe.jsx:75-85;
+  // .cam-troca, src/ds/app.css:137-140)
+  function useTroca(chave) {
+    var s = useState('aberto'); var estado = s[0]; var setEstado = s[1];
+    var primeira = useRef(true);
+    useLayoutEffect(function () {
+      if (primeira.current) { primeira.current = false; return undefined; }
+      setEstado('fechado');
+      var r = requestAnimationFrame(function () { requestAnimationFrame(function () { setEstado('aberto'); }); });
+      return function () { cancelAnimationFrame(r); };
+    }, [chave]);
+    return estado;
+  }
+  function Casos(p) {
+    var estado = useTroca(p.valor);
+    return e('div', { style: { display: 'grid' } }, p.casos.map(function (c) {
+      var on = c.valor === p.valor;
+      return e('div', { key: c.valor, className: 'tw cam-troca', 'data-estado': on ? estado : 'fechado', 'aria-hidden': on ? undefined : 'true',
+        style: { gridArea: '1 / 1', minWidth: 0, padding: 'var(--space-4)', visibility: on ? 'visible' : 'hidden' } },
+        e(LinhaDoTempo, { eventos: c.eventos, vao: p.vao }));
+    }));
+  }
+  function Lado(p) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', minWidth: 0 } },
+      e('span', { className: 'gd' }, p.titulo),
+      e('div', null, e(M2.Alternador, { rotulo: p.rotulo, colunas: false, valor: p.valor, aoMudar: p.aoMudar,
+        opcoes: p.casos.map(function (c) { return { valor: c.valor, rotulo: c.rotulo }; }) })),
+      e(Casos, { casos: p.casos, valor: p.valor, vao: p.vao }));
+  }
+
+  // ---------- o papel do ponto em cada tela, com os títulos que o mock traz
+  var PAPEIS = [
+    { cor: 'var(--destructive)', nome: 'Grave', token: '--destructive' },
+    { cor: 'var(--warning)', nome: 'Atenção', token: '--warning' },
+    { cor: 'var(--info)', nome: 'Informação', token: '--info' },
+    { cor: 'var(--success)', nome: 'Deu certo', token: '--success' },
+    { cor: 'var(--neutral-dot)', nome: 'Neutro', token: '--neutral-dot' }
+  ];
+  function unicos(evs) {
+    var vistos = {};
+    return evs.filter(function (x) { if (vistos[x.titulo]) return false; vistos[x.titulo] = true; return true; });
+  }
+  var todos = function (casos) { return [].concat.apply([], casos.map(function (c) { return c.eventos; })); };
+  var TELAS = [
+    { nome: 'Violações e ocorrências, Registros de áreas', eventos: unicos(todos(CASOS_ALERTA)) },
+    { nome: 'Gestão de viagens', eventos: unicos(todos(CASOS_VIAGEM)) },
+    { nome: 'Controle de passagem', eventos: unicos(DIA.eventos.map(function (ev) { return { titulo: ev.titulo, cor: COR_T07[ev.tipo] || 'var(--neutral-dot)' }; })) }
+  ];
+  function TabelaDosPapeis() {
+    var th = { textAlign: 'left', verticalAlign: 'bottom', padding: 'var(--space-2) var(--space-3) var(--space-2) 0', font: 'var(--text-meta)', color: 'var(--muted-foreground)', borderBottom: '1px solid var(--border)' };
+    return e('div', { className: 'tw', style: { padding: 'var(--space-1) var(--space-4)' } },
+      e('table', { 'aria-label': 'O papel do ponto em cada tela', style: { width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', font: 'var(--text-corpo)' } },
+        e('colgroup', null, e('col', { style: { width: 'calc(var(--space-14) * 3)' } }), e('col'), e('col'), e('col')),
+        e('thead', null, e('tr', null,
+          e('th', { scope: 'col', style: th }, 'Papel'),
+          TELAS.map(function (t) { return e('th', { key: t.nome, scope: 'col', style: th }, t.nome); }))),
+        e('tbody', null, PAPEIS.map(function (p, i) {
+          var td = { verticalAlign: 'top', padding: 'var(--space-2) var(--space-3) var(--space-2) 0', borderBottom: i === PAPEIS.length - 1 ? 0 : '1px solid var(--border)' };
+          return e('tr', { key: p.token },
+            e('th', { scope: 'row', style: Object.assign({}, td, { textAlign: 'left', fontWeight: 400 }) },
+              e('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' } }, e('span', { className: 'dot', style: { background: p.cor } }), p.nome),
+              e('small', { style: { display: 'block', font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, p.token)),
+            TELAS.map(function (t) {
+              var ts = t.eventos.filter(function (ev) { return ev.cor === p.cor; });
+              return e('td', { key: t.nome, style: td }, ts.length
+                ? ts.map(function (ev) { return e('span', { key: ev.titulo, style: { display: 'block' } }, ev.titulo); })
+                : e('span', { style: { color: 'var(--muted-foreground)' } }, F.MEIA));
+            }));
+        }))));
+  }
+
+  function Vitrine() {
+    var s1 = useState(CASOS_ALERTA[0].valor); var alerta = s1[0]; var setAlerta = s1[1];
+    var r022 = CASOS_VIAGEM.find(function (c) { return c.valor === '2026-09-17/R-022'; }) || CASOS_VIAGEM[0];
+    var s2 = useState(r022.valor); var viagem = s2[0]; var setViagem = s2[1];
+    return e('div', { style: { minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--space-6)', background: 'var(--background)', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } },
+        e('span', { className: 'gt' }, 'Linha do tempo'),
+        e('span', { className: 'gd' }, 'O que aconteceu com um registro, do mais antigo pro mais novo: a hora na frente, o ponto na cor do papel do evento e o traço até o próximo, o título com o detalhe embaixo. O último evento não tem traço.')),
+      e('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-6)', alignItems: 'start' } },
+        e(Lado, { titulo: 'O alerta e o registro de área, com o vão de 16 da peça', rotulo: 'Alerta ou registro', casos: CASOS_ALERTA, valor: alerta, aoMudar: setAlerta }),
+        e(Lado, { titulo: 'A viagem (Gestão de viagens), com o vão de 8 da tela', rotulo: 'Viagem', casos: CASOS_VIAGEM, valor: viagem, aoMudar: setViagem, vao: 'var(--space-2)' })),
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+        e('span', { className: 'gd' }, 'O papel do ponto: cada tela tem o seu mapa, e o mesmo momento muda de papel entre elas'),
+        e(TabelaDosPapeis)));
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

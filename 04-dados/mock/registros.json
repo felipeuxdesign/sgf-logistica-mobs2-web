@@ -1,0 +1,491 @@
+{
+ "_sobre": "Registros de áreas: cada entrada e saída de um ativo numa área de alerta, com a duração, a situação e o envio. Alimenta T10-00 a T10-02; o detalhe do registro em curso (T10-01) tem o episódio no mapa e a linha do tempo. A área (nome, uso, forma, lotes) mora em areas.json; o histórico de envios, em parametros.json (T04-07), pelo código ZR-.",
+ "_notas": "Período de abertura: ontem e hoje (16 e 17/09). Os 6 registros são todos de 17/09: a T07-03 põe a passagem do V-022 das 08:03 em 17/09 e a T01 conta 4 entradas hoje na A-02; 16/09 não tem registro em quadro nenhum. entrada e saida são as colunas da tela: na área de operação (A-03) a entrada é a hora em que o ativo saiu da área e a saida é a volta, e a tela soma \"fora\" no tempo. duracao_s vem em segundos (1 min 50 s = 110), por isso não fecha com a diferença em minutos de 08:03 a 08:05. O id é o código ZR- quando a T04-07 mostra (4 dos 6); nos outros dois, dia/área/ativo/entrada, com codigo null. A lista do envio vai pelo id de parametros.json (notificacoes.listas); o lote da regra, por área e número, em areas.json.",
+ "periodo_padrao": {
+  "inicio": "2026-09-16",
+  "fim": "2026-09-17",
+  "limite_dias": 31
+ },
+ "situacoes": [
+  {
+   "id": "infracao_em_curso",
+   "nome": "Infração em curso",
+   "alerta": true
+  },
+  {
+   "id": "infracao_encerrada",
+   "nome": "Infração encerrada",
+   "alerta": true
+  },
+  {
+   "id": "abaixo_da_tolerancia",
+   "nome": "Abaixo da tolerância",
+   "alerta": false
+  }
+ ],
+ "status_de_envio": [
+  {
+   "id": "entregue",
+   "nome": "Entregue"
+  },
+  {
+   "id": "lido",
+   "nome": "Lido"
+  },
+  {
+   "id": "falhou",
+   "nome": "Falhou"
+  },
+  {
+   "id": "sem_optin",
+   "nome": "Sem opt-in"
+  }
+ ],
+ "periodos": [
+  {
+   "inicio": "2026-09-16",
+   "fim": "2026-09-17",
+   "ate": "11:20",
+   "contagens": {
+    "registros": 6,
+    "viraram_infracao": 5,
+    "abaixo_da_tolerancia": 1,
+    "em_curso": 1,
+    "tempo_em_infracao_s": 3000,
+    "envios_com_falha": 1
+   },
+   "em_curso_agora": [
+    "ZR-3112"
+   ],
+   "envio_com_falha_reenviado_sozinho": true,
+   "por_area": [
+    {
+     "area": "A-02",
+     "registros": 4,
+     "infracoes": 3
+    },
+    {
+     "area": "A-01",
+     "registros": 1,
+     "infracoes": 1
+    },
+    {
+     "area": "A-03",
+     "registros": 1,
+     "infracoes": 1
+    }
+   ]
+  },
+  {
+   "inicio": "2026-09-12",
+   "fim": "2026-09-13",
+   "ate": null,
+   "contagens": {
+    "registros": 0,
+    "viraram_infracao": 0,
+    "abaixo_da_tolerancia": 0,
+    "em_curso": 0,
+    "tempo_em_infracao_s": 0,
+    "envios_com_falha": 0
+   },
+   "em_curso_agora": [],
+   "envio_com_falha_reenviado_sozinho": null,
+   "por_area": [
+    {
+     "area": "A-02",
+     "registros": 0,
+     "infracoes": 0
+    },
+    {
+     "area": "A-01",
+     "registros": 0,
+     "infracoes": 0
+    },
+    {
+     "area": "A-03",
+     "registros": 0,
+     "infracoes": 0
+    }
+   ]
+  }
+ ],
+ "registros": [
+  {
+   "id": "ZR-3112",
+   "codigo": "ZR-3112",
+   "area": "A-02",
+   "ativo": "V-008",
+   "motorista": "20445",
+   "rota": "R-008",
+   "viagem": "2026-09-17/R-008",
+   "fora_de_escala": false,
+   "entrada": "2026-09-17T11:02",
+   "saida": null,
+   "em_curso": true,
+   "duracao_s": 1080,
+   "situacao": "infracao_em_curso",
+   "alerta": "2026-09-17/V-008/11:02",
+   "envio": {
+    "status": "lido",
+    "canal": "whatsapp",
+    "lista": "torre-oeste",
+    "observacao": null,
+    "recuperado_na_tentativa": null
+   }
+  },
+  {
+   "id": "ZR-3104",
+   "codigo": "ZR-3104",
+   "area": "A-01",
+   "ativo": "V-014",
+   "motorista": "20418",
+   "rota": "R-014",
+   "viagem": "2026-09-17/R-014",
+   "fora_de_escala": false,
+   "entrada": "2026-09-17T10:16",
+   "saida": "2026-09-17T10:22",
+   "em_curso": false,
+   "duracao_s": 360,
+   "situacao": "infracao_encerrada",
+   "alerta": "OC-2216",
+   "envio": {
+    "status": "lido",
+    "canal": "whatsapp",
+    "lista": "torre-bh",
+    "observacao": null,
+    "recuperado_na_tentativa": null
+   }
+  },
+  {
+   "id": "2026-09-17/A-02/V-022/08:03",
+   "codigo": null,
+   "area": "A-02",
+   "ativo": "V-022",
+   "motorista": "20427",
+   "rota": "R-022",
+   "viagem": "2026-09-17/R-022",
+   "fora_de_escala": false,
+   "entrada": "2026-09-17T08:03",
+   "saida": "2026-09-17T08:05",
+   "em_curso": false,
+   "duracao_s": 110,
+   "situacao": "abaixo_da_tolerancia",
+   "alerta": null,
+   "envio": null
+  },
+  {
+   "id": "ZR-3096",
+   "codigo": "ZR-3096",
+   "area": "A-03",
+   "ativo": "V-022",
+   "motorista": "20427",
+   "rota": "R-022",
+   "viagem": "2026-09-17/R-022",
+   "fora_de_escala": false,
+   "entrada": "2026-09-17T07:12",
+   "saida": "2026-09-17T07:31",
+   "em_curso": false,
+   "duracao_s": 1140,
+   "situacao": "infracao_encerrada",
+   "alerta": "OC-2207",
+   "envio": {
+    "status": "entregue",
+    "canal": "email",
+    "lista": "torre-oeste",
+    "observacao": null,
+    "recuperado_na_tentativa": null
+   }
+  },
+  {
+   "id": "ZR-3093",
+   "codigo": "ZR-3093",
+   "area": "A-02",
+   "ativo": "V-044",
+   "motorista": "20452",
+   "rota": null,
+   "viagem": null,
+   "fora_de_escala": true,
+   "entrada": "2026-09-17T06:58",
+   "saida": "2026-09-17T07:02",
+   "em_curso": false,
+   "duracao_s": 240,
+   "situacao": "infracao_encerrada",
+   "alerta": "2026-09-17/V-044/06:58",
+   "envio": {
+    "status": "falhou",
+    "canal": "email",
+    "lista": null,
+    "observacao": "caixa cheia, foi na 2ª",
+    "recuperado_na_tentativa": 2
+   }
+  },
+  {
+   "id": "2026-09-17/A-02/V-008/06:41",
+   "codigo": null,
+   "area": "A-02",
+   "ativo": "V-008",
+   "motorista": "20445",
+   "rota": "R-008",
+   "viagem": "2026-09-17/R-008",
+   "fora_de_escala": false,
+   "entrada": "2026-09-17T06:41",
+   "saida": "2026-09-17T06:44",
+   "em_curso": false,
+   "duracao_s": 180,
+   "situacao": "infracao_encerrada",
+   "alerta": "2026-09-17/V-008/06:41",
+   "envio": {
+    "status": "entregue",
+    "canal": "whatsapp",
+    "lista": "torre-oeste",
+    "observacao": null,
+    "recuperado_na_tentativa": null
+   }
+  }
+ ],
+ "detalhe_em_curso": {
+  "quadro": "T10-01",
+  "registro": "ZR-3112",
+  "o_que_aconteceu": "Dentro da área proibida desde 11:02, ainda sem saída",
+  "regra_do_lote": {
+   "area": "A-02",
+   "lote": 1
+  },
+  "velocidade_na_entrada_kmh": 41,
+  "linha_do_tempo": [
+   {
+    "hora": "11:02",
+    "titulo": "Entrada detectada",
+    "detalhe": "cruzou o raio de 900 m a 41 km/h"
+   },
+   {
+    "hora": "11:04",
+    "titulo": "Tolerância vencida",
+    "detalhe": "2 min dentro · virou infração e foi pra fila de Violações"
+   },
+   {
+    "hora": "11:04",
+    "titulo": "WhatsApp enviado",
+    "detalhe": "Torre Oeste · 3 destinatários com opt-in"
+   },
+   {
+    "hora": "11:05",
+    "titulo": "Parada não prevista",
+    "detalhe": "parado dentro da área desde então"
+   },
+   {
+    "hora": "11:06",
+    "titulo": "WhatsApp lido",
+    "detalhe": "20461 - Josué Martins · Torre Oeste"
+   }
+  ],
+  "lido_por": "20461",
+  "mapa": {
+   "area": "A-02",
+   "realizado": [
+    [
+     -19.96872,
+     -43.98408
+    ],
+    [
+     -19.9679,
+     -43.9849
+    ],
+    [
+     -19.96707,
+     -43.98571
+    ],
+    [
+     -19.96624,
+     -43.98651
+    ],
+    [
+     -19.96539,
+     -43.9873
+    ],
+    [
+     -19.96454,
+     -43.98808
+    ],
+    [
+     -19.96367,
+     -43.98886
+    ],
+    [
+     -19.96279,
+     -43.9896
+    ],
+    [
+     -19.9619,
+     -43.99033
+    ],
+    [
+     -19.96099,
+     -43.99104
+    ],
+    [
+     -19.96007,
+     -43.99172
+    ],
+    [
+     -19.95913,
+     -43.99238
+    ],
+    [
+     -19.95817,
+     -43.99301
+    ],
+    [
+     -19.95719,
+     -43.9936
+    ],
+    [
+     -19.95619,
+     -43.99417
+    ],
+    [
+     -19.95519,
+     -43.99472
+    ],
+    [
+     -19.95417,
+     -43.99525
+    ],
+    [
+     -19.95314,
+     -43.99574
+    ],
+    [
+     -19.95211,
+     -43.9962
+    ],
+    [
+     -19.95106,
+     -43.99665
+    ],
+    [
+     -19.95,
+     -43.99707
+    ],
+    [
+     -19.94894,
+     -43.99744
+    ],
+    [
+     -19.94785,
+     -43.9978
+    ],
+    [
+     -19.94677,
+     -43.99813
+    ],
+    [
+     -19.94568,
+     -43.99841
+    ],
+    [
+     -19.94457,
+     -43.99863
+    ],
+    [
+     -19.94345,
+     -43.99883
+    ],
+    [
+     -19.94234,
+     -43.99896
+    ],
+    [
+     -19.94149,
+     -43.99905
+    ],
+    [
+     -19.94121,
+     -43.99908
+    ],
+    [
+     -19.94064,
+     -43.99913
+    ],
+    [
+     -19.94008,
+     -43.99916
+    ],
+    [
+     -19.9398,
+     -43.99919
+    ],
+    [
+     -19.93895,
+     -43.99923
+    ],
+    [
+     -19.9381,
+     -43.99928
+    ],
+    [
+     -19.93782,
+     -43.99929
+    ],
+    [
+     -19.93727,
+     -43.99931
+    ]
+   ],
+   "trecho": [
+    [
+     -19.94345,
+     -43.99883
+    ],
+    [
+     -19.94234,
+     -43.99896
+    ],
+    [
+     -19.94149,
+     -43.99905
+    ],
+    [
+     -19.94121,
+     -43.99908
+    ],
+    [
+     -19.94064,
+     -43.99913
+    ],
+    [
+     -19.94008,
+     -43.99916
+    ],
+    [
+     -19.9398,
+     -43.99919
+    ],
+    [
+     -19.93895,
+     -43.99923
+    ],
+    [
+     -19.9381,
+     -43.99928
+    ],
+    [
+     -19.93782,
+     -43.99929
+    ],
+    [
+     -19.93727,
+     -43.99931
+    ]
+   ],
+   "entrada": [
+    -19.9453,
+    -43.99848
+   ],
+   "veiculo": [
+    -19.93727,
+    -43.99931
+   ]
+  }
+ }
+}

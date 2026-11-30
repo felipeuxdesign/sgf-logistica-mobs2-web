@@ -1,0 +1,47 @@
+<!-- @dsCard group="Mapa" height=320 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>TipoDeMapa</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+
+  // o CD Contagem (base.json) no mapa
+  var uo = M.mock.base.uos.filter(function (u) { return u.id === 'cd-contagem'; })[0];
+  var pUo = P(uo.ponto[0], uo.ponto[1]);
+  // as opções, como o código (ControlesDoMapa.jsx:13-15): o Satélite apagado, com a dica
+  var OPCOES = [{ valor: 'mapa', rotulo: 'Mapa' }, { valor: 'satelite', rotulo: 'Satélite', bloqueado: 'Disponível na próxima versão' }];
+
+  function Previa() {
+    return h('div', { style: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 260px', gap: 'var(--space-4)', padding: 'var(--space-4)' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+        h('span', { className: 'fh' }, 'Computador e tablet: ao lado do zoom'),
+        h(M.Mapa, { camera: { cx: pUo[0] + 120, cy: pUo[1] + 40, z: 1 }, borda: true, controles: null, rotulo: 'Mapa com o tipo de mapa', estilo: { width: '100%', height: 240 },
+          camadas: h(M.Uo, { x: pUo[0], y: pUo[1], nome: uo.nome }) },
+          // a tela posiciona o vidro pela classe (t06-tipo: a 62 da direita e a 40 do pé, T06.css:65); aqui, uma caixa vazia
+          // presa nesse canto alinha o vidro pela direita e pelo pé
+          h('div', { style: { position: 'absolute', right: 62, bottom: 'var(--space-10)', width: 0, height: 0, display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end' } }, h(M.TipoDeMapa)),
+          h(M.ZoomDoMapa, { estilo: { position: 'absolute', right: 'var(--space-4)', bottom: 'var(--space-10)' } }))),
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+        h('span', { className: 'fh' }, 'Celular: em cima da folha de Camadas'),
+        h('div', { style: { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: 'var(--space-4)' } },
+          // o topo da CamadasNaFolha (ControlesDoMapa.jsx:95-98): o rótulo Mapa e o alternador na largura toda
+          h('div', { className: 'camadas-folha-tipo' },
+            h('span', { className: 'fh' }, 'Mapa'),
+            h(M.Alternador, { rotulo: 'Tipo de mapa', valor: 'mapa', aoMudar: function () {}, largura: '100%', opcoes: OPCOES }))),
+        h('span', { className: 'hl' }, 'O Satélite fica apagado; no clique, no foco ou no toque, a dica diz Disponível na próxima versão.'))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

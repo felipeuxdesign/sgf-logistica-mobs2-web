@@ -1,0 +1,137 @@
+<!-- @dsCard group="Camadas" height=720 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Painel lateral</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var useRef = React.useRef;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var F = M2.formatos;
+  var MOCK = M2.mock;
+  var A = MOCK.areas.areas[0]; // A-01 · Hipercentro BH
+  var USUARIOS = {};
+  MOCK.base.usuarios.forEach(function (u) { USUARIOS[u.id] = u; });
+  var CONTATOS = MOCK.parametros.notificacoes.contatos;
+
+  // os textos da ficha, como src/telas/T01-areas/dados.js monta
+  function juntaE(xs) { return xs.length <= 1 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' e ' + xs[xs.length - 1]; }
+  function nomeDoContato(id) {
+    var c = CONTATOS.find(function (x) { return x.id === id; }) || { id: id };
+    var u = c.usuario ? USUARIOS[c.usuario] : USUARIOS[id];
+    return c.nome || (u && u.nome) || id;
+  }
+  var nAtivos = A.lotes.reduce(function (s, l) { return s + (l.ativos ? l.ativos.length : (l.ativos_qtd || 0)); }, 0);
+  var FICHA = [
+    ['Gatilho', A.uso === 'operacao' ? 'Alerta ao sair' : 'Alerta ao entrar'],
+    ['Forma', A.forma.tipo === 'raio' ? 'Raio · ' + F.numero(A.forma.raio_m, 0) + ' m' : 'Polígono · ' + F.numero(A.forma.area_km2, 1) + ' km²'],
+    ['UO', F.uo(A.uo)],
+    ['Vigência', A.vigencia.inicio && !A.vigencia.fim ? 'desde ' + F.data(A.vigencia.inicio) : null],
+    ['Lotes', A.lotes.length + ' ' + (A.lotes.length === 1 ? 'lote' : 'lotes') + ' · ' + nAtivos + ' ' + (nAtivos === 1 ? 'ativo' : 'ativos')],
+    ['Canais', juntaE(A.envio.canais.map(function (c) { return c === 'whatsapp' ? 'WhatsApp' : 'e-mail'; }))],
+    ['Destinatários', juntaE(A.envio.pessoas.map(nomeDoContato))]
+  ];
+  var proibida = A.uso !== 'operacao';
+  var meia = function (v) { return v == null || v === '' ? e('span', { style: { color: 'var(--muted-foreground)' } }, F.MEIA) : v; };
+
+  // o mapa pequeno da forma: no centro, no zoom 1 (ou menos, se não couber), sem gesto e sem controle (PainelDaArea.jsx:31-49)
+  var PTS = M2.geometria.PP(A.forma.pontos);
+  function MapaPequeno(p) {
+    var xs = PTS.map(function (q) { return q[0]; }); var ys = PTS.map(function (q) { return q[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var z = Math.min(1, (p.largura - 32) / Math.max(1, x1 - x0), (p.altura - 32) / Math.max(1, y1 - y0));
+    // o mapa pequeno é a figura da forma, sem a marca (T01.css:70: .t01-mapa-pequeno .mapa-atribuicao { display: none })
+    React.useEffect(function () {
+      document.querySelectorAll('.t01-mapa-pequeno .mapa-atribuicao').forEach(function (x) { x.style.display = 'none'; });
+    });
+    return e(M2.Mapa, {
+      camera: { cx: Math.round((x0 + x1) / 2), cy: Math.round((y0 + y1) / 2), z: z }, interativo: false, controles: null, borda: true, classe: 't01-mapa-pequeno',
+      obstaculos: [[x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6]], rotulo: 'Forma de ' + A.codigo,
+      estilo: { width: p.largura, height: p.altura, flex: '0 1 auto', minHeight: 96 },
+      camadas: e(M2.Area, { uso: A.uso, pontos: PTS })
+    });
+  }
+
+  // o ⋯ da área: Editar área, Ver registros e, depois da linha, Inativar (MenuDaArea.jsx:11-36)
+  function MenuDaArea(p) {
+    var s = useState(false); var aberto = s[0]; var setAberto = s[1];
+    var ref = useRef(null); var menu = useRef(null);
+    var anda = function (ev) {
+      var itens = Array.prototype.slice.call(menu.current ? menu.current.querySelectorAll('[role="menuitem"]') : []);
+      var i = itens.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); itens[(i + 1) % itens.length].focus(); }
+      if (ev.key === 'ArrowUp') { ev.preventDefault(); itens[(i - 1 + itens.length) % itens.length].focus(); }
+      if (ev.key === 'Home') { ev.preventDefault(); itens[0].focus(); }
+      if (ev.key === 'End') { ev.preventDefault(); itens[itens.length - 1].focus(); }
+    };
+    var escolhe = function (rot) { return function () { setAberto(false); p.aoEscolher(rot); }; };
+    return e(React.Fragment, null,
+      e('button', { ref: ref, type: 'button', className: 'bt g io', 'aria-label': 'Mais ações de ' + A.codigo, 'aria-haspopup': 'menu', 'aria-expanded': aberto,
+        onClick: function (ev) { ev.stopPropagation(); setAberto(function (v) { return !v; }); } }, e(Icone, { de: I.Ellipsis })),
+      e(M2.Ancorado, { alvo: ref, aberto: aberto, aoFechar: function () { setAberto(false); }, className: 'mn', role: 'menu', alinha: 'fim', rotulo: 'Ações de ' + A.codigo },
+        e('div', { ref: menu, onKeyDown: anda, style: { display: 'contents' } },
+          e('button', { type: 'button', role: 'menuitem', className: 'mi', onClick: escolhe('Editar área') }, e(Icone, { de: I.Pencil }), 'Editar área'),
+          e('button', { type: 'button', role: 'menuitem', className: 'mi', onClick: escolhe('Ver registros') }, e(Icone, { de: I.MapPinned }), 'Ver registros'),
+          e('div', { className: 'msep', role: 'separator' }),
+          e('button', { type: 'button', role: 'menuitem', className: 'mi dng', onClick: escolhe('Inativar') }, e(Icone, { de: I.CircleOff }), 'Inativar')))
+    );
+  }
+
+  // o conteúdo do painel é da tela (PainelDaArea.jsx:82-103; o CSS de T01.css:63-68, aqui com os mesmos tokens)
+  function Conteudo(p) {
+    return e(React.Fragment, null,
+      e('div', { style: { display: 'flex', alignItems: 'flex-start', gap: 'var(--space-2)', padding: 'var(--space-4) var(--space-2) var(--space-3) var(--space-4)', borderBottom: '1px solid var(--border)' } },
+        e('span', { style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 } },
+          e('span', { style: { display: 'flex', gap: 6 } },
+            e('span', { className: 'tgx ' + (proibida ? 'dst' : 'op') }, e(Icone, { de: proibida ? I.Ban : I.Target, t: 14 }), proibida ? 'Área proibida' : 'Área de operação'),
+            e('span', { className: 'tgx' }, A.codigo)),
+          e('span', { style: { fontSize: 16, lineHeight: '24px', fontWeight: 600 } }, A.nome)),
+        e(MenuDaArea, { aoEscolher: p.aoAcao }),
+        e('button', { type: 'button', className: 'bt g io', 'aria-label': 'Fechar', onClick: p.aoFechar }, e(Icone, { de: I.X }))),
+      e('div', { className: 'rola so-y', style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', padding: 'var(--space-4)' } },
+        e(MapaPequeno, { largura: 368, altura: 168 }),
+        e('dl', { className: 'kvl', style: { margin: 0, gridTemplateColumns: '120px minmax(0, 1fr)', flexShrink: 0 } },
+          FICHA.map(function (l) { return [e('dt', { key: l[0] + 't' }, l[0]), e('dd', { key: l[0] + 'd' }, meia(l[1]))]; })),
+        e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', flexShrink: 0 } },
+          e('span', { className: 'fh' }, 'Hoje'),
+          e('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-2)' } },
+            e('div', { className: 'twn', style: { padding: '10px var(--space-3)' } },
+              e('span', { className: 'kl' }, proibida ? 'Entradas' : 'Saídas'),
+              e('span', { className: 'tv', style: { fontSize: 16, lineHeight: '24px' } }, meia(proibida ? A.hoje.entradas : A.hoje.saidas))),
+            e('div', { className: 'twn', style: { padding: '10px var(--space-3)' } },
+              e('span', { className: 'kl' }, 'Alertas abertos'),
+              e('span', { className: 'tv', style: { fontSize: 16, lineHeight: '24px' } }, meia(A.hoje.alertas_abertos)))))),
+      e('div', { style: { display: 'flex', gap: 'var(--space-2)', padding: 'var(--space-3) var(--space-4)', borderTop: '1px solid var(--border)' } },
+        e('button', { type: 'button', className: 'bt s lead', style: { flex: 1 }, onClick: function () { p.aoAcao('Ver registros'); } }, e(Icone, { de: I.MapPinned }), 'Ver registros'),
+        e('button', { type: 'button', className: 'bt p lead', style: { flex: 1 }, onClick: function () { p.aoAcao('Editar área'); } }, e(Icone, { de: I.Pencil }), 'Editar área'))
+    );
+  }
+
+  function Vitrine() {
+    var s = useState(true); var aberto = s[0]; var setAberto = s[1];
+    var u = useState(null); var ultima = u[0]; var setUltima = u[1];
+    var fecha = function () { setAberto(false); };
+    return e('div', { style: { minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--space-6)', background: 'var(--background)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+      e('span', { className: 'gt' }, 'Painel lateral'),
+      e('span', { className: 'gd' }, '400, por cima, com o véu (tablet). O véu, o X e o Esc fecham.'),
+      e('div', null,
+        e('button', { type: 'button', className: 'bt s', onClick: function () { setAberto(true); } }, A.codigo + ' · ' + A.nome)),
+      ultima ? e('span', { className: 'gd' }, 'Escolhido: ' + ultima) : null,
+      e(M2.PainelLateral, { aberto: aberto, aoFechar: fecha, rotulo: 'Detalhe da área' },
+        e(Conteudo, { aoFechar: fecha, aoAcao: function (rot) { setUltima(rot); fecha(); } }))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

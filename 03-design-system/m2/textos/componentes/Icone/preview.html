@@ -1,0 +1,61 @@
+<!-- @dsCard group="Marca" height=408 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Ícone</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+
+  // os 13 itens da sidebar, na ordem do menu (telas/registro.js)
+  var MENU = [
+    ['Áreas', 'Map'], ['Rotas', 'Route'], ['Programação do dia', 'CalendarClock'], ['Parâmetros', 'SlidersHorizontal'],
+    ['Ao vivo', 'Radio'], ['Replay', 'History'], ['Controle de passagem', 'Milestone'], ['Gestão de viagens', 'Truck'],
+    ['Violações e ocorrências', 'TriangleAlert'], ['Registros de áreas', 'MapPinned'], ['Indicadores operacionais', 'LayoutDashboard'],
+    ['Relatórios', 'FileChartColumn'], ['Log', 'ScrollText']
+  ];
+
+  function bloco(titulo, filho) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } }, e('span', { className: 'lab' }, titulo), filho);
+  }
+  function item(chave, desenho, rotulo) {
+    return e('span', { key: chave, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-2)', width: '96px', textAlign: 'center' } },
+      e('span', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: '24px' } }, desenho),
+      e('span', { className: 'lab' }, rotulo));
+  }
+
+  function Vitrine() {
+    var linha = { display: 'flex', flexWrap: 'wrap', rowGap: 'var(--space-4)', columnGap: 'var(--space-2)', alignItems: 'flex-start' };
+    return e('div', { style: { padding: 'var(--space-6)', background: 'var(--background)', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+      bloco('Navegação: um ícone por tela, 16 px, traço 1,75',
+        e('div', { style: Object.assign({}, linha, { color: 'var(--muted-foreground)' }) },
+          MENU.map(function (m) { return item(m[1], e(Icone, { de: I[m[1]] }), m[0]); }))),
+      bloco('Os tamanhos do código',
+        e('div', { style: linha },
+          item('16', e(Icone, { de: I.Search }), '16 · .i16'),
+          item('14', e(Icone, { de: I.Search, t: 14 }), '14 · .i14'),
+          item('12', e('span', { className: 'tgx dst' }, e(Icone, { de: I.Ban, t: 14 }), 'Área proibida'), '12 · na .tgx'),
+          item('20', e(Icone, { de: I.Menu, tamanho: 20 }), '20 · tamanho'),
+          item('24', e(Icone, { de: I.Monitor, tamanho: 24, style: { color: 'var(--muted-foreground)' } }), '24 · tamanho'))),
+      bloco('A cor é a do papel de quem contém',
+        e('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)', alignItems: 'center' } },
+          e('button', { type: 'button', className: 'bt s lead' }, e(Icone, { de: I.Download }), 'Baixar modelo'),
+          e('button', { type: 'button', className: 'bt p lead' }, e(Icone, { de: I.History }), 'Abrir no Replay'),
+          e('button', { type: 'button', className: 'bt p lead ds', 'aria-disabled': 'true' }, e(Icone, { de: I.Download }), 'Exportar'),
+          e('button', { type: 'button', className: 'bt p ld', 'aria-busy': 'true', 'aria-disabled': 'true' }, e(Icone, { de: I.LoaderCircle, className: 'spin' }), 'Exportar'),
+          e('span', { className: 'blk', role: 'status' }, e(Icone, { de: I.CircleAlert, t: 14 }), 'Escolha o relatório')))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!-- @dsCard group="Campos" height=868 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Opcoes</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+  var useLayoutEffect = React.useLayoutEffect;
+  var useRef = React.useRef;
+  var BASE = M2.mock.base;
+  var ALERTAS = M2.mock.alertas;
+
+  // as opções como as telas montam: a UO do filtro (src/dados/opcoes.js), a Tratativa da T09 (alertas.json), o Ativo da
+  // T09 (src/telas/T09-violacoes-e-ocorrencias/dados.js:192, código | placa | modelo - ano) e o Funcionário (matrícula - nome, tabular, como a T08)
+  var UOS = BASE.uos.map(function (u) { return { valor: u.id, rotulo: u.nome }; })
+    .concat(BASE.uos_a_mais.itens.map(function (u) { return { valor: u.id, rotulo: u.nome, exemplo: true }; }));
+  var TRATATIVAS = ALERTAS.tratativas.map(function (t) { return { valor: t.id, rotulo: t.nome }; });
+  var ATIVOS = BASE.ativos.map(function (x) { return { valor: x.codigo, rotulo: x.codigo + ' | ' + x.placa + ' | ' + x.modelo + ' - ' + x.ano }; });
+  var FUNCIONARIOS = BASE.pessoas.filter(function (p) { return p.papel === 'motorista'; })
+    .map(function (p) { return { valor: p.matricula, rotulo: M2.formatos.pessoa(p.matricula), tabular: true }; });
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  // a largura que a lista precisa, como larguraQueCabe em src/ds/Ancorado.jsx: a do que ela mostra e o que falta pra frase
+  // da busca caber no campo (o CSS para em 340)
+  function larguraQueCabe(el) {
+    var w = el.getBoundingClientRect().width;
+    var busca = el.querySelector('.search input');
+    if (!busca || !busca.placeholder) return w;
+    var cs = getComputedStyle(busca);
+    var ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.font;
+    var precisa = ctx.measureText(busca.placeholder).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+      + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    return w + Math.max(0, precisa - busca.getBoundingClientRect().width);
+  }
+
+  // a camada como o Ancorado monta a lista do filtro (className "pop ajusta", role dialog, a altura máxima no style), aqui
+  // presa na página, aberta: a largura do que a lista mostra, medida com a fonte já carregada (a lista do produto abre no
+  // clique, com a fonte pronta) e travada (a busca digitada não a muda), e a barra somada uma vez se a lista rola, como em
+  // src/ds/Ancorado.jsx
+  function Camada(props) {
+    var ref = useRef(null);
+    var s = useState(null); var largura = s[0], setLargura = s[1];
+    var comBarra = useRef(false);
+    useEffect(function () {
+      var vivo = true;
+      document.fonts.ready.then(function () { if (vivo && ref.current) setLargura(Math.ceil(larguraQueCabe(ref.current))); });
+      return function () { vivo = false; };
+    }, []);
+    useLayoutEffect(function () {
+      var el = ref.current;
+      if (!el || largura == null || comBarra.current) return;
+      var lista = el.querySelector('.rola');
+      var barra = lista ? lista.offsetWidth - lista.clientWidth : 0;
+      if (barra > 0) { comBarra.current = true; setLargura(largura + barra); }
+    });
+    return h('div', { ref: ref, className: 'pop ajusta', role: 'dialog', 'aria-label': props.rotulo,
+      style: { maxHeight: largura == null ? undefined : (props.max || 360), width: largura == null ? undefined : largura } }, props.children);
+  }
+
+  // digita na busca depois de a lista abrir e travar a largura, como a pessoa faria (o vazio e o Selecionar os N encontrados)
+  function useDigita(ref, texto) {
+    useEffect(function () {
+      document.fonts.ready.then(function () {
+        requestAnimationFrame(function () {
+          var input = ref.current && ref.current.querySelector('.search input');
+          if (!input) return;
+          var poe = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+          poe.call(input, texto);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      });
+    }, []);
+  }
+
+  function Vitrine() {
+    var a = useState('cd-barreiro'); var uo = a[0], setUo = a[1];
+    var b = useState(ALERTAS.tratativa_padrao_da_fila.slice()); var trat = b[0], setTrat = b[1];
+    var c = useState(['V-014', 'V-031']); var ativos = c[0], setAtivos = c[1];
+    var d = useState([]); var func = d[0], setFunc = d[1];
+    var g = useState([]); var vazio = g[0], setVazio = g[1];
+    var refFunc = useRef(null);
+    var refVazio = useRef(null);
+    useDigita(refFunc, 'ro');
+    useDigita(refVazio, 'MOB-0000');
+    var nada = function () {};
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 340px)', gap: 'var(--space-6) var(--space-5)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'Única, com busca: o escolhido com o fundo e o tique' },
+        h(Camada, { rotulo: 'Unidade organizacional' },
+          h(M2.Opcoes, { titulo: 'Unidade organizacional', tipo: 'unica', opcoes: UOS, valor: uo, aoMudar: setUo, aoFechar: nada,
+            comBusca: true, buscaPlaceholder: 'Buscar unidade organizacional' }))),
+      h(Exemplo, { legenda: 'Múltipla: o Selecionar todos em parte e o rodapé que conta' },
+        h(Camada, { rotulo: 'Tratativa' },
+          h(M2.Opcoes, { titulo: 'Tratativa', tipo: 'multipla', opcoes: TRATATIVAS, valor: trat, aoMudar: setTrat, aoFechar: nada }))),
+      h(Exemplo, { legenda: 'Com limite: o contador n de 20 e os marcados primeiro' },
+        h(Camada, { rotulo: 'Ativo' },
+          h(M2.Opcoes, { titulo: 'Ativo', tipo: 'limite', limite: 20, opcoes: ATIVOS, valor: ativos, aoMudar: setAtivos, aoFechar: nada,
+            comBusca: true, buscaPlaceholder: 'Buscar código, placa ou funcionário', semResultado: 'Confira o código, a placa ou o modelo.' }))),
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+        h(Exemplo, { legenda: 'A busca digitada: Selecionar os N encontrados' },
+          h('div', { ref: refFunc },
+            h(Camada, { rotulo: 'Funcionário' },
+              h(M2.Opcoes, { titulo: 'Funcionário', tipo: 'multipla', opcoes: FUNCIONARIOS, valor: func, aoMudar: setFunc, aoFechar: nada,
+                buscaPlaceholder: 'Buscar nome ou matrícula', semResultado: 'Confira a matrícula ou o nome.' })))),
+        h(Exemplo, { legenda: 'O vazio da busca' },
+          h('div', { ref: refVazio },
+            h(Camada, { rotulo: 'Ativo' },
+              h(M2.Opcoes, { titulo: 'Ativo', tipo: 'limite', limite: 20, opcoes: ATIVOS, valor: vazio, aoMudar: setVazio, aoFechar: nada,
+                comBusca: true, buscaPlaceholder: 'Buscar código, placa ou funcionário', semResultado: 'Confira o código, a placa ou o modelo.' })))))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

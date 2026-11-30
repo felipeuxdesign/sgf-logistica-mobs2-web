@@ -1,0 +1,272 @@
+/* M2 Design System · tokens
+   Desde 02/12/2026, as cores são as do M2 (o Configurador e o m2-redesign), um design system só na Mobs2: o roxo da Mobs2 no fundo
+   e o lima de ação no escuro; no claro, o branco com o roxo. Os papéis: o primary é a ação, o realizado é a cor do ativo (o verde),
+   o accent é só o previsto; os quadros e as folhas do canvas ficaram com as cores de antes e não são mais atualizados.
+   O escuro é o tema do produto e abre por padrão; o claro liga no menu da conta e vai no endereço (?tema=claro).
+   Todo valor do código sai daqui: nenhuma cor, tamanho, espaço ou duração solta (lei V1). */
+
+:root {
+  color-scheme: dark;
+  /* Superfícies */
+  --background: #1a0f20;     /* fundo da aplicação: o roxo da Mobs2 (V12) */
+  --surface: #26192e;        /* cartão, tabela, sidebar, modal */
+  --surface-muted: #352140;  /* hover, cabeçalho de tabela, chip */
+  --surface-sunken: #120a17; /* pressionado, poço, trilho */
+  /* Bordas e tintas */
+  --border: #432c50;         /* divisória, contorno de cartão (decorativo); de fundo, o balão de ajuda e a etiqueta neutra no hover */
+  --border-strong: #5f4170;  /* hover de botão e cartão, balão de ajuda, área de soltar (decorativo) */
+  --input: #836c91;          /* contorno de campo, caixa de seleção e rádio (3,6:1 · claro 4,0:1) */
+  --foreground: #efe9f3;     /* texto principal (14,0:1) */
+  --muted-foreground: #af9bba; /* texto secundário, rótulo, placeholder (6,5:1) */
+  --subtle-foreground: #836c91; /* ícone apagado e desabilitado; nunca texto (3,6:1) */
+  /* Marca */
+  --primary: #aaef00;        /* a cor de ação do M2, o lima: botão principal, item ativo, seleção e foco (11,9:1) */
+  --primary-hover: #bcf53a;  /* hover do botão principal */
+  --primary-active: #95d400; /* pressionado do botão principal */
+  --primary-soft: #332e29;   /* o lima a 10% sobre o surface, sólido: fundo do item ativo e da seleção */
+  --primary-soft-fg: #aaef00; /* texto sobre primary-soft (9,6:1) */
+  --primary-foreground: #1a0f20; /* texto sobre primary (13,3:1) */
+  --accent: #ce8bf5;         /* o roxo do M2, só no previsto: a borda da rota prevista e o que fala dela (6,8:1) */
+  --accent-soft: #3c234a;    /* fundo da etiqueta em accent */
+  --accent-fg: #e0b4fa;      /* texto da etiqueta em accent */
+  --accent-brd: #5f4170;     /* borda da etiqueta em accent */
+  --accent-miolo: #cfb0e7;   /* o miolo da rota prevista no mapa (C-231): o accent do claro a 45% na terra do mapa; o mapa é claro nos dois temas, e o valor é o mesmo nos dois */
+  /* Status: sinal na cor cheia, texto em -fg sobre -bg */
+  --neutral-dot: #836c91;    /* Não iniciado: sinal (3,6:1 · claro 4,0:1); não há aviso neutro, sem borda; no escuro é a cor do input e do subtle, no claro é a do input */
+  --neutral-bg: #352140;     /* Não iniciado: fundo */
+  --neutral-fg: #af9bba;     /* Não iniciado: texto */
+  --info: #4fb0ee;           /* Em andamento: sinal (7,0:1). O azul é da informação (o Em andamento e as etiquetas e avisos de informação), como no Configurador, e nunca é marca nem ação; fora dela, só a área de operação (o mesmo azul) e, no anil, o tempo parado de 1 a 3 min */
+  --info-bg: #2c2e49;        /* Em andamento: fundo */
+  --info-fg: #a5d6f5;        /* Em andamento: texto (8,5:1) */
+  --info-brd: #344c6f;       /* Em andamento: borda do aviso */
+  --success: #2FCF74;        /* Concluído: sinal (8,3:1 · claro 4,7:1) */
+  --success-bg: #273238;     /* Concluído: fundo */
+  --success-fg: #8fe8b2;     /* Concluído: texto (9,0:1) */
+  --success-brd: #295746;    /* Concluído: borda do aviso */
+  --warning: #EFAE43;        /* Não finalizado: sinal (8,7:1 · claro 4,7:1) */
+  --warning-bg: #422e31;     /* Não finalizado: fundo */
+  --warning-fg: #f5c97a;     /* Não finalizado: texto (8,1:1) */
+  --warning-brd: #6a4c35;    /* Não finalizado: borda do aviso */
+  --destructive: #F0605C;    /* Estourou horário, erro: sinal (5,2:1) */
+  --destructive-bg: #422334; /* Estourou horário: fundo */
+  --destructive-fg: #f79d99; /* Estourou horário: texto (6,7:1) */
+  --destructive-brd: #6b313e; /* Estourou horário: borda do aviso */
+  --destructive-hover: #F47D7A; /* hover do botão destrutivo */
+  --destructive-active: #D94B47; /* pressionado do botão destrutivo */
+  /* Séries: um tom por ativo no Replay e no Controle de passagem */
+  --series-1: #2fcf74;       /* primeiro ativo: o verde, a cor do ativo (V12); o mesmo do realizado nas outras telas */
+  --series-2: #f472b6;       /* segundo ativo */
+  --series-3: #d6b38a;       /* terceiro ativo */
+  --series-4: #e4dbec;       /* quarto ativo */
+  --series-5: #2dd4bf;       /* quinto ativo: o teal fica por último, longe do verde do primeiro */
+  --realizado: #2fcf74;      /* o caminho executado pelo ativo, na cor do ativo: o verde da series-1, sólido (8,2:1 no fundo); no mapa, claro nos dois temas, vale o do claro; não é o lima da ação */
+  /* Tempo parado: a faixa de cada ponto do ativo parado, no Replay (C-225). Nunca é cor de série */
+  --parado-1: #8c9eff;       /* 1 a 3 min: o anil, o começo da escala fria-quente (C-225). Azul, mas noutro tom que o da área de operação e o da informação, pra não se confundir com eles */
+  --parado-2: #2fcf74;       /* 3 a 5 min */
+  --parado-3: #efae43;       /* 5 a 10 min */
+  --parado-4: #f08a3c;       /* 10 a 20 min */
+  --parado-5: #f0605c;       /* 20 min ou mais */
+  /* Logo (05-recursos/marca): o código desenha a logo com estas duas cores; no papel vale a do claro */
+  --logo-mark: #aaef00;      /* o mobs2 da logo, no lima da ação, como no M2 (o valor do primary; claro, o roxo) */
+  --logo-type: #af9bba;      /* o nome do produto, na logo de produto */
+  /* Mapa (base de BH, 05-recursos/mapa): as cores do Google Maps da web, pra ficar o mais real possível (V12),
+     nos dois temas: o mapa não escurece no tema escuro, nem com o esquema escuro do Google.
+     O que vai desenhado no mapa (traço, marcador, área, rodela) pega os tokens do claro: o SVG do mapa leva data-tema="claro".
+     A interface por cima do mapa (vidro, cartão, controles) também é do claro: o .map inteiro leva data-tema="claro". */
+  --map-land: #f3f3f5;
+  --map-water: #a0d7eb;
+  --map-road: #ffffff;
+  --map-park: #c6ecd2;
+  --map-airport: #e7ebf5;
+  --map-road-local: #ffffff;
+  --map-road-arterial: #b9c5d5;
+  --map-road-highway: #a2b2c7;
+  --map-road-casing: #d6dbe3;
+  --map-label: #5f6368;
+  --map-label-city: #3c4043;
+  --map-label-water: #22598a;
+  --map-label-park: #2f6e4e;
+  --map-runway: #dfe3ec;
+  --map-runway-line: #ffffff;
+  --map-landmark: #e4e6eb;
+  /* vidro: só na camada que flutua sobre o mapa (V7). Sólido (C-228), como os controles do Google Maps: o
+     surface com a sombra de elevação (--shadow-sm), sem transparência nem desfoque; o nome é vidro mesmo sólido, pra não quebrar as peças */
+  --glass-bg: var(--surface);
+  --glass-brd: rgba(255, 255, 255, 0.08);
+  --glass-divider: rgba(255, 255, 255, 0.12);   /* divisor dentro do vidro */
+  --glass-blur: 0px;
+  /* véu e transparências */
+  --veil: rgba(10, 5, 14, 0.72);   /* véu atrás do modal, da gaveta e da folha de baixo */
+  --track: rgba(255, 255, 255, 0.14);   /* trilho da barra de progresso */
+  --photo-tag-bg: rgba(26, 15, 32, 0.82);   /* etiqueta por cima de foto */
+  --link-underline: rgba(170, 239, 0, 0.5);   /* sublinhado do link (primary) */
+  --drop-bg: rgba(170, 239, 0, 0.06);   /* o lugar de soltar na lista arrastável (primary) */
+  /* áreas no mapa */
+  --area-operacao-fill: rgba(79, 176, 238, 0.14);    /* area-operacao a 14%, contorno 2 tracejado 8/5 em area-operacao: alerta ao sair */
+  --area-operacao: #4fb0ee;   /* a área de operação: o contorno tracejado, o ícone e o nome, no azul da informação (7,0:1 no cartão; 5,5:1 na etiqueta). Azul e não teal: o teal se confundiria com o verde do status, do veículo ligado e dos parques */
+  --area-operacao-bg: #2c2e49;   /* fundo da etiqueta e da escolha da área de operação (o do info-bg) */
+  --area-proibida-fill: rgba(240, 96, 92, 0.16);     /* destructive a 16%, contorno 2 contínuo em destructive: alerta ao entrar */
+  /* foco do teclado: anel de 2 com folga de 2 (no destrutivo, em destructive) */
+  --focus-ring: 2px solid var(--primary);
+  --focus-offset: 2px;
+  --focus-glow: rgba(170, 239, 0, 0.22);   /* o halo de 3 do campo em foco (o campo, a busca, a caixa de texto), em volta da borda primary: o lima a 22%, como o foco do campo do Configurador; o primary-soft (10%) sumiria no roxo */
+
+  /* tipo: Inter, sete degraus (V5); número sempre tabular (V6) */
+  --font: Inter, system-ui, sans-serif;
+  --text-numero-destaque: 600 26px/32px var(--font);   /* número de indicador (1.284,6 km · 94,2%), tabular */
+  --text-titulo-pagina: 600 20px/28px var(--font);   /* título da tela na topbar */
+  --text-titulo-secao: 600 16px/24px var(--font);   /* título de seção e de modal */
+  --text-corpo-lg: 400 14px/22px var(--font);   /* modal e aviso */
+  --text-corpo: 400 13px/20px var(--font);   /* tabela, controle, e 500 */
+  --text-meta: 400 12px/16px var(--font);   /* secundário, status */
+  --text-eyebrow: 600 11px/16px var(--font);   /* o único abaixo de 12, caixa alta, 0,08em */
+  --eyebrow-tracking: 0.08em;
+  /* espaço: base 4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  /* medidas: a caixa inteira, com a borda dentro (V10) */
+  --sidebar-w: 232px;   /* largura da sidebar, com a linha da direita */
+  --bar-h: 56px;   /* topbar e toolbar, com a linha */
+  --row-h: 40px;   /* linha de tabela, com a divisória */
+  --nav-item-h: 36px;   /* item da sidebar */
+  --control-h: 32px;   /* botão, campo, chip */
+  --popover-filter-w: 340px;   /* popover de filtro e Mais filtros; a lista do chip vai até ela */
+  --popover-list-min-w: 224px;   /* a lista do chip, no mínimo: a largura do menu (C-230) */
+  --popover-list-search-min-w: 280px;   /* a lista do chip com a busca, no mínimo (C-230) */
+  --icon: 16px;   /* ícone (14 em chip, etiqueta e item de lista; no celular um degrau acima) */
+  --touch: 44px;   /* alvo de toque com pointer: coarse (C-29) */
+  /* raio */
+  --radius-xs: 4px;   /* caixa, alternador, esqueleto */
+  --radius-sm: 6px;   /* botão, campo */
+  --radius-md: 8px;   /* cartão, popover */
+  --radius-lg: 10px;   /* painel no mapa, vidro */
+  --radius-xl: 14px;   /* modal */
+  --radius-full: 9999px;   /* chip, avatar */
+  /* sombra: só no que flutua (V7) */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15);   /* controle no mapa, vidro: a elevação 1 do Google (C-228) */
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35);   /* popover, menu */
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.4);   /* modal, drawer */
+  --shadow-lift: 0 8px 20px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.35);   /* a linha arrastada da lista */
+  --shadow-sheet: 0 -8px 24px rgba(0,0,0,0.5);   /* a folha de baixo do celular */
+  --shadow-side: -12px 0 32px rgba(0,0,0,0.5);   /* o painel lateral do tablet */
+  /* movimento: uma curva, sem mola, teto de 220 ms; a saída usa a duração de baixo (movimento.md e a folha 21) */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);   /* a curva única, sem mola */
+  --dur-fast: 120ms;   /* hover, pressão (--press-scale), cor; e a saída do que abre perto */
+  --dur-base: 180ms;   /* popover, menu, toast, aba, grupo que recolhe; e a saída do que cobre */
+  --dur-slow: 220ms;   /* modal e drawer (o teto) */
+  --delay-tip: 300ms;   /* a dica entra depois, só com mouse */
+  --dur-marker: 600ms;   /* o veículo desliza até a posição nova, linear */
+  --dur-spin: 800ms;   /* o giro do spinner de carregando, linear */
+  --dur-toast: 4000ms;   /* o tempo que o toast fica antes de sair sozinho (erro fica até fechar) */
+  --press-scale: 0.97;   /* a escala do botão e do chip enquanto pressionados */
+}
+
+/* O claro: os mesmos papéis, só os valores trocam (V2). Conferido nas folhas 19 e 20; no protótipo, liga no menu da conta.
+   No escuro, input, subtle-foreground e neutral-dot são a mesma cor; no claro o neutral-dot é outra: escolha o token pelo papel.
+   Sombra: no claro, o preto vira o foreground (26, 28, 43) com 28% da opacidade do escuro. */
+[data-tema="claro"] {
+  color-scheme: light;
+  --background: #f7f5f8;
+  --surface: #ffffff;
+  --surface-muted: #f2eff4;
+  --surface-sunken: #ece7ef;
+  --border: #e7e1ea;
+  --border-strong: #cec5d3;
+  --input: #8a7a93;
+  --foreground: #251a2b;
+  --muted-foreground: #6f5f78;
+  --subtle-foreground: #9a8ba3;
+  --primary: #4f007d;
+  --primary-hover: #3f0064;
+  --primary-active: #33004f;
+  --primary-soft: #f3e9f8;
+  --primary-soft-fg: #4f007d;
+  --primary-foreground: #ffffff;
+  --accent: #a35fd6;
+  --accent-soft: #f4e7fa;
+  --accent-fg: #6a2c9a;
+  --accent-brd: #cbaddb;
+  --accent-miolo: #cfb0e7;
+  --neutral-dot: #8a7a93;
+  --neutral-bg: #f2eff4;
+  --neutral-fg: #6f5f78;
+  --info: #0E7BC4;
+  --info-bg: #E2F0FA;
+  --info-fg: #0B4A76;
+  --info-brd: #ADD3EC;
+  --success: #158448;
+  --success-bg: #E5F4EB;
+  --success-fg: #0F5A31;
+  --success-brd: #B3DEC6;
+  --warning: #A36605;
+  --warning-bg: #FAF0DC;
+  --warning-fg: #6A4200;
+  --warning-brd: #EDD3A7;
+  --destructive: #D32F2B;
+  --destructive-bg: #FBE7E6;
+  --destructive-fg: #7A1A16;
+  --destructive-brd: #F1B9B7;
+  --destructive-hover: #AD2723;
+  --destructive-active: #8B1F1C;
+  --series-1: #158448;
+  --series-2: #be185d;
+  --series-3: #92400e;
+  --series-4: #6f5f78;
+  --series-5: #0f766e;
+  --realizado: #158448;
+  --parado-1: #3949ab;
+  --parado-2: #2E7D32;
+  --parado-3: #B26A00;
+  --parado-4: #C2410C;
+  --parado-5: #C62828;
+  --logo-mark: #4f007d;
+  --logo-type: #6f5f78;
+  /* o mapa claro: o Google Maps da web (terra cinza-clara, via branca, a avenida e a rodovia na ardósia do Google, no meio das que ele usa do zoom 14 ao 18, pra o traço da rota ficar na frente; água e parque do Google) */
+  --map-land: #f3f3f5;
+  --map-water: #a0d7eb;
+  --map-road: #ffffff;
+  --map-park: #c6ecd2;
+  --map-airport: #e7ebf5;
+  --map-road-local: #ffffff;
+  --map-road-arterial: #b9c5d5;
+  --map-road-highway: #a2b2c7;
+  --map-road-casing: #d6dbe3;
+  --map-label: #5f6368;
+  --map-label-city: #3c4043;
+  --map-label-water: #22598a;
+  --map-label-park: #2f6e4e;
+  --map-runway: #dfe3ec;
+  --map-runway-line: #ffffff;
+  --map-landmark: #e4e6eb;
+  --glass-bg: var(--surface);   /* sólido (C-228): o branco do claro, que o mapa usa nos dois temas */
+  --glass-brd: rgba(37, 26, 43, 0.08);   /* foreground a 8% */
+  --glass-divider: rgba(37, 26, 43, 0.12);
+  --veil: rgba(37, 26, 43, 0.36);
+  --track: rgba(37, 26, 43, 0.1);
+  --photo-tag-bg: rgba(255, 255, 255, 0.88);
+  --link-underline: rgba(79, 0, 125, 0.4);
+  --drop-bg: rgba(79, 0, 125, 0.04);
+  --focus-glow: #f3e9f8;
+  --area-operacao-fill: rgba(11, 111, 176, 0.14);
+  --area-operacao: #0b6fb0;   /* um pouco mais fundo que o info do claro (#0E7BC4), pra o texto da etiqueta passar de 4,5:1 e o contorno passar de 3:1 na água do mapa */
+  --area-operacao-bg: #e2f0fa;
+  --area-proibida-fill: rgba(211, 47, 43, 0.16);
+  --shadow-sm: 0 1px 2px rgba(37,26,43,0.26), 0 1px 3px 1px rgba(37,26,43,0.13);   /* a elevação 1 do Google na tinta do texto, com a mesma luz (C-228) */
+  --shadow-md: 0 4px 12px rgba(37,26,43,0.13), 0 1px 3px rgba(37,26,43,0.1);
+  --shadow-lg: 0 12px 32px rgba(37,26,43,0.17), 0 4px 8px rgba(37,26,43,0.11);
+  --shadow-lift: 0 8px 20px rgba(37,26,43,0.14), 0 2px 4px rgba(37,26,43,0.1);
+  --shadow-sheet: 0 -8px 24px rgba(37,26,43,0.14);
+  --shadow-side: -12px 0 32px rgba(37,26,43,0.14);
+}
+
+/* Reduzir movimento desliga tudo: o dado ao vivo troca no lugar. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-marker: 0ms; }
+}

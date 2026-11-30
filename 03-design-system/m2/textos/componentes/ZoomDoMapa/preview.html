@@ -1,0 +1,47 @@
+<!-- @dsCard group="Mapa" height=340 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>ZoomDoMapa</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+
+  // o CD Barreiro (base.json) no meio de cada mapa
+  var uo = M.mock.base.uos.filter(function (u) { return u.id === 'cd-barreiro'; })[0];
+  var pUo = P(uo.ponto[0], uo.ponto[1]);
+
+  // um mapa pequeno com o zoom no lugar de cada tela; `z` é o degrau em que abre
+  function Exemplo(props) {
+    var c = React.useState({ cx: pUo[0], cy: pUo[1] - 20 / props.z, z: props.z, chave: 0 });
+    var camera = c[0]; var setCamera = c[1];
+    var centraliza = function () { setCamera(function (k) { return { cx: pUo[0], cy: pUo[1] - 20 / props.z, z: props.z, chave: k.chave + 1 }; }); };
+    var zoom = h(M.ZoomDoMapa, { estilo: props.estilo, aoCentralizar: props.comCentralizar ? centraliza : undefined });
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'fh' }, props.titulo),
+      h(M.Mapa, {
+        camera: camera, borda: true, rotulo: props.titulo, controles: zoom, estilo: { width: '100%', height: 240 },
+        camadas: h(M.Uo, { x: pUo[0], y: pUo[1], nome: uo.nome })
+      }),
+      h('span', { className: 'hl' }, props.nota));
+  }
+
+  function Previa() {
+    return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-4)', padding: 'var(--space-4)' } },
+      h(Exemplo, { titulo: 'Embaixo à direita', z: 1, comCentralizar: true, estilo: { position: 'absolute', right: 'var(--space-4)', bottom: 'var(--space-10)' }, nota: 'Ao vivo, Replay e Gestão de viagens: a 16 da direita e 40 do pé, com a mira' }),
+      h(Exemplo, { titulo: 'No zoom máximo', z: 4, comCentralizar: true, estilo: { position: 'absolute', right: 'var(--space-4)', bottom: 'var(--space-10)' }, nota: 'O Mais apaga; a dica diz Este é o zoom máximo' }),
+      h(Exemplo, { titulo: 'Em cima à direita', z: 1, comCentralizar: true, estilo: { position: 'absolute', right: 'var(--space-4)', top: 'var(--space-4)' }, nota: 'Áreas, Rotas, Controle de passagem e o celular: a 16 do alto, a mesma caixa' })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

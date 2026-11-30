@@ -1,0 +1,132 @@
+<!-- @dsCard group="Mapa" height=940 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>PainelDeCamadas</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  var mock = M.mock;
+
+  // as camadas do Ao vivo (aovivo.json, camadas.itens): o Trânsito fica pra próxima versão, apagado, depois da linha
+  // (T05.jsx:35); as do Replay (MapaReplay.jsx:33 e :91): a linha antes de Posicionamento
+  var ITENS_AO_VIVO = mock.aovivo.camadas.itens.map(function (c) { return { id: c.id, rotulo: c.rotulo, bloqueada: c.id === 'transito', sep: c.id === 'transito' }; });
+  var INICIAIS_AO_VIVO = {}; mock.aovivo.camadas.itens.forEach(function (c) { INICIAIS_AO_VIVO[c.id] = c.ligada; });
+  var ITENS_REPLAY = [['rota_prevista', 'Rota prevista'], ['pontos_de_parada', 'Paradas da rota'], ['posicionamento', 'Posicionamento'], ['pontos_do_ativo_parado', 'Pontos do ativo parado']]
+    .map(function (p) { return { id: p[0], rotulo: p[1], sep: p[0] === 'posicionamento' }; });
+
+  // o dado desenhado: o CD Barreiro, o V-014 e as paradas da R-014 de hoje, as áreas ativas A-01 e A-02
+  var uo = mock.base.uos.filter(function (u) { return u.id === 'cd-barreiro'; })[0];
+  var pUo = P(uo.ponto[0], uo.ponto[1]);
+  // os ligados do Ao vivo (aovivo.json, ativos), na cor da ignição (T05, src/telas/T05-ao-vivo/dados.js:47-48)
+  var COR = { ligada: 'var(--success)', desligada: 'var(--warning)', sem_comunicacao: 'var(--neutral-dot)' };
+  var veiculos = mock.aovivo.ativos.filter(function (a) { return a.ativo === 'V-014' || a.ativo === 'V-008'; });
+  var viagem = mock.viagens.viagens.filter(function (v) { return v.id === '2026-09-17/R-014'; })[0];
+  var rota = mock.rotas.rotas.filter(function (r) { return r.codigo === viagem.rota; })[0];
+  var previsto = mock.rotas.tracados[rota.plano.tracado].map(function (p) { return P(p[0], p[1]); });
+  var paradas = mock.aovivo.rota_marcada.paradas;
+
+  var a01 = mock.areas.areas.filter(function (a) { return a.codigo === 'A-01'; })[0];
+  var a02 = mock.areas.areas.filter(function (a) { return a.codigo === 'A-02'; })[0];
+
+  // a camada que liga e desliga com opacidade (como a Camada do Ao vivo, CamadasDoAoVivo.jsx:13): entra em 180, sai em 120
+  function Camada(props) {
+    var p = M.usePresenca(props.ligada);
+    if (!p.montado) return null;
+    return h('g', { ref: p.ref, 'data-estado': p.estado, className: 'cam-mapa' }, props.children);
+  }
+  function propsDaParada(s) {
+    if (s === 'nao_entregue') return { estado: 'erro' };
+    if (s === 'proxima') return { proxima: true };
+    if (s === 'fora_da_janela') return { pendente: true, estado: 'erro' };
+    return { estado: 'ok' };
+  }
+  function DesenhoAoVivo(props) {
+    var c = props.camadas;
+    return h(React.Fragment, null,
+      h(Camada, { ligada: c['areas-de-alerta'] },
+        h(M.Area, { uso: 'proibida', pontos: a01.forma.pontos.map(function (p) { return P(p[0], p[1]); }) }),
+        h(M.Area, { uso: 'proibida', centro: P(a02.forma.centro[0], a02.forma.centro[1]), raio: (a02.forma.raio_m / 1000) * 64 })),
+      h(Camada, { ligada: c['cercas-das-uos'] }, h(M.CercaDaUo, { x: pUo[0], y: pUo[1] })),
+      h(M.Uo, { x: pUo[0], y: pUo[1], nome: uo.nome, cerca: false }),
+      h(Camada, { ligada: c['paradas-da-rota'] }, paradas.map(function (s) {
+        var xy = P(s.ponto[0], s.ponto[1]);
+        return h(M.Parada, Object.assign({ key: s.n, x: xy[0], y: xy[1], n: s.n }, propsDaParada(s.estado)));
+      })),
+      // o veículo com o nome em cima (a camada Nomes dos veículos; o MarcadorDoVeiculo do Ao vivo, src/telas/T05-ao-vivo/pecas/marcadores.jsx:59)
+      veiculos.map(function (a) {
+        var xy = P(a.posicao[0], a.posicao[1]);
+        return h(M.NoPonto, { key: a.ativo, x: xy[0], y: xy[1] },
+          h(M.DesenhoDoVeiculo, { cor: COR[a.ignicao], rumo: a.direcao }),
+          c['nomes-dos-veiculos'] ? h('text', { y: -21, textAnchor: 'middle', fontFamily: 'Inter, sans-serif', fontSize: 12, fontWeight: 600, style: { fill: 'var(--foreground)', stroke: 'var(--map-land)', strokeWidth: 3.5, strokeLinejoin: 'round', paintOrder: 'stroke' } }, a.ativo) : null);
+      })
+    );
+  }
+
+  // o Replay com o player parado no começo: a Rota prevista e as Paradas da rota, pendentes (MapaReplay.jsx:359)
+  function DesenhoReplay(props) {
+    var c = props.camadas;
+    return h(React.Fragment, null,
+      h(Camada, { ligada: c.rota_prevista }, h(M.Previsto, { pontos: previsto })),
+      h(M.Uo, { x: pUo[0], y: pUo[1], nome: uo.nome }),
+      h(Camada, { ligada: c.pontos_de_parada }, paradas.map(function (s) {
+        var xy = P(s.ponto[0], s.ponto[1]);
+        return h(M.Parada, { key: s.n, x: xy[0], y: xy[1], n: s.n, pendente: true });
+      })));
+  }
+
+  // o arranjo do computador (T05.css:75-77, T06.css:59 e :65-66): Camadas a 62 da direita e 16 do alto; Mapa | Satélite
+  // a 62 e a 40 do pé; o zoom na borda
+  var POS_CAMADAS = { right: 62, top: 'var(--space-4)' };
+  function NoComputador(props) {
+    var s = React.useState(props.iniciais); var camadas = s[0]; var setCamadas = s[1];
+    var a = React.useState(props.aberto); var aberto = a[0]; var setAberto = a[1];
+    var muda = function (id, v) { setCamadas(function (c) { var n = Object.assign({}, c); n[id] = v; return n; }); };
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'fh' }, props.titulo),
+      h(M.Mapa, { camera: props.camera, borda: true, controles: null, rotulo: props.titulo, estilo: { width: '100%', height: props.altura },
+        camadas: h(props.desenho, { camadas: camadas }) },
+        h(M.PainelDeCamadas, { itens: props.itens, camadas: camadas, aoMudar: muda, aberto: aberto, aoAlternar: function () { setAberto(!aberto); }, estilo: POS_CAMADAS }),
+        // o TipoDeMapa não tem estilo: a tela posiciona pela classe (t06-tipo, a 62 e a 40 do pé); aqui, uma caixa vazia
+        // presa nesse canto alinha o vidro pela direita e pelo pé
+        h('div', { style: { position: 'absolute', right: 62, bottom: 'var(--space-10)', width: 0, height: 0, display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end' } }, h(M.TipoDeMapa)),
+        h(M.ZoomDoMapa, { estilo: { position: 'absolute', right: 'var(--space-4)', bottom: 'var(--space-10)' } })));
+  }
+
+  // no celular: a folha de Camadas (a FolhaDeBaixo do Ao vivo, com o título e o X), com o Mapa | Satélite em cima
+  function NoCelular() {
+    var s = React.useState(INICIAIS_AO_VIVO); var camadas = s[0]; var setCamadas = s[1];
+    var muda = function (id, v) { setCamadas(function (c) { var n = Object.assign({}, c); n[id] = v; return n; }); };
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'fh' }, 'Celular: CamadasNaFolha'),
+      h('div', { style: { position: 'relative', height: 470, borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border)' } },
+        h(M.Mapa, { camera: { cx: pUo[0] + 120, cy: pUo[1] - 120, z: 1 }, interativo: false, controles: null, rotulo: 'Mapa do Ao vivo', estilo: { position: 'absolute', inset: 0, borderRadius: 0 },
+          camadas: h(DesenhoAoVivo, { camadas: camadas }) }),
+        h('div', { className: 'msh', role: 'dialog', 'aria-label': 'Camadas' },
+          h('div', { className: 'hdl' }, h('i')),
+          h('div', { className: 'shh' }, h('h3', null, 'Camadas'), h('button', { type: 'button', className: 'bt g io', 'aria-label': 'Fechar' }, h(M.Icone, { de: M.Icones.X }))),
+          h('div', { className: 'shb' }, h(M.CamadasNaFolha, { itens: ITENS_AO_VIVO, camadas: camadas, aoMudar: muda })))));
+  }
+
+  function Previa() {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', padding: 'var(--space-4)' } },
+      h(NoComputador, { titulo: 'Ao vivo: aberto, com o Trânsito apagado', itens: ITENS_AO_VIVO, iniciais: INICIAIS_AO_VIVO, aberto: true, desenho: DesenhoAoVivo,
+        camera: { cx: 874, cy: 830, z: 0.75 }, altura: 360 }),
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 300px', gap: 'var(--space-4)' } },
+        h(NoComputador, { titulo: 'Replay: recolhido', itens: ITENS_REPLAY, iniciais: { rota_prevista: true, posicionamento: true }, aberto: false, desenho: DesenhoReplay,
+          camera: { cx: pUo[0] + 150, cy: pUo[1] - 160, z: 0.75 }, altura: 470 }),
+        h(NoCelular))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

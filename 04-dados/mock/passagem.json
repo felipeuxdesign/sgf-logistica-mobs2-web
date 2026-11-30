@@ -1,0 +1,1478 @@
+{
+ "_sobre": "Controle de passagem (T07): a abertura; a consulta do caminho feliz (Anel Rodoviário x Av. Amazonas, raio de 900 m, CD Contagem, 17/09 das 06:00 às 11:20); as 4 passagens com o trajeto perto do ponto e onde cada ativo entrou no raio; a passagem aberta com o trecho de 5 min antes da entrada a 5 min depois da saída; a edição do raio; os favoritos; a consulta sem ninguém; os locais salvos da UO, com a importação em lote e o endereço mascarado sem a permissão de tripulações (locais_salvos, T07-07 a T07-09 e T07-13); e a aba Tripulações, com o recorte, os quatro números, a tabela por UO, ativo e tripulação, a linha do tempo do veículo, o vazio e o sem período (tripulacoes, T07-10, T07-11, T07-14 e T07-16). Alimenta os 17 quadros da T07 no desktop (T07-00 a T07-11 e T07-13 a T07-17) e os 14 do tablet e do celular. Coordenada em [lat, lng]; a cor da passagem vai como series-N. Desde a v490 (28/11) a passagem aberta não tem player (C-224): o trecho fica parado no mapa.",
+ "_notas": "Tudo sai dos textos dos quadros e do gerador (gen/t07.py, t07x.py, mapa2.py e bh.py); a rota das passagens do V-008 e do V-044 vem da fila do T09 (gen/t09.py). O ponto e o raio da consulta são os da A-02 · Anel Rodoviário (areas.json), e cada passagem aponta o episódio dela no registros.json. Os achados estão em _notas/mapas.md. Os locais salvos e Tripulações saem dos textos e dos quadros de 20/11; o que o cadastro não tem está anotado em tripulacoes._fora_da_base. A coordenada que o T07-01 escreve embaixo do endereço (-19.9442, -43.9911) não bate com o ponto que o próprio quadro desenha, que é o deste mock (consulta.local.ponto, o centro da A-02): vale o mock.",
+ "raio": {
+  "minimo_m": 50,
+  "maximo_m": 5000,
+  "padrao_m": 100
+ },
+ "exportar": {
+  "limite_dias": 7
+ },
+ "abertura": {
+  "quadro": "T07-00",
+  "uo": "cd-barreiro",
+  "local": null,
+  "raio_m": 100,
+  "periodo": {
+   "inicio": "2026-09-17T06:00",
+   "fim": "2026-09-17T11:20"
+  },
+  "_nota": "O T07-00 (e os quadros que abrem por cima dele: T07-07, T07-08, T07-09 e T07-13) mostra as horas vazias, com 00:00 e 23:59 de exemplo, porque são opcionais; o mock abre de 06:00 a 11:20. Divergência nomeada: vale o mock."
+ },
+ "consulta": {
+  "quadros": [
+   "T07-01",
+   "T07-02",
+   "T07-03",
+   "T07-05"
+  ],
+  "uo": "cd-contagem",
+  "local": {
+   "texto": "Anel Rodoviário x Av. Amazonas",
+   "ponto": [
+    -19.9372,
+    -43.9978
+   ]
+  },
+  "raio_m": 900,
+  "periodo": {
+   "inicio": "2026-09-17T06:00",
+   "fim": "2026-09-17T11:20"
+  }
+ },
+ "passagens": {
+  "quadros": [
+   "T07-02",
+   "T07-03",
+   "T07-04",
+   "T07-17"
+  ],
+  "itens": [
+   {
+    "n": 1,
+    "ativo": "V-008",
+    "motorista": "20445",
+    "serie": "series-1",
+    "entrada": "2026-09-17T06:41",
+    "saida": "2026-09-17T06:44",
+    "tempo_no_raio_s": 180,
+    "dentro_agora": false,
+    "velocidade_media": 43,
+    "endereco": "Anel Rodoviário · Betânia",
+    "rota": "R-008",
+    "escala": "2026-09-17/R-008",
+    "registro_de_area": "2026-09-17/A-02/V-008/06:41",
+    "ponto_de_entrada": [
+     -19.94533,
+     -43.99788
+    ],
+    "marcos": [
+     {
+      "data_hora": "2026-09-17T06:36:48",
+      "indice": 0,
+      "o_que": "começo do trajeto, 3,0 km antes da entrada, na média da passagem"
+     },
+     {
+      "data_hora": "2026-09-17T06:41:00",
+      "indice": 17,
+      "o_que": "entrada no raio"
+     },
+     {
+      "data_hora": "2026-09-17T06:44:00",
+      "indice": 26,
+      "o_que": "saída do raio"
+     },
+     {
+      "data_hora": "2026-09-17T06:47:03",
+      "indice": 39,
+      "o_que": "fim do trajeto, 2,2 km depois da saída, na média da passagem"
+     }
+    ],
+    "trajeto": [
+     [
+      -19.96861,
+      -43.98336
+     ],
+     [
+      -19.96783,
+      -43.98415
+     ],
+     [
+      -19.96619,
+      -43.98575
+     ],
+     [
+      -19.9645,
+      -43.98733
+     ],
+     [
+      -19.96275,
+      -43.98889
+     ],
+     [
+      -19.96095,
+      -43.99033
+     ],
+     [
+      -19.96004,
+      -43.99102
+     ],
+     [
+      -19.95913,
+      -43.99168
+     ],
+     [
+      -19.95821,
+      -43.99229
+     ],
+     [
+      -19.95728,
+      -43.99287
+     ],
+     [
+      -19.95536,
+      -43.99396
+     ],
+     [
+      -19.95438,
+      -43.99448
+     ],
+     [
+      -19.95241,
+      -43.99544
+     ],
+     [
+      -19.95141,
+      -43.99587
+     ],
+     [
+      -19.94939,
+      -43.99666
+     ],
+     [
+      -19.94837,
+      -43.99701
+     ],
+     [
+      -19.94737,
+      -43.99734
+     ],
+     [
+      -19.94537,
+      -43.99787
+     ],
+     [
+      -19.94437,
+      -43.99807
+     ],
+     [
+      -19.94337,
+      -43.99823
+     ],
+     [
+      -19.94236,
+      -43.99837
+     ],
+     [
+      -19.94135,
+      -43.99847
+     ],
+     [
+      -19.9393,
+      -43.99862
+     ],
+     [
+      -19.93614,
+      -43.99877
+     ],
+     [
+      -19.93396,
+      -43.9989
+     ],
+     [
+      -19.9294,
+      -43.99929
+     ],
+     [
+      -19.92589,
+      -43.99954
+     ],
+     [
+      -19.92353,
+      -43.99965
+     ],
+     [
+      -19.92234,
+      -43.99966
+     ],
+     [
+      -19.92119,
+      -43.99965
+     ],
+     [
+      -19.92003,
+      -43.9996
+     ],
+     [
+      -19.91646,
+      -43.9994
+     ],
+     [
+      -19.91526,
+      -43.99931
+     ],
+     [
+      -19.91288,
+      -43.99905
+     ],
+     [
+      -19.91171,
+      -43.99889
+     ],
+     [
+      -19.91055,
+      -43.99868
+     ],
+     [
+      -19.90941,
+      -43.99844
+     ],
+     [
+      -19.90831,
+      -43.99816
+     ],
+     [
+      -19.90723,
+      -43.99783
+     ],
+     [
+      -19.90619,
+      -43.99744
+     ]
+    ],
+    "exemplo": true
+   },
+   {
+    "n": 2,
+    "ativo": "V-044",
+    "motorista": "20452",
+    "serie": "series-3",
+    "entrada": "2026-09-17T06:58",
+    "saida": "2026-09-17T07:02",
+    "tempo_no_raio_s": 240,
+    "dentro_agora": false,
+    "velocidade_media": 27,
+    "endereco": "Anel Rodoviário · Gameleira",
+    "rota": null,
+    "escala": null,
+    "registro_de_area": "2026-09-17/A-02/V-044/06:58",
+    "ponto_de_entrada": [
+     -19.92948,
+     -44.00049
+    ],
+    "marcos": [
+     {
+      "data_hora": "2026-09-17T06:52:06",
+      "indice": 0,
+      "o_que": "começo do trajeto, 2,6 km antes da entrada, na média da passagem"
+     },
+     {
+      "data_hora": "2026-09-17T06:58:00",
+      "indice": 13,
+      "o_que": "entrada no raio"
+     },
+     {
+      "data_hora": "2026-09-17T07:02:00",
+      "indice": 18,
+      "o_que": "saída do raio"
+     },
+     {
+      "data_hora": "2026-09-17T07:08:54",
+      "indice": 34,
+      "o_que": "fim do trajeto, 3,1 km depois da saída, na média da passagem"
+     }
+    ],
+    "trajeto": [
+     [
+      -19.90581,
+      -43.99856
+     ],
+     [
+      -19.90687,
+      -43.99896
+     ],
+     [
+      -19.90802,
+      -43.99932
+     ],
+     [
+      -19.90915,
+      -43.9996
+     ],
+     [
+      -19.91034,
+      -43.99986
+     ],
+     [
+      -19.91152,
+      -44.00007
+     ],
+     [
+      -19.91395,
+      -44.00038
+     ],
+     [
+      -19.91639,
+      -44.00059
+     ],
+     [
+      -19.91997,
+      -44.0008
+     ],
+     [
+      -19.92115,
+      -44.00084
+     ],
+     [
+      -19.92234,
+      -44.00086
+     ],
+     [
+      -19.92356,
+      -44.00084
+     ],
+     [
+      -19.92594,
+      -44.00074
+     ],
+     [
+      -19.92948,
+      -44.00049
+     ],
+     [
+      -19.93404,
+      -44.0001
+     ],
+     [
+      -19.94146,
+      -43.99966
+     ],
+     [
+      -19.94351,
+      -43.99943
+     ],
+     [
+      -19.94457,
+      -43.99925
+     ],
+     [
+      -19.94561,
+      -43.99904
+     ],
+     [
+      -19.94665,
+      -43.99878
+     ],
+     [
+      -19.94871,
+      -43.99816
+     ],
+     [
+      -19.9508,
+      -43.99739
+     ],
+     [
+      -19.95183,
+      -43.99698
+     ],
+     [
+      -19.95386,
+      -43.99607
+     ],
+     [
+      -19.95488,
+      -43.99556
+     ],
+     [
+      -19.95687,
+      -43.99448
+     ],
+     [
+      -19.95879,
+      -43.99332
+     ],
+     [
+      -19.95975,
+      -43.99268
+     ],
+     [
+      -19.96068,
+      -43.99202
+     ],
+     [
+      -19.96162,
+      -43.9913
+     ],
+     [
+      -19.96346,
+      -43.98981
+     ],
+     [
+      -19.96523,
+      -43.98824
+     ],
+     [
+      -19.96611,
+      -43.98744
+     ],
+     [
+      -19.96779,
+      -43.98582
+     ],
+     [
+      -19.96938,
+      -43.98423
+     ]
+    ],
+    "exemplo": true
+   },
+   {
+    "n": 3,
+    "ativo": "V-022",
+    "motorista": "20427",
+    "serie": "series-2",
+    "entrada": "2026-09-17T08:03:10",
+    "saida": "2026-09-17T08:05:00",
+    "tempo_no_raio_s": 110,
+    "dentro_agora": false,
+    "velocidade_media": 59,
+    "endereco": "Av. Amazonas, sentido centro",
+    "rota": "R-022",
+    "escala": "2026-09-17/R-022",
+    "registro_de_area": "2026-09-17/A-02/V-022/08:03",
+    "ponto_de_entrada": [
+     -19.93988,
+     -44.00592
+    ],
+    "trajeto": [
+     [
+      -19.9452,
+      -44.02551
+     ],
+     [
+      -19.94418,
+      -44.02155
+     ],
+     [
+      -19.94286,
+      -44.01655
+     ],
+     [
+      -19.94087,
+      -44.00929
+     ],
+     [
+      -19.9381,
+      -43.99987
+     ],
+     [
+      -19.93748,
+      -43.9976
+     ],
+     [
+      -19.93692,
+      -43.99541
+     ],
+     [
+      -19.93616,
+      -43.99226
+     ],
+     [
+      -19.93569,
+      -43.99021
+     ],
+     [
+      -19.93486,
+      -43.98612
+     ],
+     [
+      -19.93451,
+      -43.984
+     ],
+     [
+      -19.93418,
+      -43.98176
+     ],
+     [
+      -19.93404,
+      -43.98061
+     ],
+     [
+      -19.9338,
+      -43.97827
+     ],
+     [
+      -19.93359,
+      -43.97593
+     ],
+     [
+      -19.93325,
+      -43.97255
+     ],
+     [
+      -19.93314,
+      -43.97151
+     ],
+     [
+      -19.933,
+      -43.97051
+     ]
+    ]
+   },
+   {
+    "n": 4,
+    "ativo": "V-008",
+    "motorista": "20445",
+    "serie": "series-1",
+    "entrada": "2026-09-17T11:02",
+    "saida": null,
+    "tempo_no_raio_s": 1080,
+    "dentro_agora": true,
+    "velocidade_media": 11,
+    "endereco": "Anel Rodoviário · Betânia",
+    "rota": "R-008",
+    "escala": "2026-09-17/R-008",
+    "registro_de_area": "2026-09-17/A-02/V-008/11:02",
+    "ponto_de_entrada": [
+     -19.94533,
+     -43.99788
+    ],
+    "marcos": [
+     {
+      "data_hora": "2026-09-17T10:57:48",
+      "indice": 0,
+      "o_que": "começo do trajeto, 3,0 km antes da entrada, na média da passagem das 06:41 do mesmo ativo"
+     },
+     {
+      "data_hora": "2026-09-17T11:02:00",
+      "indice": 17,
+      "o_que": "entrada no raio"
+     },
+     {
+      "data_hora": "2026-09-17T11:05:00",
+      "indice": 22,
+      "o_que": "parado desde (aovivo.json), na posição de agora"
+     }
+    ],
+    "trajeto": [
+     [
+      -19.96861,
+      -43.98336
+     ],
+     [
+      -19.96783,
+      -43.98415
+     ],
+     [
+      -19.96619,
+      -43.98575
+     ],
+     [
+      -19.9645,
+      -43.98733
+     ],
+     [
+      -19.96275,
+      -43.98889
+     ],
+     [
+      -19.96185,
+      -43.98962
+     ],
+     [
+      -19.96004,
+      -43.99102
+     ],
+     [
+      -19.95913,
+      -43.99168
+     ],
+     [
+      -19.95821,
+      -43.99229
+     ],
+     [
+      -19.95728,
+      -43.99287
+     ],
+     [
+      -19.95536,
+      -43.99396
+     ],
+     [
+      -19.95438,
+      -43.99448
+     ],
+     [
+      -19.9534,
+      -43.99498
+     ],
+     [
+      -19.95241,
+      -43.99544
+     ],
+     [
+      -19.95141,
+      -43.99587
+     ],
+     [
+      -19.94939,
+      -43.99666
+     ],
+     [
+      -19.94737,
+      -43.99734
+     ],
+     [
+      -19.94537,
+      -43.99787
+     ],
+     [
+      -19.94437,
+      -43.99807
+     ],
+     [
+      -19.94337,
+      -43.99823
+     ],
+     [
+      -19.94236,
+      -43.99837
+     ],
+     [
+      -19.94135,
+      -43.99847
+     ],
+     [
+      -19.9404,
+      -43.99854
+     ]
+    ],
+    "exemplo": true
+   }
+  ],
+  "_nota": "direção do Felipe (30/11): toda passagem abre com os posicionamentos, como a do V-022. Nas passagens 1, 2 e 4 os marcos saem do próprio trajeto: a entrada é o ponto de entrada; a saída, o primeiro ponto do trajeto fora do raio da consulta; a velocidade média é a distância entre os dois sobre o tempo no raio; antes e depois, o veículo segue nessa média. Na 4, ainda dentro, o trajeto acaba na posição do Ao vivo, parado desde 11:05, e a chegada usa a média da passagem 1 do mesmo ativo. O endereço é a via do mapa mais perto do ponto de entrada, com o bairro (bh.json). A passagem 3 segue com o traçado do Replay (passagem_aberta.replay)"
+ },
+ "passagem_aberta": {
+  "quadro": "T07-03",
+  "passagem": 3,
+  "viagem": "2026-09-17/R-022",
+  "replay": {
+   "janela": {
+    "inicio": "2026-09-17T07:58:10",
+    "fim": "2026-09-17T08:10:00"
+   },
+   "velocidade_kmh": 59,
+   "tracado": [
+    [
+     -19.95125,
+     -44.05115
+    ],
+    [
+     -19.95013,
+     -44.04585
+    ],
+    [
+     -19.94917,
+     -44.04155
+    ],
+    [
+     -19.94811,
+     -44.03711
+    ],
+    [
+     -19.94664,
+     -44.03117
+    ],
+    [
+     -19.94486,
+     -44.02416
+    ],
+    [
+     -19.94318,
+     -44.01778
+    ],
+    [
+     -19.9412,
+     -44.0105
+    ],
+    [
+     -19.93988,
+     -44.00592
+    ],
+    [
+     -19.93844,
+     -44.00102
+    ],
+    [
+     -19.93749,
+     -43.99761
+    ],
+    [
+     -19.93641,
+     -43.99329
+    ],
+    [
+     -19.93551,
+     -43.98939
+    ],
+    [
+     -19.93506,
+     -43.98716
+    ],
+    [
+     -19.9345,
+     -43.984
+    ],
+    [
+     -19.93418,
+     -43.98177
+    ],
+    [
+     -19.934,
+     -43.98014
+    ],
+    [
+     -19.93325,
+     -43.97256
+    ],
+    [
+     -19.933,
+     -43.9705
+    ],
+    [
+     -19.93258,
+     -43.96768
+    ],
+    [
+     -19.93199,
+     -43.96428
+    ],
+    [
+     -19.93153,
+     -43.96195
+    ],
+    [
+     -19.93073,
+     -43.95854
+    ],
+    [
+     -19.93027,
+     -43.95681
+    ],
+    [
+     -19.92992,
+     -43.95572
+    ],
+    [
+     -19.9295,
+     -43.95463
+    ],
+    [
+     -19.929,
+     -43.9535
+    ],
+    [
+     -19.92839,
+     -43.95234
+    ],
+    [
+     -19.92806,
+     -43.95177
+    ],
+    [
+     -19.92733,
+     -43.95063
+    ],
+    [
+     -19.92491,
+     -43.94711
+    ],
+    [
+     -19.92359,
+     -43.94513
+    ]
+   ],
+   "marcos": [
+    {
+     "data_hora": "2026-09-17T07:58:10",
+     "indice": 0,
+     "o_que": "início da janela, 5 min (4,9 km) antes da entrada"
+    },
+    {
+     "data_hora": "2026-09-17T08:03:10",
+     "indice": 8,
+     "o_que": "entrada no raio"
+    },
+    {
+     "data_hora": "2026-09-17T08:05:00",
+     "indice": 12,
+     "o_que": "saída do raio"
+    },
+    {
+     "data_hora": "2026-09-17T08:06:00",
+     "indice": 16,
+     "o_que": "instante do player, 1 km depois da saída"
+    },
+    {
+     "data_hora": "2026-09-17T08:10:00",
+     "indice": 31,
+     "o_que": "fim da janela, 5 min (4,9 km) depois da saída"
+    }
+   ],
+   "direcao_no_instante": 84,
+   "trecho_no_mapa": {
+    "inicio": "2026-09-17T07:58",
+    "fim": "2026-09-17T08:10",
+    "o_que": "5 min antes da entrada a 5 min depois da saída, parado, com os posicionamentos (C-224)"
+   }
+  },
+  "abrir_no_replay": {
+   "rotas": [
+    "R-022"
+   ],
+   "itens": [
+    {
+     "ativo": "V-022",
+     "periodo": {
+      "inicio": "2026-09-17T07:58:10",
+      "fim": "2026-09-17T08:10:00"
+     }
+    }
+   ],
+   "instante": "2026-09-17T08:03:10"
+  },
+  "posicionamento_aberto": {
+   "quadro": "T07-17",
+   "data_hora": "2026-09-17T08:03:33",
+   "velocidade_kmh": 59,
+   "endereco": "Av. Amazonas, sentido centro",
+   "exemplo": true,
+   "_nota": "a hora de cada posicionamento do trecho se interpola pela distância entre os marcos; a velocidade é a média da passagem"
+  }
+ },
+ "edicao": {
+  "quadro": "T07-04",
+  "uo": "cd-contagem",
+  "local": {
+   "texto": "Anel Rodoviário x Av. Amazonas",
+   "ponto": [
+    -19.9372,
+    -43.9978
+   ]
+  },
+  "raio_m": 1200,
+  "raio_aplicado_m": 900,
+  "periodo": {
+   "inicio": "2026-09-17T06:00",
+   "fim": "2026-09-17T11:20"
+  },
+  "lista": "da_consulta_anterior"
+ },
+ "favoritos": {
+  "quadro": "T07-05",
+  "usuario": "thacyo-lima",
+  "itens": [
+   {
+    "nome": "Portaria CD Barreiro",
+    "raio_m": 150,
+    "ponto": null
+   },
+   {
+    "nome": "Savassi · R. Pernambuco",
+    "raio_m": 400,
+    "ponto": null
+   },
+   {
+    "nome": "Anel x Amazonas",
+    "raio_m": 900,
+    "ponto": [
+     -19.9372,
+     -43.9978
+    ]
+   }
+  ],
+  "aplicado": "Anel x Amazonas",
+  "hover": null,
+  "salvo_no_quadro": "Anel x Amazonas",
+  "_nota": "Os dois primeiros já existem na abertura (T07-00, T07-01, T07-07 a T07-09 e T07-13). O terceiro, Anel x Amazonas, é o que o T07-05 acaba de salvar: entra no fim das etiquetas, marcado, com o toast, e daí em diante aparece (T07-04). O T07-05 de antes (Meus favoritos aberto) tinha o mouse em cima de Savassi · R. Pernambuco; o de agora não tem, por isso hover é null. Portaria CD Barreiro e Savassi · R. Pernambuco seguem sem ponto (nenhum quadro mostra)."
+ },
+ "sem_passagem": {
+  "quadro": "T07-06",
+  "uo": "cd-contagem",
+  "local": {
+   "texto": "Anel Rodoviário x Av. Amazonas",
+   "ponto": [
+    -19.9372,
+    -43.9978
+   ]
+  },
+  "raio_m": 900,
+  "periodo": {
+   "inicio": "2026-09-16T22:00",
+   "fim": "2026-09-17T06:00"
+  },
+  "itens": []
+ },
+ "locais_salvos": {
+  "quadros": [
+   "T07-07",
+   "T07-08",
+   "T07-09",
+   "T07-13"
+  ],
+  "dono": "uo",
+  "_dono": "Decisão em aberto no canvas (o marcador âmbar do T07-08, que não entra no app): os locais salvos são da UO, com permissão própria, ou de cada usuário? Até fechar, valem pra UO inteira: a torre toda enxerga, e só quem tem a permissão de tripulações vê o endereço de residência.",
+  "permissao_para_ver_residencia": "tripulações",
+  "grupos": [
+   {
+    "id": "da_operacao",
+    "rotulo": "Da operação"
+   },
+   {
+    "id": "residencia_de_colaborador",
+    "rotulo": "Residência de colaborador"
+   }
+  ],
+  "tipos": [
+   {
+    "id": "ponto_de_operacao",
+    "rotulo": "Ponto de operação",
+    "grupo": "da_operacao",
+    "dado_pessoal": false
+   },
+   {
+    "id": "apoio_e_abastecimento",
+    "rotulo": "Apoio e abastecimento",
+    "grupo": "da_operacao",
+    "dado_pessoal": false
+   },
+   {
+    "id": "cliente",
+    "rotulo": "Cliente",
+    "grupo": "da_operacao",
+    "dado_pessoal": false
+   },
+   {
+    "id": "residencia_de_colaborador",
+    "rotulo": "Residência de colaborador",
+    "grupo": "residencia_de_colaborador",
+    "dado_pessoal": true
+   }
+  ],
+  "status": [
+   {
+    "id": "ativo",
+    "rotulo": "Ativo"
+   },
+   {
+    "id": "rascunho",
+    "rotulo": "Rascunho"
+   }
+  ],
+  "itens": [
+   {
+    "id": "portaria-cd-barreiro",
+    "nome": "Portaria CD Barreiro",
+    "tipo": "ponto_de_operacao",
+    "uo": "cd-barreiro",
+    "pessoa": null,
+    "endereco": "Av. Olinto Meireles, 1800 · Barreiro, BH",
+    "ponto": null,
+    "raio_m": 150,
+    "status": "ativo"
+   },
+   {
+    "id": "balanca-anel-rodoviario",
+    "nome": "Balança Anel Rodoviário",
+    "tipo": "ponto_de_operacao",
+    "uo": "cd-barreiro",
+    "pessoa": null,
+    "endereco": "BR-040, km 540 · BH",
+    "ponto": null,
+    "raio_m": 300,
+    "status": "ativo"
+   },
+   {
+    "id": "posto-vale-abastecimento",
+    "nome": "Posto Vale · abastecimento",
+    "tipo": "apoio_e_abastecimento",
+    "uo": "cd-contagem",
+    "pessoa": null,
+    "endereco": "Av. João César de Oliveira, 4100 · Contagem",
+    "ponto": null,
+    "raio_m": 120,
+    "status": "ativo"
+   },
+   {
+    "id": "residencia-20418-anderson-ribeiro",
+    "nome": "Residência · 20418 - Anderson Ribeiro",
+    "tipo": "residencia_de_colaborador",
+    "uo": "cd-barreiro",
+    "pessoa": "20418",
+    "endereco": "R. Jacuí, 240 · Santa Efigênia, BH",
+    "ponto": null,
+    "raio_m": 100,
+    "status": "ativo"
+   },
+   {
+    "id": "residencia-30112-tiago-silva",
+    "nome": "Residência · 30112 - Tiago Silva",
+    "tipo": "residencia_de_colaborador",
+    "uo": "cd-barreiro",
+    "pessoa": "30112",
+    "endereco": "R. Pitangui, 55 · Sagrada Família, BH",
+    "ponto": null,
+    "raio_m": 100,
+    "status": "ativo"
+   },
+   {
+    "id": "residencia-20427-carla-menezes",
+    "nome": "Residência · 20427 - Carla Menezes",
+    "tipo": "residencia_de_colaborador",
+    "uo": "cd-contagem",
+    "pessoa": "20427",
+    "endereco": "Av. Riacho das Pedras, 980 · Contagem",
+    "ponto": null,
+    "raio_m": 100,
+    "status": "ativo"
+   },
+   {
+    "id": "cliente-savassi-doca",
+    "nome": "Cliente Savassi · doca",
+    "tipo": "cliente",
+    "uo": "cd-barreiro",
+    "pessoa": null,
+    "endereco": "R. Pernambuco, 1200 · Savassi, BH",
+    "ponto": null,
+    "raio_m": 80,
+    "status": "rascunho"
+   }
+  ],
+  "_itens": "Os 7 locais do T07-08, na ordem da tabela. O id é o nome em slug (a T12 aponta por ele). O nome da residência é o que a tabela e a T12-09 mostram (Residência · matrícula - nome); a lista do T07-07 mostra só a pessoa, embaixo do grupo. Nenhum quadro mostra o ponto de um local salvo: ponto null (regra 7 de divergencias.md).",
+  "contagem": {
+   "locais": 7,
+   "ativos": 6
+  },
+  "lista_da_uo": {
+   "quadro": "T07-07",
+   "uo": "cd-barreiro",
+   "itens": [
+    "portaria-cd-barreiro",
+    "balanca-anel-rodoviario",
+    "residencia-20418-anderson-ribeiro",
+    "residencia-30112-tiago-silva"
+   ],
+   "_nota": "A lista do campo Escolher um local salvo: só os ativos da UO escolhida na consulta, primeiro os da operação e depois as residências. O Cliente Savassi · doca está em rascunho e fica de fora; o Posto Vale e a residência do 20427 são do CD Contagem."
+  },
+  "sem_permissao": {
+   "quadro": "T07-13",
+   "usuario": "thacyo-lima",
+   "sem_a_permissao": "tripulações",
+   "mascara_o_endereco_do_tipo": "residencia_de_colaborador",
+   "importar": false,
+   "_nota": "O caso do T07-13: quem usa segue Thacyo Lima, como no quadro, sem a permissão de tripulações (no mock de hoje ele tem todas, P-12, e base.json não lista a de tripulações). O endereço das residências fica mascarado, com o texto do textos.md; o nome, o tipo, a UO, o raio e o status continuam, e o Importar locais sai do rodapé."
+  },
+  "importacao": {
+   "quadro": "T07-09",
+   "formatos": [
+    "csv",
+    "xlsx"
+   ],
+   "tamanho_maximo_mb": 5,
+   "uma_linha_por": "local",
+   "colunas_aceitas": [
+    "nome",
+    "UO",
+    "tipo",
+    "raio",
+    "endereço",
+    "matrícula"
+   ],
+   "matricula_obrigatoria_no_tipo": "residencia_de_colaborador",
+   "modelo": null,
+   "amostra": [
+    "locais_carteira_b.csv",
+    "locais_carteira_b.xlsx"
+   ],
+   "colunas_da_amostra": [
+    "cliente",
+    "pedido",
+    "volumes",
+    "endereco",
+    "bairro",
+    "janela_inicio",
+    "janela_fim",
+    "latitude",
+    "longitude"
+   ],
+   "_nota": "As colunas aceitas são as do T07-09, como o quadro escreve. A amostra que o protótipo tem (06-prototipo/amostras/locais_carteira_b) é a da Nova rota (T02-01): não tem UO, tipo, raio nem matrícula, e lida contra estas colunas as 10 linhas caem no não entra. O modelo do Baixar modelo (a planilha com o cabeçalho das colunas aceitas) ainda não existe nas amostras: null."
+  }
+ },
+ "tripulacoes": {
+  "quadros": [
+   "T07-10",
+   "T07-11",
+   "T07-14",
+   "T07-16"
+  ],
+  "abertura": {
+   "uo": null,
+   "periodo": {
+    "inicio": "2026-08-17",
+    "fim": "2026-09-16"
+   },
+   "ativos": [],
+   "com_ocorrencia": []
+  },
+  "ocorrencias": [
+   {
+    "id": "paradas_em_residencia",
+    "rotulo": "Paradas em residência"
+   },
+   {
+    "id": "desvios_de_rota",
+    "rotulo": "Desvios de rota"
+   },
+   {
+    "id": "devolucoes_por_falta_de_tempo",
+    "rotulo": "Devoluções por falta de tempo"
+   }
+  ],
+  "_ocorrencias": "O que conta como ocorrência no T07-14: parada em residência, desvio ou devolução. O motor ocioso entra na tabela e nos números, mas sozinho não é ocorrência.",
+  "ate_decidir": {
+   "motor_ocioso_l_por_h": 2.4,
+   "diesel_reais_por_l": 6.19,
+   "_nota": "Decisão em aberto no canvas (o marcador âmbar do T07-10 e do T07-11, que não entra no app): a regional, o desvio de rota e o motor ocioso dependem de cadastro novo. Até fechar: a regional agrupa UOs; o desvio é a distância do traçado acima do limite por mais que a tolerância, por modelo · ano · operação; o motor ocioso usa 2,4 L por hora e R$ 6,19 o litro."
+  },
+  "resumo": {
+   "paradas_em_residencia": 4,
+   "parado_em_residencia_min": 204,
+   "desvios_de_rota": 7,
+   "fora_do_tracado_min": 99,
+   "devolucoes_por_falta_de_tempo": 6,
+   "motor_ocioso_min": 308,
+   "diesel_l": 12.3,
+   "custo_estimado": 76.26,
+   "_nota": "Os quatro números do T07-10, como o quadro mostra; fecham com a soma das linhas. Os R$ 76,26 saem de 12,32 L (308 min a 2,4 L por hora) a R$ 6,19; a tela escreve 12,3 L e não refaz a conta."
+  },
+  "linhas": [
+   {
+    "n": 1,
+    "uo": "cd-barreiro",
+    "regional": "metropolitana-bh",
+    "ativo": "V-014",
+    "motorista": "20418",
+    "auxiliar": "30112",
+    "rota": "R-014",
+    "paradas_em_residencia": {
+     "quantidade": 1,
+     "parado_min": 68
+    },
+    "desvios_de_rota": {
+     "quantidade": 2,
+     "fora_min": 31
+    },
+    "devolucoes_por_falta_de_tempo": 2,
+    "motor_ocioso_min": 74,
+    "diesel_l": 3.0,
+    "linha_do_tempo": "T07-11"
+   },
+   {
+    "n": 2,
+    "uo": "cd-contagem",
+    "regional": "metropolitana-bh",
+    "ativo": "V-022",
+    "motorista": "20427",
+    "auxiliar": "30137",
+    "rota": "R-022",
+    "paradas_em_residencia": {
+     "quantidade": 2,
+     "parado_min": 95
+    },
+    "desvios_de_rota": {
+     "quantidade": 1,
+     "fora_min": 12
+    },
+    "devolucoes_por_falta_de_tempo": 1,
+    "motor_ocioso_min": 58,
+    "diesel_l": 2.3,
+    "linha_do_tempo": null
+   },
+   {
+    "n": 3,
+    "uo": "cd-neves",
+    "regional": "metropolitana-bh",
+    "ativo": "V-017",
+    "motorista": "20461",
+    "auxiliar": "30125",
+    "rota": null,
+    "paradas_em_residencia": null,
+    "desvios_de_rota": null,
+    "devolucoes_por_falta_de_tempo": null,
+    "motor_ocioso_min": 22,
+    "diesel_l": 0.9,
+    "linha_do_tempo": null,
+    "_fora_da_base": {
+     "rota": "R-041"
+    }
+   },
+   {
+    "n": 4,
+    "uo": "cd-cariacica",
+    "regional": "espirito-santo",
+    "ativo": "V-057",
+    "motorista": "20491",
+    "auxiliar": "30148",
+    "rota": null,
+    "paradas_em_residencia": null,
+    "desvios_de_rota": {
+     "quantidade": 3,
+     "fora_min": 47
+    },
+    "devolucoes_por_falta_de_tempo": 3,
+    "motor_ocioso_min": 101,
+    "diesel_l": 4.0,
+    "linha_do_tempo": null,
+    "_fora_da_base": {
+     "rota": "R-030"
+    }
+   },
+   {
+    "n": 5,
+    "uo": "cd-linhares",
+    "regional": "espirito-santo",
+    "ativo": "V-059",
+    "motorista": null,
+    "auxiliar": null,
+    "rota": null,
+    "paradas_em_residencia": {
+     "quantidade": 1,
+     "parado_min": 41
+    },
+    "desvios_de_rota": null,
+    "devolucoes_por_falta_de_tempo": null,
+    "motor_ocioso_min": 35,
+    "diesel_l": 1.4,
+    "linha_do_tempo": null,
+    "_fora_da_base": {
+     "motorista": "20503",
+     "auxiliar": "30156",
+     "rota": "R-033"
+    }
+   },
+   {
+    "n": 6,
+    "uo": "cd-uberlandia",
+    "regional": "triangulo",
+    "ativo": null,
+    "motorista": "20474",
+    "auxiliar": "30163",
+    "rota": null,
+    "paradas_em_residencia": null,
+    "desvios_de_rota": {
+     "quantidade": 1,
+     "fora_min": 9
+    },
+    "devolucoes_por_falta_de_tempo": null,
+    "motor_ocioso_min": 18,
+    "diesel_l": 0.7,
+    "linha_do_tempo": null,
+    "_fora_da_base": {
+     "ativo": "V-053",
+     "rota": "R-012"
+    }
+   }
+  ],
+  "_linhas": "As 6 tripulações do T07-10, na ordem da tabela. null onde a tela mostra a meia-risca (nenhuma ocorrência daquele tipo no período). Ativo, motorista, auxiliar e rota que o cadastro não tem ficam null, com o código do quadro em _fora_da_base da linha; as UOs e as regionais usam os ids propostos em tripulacoes._fora_da_base. Só a linha 1 tem o dia montado (linha_do_tempo).",
+  "total": 6,
+  "linha_do_tempo": {
+   "quadro": "T07-11",
+   "linha": 1,
+   "ativo": "V-014",
+   "uo": "cd-barreiro",
+   "regional": "metropolitana-bh",
+   "motorista": "20418",
+   "auxiliar": "30112",
+   "viagem": "2026-09-16/R-014",
+   "eventos": [
+    {
+     "hora": "06:12",
+     "tipo": "saida_da_uo",
+     "titulo": "Saída do CD Barreiro",
+     "detalhe": "cruzamento da cerca da UO"
+    },
+    {
+     "hora": "07:48",
+     "tipo": "inicio_das_entregas",
+     "titulo": "Início das entregas",
+     "detalhe": "chegada na 1ª parada da R-014"
+    },
+    {
+     "hora": "11:36",
+     "tipo": "entrada_em_residencia",
+     "titulo": "Entrada em residência de colaborador",
+     "detalhe": "68 min no raio de Residência · 20418 - Anderson Ribeiro, da própria tripulação",
+     "local_salvo": "residencia-20418-anderson-ribeiro",
+     "parado_min": 68
+    },
+    {
+     "hora": "12:44",
+     "tipo": "saida_da_residencia",
+     "titulo": "Saída da residência",
+     "detalhe": "retomada do trajeto previsto"
+    },
+    {
+     "hora": "14:05",
+     "tipo": "desvio_de_rota",
+     "titulo": "Desvio de rota",
+     "detalhe": "31 min fora do traçado previsto",
+     "fora_min": 31
+    },
+    {
+     "hora": "16:20",
+     "tipo": "devolucao_por_falta_de_tempo",
+     "titulo": "2 devoluções por falta de tempo",
+     "detalhe": "99 min fora do previsto antes de a janela estourar",
+     "quantidade": 2,
+     "fora_min": 99
+    },
+    {
+     "hora": "18:02",
+     "tipo": "retorno_a_uo",
+     "titulo": "Retorno ao CD Barreiro",
+     "detalhe": "74 min de motor ocioso no dia · 3,0 L",
+     "motor_ocioso_min": 74,
+     "diesel_l": 3.0
+    }
+   ],
+   "_eventos": "Os eventos do T07-11, na ordem. O título e o detalhe são o texto do quadro; os números ao lado são os mesmos, crus. O sinal de cada tipo segue o quadro (a tela pinta). Divergência: o viagens.json monta a mesma viagem (2026-09-16/R-014) com saída às 06:04, chegada às 12:27 e 1 não-entrega; cada tela lê o seu arquivo, como no aviso 25 de divergencias.md.",
+   "abrir_no_replay": {
+    "rotas": [
+     "R-014"
+    ],
+    "itens": [
+     {
+      "ativo": "V-014",
+      "periodo": {
+       "inicio": "2026-09-16T06:12",
+       "fim": "2026-09-16T18:02"
+      }
+     }
+    ],
+    "instante": "2026-09-16T06:12",
+    "_nota": "Nenhum quadro mostra o Replay aberto daqui: a viagem do dia, da saída ao retorno, com a R-014 marcada e o player parado na saída (decisão de 28/11, 09-interacao/telas/T07.md)."
+   }
+  },
+  "sem_ocorrencia": {
+   "quadro": "T07-14",
+   "uo": "cd-neves",
+   "periodo": {
+    "inicio": "2026-08-17",
+    "fim": "2026-09-16"
+   },
+   "linhas_do_recorte": [
+    3
+   ],
+   "_nota": "O mesmo dado do T07-10 com a UO CD Neves: a única tripulação dela (linha 3) não tem parada em residência, desvio nem devolução, só motor ocioso. Sem ocorrência no recorte, os números e a tabela dão lugar ao vazio."
+  },
+  "sem_periodo": {
+   "quadro": "T07-16",
+   "periodo": null
+  },
+  "_fora_da_base": {
+   "_nota": "O que o T07-10 e o T07-11 mostram e o cadastro não tem, anotado até ir pro base.json e pro rotas.json (uma entidade mora num arquivo só). Os ids das UOs e das regionais são os propostos; o T04-13 também mostra 6 UOs (Controle de tripulações · 5 de 6 UOs).",
+   "uos": [
+    {
+     "id": "cd-neves",
+     "nome": "CD Neves",
+     "regional": "metropolitana-bh"
+    },
+    {
+     "id": "cd-cariacica",
+     "nome": "CD Cariacica",
+     "regional": "espirito-santo"
+    },
+    {
+     "id": "cd-linhares",
+     "nome": "CD Linhares",
+     "regional": "espirito-santo"
+    },
+    {
+     "id": "cd-uberlandia",
+     "nome": "CD Uberlândia",
+     "regional": "triangulo"
+    }
+   ],
+   "regionais": [
+    {
+     "id": "metropolitana-bh",
+     "nome": "Metropolitana BH",
+     "uos": [
+      "cd-barreiro",
+      "cd-contagem",
+      "cd-neves"
+     ]
+    },
+    {
+     "id": "espirito-santo",
+     "nome": "Espírito Santo",
+     "uos": [
+      "cd-cariacica",
+      "cd-linhares"
+     ]
+    },
+    {
+     "id": "triangulo",
+     "nome": "Triângulo",
+     "uos": [
+      "cd-uberlandia"
+     ]
+    }
+   ],
+   "ativos": [
+    {
+     "codigo": "V-053",
+     "placa": "MOB-6H12",
+     "modelo": "VUC 3/4",
+     "ano": 2022,
+     "uo": "cd-uberlandia"
+    }
+   ],
+   "pessoas": [
+    {
+     "matricula": "20503",
+     "nome": "Hélio Batista",
+     "papel": "motorista"
+    },
+    {
+     "matricula": "30156",
+     "nome": "Sérgio Alves",
+     "papel": "auxiliar"
+    }
+   ],
+   "rotas": [
+    "R-041",
+    "R-030",
+    "R-033",
+    "R-012"
+   ],
+   "divergem_da_base": [
+    "V-017 é do CD Barreiro no base.json; o quadro põe a tripulação dele no CD Neves",
+    "V-057 é do CD Contagem no base.json; o quadro põe no CD Cariacica",
+    "V-059 é do CD Barreiro e de 2016 no base.json; o quadro põe no CD Linhares e escreve Truck - 2020 (vale o ano do base.json)"
+   ]
+  }
+ }
+}

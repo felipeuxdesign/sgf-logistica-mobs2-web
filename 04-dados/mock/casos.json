@@ -1,0 +1,464 @@
+{
+ "_sobre": "Os casos que produzem cada estado do inventário: 55. Cada estado com quadro tem o seu caso, e o T04-18 (a conta sem o WhatsApp ativado, que era o T04-12 da pasta de 29/10) tem caso sem quadro. Os casos de volume apontam pro volume.json (\"volume\": o id do caso de volume) e podem ter mais de uma referência (\"referencias\"). O protótipo abre um caso pelo endereço, ?ref=REFERENCIA (?estado= é sinônimo); os que se alcançam usando a tela dizem como chegar.",
+ "casos": [
+  {
+   "id": "nenhuma-area-na-uc",
+   "referencia": "T01-07",
+   "descricao": "A UC Operação Belo Horizonte antes da primeira área: nenhuma área cadastrada.",
+   "o_que_muda": "Em areas.json, a lista areas fica vazia. A T01 abre com o mapa da UC sem desenho e a lista no estado vazio da 07 (Nenhuma área cadastrada, com Nova área); a toolbar fica igual e não tem filtro pra limpar. O resto do mock não muda.",
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "areas-sem-uc",
+   "referencia": "T01-08",
+   "descricao": "As Áreas com a UC esvaziada no X do chip: sem UC, o mapa fica sem desenho e a lista pede a UC.",
+   "o_que_muda": "Nenhum dado do mock muda: a UC do protótipo fica vazia (base.ucs continua com a uc-bh, sem nenhuma escolhida). O chip UC mostra só o rótulo e a seta. O mapa fica sem UO e sem área, e a lista dá lugar ao pedido, com o cabeçalho da tabela: Escolha a UC, As áreas da UC aparecem no mapa e na lista. e o Escolher a UC, que abre a lista do chip. A UO apaga e o Nova área também, os dois com a dica Escolha a UC primeiro; a busca, o Uso e o Status continuam abertos e guardam o valor. Escolher a UC devolve a tela como ela abre (C-71). No tablet o pedido é o do computador; no celular, uma caixa no lugar dos cartões (folha 17, seção 5).",
+   "como_chegar_usando": "Na T01, o X do chip UC. A UC é global (C-144): as outras telas também pedem a UC até escolher de novo, e recarregar volta a UC do mock (P-05).",
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "uc-com-18-areas-no-topo",
+   "referencia": "T01-09",
+   "volume": "uc-com-18-areas",
+   "descricao": "A UC Operação Belo Horizonte com 18 áreas: a lista passa da altura do cartão e rola dentro dele, embaixo do mapa, aqui no topo.",
+   "o_que_muda": "Vale o caso uc-com-18-areas de volume.json: a lista areas de areas.json ganha as 12 de areas_a_mais (A-07 a A-18), e o CD Barreiro fica com 8 e o CD Contagem com 10; nenhuma das novas tem entrada nem saída hoje. O mapa fica e só as linhas rolam, dentro do cartão: o cabeçalho e a linha do grupo ficam presos, a barra entra embaixo do cabeçalho e a coluna da ação tem 56, com o ⋯ a 16 da borda (C-214). A lista abre no topo. O mapa desenha as quatro novas que caem no recorte dele (A-07 a A-10). No tablet, a página rola com a lista inteira; no celular, os 18 cartões vêm de uma vez, sem Mostrar mais (a lista não pagina, regra 8).",
+   "como_chegar_usando": null,
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "uc-com-18-areas-no-fim",
+   "referencia": "T01-10",
+   "volume": "uc-com-18-areas",
+   "descricao": "A mesma UC com 18 áreas, com a lista rolada até o fim.",
+   "o_que_muda": "Vale o caso uc-com-18-areas de volume.json, como no T01-09, com a lista rolada até o fim (rolagem de 621): o cabeçalho segue preso no topo do cartão, a linha CD Contagem · 10 áreas fica presa no lugar da do CD Barreiro, com o fio embaixo, e o polegar chega ao pé do trilho.",
+   "como_chegar_usando": "Com o T01-09 aberto, rolar a lista até o fim.",
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "uc-sem-rota",
+   "referencia": "T02-08",
+   "descricao": "A UC Operação Belo Horizonte antes da primeira rota: a lista de Rotas vira o estado vazio da 07, até o pé do conteúdo, com o cabeçalho da tabela e a Nova rota.",
+   "o_que_muda": "rotas.json: a lista rotas vem vazia (saem a R-014, a R-031, a R-008 e a R-022). Ficam a planilha de exemplo, as opções de roteirização e o porte, pra Nova rota funcionar a partir do vazio. Nenhum outro arquivo muda: o caso só abre na T02.",
+   "_grupo": "rotas-programacao"
+  },
+  {
+   "id": "endereco-nao-encontrado",
+   "referencia": "T02-09",
+   "descricao": "A Nova rota com a planilha locais_carteira_b.xlsx, e o mapa não acha o endereço do Empório Serra (R. do Ouro, 1200).",
+   "o_que_muda": "Vale rotas.json nova_rota.endereco_nao_encontrado em cima de nova_rota.importacao: a linha 8 da planilha volta da geocodificação como nao_encontrado, e o local 7 entra na sequência sem ponto e sem horário, com endereço não encontrado em vermelho; o pino falta, o previsto segue o traçado carteira-b-t02-09 (do 6 direto pro 8), o resumo troca o km por km e horários sem a 7, e o Continuar espera, com Marque o Empório Serra no mapa. O aviso de cima pede o Marcar no mapa, que liga o Incluir local no mapa pro Empório Serra; marcado, a sequência volta aos valores do T02-02 (142,0 km, a 7 às 09:50) e o Continuar libera. Os outros 4 que entraram pelo endereço (3, 5, 8 e 10) seguem em âmbar, pra conferir. Com outra planilha, todo endereço que a tabela do mock não conhece cai no mesmo estado (P-06).",
+   "como_chegar_usando": null,
+   "_grupo": "rotas-programacao"
+  },
+  {
+   "id": "rotas-sem-uc",
+   "referencia": "T02-10",
+   "descricao": "As Rotas com a UC esvaziada no X do chip: sem UC, a tela pede a UC.",
+   "o_que_muda": "Nenhum dado do mock muda: a UC do protótipo fica vazia (base.ucs continua com a uc-bh, sem nenhuma escolhida). O chip UC mostra só o rótulo e a seta. O conteúdo inteiro dá lugar ao pedido, sem a tabela e sem o rodapé: Escolha a UC, A lista mostra as rotas da UC escolhida. e o Escolher a UC, que abre a lista do chip. A UO de saída apaga e o Nova rota também, os dois com a dica Escolha a UC primeiro; a busca, a Programação e o Mais filtros continuam abertos e guardam o valor. Escolher a UC devolve a tela como ela abre (C-71). No tablet o pedido é o do computador; no celular, a caixa no lugar dos cartões, como o exemplo da folha 17, seção 5.",
+   "como_chegar_usando": "Na T02, o X do chip UC. A UC é global (C-144): as outras telas também pedem a UC até escolher de novo, e recarregar volta a UC do mock (P-05).",
+   "_grupo": "rotas-programacao"
+  },
+  {
+   "id": "dia-sem-escala-21-09",
+   "referencia": "T03-10",
+   "descricao": "Segunda, 21/09/2026: a véspera ainda não gerou as escalas. A Programação mostra o estado vazio da 07 com Importar e Escala avulsa, sem a barra do dia, porque não tem o que publicar.",
+   "o_que_muda": "A Programação abre com a Data em 21/09/2026. programacao.json: o dia 2026-09-21 tem a lista de escalas vazia, sem publicação e sem pendência; as rotas fixas geram a escala em 2026-09-20T18:00. Nada mais muda.",
+   "_grupo": "rotas-programacao"
+  },
+  {
+   "id": "programacao-sem-uc",
+   "referencia": "T03-11",
+   "descricao": "A Programação do dia sem a UC: o X da UC esvaziou o chip, e a tela pede a UC.",
+   "o_que_muda": "Nenhum dado muda: a UC da tela fica vazia, e o chip UC mostra só o rótulo e a seta. O conteúdo dá lugar ao pedido, no lugar e no tamanho dele: Escolha a UC, A programação mostra as escalas da UC no dia. e o Escolher a UC, que abre a lista da UC (base.json, ucs). A UO bloqueia, apagada, com a dica Escolha a UC primeiro; Importar e Escala avulsa apagam com a mesma dica. A busca e a Data (17/09/2026, com o X) ficam. Sem barra do dia e sem rodapé. Usando, o X da UC esvazia a UC do protótipo inteiro; pelo endereço e pelo palco, só nesta tela (P-21).",
+   "como_chegar_usando": "Na T03, clicar no X do chip UC.",
+   "_grupo": "rotas-programacao"
+  },
+  {
+   "id": "programacao-sem-data",
+   "referencia": "T03-12",
+   "descricao": "A Programação do dia sem a data: o X da Data esvaziou o chip, e a tela pede o dia.",
+   "o_que_muda": "Nenhum dado muda: a Data da tela fica vazia, e o chip Data mostra só o ícone, o rótulo e a seta. A UC segue Operação Belo Horizonte, com o X, e a UO segue vazia e ativa. O conteúdo dá lugar ao pedido: Escolha a data, A programação mostra as escalas do dia escolhido. e o Escolher a data, que abre o calendário do chip. Importar e Escala avulsa apagam, com a dica Escolha a data primeiro. Sem barra do dia e sem rodapé. A data vazia vai pro endereço, como a cheia (P-21).",
+   "como_chegar_usando": "Na T03, clicar no X do chip Data.",
+   "_grupo": "rotas-programacao"
+  },
+  {
+   "id": "planejador-na-aba-do-administrador",
+   "referencia": "T04-09",
+   "descricao": "Bruno Oliveira, planejador, sem permissão de administrador, abre a aba Identidade e acesso.",
+   "o_que_muda": "Em base.json, usuario_logado passa de thacyo-lima pra bruno-oliveira (Planejador, administrador false) e a T04 abre na aba identidade-e-acesso, que em parametros.json tem dono administrador. A aba e o dono ficam, o conteúdo vira o sem acesso da 07 (Sem acesso a esta aba) e a barra fica só com a UC, porque não tem ação (R10). A casca mostra Bruno Oliveira, Planejador.",
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "envio-de-relatorios-sem-assinatura",
+   "referencia": "T04-16",
+   "descricao": "A UC Operação Belo Horizonte sem nenhuma assinatura de relatório: nenhum relatório chega sozinho por e-mail.",
+   "o_que_muda": "Em parametros.json, envio_de_relatorios.assinaturas fica vazia (a lista de envio_de_relatorios.sem_assinatura_t04_16) e a T04 abre na aba envio-de-relatorios. O lugar da lista vira o vazio da 09, do tamanho do conteúdo: Nenhum relatório chega sozinho ainda, Assine um relatório e escolha a frequência, o formato e quem recebe por e-mail. e o Nova assinatura. Sem o aviso de falha, sem o título Assinaturas e sem o total. A barra fica com a UC, a linha da aba e o Nova assinatura. No celular, o vazio diz A assinatura se cria no computador: o relatório, a frequência e quem recebe., sem o botão. O resto do mock não muda.",
+   "como_chegar_usando": "Na aba Envio de relatórios, excluir as três assinaturas pelo ⋯ de cada linha (Excluir, decisão 8 da matriz 09-interacao/telas/T04.md).",
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "parametros-sem-uc",
+   "referencia": "T04-17",
+   "descricao": "Parâmetros sem UC: o X do chip esvaziou a UC, e a aba pede a UC no lugar do conteúdo.",
+   "o_que_muda": "Nenhum dado do mock muda: a UC do protótipo fica vazia (base.ucs continua com a uc-bh, sem nenhuma escolhida). O chip UC mostra só o rótulo e a seta. As seis abas ficam, com o dono, e o conteúdo da aba aberta dá lugar ao pedido: Escolha a UC, Os parâmetros valem pra UC escolhida. e o Escolher a UC, que abre a lista da UC. O botão de criar da aba apaga, com a dica Escolha a UC primeiro: a Nova linha no quadro, em Modelos de ativo; o Novo motivo, a Nova janela, a Nova assinatura e o Editar de Identidade e acesso nas outras abas. A busca e os chips de Motivos continuam abertos, sem conteúdo pra filtrar. Escolher a UC devolve a aba. No tablet o pedido é o do computador; no celular, uma caixa no lugar dos cartões (folha 17, seção 5).",
+   "como_chegar_usando": "Na T04, o X do chip UC. A UC é global: as outras telas também pedem a UC até alguém escolher de novo, e recarregar volta a UC do mock (P-21).",
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "conta-sem-whatsapp-ativado",
+   "referencia": "T04-18",
+   "descricao": "A Log Minas sem o WhatsApp ativado na conta: os alertas de 17/09 saíram todos por e-mail, pras mesmas listas.",
+   "o_que_muda": "Em parametros.json, notificacoes.canais.whatsapp.estado passa de conectado pra nao_ativado. O cartão do WhatsApp lê estados.nao_ativado: etiqueta neutra Não ativado, com Situação · ainda não ativado na conta; Envio · os alertas saem por e-mail, pras mesmas listas; Contatos · os 14 têm e-mail: ninguém fica sem o alerta; Opt-in · o pedido sai sozinho pros números quando ativar; Hoje · nenhum envio por WhatsApp. O Hoje do e-mail lê hoje.whatsapp_nao_ativado (6 enviados · 1 falha recuperada na 2ª tentativa), a coluna WhatsApp com opt-in das listas fica com meia-risca e sem a etiqueta de sem opt-in, e o histórico lê historico.whatsapp_nao_ativado (7 envios hoje, todos por e-mail). Na Nova área (T01-04), o canal WhatsApp aparece apagado com o porquê (Ainda não ativado na conta. Os alertas saem por e-mail.) e o envio cai pro e-mail.",
+   "_grupo": "parametros-areas",
+   "_era": "T04-12 na pasta de 29/10: o T04-12 de agora é a aba Envio de relatórios (C-83 revista)"
+  },
+  {
+   "id": "motivos-com-26-pagina-1",
+   "referencia": "T04-19",
+   "volume": "motivos-com-26",
+   "descricao": "Os Motivos com 26 (os 18 do mock e mais 8 criados pelo cliente): a 1ª página, de 20, rolada até o fim.",
+   "o_que_muda": "Vale o caso de volume motivos-com-26 (volume.json): motivos.itens ganha os 8 de itens_a_mais. A aba Motivos abre paginada, de 20 em 20, na ordem do grupo e, dentro dele, do mais usado: de Cliente ausente a Devolução de carga, rolada até o fim, com a barra, as abas e o cabeçalho da tabela presos e a barra de rolagem na borda da janela. Embaixo do cartão, 1–20 de 26 motivos, os números 1 e 2 com uma seta de cada lado, a página 1 marcada e a seta da anterior apagada. No celular, os 20 primeiros, 20 de 26 motivos e o Mostrar mais (folha 17, seção 5).",
+   "como_chegar_usando": null,
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "motivos-com-26-pagina-2",
+   "referencia": "T04-20",
+   "volume": "motivos-com-26",
+   "descricao": "Os Motivos com 26: a 2ª página, do 21 ao 26.",
+   "o_que_muda": "Vale o caso de volume motivos-com-26 (volume.json), como no T04-19, na página 2: de Recarga de mercadoria a Trânsito parado, no topo. Embaixo do cartão, 21–26 de 26 motivos, a página 2 marcada e a seta da próxima apagada. No celular, depois do Mostrar mais, os 26 e só o total.",
+   "como_chegar_usando": "Com o T04-19 aberto, o 2 ou a seta da próxima no rodapé.",
+   "_grupo": "parametros-areas"
+  },
+  {
+   "id": "ao-vivo-abrindo",
+   "referencia": "T05-06",
+   "descricao": "A UC Operação Belo Horizonte abrindo às 11:20: a base do mapa já está e as posições ainda não chegaram.",
+   "o_que_muda": "Vale aovivo.abrindo: nenhum ativo entra no mapa, o painel fica em esqueleto no formato dele (o grupo e as linhas de três linhas, sem número) e a contagem não aparece; no meio do mapa, Carregando posições. Nada marcado, como no T05-00.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "ao-vivo-sem-atualizacao",
+   "referencia": "T05-07",
+   "descricao": "CD Barreiro marcada; as posições pararam de chegar às 11:18 e o sistema tenta de novo a cada 30 s.",
+   "o_que_muda": "Vale aovivo.sem_atualizacao: a contagem troca o atualiza em 30 s por última às 11:18 e o aviso Sem atualização há 2 min entra embaixo dela até voltar; o mapa fica com a última posição de cada ativo (as de aovivo.ativos) e nada anda.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "ao-vivo-sem-uc",
+   "referencia": "T05-08",
+   "descricao": "O Ao vivo com a UC esvaziada no X do chip: sem UC, o painel pede a UC.",
+   "o_que_muda": "Nenhum dado muda. O chip da UC, no topo do painel, fica vazio, só com o rótulo e a seta. O painel dá lugar ao pedido, no lugar da lista: Escolha a UC, O painel mostra as UOs e os ativos da UC escolhida. e o Escolher a UC, que abre a lista do chip. As abas e a busca ficam no lugar, e o rodapé conta 0 ativos no mapa, com o Limpar apagado. O mapa fica sem UO e sem ativo, com o cartão Nada no mapa ainda e Escolha a UC no painel., sem botão. Escolher a UC volta ao T05-00.",
+   "como_chegar_usando": "No Ao vivo, clicar no X do chip da UC.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "ao-vivo-frota-de-24-no-topo",
+   "referencia": "T05-09",
+   "descricao": "A frota de 24 ativos no Ao vivo, com a lista do painel no topo.",
+   "o_que_muda": "Vale o caso frota-de-24-ativos de volume.json: base.json ativos ganha os 14 de ativos_a_mais, e aovivo.json ativos ganha as 14 posições de aovivo_a_mais, todos na UO, com a ignição desligada, fora de escala e sem funcionário logado; contagem passa à do caso. O painel abre como no T05-00, sem nada marcado: CD Barreiro e CD Contagem com 12 ativos cada, 2 e 1 com a ignição ligada, as duas abertas, a lista no topo e rolando por dentro, com a barra dentro do painel, e o rodapé com 0 de 24 ativos no mapa.",
+   "como_chegar_usando": null,
+   "volume": "frota-de-24-ativos",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "ao-vivo-frota-de-24-rolada",
+   "referencia": "T05-10",
+   "descricao": "A frota de 24 ativos no Ao vivo, com a lista rolada e a linha do CD Barreiro presa.",
+   "o_que_muda": "O mesmo caso frota-de-24-ativos de volume.json, com a lista do painel rolada 330: a linha do CD Barreiro fica presa no topo, com o fio embaixo, enquanto os ativos dela passam, e a do CD Contagem vem chegando.",
+   "como_chegar_usando": null,
+   "volume": "frota-de-24-ativos",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "ao-vivo-frota-de-24-no-fim",
+   "referencia": "T05-11",
+   "descricao": "A frota de 24 ativos no Ao vivo, com a lista rolada até o fim e a linha do CD Contagem presa.",
+   "o_que_muda": "O mesmo caso frota-de-24-ativos de volume.json, com a lista do painel rolada até o fim (913): a linha do CD Contagem fica presa no topo, e o V-079 aparece inteiro acima do rodapé.",
+   "como_chegar_usando": null,
+   "volume": "frota-de-24-ativos",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "replay-ativo-sem-posicao",
+   "referencia": "T06-08",
+   "descricao": "Com os três ativos de 16/09 no replay, o V-019 entra com 17/09 de 09:00 a 11:00 e não tem posição no período: o último sinal foi às 08:20.",
+   "o_que_muda": "Vale replay.sem_posicao em cima de replay.tres_ativos: o V-019 entra na lista em series-4, com o aviso em âmbar, o olho apagado e o lápis; o rastro 2026-09-17/V-019 não tem traçado no período, então o mapa e o player seguem com os outros três e o contador vai pra 4 de 20.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "replay-sem-uc",
+   "referencia": "T06-10",
+   "descricao": "O Replay sem UC: o X da UC esvaziou o chip da barra.",
+   "o_que_muda": "A UC fica vazia: o chip UC volta ao rótulo com a seta, sem o X. As três seções do painel dão lugar ao pedido (Escolha a UC · Os ativos e as rotas do replay vêm da UC escolhida. · Escolher a UC), o mapa fica sem UO (sem o CD Barreiro e o CD Contagem), o aviso do mapa diz Escolha a UC no painel pra adicionar os ativos dela, e o player fica apagado; as camadas seguem desligadas. Escolher a UC, no chip ou no botão, volta o Replay vazio, como o T06-00. Nenhum dado do mock muda (replay.json, abertura).",
+   "como_chegar_usando": "No Replay, o X do chip UC. A UC é global (P-21): as outras telas também pedem a UC até escolher de novo.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "passagem-sem-resultado",
+   "referencia": "T07-06",
+   "descricao": "Consulta no Anel Rodoviário x Av. Amazonas, raio de 900 m, CD Contagem, de 16/09 às 22:00 a 17/09 às 06:00, fora da janela de atividade da CD Contagem: ninguém passou.",
+   "o_que_muda": "Vale passagem.sem_passagem no lugar de passagem.consulta: o resumo mostra o período de dois dias com a data junto da hora, o lugar da lista vira Ninguém passou no raio e o mapa fica só com o ponto e o raio, sem trajeto.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "locais-salvos-sem-permissao-de-tripulacoes",
+   "referencia": "T07-13",
+   "descricao": "Thacyo Lima abre Gerenciar locais salvos sem a permissão de tripulações: o endereço das residências fica mascarado.",
+   "o_que_muda": "Vale passagem.locais_salvos.sem_permissao: quem usa segue Thacyo Lima, como no quadro, sem a permissão de tripulações (no mock de hoje ele tem todas, P-12). O modal Locais salvos abre por cima da consulta na abertura (CD Barreiro, sem local): o aviso vira Você não tem a permissão de tripulações, com a linha de que o endereço fica mascarado pro perfil; o endereço das três residências vira só com a permissão de tripulações, com o cadeado; o nome, o tipo, a UO, o raio e o status continuam; e o rodapé fica com 7 locais · 6 ativos e só o Fechar (sai o Importar locais). O ⋯ da residência abre com os itens apagados. A residência segue na lista do Escolher um local salvo, pelo nome. A aba Tripulações, nesse caso, abre no sem acesso da 09.",
+   "como_chegar_usando": null,
+   "_grupo": "mapas"
+  },
+  {
+   "id": "tripulacoes-sem-ocorrencia",
+   "referencia": "T07-14",
+   "descricao": "Tripulações com a UO CD Neves, de 17/08 a 16/09/2026: a única tripulação do CD Neves não teve parada em residência, desvio nem devolução.",
+   "o_que_muda": "Nenhum dado muda: vale passagem.tripulacoes.sem_ocorrencia. A UO vai pra CD Neves (cd-neves, que a base ainda não tem: tripulacoes._fora_da_base) e o recorte fica com a linha 3 (V-017, 20461 e 30125), que só tem 22 min de motor ocioso; motor ocioso sozinho não é ocorrência. Os quatro números e a tabela dão lugar ao Sem ocorrência no recorte, com Limpar filtros, que volta a UO pra vazio e traz o T07-10. Os dois avisos de cima ficam; no celular, o Filtros conta 1.",
+   "como_chegar_usando": "Em Tripulações, escolher UO: CD Neves.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "passagem-sem-uc",
+   "referencia": "T07-15",
+   "descricao": "O Controle de passagem sem UC: o X da UC esvaziou o chip da barra.",
+   "o_que_muda": "A UC fica vazia: o chip UC volta ao rótulo com a seta, e a nota da barra fica. Na Consulta por ponto, o painel dá lugar ao pedido (Escolha a UC · A consulta usa as UOs e os locais salvos da UC escolhida. · Escolher a UC), Limpar e Aplicar ficam apagados com a dica Escolha a UC primeiro, e o mapa fica sem UO (sem o CD Barreiro e o CD Contagem) e sem a dica de marcar. Escolher a UC volta a consulta como abre (T07-00). Nenhum dado do mock muda.",
+   "como_chegar_usando": "No Controle de passagem, o X do chip UC. A UC é global (P-21).",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "tripulacoes-sem-periodo",
+   "referencia": "T07-16",
+   "descricao": "Tripulações sem período: o X do chip Período esvaziou o recorte.",
+   "o_que_muda": "Vale passagem.tripulacoes.sem_periodo: o Período fica vazio (o chip volta ao rótulo com a seta), a UC segue preenchida e a UO, vazia. Os avisos, os números e a tabela dão lugar ao pedido (Escolha o período · A lista mostra as tripulações do período escolhido. · Escolher o período, que abre o calendário do chip), e Enviar por e-mail e Exportar ficam apagados com a dica Escolha o período primeiro. Escolher o período volta a lista.",
+   "como_chegar_usando": "Em Tripulações, o X do chip Período.",
+   "_grupo": "mapas"
+  },
+  {
+   "id": "viagens-dia-sem-viagem",
+   "referencia": "T08-08",
+   "descricao": "Um dia sem viagem: segunda, 21/09/2026. A escala do dia ainda não existe; as rotas fixas geram em 20/09, às 18:00, como na T03-10.",
+   "o_que_muda": "A Data da Gestão de viagens vai pra 2026-09-21. viagens.json não tem viagem nesse dia e resumo_do_dia não tem a data: a tabela fica com o cabeçalho e o vazio da 07 no lugar dela e do painel da viagem e a barra perde o resumo do dia, e o botão leva pra Programação do dia. Nenhum outro dado muda.",
+   "_grupo": "viagens"
+  },
+  {
+   "id": "viagens-sem-uc",
+   "referencia": "T08-09",
+   "descricao": "A Gestão de viagens de 17/09 com a UC esvaziada no X do chip: a tela pede a UC.",
+   "o_que_muda": "Nenhum dado muda. O chip da UC fica vazio, só com o rótulo e a seta; a UO apaga, com a dica Escolha a UC primeiro; a Data (17/09/2026), a Rota, o Status e o Funcionário ficam. O conteúdo dá lugar ao pedido, no lugar da lista e do detalhe: Escolha a UC, A lista mostra as viagens da UC no dia. e o Escolher a UC, que abre a lista do chip. A barra fica no lugar e perde o resumo do dia. Escolher a UC volta ao T08-00.",
+   "como_chegar_usando": "Na Gestão de viagens, clicar no X do chip da UC.",
+   "_grupo": "viagens"
+  },
+  {
+   "id": "viagens-sem-data",
+   "referencia": "T08-10",
+   "descricao": "A Gestão de viagens da UC Operação Belo Horizonte com a Data esvaziada no X do chip: a tela pede o dia.",
+   "o_que_muda": "Nenhum dado muda. O chip da Data fica vazio, com o ícone, o rótulo e a seta; a UC, a UO, a Rota, o Status e o Funcionário ficam. O conteúdo dá lugar ao pedido, no lugar da lista e do detalhe: Escolha a data, A lista mostra as viagens do dia escolhido. e o Escolher a data, que abre o calendário do chip. A barra fica no lugar e perde o resumo do dia. Escolher 17/09/2026 volta ao T08-00; 21/09/2026, ao T08-08.",
+   "como_chegar_usando": "Na Gestão de viagens, clicar no X do chip da Data.",
+   "_grupo": "viagens"
+  },
+  {
+   "id": "viagens-dia-com-22",
+   "referencia": "T08-13",
+   "volume": "dia-com-22-viagens",
+   "descricao": "A Gestão de viagens de 17/09 com 22 viagens na UC: a lista passa da altura e rola dentro do cartão, em cima do detalhe, com duas páginas.",
+   "o_que_muda": "Vale o caso dia-com-22-viagens de volume.json: viagens.json ganha as 18 viagens de exemplo de viagens_a_mais, nas rotas de exemplo do Replay, com os ativos e os motoristas de exemplo do caso. A tela abre como o T08-00, com a R-014 marcada, e o resumo do dia passa a 11 em andamento, 5 concluídas, 3 não iniciadas e 3 estouraram. No computador, a lista rola dentro do cartão quando não cabe inteira com o detalhe em 470, com o cabeçalho e a linha do grupo presos e a barra embaixo do cabeçalho; o detalhe fica embaixo, com 470, e a página não rola. Se nem o cabeçalho e três viagens cabem, a página rola e a lista fica inteira. Embaixo da lista, 1–20 de 22 viagens; a 2ª página tem a R-059 e a R-062. No tablet e no celular, a lista segue inteira, como na T08-00.",
+   "como_chegar_usando": "Sem quadro: abre pelo endereço, ?estado=T08-13.",
+   "_grupo": "viagens"
+  },
+  {
+   "id": "dia-sem-alerta",
+   "referencia": "T09-06",
+   "descricao": "Domingo, 13/09/2026: nenhuma violação nem ocorrência na UC Operação BH.",
+   "o_que_muda": "A Data da T09 vira 2026-09-13, o dia de alertas.json sem alerta nenhum: Total, Não tratados, Em aberto e Tratados em 0, as sete barras do Por alerta em 0, o Por hora vazio e a fila no vazio. As contagens e os gráficos contam o dia da UC; a Tratativa segue em não tratado e em aberto.",
+   "como_chegar_usando": "Na T09, trocar a Data pra 13/09/2026.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "filtro-zerou-a-fila",
+   "referencia": "T09-07",
+   "descricao": "17/09 com Severidade: Baixa, que o dia não teve.",
+   "o_que_muda": "Nenhum dado muda: o filtro Severidade = baixa não acha nenhum dos 8 alertas da fila (o dia só tem alta e média). As contagens e os gráficos seguem o dia (10, 5, 3, 2); a linha da fila ganha \"severidade baixa\" e a fila vira o vazio de filtro, com Limpar filtros, que traz os 8 de volta.",
+   "como_chegar_usando": "Na T09, abrir Mais filtros e marcar Severidade: Baixa.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "violacoes-carregando",
+   "referencia": "T09-08",
+   "descricao": "17/09, 11:20: os alertas da UC Operação BH ainda carregando.",
+   "o_que_muda": "A leitura de alertas.json fica pendente: os rótulos, os tipos e o cabeçalho da tabela ficam; os números, as barras, o gráfico por hora e as linhas viram esqueleto. A toolbar fica como está.",
+   "como_chegar_usando": null,
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "violacoes-erro-ao-carregar",
+   "referencia": "T09-09",
+   "descricao": "17/09, 11:20: o servidor não respondeu e o dia não carregou.",
+   "o_que_muda": "A leitura de alertas.json falha antes de mostrar qualquer número: o conteúdo inteiro vira um estado só, com Tentar de novo, e a toolbar fica. Tentar de novo lê de novo e volta pro T09-00.",
+   "como_chegar_usando": null,
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "violacoes-sem-uc",
+   "referencia": "T09-10",
+   "descricao": "17/09, 11:20: o X da UC esvaziou o chip; a Violações e ocorrências pede a UC.",
+   "o_que_muda": "Nenhum dado muda: o chip da UC fica vazio, só com UC e a seta (no protótipo a UC é global e fica vazia em toda tela, P-21). O conteúdo inteiro (os quatro números, o Por alerta, o Alertas por hora e a fila) dá lugar ao pedido: Escolha a UC, A fila mostra os alertas da UC no dia. e o botão Escolher a UC, que abre a lista da UC. A UO bloqueia, apagada, com a dica Escolha a UC primeiro; a busca, a Data (17/09/2026), o Mais filtros com o 1 da Tratativa e o Atualiza a cada 30 s ficam no lugar. Sem rodapé. Escolher a UC Operação Belo Horizonte volta o T09-00.",
+   "como_chegar_usando": "Na T09, o X do chip da UC.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "violacoes-sem-data",
+   "referencia": "T09-11",
+   "descricao": "17/09, 11:20: o X da Data esvaziou o chip; a Violações e ocorrências pede o dia.",
+   "o_que_muda": "Nenhum dado muda: o chip da Data fica vazio, só com Data e a seta. O conteúdo dá lugar ao pedido: Escolha a data, A fila mostra os alertas do dia escolhido. e o botão Escolher a data, que abre o calendário da Data. A UC Operação Belo Horizonte, a UO, a busca, o Mais filtros com o 1 da Tratativa e o Atualiza a cada 30 s ficam. Sem rodapé. Escolher 17/09 volta o T09-00; escolher 13/09 dá o T09-06.",
+   "como_chegar_usando": "Na T09, o X do chip da Data.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "periodo-sem-registro",
+   "referencia": "T10-02",
+   "descricao": "12 e 13/09, sábado e domingo: nenhuma entrada nem saída nas áreas.",
+   "o_que_muda": "O Período da T10 vira 2026-09-12 a 2026-09-13, o período de registros.json sem registro: as cinco contagens em 0 (tempo em infração 0 min), as três áreas com nenhuma infração e a tabela com o cabeçalho e o vazio.",
+   "como_chegar_usando": "Na T10, trocar o Período pra 12/09 a 13/09/2026.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "registros-sem-uc",
+   "referencia": "T10-03",
+   "descricao": "17/09, 11:20: o X da UC esvaziou o chip; a Registros de áreas pede a UC.",
+   "o_que_muda": "Nenhum dado muda: o chip da UC fica vazio, só com UC e a seta (no protótipo a UC é global, P-21). O conteúdo inteiro (os cinco números, o Por área e a lista) dá lugar ao pedido: Escolha a UC, A lista mostra os registros das áreas da UC. e o botão Escolher a UC, que abre a lista da UC. A UO bloqueia, apagada, com a dica Escolha a UC primeiro; o Período (16/09 a 17/09/2026), a Área, o Uso, a Situação e o Ativo ficam no lugar. Sem rodapé. Escolher a UC Operação Belo Horizonte volta o T10-00.",
+   "como_chegar_usando": "Na T10, o X do chip da UC.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "registros-sem-periodo",
+   "referencia": "T10-04",
+   "descricao": "17/09, 11:20: o X do Período esvaziou o chip; a Registros de áreas pede o período.",
+   "o_que_muda": "Nenhum dado muda: o chip do Período fica vazio, só com Período e a seta. O conteúdo dá lugar ao pedido: Escolha o período, A lista mostra os registros do período escolhido. e o botão Escolher o período, que abre o calendário de dois meses, com o limite de 31 dias (registros.json, periodo_padrao.limite_dias). A UC Operação Belo Horizonte, a UO, a Área, o Uso, a Situação e o Ativo ficam. Sem rodapé. Escolher 16/09 a 17/09 volta o T10-00; escolher 12/09 a 13/09 dá o T10-02.",
+   "como_chegar_usando": "Na T10, o X do chip do Período.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "dia-antes-da-primeira-entrega",
+   "referencia": "T11-03",
+   "descricao": "17/09 às 05:50: 63 entregas previstas e nenhuma vencida ainda.",
+   "o_que_muda": "A hora do corte da T11 vira 05:50 (base.hora_nominal segue 11:20 nas outras telas): entregas_vencidas 0, então eficiência, realizadas, saída pontual e km ocioso ficam sem valor (null, meia-risca) e alertas não tratados fica 0; a Madrugada fica em andamento e Manhã, Tarde e Noite não iniciados; as quatro rotas ficam não iniciadas, com 0 feitas, sem saída realizada, sem km rodado e sem alerta (R-008, R-014 e R-022 saem às 06:00, R-031 às 12:00), e não-entregas por motivo fica vazio. O aviso diz \"O dia ainda não começou\" no lugar do \"Parcial até\".",
+   "como_chegar_usando": null,
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "indicadores-carregando",
+   "referencia": "T11-04",
+   "descricao": "17/09, 11:20: os indicadores da UC Operação BH ainda carregando.",
+   "o_que_muda": "A leitura de indicadores.json fica pendente: os rótulos dos números, os turnos, os títulos dos gráficos e o cabeçalho da tabela ficam; os números, as barras e as linhas viram esqueleto, e o aviso vira um bloco do tamanho dele.",
+   "como_chegar_usando": null,
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "eventos-de-conducao-sem-evento-no-recorte",
+   "referencia": "T11-08",
+   "descricao": "Aba Eventos de condução com o CD Linhares, a aceleração brusca e a semana de 10/09 a 16/09/2026: nenhum evento no recorte.",
+   "o_que_muda": "Vale indicadores.json eventos_de_conducao.recortes[cd-linhares-aceleracao-10-a-16-09] no lugar do recorte de abertura: a UO CD Linhares, o Período 10/09 a 16/09/2026 e, no Mais filtros, o Tipo de evento só em Aceleração brusca (o botão conta 1; no celular, o Filtros conta 3). Zero evento: a aba fica com o aviso Da visão geral ao detalhe, e o resto dá lugar ao vazio, Nenhum evento de condução no recorte, com a frase do recorte (O CD Linhares não teve aceleração brusca na semana de 10/09 a 16/09. Mude o período ou o tipo de evento.) e Limpar filtros, que volta a UO, o período e o Mais filtros pro jeito que a aba abre (T11-05). Enviar por e-mail e Exportar ficam na barra.",
+   "como_chegar_usando": "Na T11, aba Eventos de condução: UO CD Linhares, Período de 10/09 a 16/09/2026 e, no Mais filtros, Tipo de evento só Aceleração brusca.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "indicadores-sem-uc",
+   "referencia": "T11-09",
+   "descricao": "17/09, 11:20: o X da UC esvaziou o chip; a aba dos Indicadores pede a UC.",
+   "o_que_muda": "Nenhum dado muda: o chip da UC fica vazio, só com UC e a seta (no protótipo a UC é global, P-21). As abas ficam, e o conteúdo da aba aberta dá lugar ao pedido: Escolha a UC, Os indicadores contam a UC escolhida. e o botão Escolher a UC, que abre a lista da UC. A UO bloqueia, apagada, com a dica Escolha a UC primeiro. Na Operação (o quadro), a Data (17/09/2026), a Rota, o Modelo do ativo e o Atualiza em 30 s ficam; nos Eventos de condução, o Período e o Mais filtros ficam, e Enviar por e-mail e Exportar apagam, com a mesma dica. Escolher a UC Operação Belo Horizonte volta o T11-00 (ou o T11-05, na aba Eventos).",
+   "como_chegar_usando": "Na T11, o X do chip da UC.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "indicadores-sem-data",
+   "referencia": "T11-10",
+   "descricao": "17/09, 11:20: o X da Data esvaziou o chip; a aba Operação pede o dia.",
+   "o_que_muda": "Nenhum dado muda: o chip da Data fica vazio, só com Data e a seta. As abas ficam, e o conteúdo da Operação dá lugar ao pedido: Escolha a data, Os indicadores contam o dia escolhido. e o botão Escolher a data, que abre o calendário. A UC Operação Belo Horizonte, a UO, a Rota, o Modelo do ativo e o Atualiza em 30 s ficam. Escolher 17/09 volta o T11-00. Nos Eventos de condução, o X do Período faz o mesmo pedindo o período: Escolha o período, Os indicadores contam o período escolhido. e Escolher o período (decisão de 28/11, sem quadro).",
+   "como_chegar_usando": "Na T11, aba Operação, o X do chip da Data.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "relatorio-periodo-acima-do-limite",
+   "referencia": "T12-02",
+   "descricao": "A Quilometragem de 01/08 a 17/09/2026, com o CD Barreiro e em Excel: 48 dias, acima do limite de 31.",
+   "o_que_muda": "Nenhum dado muda: o modal da Quilometragem fica com o período que passa do limite (relatorios.json, momento T12-02: 48 dias contra limite.dias 31). As duas datas marcam o erro, a Data inicial diz Período máximo de 31 dias e o Exportar fica bloqueado, com Período acima de 31 dias ao lado. Voltar o período pra até 31 dias tira o erro e libera o Exportar.",
+   "como_chegar_usando": "Na T12, abrir a Quilometragem e pôr a Data inicial em 01/08/2026 e a Data final em 17/09/2026.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "busca-sem-resultado",
+   "referencia": "T12-03",
+   "descricao": "A busca “combustível” não acha nenhum dos 13 relatórios.",
+   "o_que_muda": "Nenhum dado muda: a busca olha o nome e o que cada relatório entrega (relatorios.json), e nenhum dos 13 tem “combustível”. A grade vira o vazio de busca, até o pé do conteúdo, com Limpar busca.",
+   "como_chegar_usando": "Na T12, digitar “combustível” na busca.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "exportacao-nao-gerou",
+   "referencia": "T12-05",
+   "descricao": "A Quilometragem de 17/08 a 16/09/2026, CD Barreiro, em Excel, não gerou: o servidor não respondeu a tempo.",
+   "o_que_muda": "O Exportar do modal falha em vez de baixar a amostra: o modal fica aberto com o aviso em cima (relatorios.json, momento T12-05), os filtros como estavam e Tentar de novo no lugar do Exportar. Tentar de novo segue o caminho normal (T12-04 e T12-06).",
+   "como_chegar_usando": null,
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "historico-de-rastreio-sem-o-ativo",
+   "referencia": "T12-12",
+   "descricao": "O Histórico de rastreio de 16/09/2026, em Excel, sem o ativo, que é obrigatório: o histórico sai um ativo por arquivo.",
+   "o_que_muda": "Nenhum dado muda: o modal do Histórico de rastreio fica sem ativo (relatorios.json, momento T12-12). O campo Ativo marca o erro, com Escolha o ativo: o histórico sai um ativo por arquivo embaixo, a prévia não aparece e o Exportar fica bloqueado, com Falta o ativo ao lado. Escolher o ativo tira o erro, mostra a prévia (T12-07) e libera o Exportar.",
+   "como_chegar_usando": "Na T12, abrir o Histórico de rastreio e sair do campo Ativo sem escolher.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "relatorios-sem-uc",
+   "referencia": "T12-13",
+   "descricao": "Os Relatórios sem a UC: o X da UC esvaziou o chip, e a tela pede a UC.",
+   "o_que_muda": "Nenhum dado muda: a UC da tela fica vazia, e o chip UC mostra só o rótulo e a seta. A grade dá lugar ao pedido, no lugar e no tamanho dela: Escolha a UC, Os relatórios saem com os dados da UC escolhida. e o Escolher a UC, que abre a lista da UC (base.json, ucs). A busca fica. Escolher a UC volta pro T12-00. Usando, o X da UC esvazia a UC do protótipo inteiro; pelo endereço e pelo palco, só nesta tela (P-21).",
+   "como_chegar_usando": "Na T12, clicar no X do chip UC.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "recorte-sem-alteracao",
+   "referencia": "T13-02",
+   "descricao": "Módulo Rotas e Ação Publicação em 16 e 17/09: nada; publicação é da Programação do dia.",
+   "o_que_muda": "Nenhum dado muda: das 12 alterações de ontem e hoje em log.json (o arquivo tem 27, as da semana), nenhuma tem módulo rotas e ação publicação. A tabela fica com o cabeçalho e o vazio até o pé do conteúdo, com Limpar filtros.",
+   "como_chegar_usando": "Na T13, marcar Módulo: Rotas e Ação: Publicação.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "log-sem-uc",
+   "referencia": "T13-03",
+   "descricao": "O Log sem a UC: o X da UC esvaziou o chip, e a tela pede a UC.",
+   "o_que_muda": "Nenhum dado muda: a UC da tela fica vazia, e o chip UC mostra só o rótulo e a seta. O Período segue 16/09 a 17/09/2026, com o X, e Módulo, Ação e Usuário seguem vazios e ativos (o Log não tem UO). A tabela dá lugar ao pedido, no lugar e no tamanho dela: Escolha a UC, O log mostra as alterações feitas na UC. e o Escolher a UC, que abre a lista da UC (base.json, ucs). Exportar apaga, com a dica Escolha a UC primeiro. Sem rodapé. Usando, o X da UC esvazia a UC do protótipo inteiro; pelo endereço e pelo palco, só nesta tela (P-21).",
+   "como_chegar_usando": "Na T13, clicar no X do chip UC.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "log-sem-periodo",
+   "referencia": "T13-04",
+   "descricao": "O Log sem o período: o X do Período esvaziou o chip, e a tela pede o período.",
+   "o_que_muda": "Nenhum dado muda: o Período fica vazio, e o chip mostra só o ícone, o rótulo e a seta. A UC segue Operação Belo Horizonte, com o X, e Módulo, Ação e Usuário seguem vazios. A tabela dá lugar ao pedido: Escolha o período, O log mostra as alterações do período, até 90 dias. e o Escolher o período, que abre o calendário do chip. Exportar apaga, com a dica Escolha o período primeiro. Sem rodapé. O período vazio vai pro endereço, como o cheio (P-21).",
+   "como_chegar_usando": "Na T13, clicar no X do chip Período.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "log-de-90-dias",
+   "referencias": [
+    "T13-07",
+    "T13-08"
+   ],
+   "volume": "log-de-90-dias",
+   "descricao": "O Log com o período no limite de 90 dias, de 20/06 a 17/09/2026: 193 alterações, em dez páginas de 20.",
+   "o_que_muda": "Vale volume.json, caso log-de-90-dias: o chip do Período passa a 20/06 a 17/09/2026, e as alterações somam as 27 de log.json (as 12 de ontem e hoje e as 15 de 10/09 a 15/09) e as 166 de alteracoes_a_mais, de 20/06 a 09/09. A 1ª página mostra as mesmas 20 da semana, com o rodapé 1–20 de 193 registros e as dez páginas em sete lugares (1 2 3 4 5 … 10). O T13-07 é a página no topo; o T13-08, a mesma página rolada até o fim. São momentos, não estados: eventos do dia, que não mudam cadastro, e o resto do mock não muda.",
+   "como_chegar_usando": "Na T13, trocar o Período pra 20/06 a 17/09/2026; ou pelo endereço (?ref=T13-07, ?ref=T13-08) e pelo palco, em Estados.",
+   "_grupo": "acompanhamento"
+  },
+  {
+   "id": "replay-com-20-rotas",
+   "referencia": "T06-13",
+   "descricao": "O Replay com 20 rotas marcadas no Adicionar rota, o limite: as 4 do mock e 16 das 18 de exemplo, só com o código e o nome.",
+   "o_que_muda": "Nenhum dado muda: a lista do Adicionar rota tem as 22 rotas (as 4 do mock e as 18 de exemplo de replay.json, rotas_de_exemplo), e as 20 primeiras vêm marcadas; as outras 2 ficam bloqueadas, com o rodapé do limite. A tela abre como o T06-01 (os três ativos no mapa); as etiquetas ficam lado a lado, três por linha no computador e no tablet (sete linhas, o campo com 188) e quatro no celular (cinco linhas). As rotas de exemplo não têm previsto, locais nem escala: entram na etiqueta, sem desenho no mapa.",
+   "como_chegar_usando": "Sem quadro: abre pelo endereço, ?estado=T06-13.",
+   "_grupo": "mapas"
+  }
+ ]
+}

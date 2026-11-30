@@ -1,0 +1,68 @@
+<!-- @dsCard group="Campos" height=338 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Alternador</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var P = M2.mock.parametros;
+
+  // as opções como as telas montam: o Formato do Exportar Log (T13 ExportarLog.jsx:67), a Frequência da assinatura
+  // (T04 modais.jsx:556, parametros.json), a Forma da Nova área (T01 Passo1.jsx:234), a Prévia do passo 3 (T01 Passo3.jsx:178)
+  // e o Tipo de mapa (ControlesDoMapa.jsx:15, o Satélite bloqueado)
+  var OPCOES_FREQ = P.envio_de_relatorios.frequencias.map(function (f) { return { valor: f.id, rotulo: f.nome }; });
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  function Vitrine() {
+    var a = useState('excel'); var formato = a[0], setFormato = a[1];
+    var b = useState('semanal'); var freq = b[0], setFreq = b[1];
+    var c = useState('poligono'); var forma = c[0], setForma = c[1];
+    var d = useState('whatsapp'); var previa = d[0], setPrevia = d[1];
+    var e = useState('pdf'); var formato2 = e[0], setFormato2 = e[1];
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-6) var(--space-8)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'Duas opções em colunas iguais, dentro do Campo' },
+        h(M2.Campo, { rotulo: 'Formato' },
+          h(M2.Alternador, { rotulo: 'Formato', valor: formato, aoMudar: setFormato,
+            opcoes: [{ valor: 'pdf', rotulo: 'PDF' }, { valor: 'excel', rotulo: 'Excel' }] }))),
+      h(Exemplo, { legenda: 'Três opções: o fundo desliza até a nova' },
+        h(M2.Campo, { rotulo: 'Frequência' },
+          h(M2.Alternador, { rotulo: 'Frequência', valor: freq, aoMudar: setFreq, opcoes: OPCOES_FREQ }))),
+      h(Exemplo, { legenda: 'A forma da área' },
+        h(M2.Campo, { rotulo: 'Forma' },
+          h(M2.Alternador, { rotulo: 'Forma', valor: forma, aoMudar: setForma,
+            opcoes: [{ valor: 'poligono', rotulo: 'Polígono' }, { valor: 'raio', rotulo: 'Raio' }] }))),
+      h(Exemplo, { legenda: 'Sem colunas (colunas: false), no cabeçalho do bloco' },
+        h('span', { className: 'ysh' }, 'Prévia', h('span', { className: 'sp' }),
+          h(M2.Alternador, { rotulo: 'Prévia', colunas: false, valor: previa, aoMudar: setPrevia,
+            opcoes: [{ valor: 'whatsapp', rotulo: 'WhatsApp' }, { valor: 'email', rotulo: 'E-mail' }] }))),
+      h(Exemplo, { legenda: 'Uma opção bloqueada: a dica diz o porquê' },
+        h(M2.Campo, { rotulo: 'Formato' },
+          h(M2.Alternador, { rotulo: 'Formato', valor: formato2, aoMudar: setFormato2,
+            opcoes: [{ valor: 'pdf', rotulo: 'PDF' }, { valor: 'excel', rotulo: 'Excel', bloqueado: 'Este relatório não sai em Excel.' }] }))),
+      h(Exemplo, { legenda: 'O tipo de mapa, no vidro do mapa: o Satélite fica pra próxima versão' },
+        // o vidro como ControlesDoMapa.jsx:48 monta (.gl.tipo-mapa), no chão do mapa e no tema claro, que o Mapa põe em tudo
+        // o que fica nele (Mapa.jsx:258); aqui fora do mapa, preso no fluxo da página
+        h('div', { 'data-tema': 'claro', style: { alignSelf: 'flex-start', padding: 'var(--space-3)', background: 'var(--map-land)', borderRadius: 'var(--radius-md)' } },
+          h('div', { className: 'gl tipo-mapa', style: { position: 'relative' } },
+            h(M2.Alternador, { rotulo: 'Tipo de mapa', colunas: false, valor: 'mapa', aoMudar: function () {},
+              opcoes: [{ valor: 'mapa', rotulo: 'Mapa' }, { valor: 'satelite', rotulo: 'Satélite', bloqueado: 'Disponível na próxima versão' }] }))))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

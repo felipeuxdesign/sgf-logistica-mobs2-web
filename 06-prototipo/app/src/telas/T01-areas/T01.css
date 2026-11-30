@@ -1,0 +1,182 @@
+/* T01 · Áreas. Todo seletor começa por uma classe da tela: .t01 (a tela), .t01-painel (o painel por cima, no tablet),
+   .t01-assist (o assistente), .t01-alcas (as alças do desenho), .t01-barra-cel e .t01-aviso-cel (o celular).
+   As medidas são as dos quadros; cor, espaço, raio, sombra e tempo, os tokens. */
+
+/* ---------- o corpo: o conteúdo e, no computador, o painel que empurra (T01-01) ---------- */
+.t01.t01-corpo { flex: 1; min-height: 0; display: flex; }
+.t01.t01-corpo > .tcont { flex: 1 1 auto; min-width: 0; }
+/* o cartão do mapa tem contexto próprio de empilhamento (C-217) */
+.t01 .map, .t01-assist .map, .t01-painel .map { isolation: isolate; }
+
+/* ---------- o computador: o mapa fica e só as linhas rolam (R8, C-214) ---------- */
+/* o mapa tem 434 e encolhe (até 280) antes de a lista perder as 5 linhas; a lista tem a altura das linhas */
+/* janela mais alta que o quadro: o mapa cresce até a borda de baixo e a lista fica na altura das linhas, sem o vazio
+   embaixo (direção do Felipe, 30/11; no 1440 × 1024, 434 e 422, como o quadro). Com mais áreas que o espaço, a lista
+   encolhe primeiro (até as 5 linhas) e rola por dentro; o estado no lugar das linhas guarda a altura do quadro */
+.t01 .tcont > .map { flex: 1 1 434px; min-height: 280px; }
+.t01 .tcont > .t01-lista { flex: 0 100 auto; min-height: 298px; display: flex; flex-direction: column; box-sizing: border-box; }
+.t01 .tcont > .t01-lista.t01-lista-estado { flex: 1 1 422px; }
+.t01 .t01-lista > .tbl, .t01 .t01-lista > .bb { flex: 0 0 auto; }
+.t01 .t01-lro { flex: 1 1 auto; min-height: 0; }
+/* a coluna da ação: 56, com o ⋯ a 16 da borda, com ou sem barra (C-214) */
+.t01 .tbl th.ca.ca56, .t01 .tbl td.ca.ca56 { padding-right: var(--space-4); }
+/* um corpo por grupo no tablet e uma tabela por grupo no computador: o fim de cada grupo guarda a linha */
+.t01 .tbl tbody:not(:last-child) tr:last-child td,
+.t01 .t01-lro > .tbl:not(:last-child) tr:last-child td { border-bottom: 1px solid var(--border); padding-bottom: 1px; }
+/* a linha do grupo presa no topo enquanto as áreas dela passam; a do grupo seguinte a empurra pra fora (C-214). A folga de
+   cima da rolagem é a altura dela, pra a linha que recebe o foco (o Tab, a área marcada no mapa) não parar escondida embaixo */
+.t01 .t01-lro { scroll-padding-top: 36px; }
+.t01 .t01-lro tr.grp td { position: sticky; top: 0; z-index: 1; }
+/* a caixa é botão (a do ds/Tabela.jsx): sem o fundo e o respiro que o navegador dá ao botão */
+.t01 button.ck { padding: 0; font: inherit; }
+.t01 button.ck:not(.on):not(.pt):not(.mx) { background: transparent; }
+/* a linha que marca (R2): a linha inteira é o alvo */
+.t01 .tbl tr.clicavel { cursor: pointer; }
+@media (hover: hover) { .t01 .tbl tbody tr.clicavel:not(.sel):hover td { background: var(--surface-muted); } }
+.t01 .tbl tr.clicavel:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+/* o estado no lugar das linhas, com o cabeçalho da tabela em cima */
+.t01 .t01-estado-lista { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.t01 .t01-meia, .t01-painel .t01-meia { color: var(--muted-foreground); }
+
+/* ---------- o mapa: as áreas, os rótulos, a faixa do Editar forma ---------- */
+.t01 .t01-forma.clicavel, .t01 .t01-rotulo.clicavel { cursor: pointer; }
+.t01 .t01-forma { transition: fill-opacity var(--dur-fast) var(--ease); }
+@media (hover: hover) {
+  .t01 .t01-forma.clicavel:not(.marcada):hover { fill-opacity: 0.24; }
+}
+.t01 .t01-forma:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.t01 .t01-faixa { position: absolute; left: var(--space-4); bottom: var(--space-10); display: flex; align-items: center; gap: var(--space-3); height: 44px; padding: 0 6px 0 14px; font-size: 13px; z-index: 2; }
+/* a folga de 4 em volta da faixa, que os nomes do mapa respeitam (o quadro T01-06) */
+.t01 .t01-faixa-folga { position: absolute; inset: calc(-1px - var(--space-1)); pointer-events: none; }
+
+/* a caixa da coluna de zoom que os nomes evitam: a da peça, meio pixel mais curta embaixo (calibrada nos quadros) */
+.t01 .t01-zoom-folga, .t01-assist .t01-zoom-folga { position: absolute; top: -1px; left: -1px; right: -1px; bottom: -0.5px; pointer-events: none; }
+
+/* ---------- as alças do desenho (no mapa da tela e no do assistente) ---------- */
+.t01-alcas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; overflow: visible; z-index: 1; }
+.t01-alcas .t01-alca { pointer-events: auto; cursor: grab; outline: none; }
+.t01-alcas .t01-alca.primeiro { cursor: pointer; }
+.t01-alcas .t01-alca-alvo { fill: transparent; stroke: none; }
+.t01-alcas .t01-alca-ponto { transition: r var(--dur-fast) var(--ease); }
+.t01-alcas .t01-alca:focus-visible .t01-alca-ponto { stroke: var(--primary); }
+.t01-alcas.t01-rotulos-por-cima { pointer-events: none; z-index: 1; }
+.t01-alcas.t01-rotulos-por-cima * { pointer-events: none; }
+
+/* ---------- o painel da área (T01-01): ao lado no computador, por cima no tablet ---------- */
+.t01 .t01-painel-lado { width: 400px; flex: 0 0 400px; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--border); }
+.t01 .t01-painel-cab, .t01-painel .t01-painel-cab { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-4) var(--space-2) var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+.t01 .t01-painel-nome, .t01-painel .t01-painel-nome { font-size: 16px; line-height: 24px; font-weight: 600; }
+.t01 .t01-painel-corpo, .t01-painel .t01-painel-corpo { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); }
+.t01 .t01-painel-corpo > :not(.map), .t01-painel .t01-painel-corpo > :not(.map) { flex-shrink: 0; }
+/* sem altura pra tudo, o mapa pequeno encolhe primeiro (até 96), como o quadro do tablet; depois o corpo rola */
+.t01 .t01-painel-pe, .t01-painel .t01-painel-pe { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); }
+/* o mapa pequeno é a figura da forma (D · 7): sem a marca, como os quadros */
+.t01-mapa-pequeno .mapa-atribuicao { display: none; }
+/* no tablet, o painel e o véu começam embaixo da topbar (o quadro T01-01 do tablet) */
+.painel-raiz:has(> .t01-painel) { top: var(--bar-h); }
+
+/* ---------- o tablet: a página rola, com a lista inteira embaixo do mapa (P11) ---------- */
+.t01.t01-tab .tcont > .ttw { flex: 0 0 auto; overflow: clip; }
+.t01.t01-tab .ttw > .tw { overflow: clip; }
+.t01.t01-tab .ttw .tbl thead th { position: sticky; top: calc(-1 * var(--space-5)); z-index: 2; }
+.t01.t01-tab .t01-estado-lista { height: 212px; flex: 0 0 auto; }
+
+/* ---------- o celular: consulta (C-27) ---------- */
+.t01-barra-cel { flex: 0 0 auto; display: flex; flex-direction: column; background: var(--background); border-bottom: 1px solid var(--border); }
+.t01-barra-cel > .mtb { padding-bottom: 0; border-bottom: 0; }
+.t01-barra-cel > .t01-dsk-linha { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3) var(--space-3); margin-top: var(--space-1); }
+.t01.t01-cel > .t01-estado-cel { flex: 1 1 auto; display: flex; flex-direction: column; }
+.t01 .t01-cartao { cursor: pointer; }
+.t01 .t01-cartao:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.t01-detalhe-cel.tcont.rola.so-y { padding-bottom: calc(113px + var(--space-4)); }
+.t01-detalhe-pe { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-top: 1px solid var(--border); background: var(--surface); }
+.t01-aviso-cel { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.t01-aviso-cel-caixa { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6); text-align: center; max-width: 300px; }
+.t01-aviso-cel-caixa > b { font-size: 14px; line-height: 20px; font-weight: 600; }
+.t01-aviso-cel-caixa > .hl { font-size: 13px; line-height: 20px; }
+
+/* ---------- o assistente (T01-02 a T01-05): o modal grande, com as etapas presas e o corpo que rola por dentro ---------- */
+/* o corpo do Modal não rola: rola só o passo, com a barra dentro dele (P11, C-211) */
+.t01-assist.md > .mdb.rola { padding: 0; gap: 0; overflow: hidden; display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.t01-assist .t01-etapas { flex: 0 0 auto; padding: 0 var(--space-6) var(--space-4); border-bottom: 1px solid var(--border); }
+.t01-assist button.stx { padding: 0; border: 0; background: transparent; font-family: inherit; cursor: default; }
+.t01-assist button.stx.dn { cursor: pointer; }
+.t01-assist button.stx:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-xs); }
+.t01-assist .t01-passo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.t01-assist .t01-passo > * { flex: 0 0 auto; }
+/* no passo 2, a lista dos ativos é que cede pra o passo caber no modal (o quadro: 382 dos 412 no computador; no tablet,
+   3 inteiros e o 4º cortado); a lista rola por dentro, e o seguinte cortado avisa (C-49) */
+.t01-assist .t01-passo > .t01-p2 { flex: 1 1 auto; min-height: 0; }
+.t01-assist .t01-p2 .yas { flex: 0 1 412px; min-height: 146px; }
+/* a barra ocupa 12 do respiro de 24 da direita (C-216); no toque não há barra, e o respiro volta inteiro */
+.t01-assist .t01-p1, .t01-assist .t01-p2, .t01-assist .t01-p3 { display: flex; padding: var(--space-5) var(--space-3) var(--space-6) var(--space-6); }
+.t01-assist .t01-p1 { gap: var(--space-6); padding-bottom: var(--space-5); }
+.t01-assist .t01-p2, .t01-assist .t01-p3 { gap: var(--space-8); }
+.t01-assist .t01-p4.mdb { padding: var(--space-5) var(--space-3) var(--space-6) var(--space-6); overflow: visible; }
+@media (pointer: coarse) {
+  .t01-assist .t01-p1, .t01-assist .t01-p2, .t01-assist .t01-p3, .t01-assist .t01-p4.mdb { padding-right: var(--space-6); }
+}
+/* no computador, quando o 85% cortaria um bloco no meio, o corpo corta no fim do bloco de antes (o quadro T01-04) */
+.t01-assist.md[data-corte] { max-height: var(--t01-corte) !important; }
+/* no tablet, o modal vai até 24 da borda de cima e de baixo (os quadros do tablet) */
+@media (min-width: 768px) and (max-width: 1199.98px) { .t01-assist.md:not(.fs) { max-height: calc(100vh - 48px) !important; } }
+
+/* passo 1: o formulário de 304 e o mapa de 640, lado a lado; os dois cedem juntos quando o modal é menor */
+.t01-assist .t01-p1-form { width: 304px; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.t01-assist .t01-mapa-desenho { width: 640px; min-width: 0; position: relative; }
+.t01-assist .t01-mapa-desenho > .map { border-radius: var(--radius-md); }
+.t01-assist button.oc { width: 100%; font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; text-align: left; cursor: pointer; }
+.t01-assist button.oc:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.t01-assist .t01-aviso-troca { color: var(--warning-fg); }
+.t01-assist .t01-mapa-desenho .mapa-atribuicao { display: none; }
+.t01-assist .t01-pelicula { position: absolute; inset: 0; cursor: crosshair; }
+.t01-assist .t01-dica { position: absolute; left: 50%; top: var(--space-4); transform: translateX(-50%); background: var(--foreground); color: var(--background); white-space: nowrap; z-index: 2; pointer-events: none; }
+.t01-assist .t01-dica .i16 { color: var(--background); }
+/* a dica no ponteiro (piloto 34, o jeito do Google Earth): no primeiro ponto e no fechar, ela sai do alto e vai junto da
+   mira, sem atraso, por cima de tudo no mapa. Nas duas trocas (pro cursor e de volta pro alto) entra com o fade da dica
+   (movimento.md, Dica): as duas animações são iguais, com nomes diferentes, pra recomeçar a cada troca */
+.t01-assist .t01-dica { animation: t01-dica-no-alto var(--dur-fast) var(--ease); }
+.t01-assist .t01-dica.no-cursor { transform: none; z-index: 3; transition: opacity var(--dur-fast) var(--ease); animation-name: t01-dica-no-cursor; }
+/* em cima de um botão do mapa (Desfazer ponto, Importar KML, o zoom) ela apaga, como no Google Earth */
+.t01-assist .t01-dica.no-cursor.sob-controle { opacity: 0; }
+@keyframes t01-dica-no-alto { from { opacity: 0; } }
+@keyframes t01-dica-no-cursor { from { opacity: 0; } }
+.t01-assist .t01-aviso-kml { position: absolute; left: var(--space-4); right: 64px; top: var(--space-4); z-index: 3; }
+.t01-assist .t01-desenho-botoes { position: absolute; left: var(--space-4); bottom: var(--space-4); display: flex; gap: var(--space-1); padding: var(--space-1); z-index: 2; }
+
+/* passo 2: os ativos (a lista rola por dentro) e a regra do lote de 440 do lado */
+.t01-assist .t01-p2-ativos, .t01-assist .t01-p3-esq { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.t01-assist .t01-p2-regra { width: 440px; flex: 0 0 440px; display: flex; flex-direction: column; gap: var(--space-4); }
+.t01-assist .t01-yarw .yar { padding-right: var(--space-1); cursor: pointer; }
+.t01-assist .t01-yarw .yar.ds { cursor: default; }
+@media (pointer: coarse) { .t01-assist .t01-yarw .yar { padding-right: var(--space-4); } }
+.t01-assist .t01-yarw .yar:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.t01-assist button.yal { border: 0; background: transparent; padding: 0; font: inherit; font-weight: 500; color: var(--foreground); cursor: pointer; }
+.t01-assist button.tch { font-family: inherit; line-height: inherit; cursor: pointer; }
+.t01-assist button.ck, .t01-assist button.sw { padding: 0; border: 0; font: inherit; }
+.t01-assist .t01-sev { width: 100%; text-align: left; font-family: inherit; cursor: pointer; }
+.t01-assist .t01-stp-num { field-sizing: content; min-width: 1ch; border: 0; padding: 0; margin: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: right; outline: none; }
+
+/* passo 3: os canais, os destinatários e o quando, e a prévia de 400 do lado */
+.t01-assist .t01-p3-dir { width: 400px; flex: 0 0 400px; display: flex; flex-direction: column; gap: var(--space-3); }
+.t01-assist button.t01-radio { border: 0; background: transparent; padding: 0; font-family: inherit; color: inherit; cursor: pointer; align-items: center; }
+.t01-assist button.t01-radio > .rd { margin-top: 0; }
+.t01-assist .t01-ver-ao-vivo { cursor: default; }
+
+/* abaixo de 1024, o assistente empilha: o mapa em cima, o formulário embaixo (10-responsividade/regras.md) */
+@media (max-width: 1023.98px) {
+  .t01-assist .t01-p1 { flex-direction: column-reverse; }
+  .t01-assist .t01-p1-form, .t01-assist .t01-mapa-desenho { width: 100%; }
+  .t01-assist .t01-p2, .t01-assist .t01-p3 { flex-direction: column; gap: var(--space-6); }
+  .t01-assist .t01-p2-regra, .t01-assist .t01-p3-dir { width: 100%; flex: 0 0 auto; }
+}
+/* o botão no título do bloco não alarga a linha de 20 (os quadros: o Adicionar destinatário passa 4 em cima e embaixo) */
+.t01-assist .ysh > .bt { margin: calc(-1 * var(--space-1)) 0; }
+
+/* o alvo de toque de 44 sem mudar o desenho (lei 8; varreduras.mjs): as etapas, o alternador e os campos de texto */
+@media (pointer: coarse) {
+  .t01-assist button.stx { position: relative; }
+  .t01-assist button.stx::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -20px; }
+  .t01-assist .sg button::before { top: -20px; bottom: 0; }
+  .t01-assist .in > .in-campo-texto { position: relative; margin: -7px 0; height: calc(100% + 14px); }
+}

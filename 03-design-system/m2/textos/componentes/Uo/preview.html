@@ -1,0 +1,56 @@
+<!-- @dsCard group="Mapa" height=256 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Uo</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  // as UOs da UC (04-dados/mock/base.json, uos): o nome e o ponto
+  var UOS = M.mock.base.uos;
+  function uo(id) { return UOS.filter(function (u) { return u.id === id; })[0]; }
+  function ponto(id) { var u = uo(id); return P(u.ponto[0], u.ponto[1]); }
+
+  // um mapa pequeno centrado na UO (o centro desce 8 pra caber o nome), sem nomes de rua nem controles
+  function Quadro(p) {
+    var c = ponto(p.id);
+    var props = Object.assign({ x: c[0], y: c[1], nome: uo(p.id).nome }, p.props);
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0 } },
+      h(M.Mapa, { camera: { cx: c[0], cy: c[1] + 8 / (p.z || 1), z: p.z || 1 }, interativo: false, semNomes: true, controles: null, borda: true,
+        rotulo: 'Mapa: ' + p.legenda, estilo: { height: 128 }, camadas: h(M.Uo, props) }),
+      h('span', { className: 'it' }, p.legenda),
+      h('span', { style: { font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, p.nota));
+  }
+
+  // o vivo: a UO clicável (aoClicar e rotulo, como no Ao vivo sem nada marcado)
+  function Vivo() {
+    var s = React.useState(false); var clicou = s[0]; var setClicou = s[1];
+    var nome = uo('cd-barreiro').nome;
+    return h(Quadro, { id: 'cd-barreiro', props: { aoClicar: function () { setClicou(true); }, rotulo: nome + ': mostrar no mapa' },
+      legenda: clicou ? 'Marcaria os ativos da UO' : 'Vivo: clique na UO', nota: 'aoClicar · rotulo' });
+  }
+
+  var grade = { gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', padding: 'var(--space-4)' };
+  var cabeca = { gridColumn: '1 / -1' };
+
+  function Previa() {
+    return h('div', { className: 'lg', style: grade },
+      h('span', { className: 'gh', style: cabeca }, 'UO · o marcador e a cerca'),
+      h(Quadro, { id: 'cd-barreiro', legenda: 'UO com a cerca', nota: 'cerca (padrão) · raio 42' }),
+      h(Quadro, { id: 'cd-contagem', props: { cerca: false }, legenda: 'UO sem a cerca', nota: 'cerca={false}' }),
+      h(Quadro, { id: 'cd-barreiro', z: 0.5, legenda: 'Afastado (zoom 0,5)', nota: 'a cerca encolhe, o marcador não' }),
+      h(Quadro, { id: 'cd-barreiro', z: 1.5, legenda: 'Aproximado (zoom 1,5)', nota: 'a cerca cresce, o marcador não' }),
+      h(Vivo));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

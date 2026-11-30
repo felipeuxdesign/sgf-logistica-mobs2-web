@@ -1,0 +1,11 @@
+cliente;pedido;volumes;endereco;bairro;janela_inicio;janela_fim;latitude;longitude
+Supermercado Boa Vista;;;R. Boa Vista, 120;Barreiro;06:30;10:00;-19.9602;-44.0212
+Açougue Prado;;;Av. Silva Lobo, 350;Prado;06:30;11:30;-19.9338;-43.9769
+Hortifruti Gutierrez;;;R. Mato Grosso, 99;Gutierrez;07:00;12:00;;
+Padaria Pão de Minas;;;R. Alagoas, 880;Savassi;07:00;11:00;-19.941389;-43.938183
+Loja Savassi;;;R. Paraíba, 1000;Savassi;08:00;12:30;;
+Bar do Léo;;;R. Aimorés, 77;Funcionários;09:00;12:00;-19.933478;-43.924906
+Empório Serra;;;R. do Ouro, 1200;Serra;08:00;14:00;;
+Mercado Santa Efigênia;;;Av. Brasil, 410;Santa Efigênia;09:00;13:00;;
+Drogaria Centro Sul;;;Av. Afonso Pena, 1500;Centro;08:00;12:00;-19.924402;-43.935229
+Conveniência Barro Preto;;;R. Araguari, 600;Barro Preto;08:00;12:00;;

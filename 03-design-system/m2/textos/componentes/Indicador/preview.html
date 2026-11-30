@@ -1,0 +1,286 @@
+<!-- @dsCard group="Dados" height=1206 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Indicador</title>
+<style>
+  /* a montagem da vitrine, só com tokens; o cartão é o do bundle.css (.kp, src/ds/pecas.css:354-362; .trn, src/ds/pecas.css:523-529) */
+  .vt { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--background); color: var(--foreground); }
+  .vt-bloco { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .vt-cabeca { display: flex; flex-direction: column; gap: var(--space-1); }
+  .vt-celula { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .vt-celula > .kp { flex: 1 1 auto; }
+  .vt .vt-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vt .vt-estados { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vt.t11-a-mob .vt-estados { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  /* o cartão clicável é um botão: o texto à esquerda e a largura da célula, como o .kp de div */
+  .vt button.kp { width: 100%; text-align: left; }
+
+  /* o que a tela põe e o bundle não traz, copiado do CSS da tela, só com tokens.
+     A Ajuda (src/telas/T11-indicadores-operacionais/T11.css:46): o botão do tamanho do ícone de 14, sem borda e sem fundo */
+  .vt .t11-ajuda { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: inherit; cursor: default; }
+  /* no toque, o alvo de 44 sem mexer no desenho: a tela faz com a margem negativa (src/telas/T11-indicadores-operacionais/T11.css:48);
+     aqui, com o ::after, como o ícone das Tripulações (src/telas/T07-controle-de-passagem/T07.css:170) */
+  @media (pointer: coarse) { .vt .t11-ajuda::after { content: ""; position: absolute; inset: calc((100% - var(--touch)) / 2); } }
+  /* a grade dos números, no arranjo da tela (src/telas/T11-indicadores-operacionais/T11.css:56-61) */
+  .vt .t11-kpis { display: grid; gap: var(--space-4); }
+  .vt.t11-a-desk .t11-kpis-op { grid-template-columns: minmax(0, 272fr) repeat(4, minmax(0, 208fr)); }
+  .vt.t11-a-tab .t11-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vt.t11-a-mob .t11-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .vt.t11-a-mob .t11-kpis > .kp:first-child { grid-column: 1 / -1; }
+  /* o lugar do marcador da base do EPK, vazio: os 20 da tela (src/telas/T11-indicadores-operacionais/T11.css:71) */
+  .vt .t11-lugar-marcador { height: var(--space-5); }
+  /* os turnos (src/telas/T11-indicadores-operacionais/T11.css:74-79) */
+  .vt .t11-turnos { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vt.t11-a-mob .t11-turnos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .vt.t11-a-tab .t11-trn-h, .vt.t11-a-mob .t11-trn-h { flex-wrap: wrap; row-gap: var(--space-1); }
+  .vt.t11-a-tab .trn-v, .vt.t11-a-mob .trn-v { flex-wrap: wrap; row-gap: var(--space-1); }
+  /* os quatro das Violações (src/telas/T09-violacoes-e-ocorrencias/T09.css:25 e src/telas/T09-violacoes-e-ocorrencias/T09.css:29) */
+  .vt .t09-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .vt.t11-a-mob .t09-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var f = M2.formatos;
+  var mock = M2.mock;
+  var numero = f.numero;
+  var pct = f.pct;
+
+  // ---------------------------------------------------------------- o dado, lido do mock como a tela lê
+  var IND = mock.indicadores;
+  var ind = IND.indicadores;
+  // o nível na etiqueta (src/telas/T11-indicadores-operacionais/dados.js:13)
+  var CLASSE_NIVEL = { critica: 'dst', atencao: 'wrn', adequada: 'suc' };
+  var NOME_NIVEL = {}; IND.niveis.forEach(function (n) { NOME_NIVEL[n.id] = n.nome; });
+  var COMO = {}; IND.como_e_calculado.forEach(function (c) { COMO[c.indicador] = c.texto; });
+  // src/telas/T11-indicadores-operacionais/dados.js:31-32
+  var conta = function (n, um, varios) { return numero(n) + ' ' + (n === 1 ? um : varios); };
+  var hh = function (h) { return h.slice(0, 2) + 'h'; };
+
+  // a variação: a seta diz a direção, a cor diz se foi bom; o menos é o U+2212 (src/telas/T11-indicadores-operacionais/dados.js:34-40)
+  function variacao(v, o) {
+    if (v == null) return null;
+    var abs = numero(Math.abs(v), o.casas || 0);
+    var sufixo = o.sufixo || '';
+    var txt = v < 0 ? '↓ ' + (o.menosNaQueda === false ? '' : '−') + abs + sufixo : '↑ +' + abs + sufixo;
+    var bom = v < 0 ? !o.bomSubir : o.bomSubir;
+    return { txt: txt, cls: bom ? 'up' : 'dn' };
+  }
+
+  // os cinco números da Operação, no dia do mock, com a UC inteira (src/telas/T11-indicadores-operacionais/dados.js:101-138)
+  var KPIS = [
+    { id: 'eficiencia', rotulo: 'Eficiência geral', ajuda: COMO.eficiencia,
+      kv: { texto: pct(ind.eficiencia_geral.valor), tag: { cls: CLASSE_NIVEL[ind.eficiencia_geral.nivel], rotulo: NOME_NIVEL[ind.eficiencia_geral.nivel] } },
+      kd: [
+        { variacao: variacao(ind.eficiencia_geral.comparacao.diferenca_pontos, { casas: 1, sufixo: ' pontos', bomSubir: true }), resto: 'vs. ' + ind.eficiencia_geral.comparacao.rotulo },
+        { texto: numero(ind.eficiencia_geral.no_prazo) + ' de ' + numero(ind.eficiencia_geral.vencidas) + ' no prazo' }] },
+    { id: 'realizadas', rotulo: 'Entregas realizadas', ajuda: COMO.realizadas,
+      kv: { texto: numero(ind.entregas_realizadas.feitas), small: 'de ' + numero(ind.entregas_realizadas.vencidas) },
+      kd: [
+        { texto: conta(ind.entregas_realizadas.nao_entregas, 'não-entrega', 'não-entregas') },
+        { texto: numero(ind.entregas_realizadas.em_atraso) + ' em atraso' }] },
+    { id: 'saida', rotulo: 'Saída pontual da UO', ajuda: COMO.saida_pontual,
+      kv: { texto: pct(ind.saida_pontual_da_uo.valor) },
+      kd: [{ texto: numero(ind.saida_pontual_da_uo.pontuais) + ' de ' + numero(ind.saida_pontual_da_uo.deveriam_ter_saido) + ' rotas até ' + Math.round(ind.saida_pontual_da_uo.tolerancia_s / 60) + ' min do previsto' }] },
+    { id: 'alertas', rotulo: 'Alertas não tratados', ajuda: null,
+      kv: { texto: numero(ind.alertas_nao_tratados.valor) },
+      kd: [
+        { variacao: variacao(ind.alertas_nao_tratados.comparacao.diferenca, { bomSubir: false }), resto: 'vs. ' + ind.alertas_nao_tratados.comparacao.rotulo },
+        { texto: numero(ind.alertas_nao_tratados.fora_de_escala) + ' deles fora de escala' }] },
+    { id: 'ocioso', rotulo: 'Km ocioso', ajuda: COMO.km_ocioso,
+      kv: { texto: pct(ind.km_ocioso.valor) },
+      kd: [{ texto: numero(ind.km_ocioso.ocioso_km, 1) + ' de ' + numero(ind.km_ocioso.rodado_km, 1) + ' km rodados' }] }
+  ];
+
+  // os quatro turnos: em andamento é o que contém a hora do corte; a faixa leva a meia-risca
+  // (src/telas/T11-indicadores-operacionais/dados.js:141-157)
+  var corte = M2.relogio.minutos(IND.parcial_ate);
+  var TURNOS = IND.turnos.map(function (t) {
+    var ini = M2.relogio.minutos(t.faixa[0]);
+    var fim = t.faixa[1] === '00:00' ? 24 * 60 : M2.relogio.minutos(t.faixa[1]);
+    var base = { id: t.id, nome: t.nome, faixa: hh(t.faixa[0]) + '–' + hh(t.faixa[1]), emAndamento: corte >= ini && corte < fim };
+    if (t.status === 'sem_operacao_prevista') return Object.assign(base, { linha: 'Sem operação prevista' });
+    if (corte < ini) return Object.assign(base, { emAndamento: false, linha: 'Não iniciado' });
+    if (t.eficiencia == null) return Object.assign(base, { linha: 'Não iniciado' });
+    return Object.assign(base, {
+      valor: { texto: pct(t.eficiencia), tag: { cls: CLASSE_NIVEL[t.nivel], rotulo: NOME_NIVEL[t.nivel] } },
+      linha: 'Realizadas ' + pct(t.realizadas_pct) + ' · ' + numero(t.feitas) + ' de ' + numero(t.vencidas) + ' entregas'
+    });
+  });
+
+  // três dos cinco números dos Eventos de condução, no recorte de abertura: em evento, cair é bom
+  // (src/telas/T11-indicadores-operacionais/dados.js:340-345)
+  var EV = IND.eventos_de_conducao;
+  var AB = EV.recortes.filter(function (r) { return r.id === EV.recorte_de_abertura; })[0];
+  var vEv = function (v) { return variacao(v, { casas: 1, sufixo: '%', bomSubir: false, menosNaQueda: false }); };
+  var ACEL = AB.indicadores_por_tipo.filter(function (x) { return x.tipo === 'aceleracao_brusca'; })[0];
+  var EVENTOS = [
+    { id: 'eventos', rotulo: 'Eventos no período', valor: numero(AB.total.eventos), variacao: vEv(AB.total.variacao_pct), resto: 'vs. ' + AB.comparacao.rotulo, linha: numero(AB.total.km_rodado) + ' km rodados' },
+    { id: 'epk', rotulo: 'EPK geral', ajuda: 'Eventos a cada 100 km rodados.', valor: numero(AB.total.epk, 2), linha: 'eventos a cada ' + EV.epk_a_cada_km + ' km', lugarDoMarcador: true },
+    { id: ACEL.tipo, rotulo: EV.tipos.filter(function (t) { return t.id === ACEL.tipo; })[0].nome, valor: numero(ACEL.eventos), variacao: vEv(ACEL.variacao_pct), resto: 'vs. ' + AB.comparacao.rotulo, linha: 'EPK ' + numero(ACEL.epk, 2), tipo: true }
+  ];
+
+  // os quatro das Violações, no dia do relógio do mock (src/telas/T09-violacoes-e-ocorrencias/dados.js:30-46)
+  var HOJE = M2.relogio.HOJE;
+  var DO_DIA = mock.alertas.alertas.filter(function (a) { return a.inicio.slice(0, 10) === HOJE; });
+  var C = { total: DO_DIA.length, nao_tratado: 0, em_aberto: 0, tratado: 0 };
+  DO_DIA.forEach(function (a) { C[a.tratativa] += 1; });
+  C.pct = C.total ? Math.round((C.tratado / C.total) * 100) : null;
+
+  // ---------------------------------------------------------------- as peças, com o DOM da tela
+  // a meia-risca do sem dado (src/telas/T11-indicadores-operacionais/pecas.jsx:17)
+  function Traco() { return e('span', { style: { color: 'var(--muted-foreground)' } }, f.MEIA); }
+
+  // a Ajuda (src/telas/T11-indicadores-operacionais/pecas.jsx:19-36): o texto da conta no aria-label e na dica; no toque,
+  // abre num toque e fecha no toque fora. A tela abre no toque pelo anfitrião da dica, que o pacote não expõe; aqui, pelo
+  // data-dica-no-toque (src/ds/Dica.jsx:85-89), que faz o mesmo
+  function Ajuda(p) {
+    var dica = M2.useDica(p.texto);
+    return e('button', Object.assign({ type: 'button', className: 't11-ajuda', 'aria-label': p.texto, 'data-dica-no-toque': '' }, dica),
+      e(Icone, { de: I.Info, t: 14 }));
+  }
+
+  // src/telas/T11-indicadores-operacionais/Operacao.jsx:15-24
+  function Valor(p) {
+    var kv = p.kv;
+    if (kv.vazio) return e('span', { className: 'kv' }, e(Traco));
+    return e('span', { className: 'kv' }, kv.texto,
+      kv.small ? e('small', null, kv.small) : null,
+      kv.tag ? e('span', { className: 'tgx ' + kv.tag.cls }, e('i'), kv.tag.rotulo) : null);
+  }
+
+  // a variação e o resto não quebram por dentro; a linha quebra entre os dois (src/telas/T11-indicadores-operacionais/Operacao.jsx:26-36)
+  function Linha(p) {
+    var l = p.l;
+    if (l.variacao) {
+      return e('span', { className: 'kd', style: { flexWrap: 'wrap' } },
+        e('span', { className: l.variacao.cls, style: { whiteSpace: 'nowrap' } }, l.variacao.txt),
+        e('span', { style: { whiteSpace: 'nowrap' } }, l.resto));
+    }
+    return e('span', { className: 'kd', style: { flexWrap: 'wrap' } }, l.texto);
+  }
+
+  // o número da Operação; carregando, os esqueletos nas medidas do código, 56 × 26, 112 × 10 e 80 × 10
+  // (src/telas/T11-indicadores-operacionais/Operacao.jsx:38-56)
+  function Kpi(p) {
+    var k = p.k;
+    var corpo = p.carregando ? [
+      e('span', { key: 'v', className: 'kv' }, e('span', { className: 'sk', style: { width: 56, height: 26, margin: '3px 0' } })),
+      e('span', { key: 'd1', className: 'kd' }, e('span', { className: 'sk', style: { width: 112, height: 10, margin: '3px 0' } })),
+      e('span', { key: 'd2', className: 'kd' }, e('span', { className: 'sk', style: { width: 80, height: 10, margin: '3px 0' } }))
+    ] : [e(Valor, { key: 'v', kv: k.kv })].concat(k.kd.map(function (l, i) { return e(Linha, { key: i, l: l }); }));
+    return e('div', { className: 'kp' }, e('span', { className: 'kl' }, k.rotulo, k.ajuda ? e(Ajuda, { texto: k.ajuda }) : null), corpo);
+  }
+
+  // o número dos Eventos; no celular, sem a Ajuda e, no tipo, sem o vs. (src/telas/T11-indicadores-operacionais/Eventos.jsx:30-40)
+  function KpiEv(p) {
+    var k = p.k; var celular = p.celular;
+    return e('div', { className: 'kp' },
+      e('span', { className: 'kl' }, k.rotulo, k.ajuda && !celular ? e(Ajuda, { texto: k.ajuda }) : null),
+      e('span', { className: 'kv' }, k.valor == null ? e(Traco) : k.valor),
+      k.variacao ? e(Linha, { l: { variacao: k.variacao, resto: celular && k.tipo ? '' : k.resto } }) : null,
+      k.linha ? e('span', { className: 'kd', style: { flexWrap: 'wrap' } }, k.linha) : null,
+      k.lugarDoMarcador ? e('span', { className: 'kd t11-lugar-marcador', 'aria-hidden': 'true' }) : null);
+  }
+
+  // o cartão de turno; carregando, 72 × 22 e 160 × 10 (src/telas/T11-indicadores-operacionais/Operacao.jsx:58-80)
+  function Turno(p) {
+    var t = p.t;
+    var corpo;
+    if (p.carregando) {
+      corpo = e('span', { style: { marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } },
+        e('span', { className: 'sk', style: { width: 72, height: 22 } }),
+        e('span', { className: 'sk', style: { width: 160, height: 10 } }));
+    } else if (t.valor) {
+      corpo = [
+        e('span', { key: 'v', className: 'trn-v' }, e('b', null, t.valor.texto), e('span', { className: 'tgx ' + t.valor.tag.cls }, e('i'), t.valor.tag.rotulo)),
+        e('span', { key: 's', className: 'trn-s' }, t.linha)
+      ];
+    } else {
+      corpo = e('span', { className: 'trn-s', style: { marginTop: 'auto' } }, t.traco ? e(Traco) : t.linha);
+    }
+    return e('div', { className: 'trn' },
+      e('span', { className: 'trn-h t11-trn-h' }, e('b', null, t.nome), e('small', null, t.faixa),
+        !p.carregando && t.emAndamento ? e('span', { className: 'tgx inf' }, 'Em andamento') : null),
+      corpo);
+  }
+
+  // o cartão justo das Violações: o respiro de 12 e 16, o número em 24 e a bolinha (src/telas/T09-violacoes-e-ocorrencias/T09.jsx:206-212)
+  function KpJusto(p) {
+    return e('div', { className: 'kp', style: { padding: 'var(--space-3) var(--space-4)' } },
+      e('span', { className: 'kl' }, p.cor ? e('span', { className: 'dot', style: { background: p.cor } }) : null, p.rotulo),
+      e('span', { className: 'kv', style: { fontSize: 24, lineHeight: '32px' } }, p.valor),
+      e('span', { className: 'kd' }, p.rodape));
+  }
+
+  // o cartão clicável (.kp.cl, src/ds/pecas.css:362), sem tela que o use. Aqui, o de Alertas não tratados como botão, com
+  // o aria-pressed e o nome que diz o número e o que o clique faz, como a barra que filtra (src/telas/T09-violacoes-e-ocorrencias/T09.jsx:241-242)
+  function Clicavel() {
+    var s = useState(true); var on = s[0]; var setOn = s[1];
+    var k = KPIS[3];
+    return e('button', { type: 'button', className: 'kp cl' + (on ? ' on' : ''), 'aria-pressed': on,
+      'aria-label': k.rotulo + ': ' + k.kv.texto + '. ' + (on ? 'Tirar o filtro' : 'Filtrar a tela'),
+      onClick: function () { setOn(!on); } },
+      e('span', { className: 'kl' }, k.rotulo),
+      e(Valor, { kv: k.kv }),
+      k.kd.map(function (l, i) { return e(Linha, { key: i, l: l }); }));
+  }
+
+  function Celula(p) {
+    return e('div', { className: 'vt-celula' }, e('span', { className: 'lab' }, p.rotulo), p.children);
+  }
+
+  function Vitrine() {
+    var g = M2.useGlobal();
+    // o arranjo que a tela teria nessa largura (src/telas/T11-indicadores-operacionais/T11.jsx:116-117)
+    var util = g.largura - (g.faixa === 'desk' ? 232 : 0) - (g.faixa === 'mob' ? 24 : 40);
+    var arranjo = g.faixa === 'mob' ? 'mob' : util >= 1168 ? 'desk' : 'tab';
+    var celular = arranjo === 'mob';
+    var eficiencia = KPIS[0];
+    var alertas = KPIS[3];
+    return e('div', { className: 'vt t11-a-' + arranjo },
+      e('div', { className: 'vt-cabeca' },
+        e('span', { className: 'gt' }, 'Indicador'),
+        e('span', { className: 'gd' }, 'O número de operação num cartão plano: o rótulo, o número tabular e o que ele conta. Dia ' + f.data(HOJE) + ', parcial até ' + IND.parcial_ate + '.')),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'Os cinco números da Operação (Indicadores operacionais). O ícone de informação abre a conta do número.'),
+        e('div', { className: 't11-kpis t11-kpis-op' }, KPIS.map(function (k) { return e(Kpi, { key: k.id, k: k }); }))),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'Nos Eventos de condução, cair é bom: a seta diz a direção e a cor diz se foi bom. O EPK guarda o lugar do marcador, vazio.'),
+        e('div', { className: 't11-kpis vt-tres' }, EVENTOS.map(function (k) { return e(KpiEv, { key: k.id, k: k, celular: celular }); }))),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'O cartão de turno: quatro turnos de 6 h, com o que contém a hora do corte em andamento. Sem número, a linha diz por quê.'),
+        e('div', { className: 't11-turnos' }, TURNOS.map(function (t) { return e(Turno, { key: t.id, t: t }); }))),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'Os estados, no mesmo lugar. O clicável marca e desmarca no clique.'),
+        e('div', { className: 'vt-estados' },
+          e(Celula, { rotulo: 'Clicável, marcado' }, e(Clicavel)),
+          e(Celula, { rotulo: 'Carregando' }, e(Kpi, { k: eficiencia, carregando: true })),
+          // antes da primeira entrega (o caso T11-03): sem número, a meia-risca e o porquê; o zero, só quando o dado é zero
+          // (src/telas/T11-indicadores-operacionais/dados.js:108, src/telas/T11-indicadores-operacionais/dados.js:127 e src/telas/T11-indicadores-operacionais/dados.js:131)
+          e(Celula, { rotulo: 'Sem número: a meia-risca' }, e(Kpi, { k: { rotulo: eficiencia.rotulo, ajuda: eficiencia.ajuda, kv: { vazio: true }, kd: [{ texto: 'nenhuma entrega vencida' }] } })),
+          e(Celula, { rotulo: 'Zero de verdade: o 0' }, e(Kpi, { k: { rotulo: alertas.rotulo, ajuda: null, kv: { texto: '0' }, kd: [{ texto: 'nenhum no dia' }] } })))),
+      e('div', { className: 'vt-bloco' },
+        e('span', { className: 'gd' }, 'Nas Violações e ocorrências, o cartão justo, com a bolinha na cor do sinal antes do rótulo.'),
+        e('div', { className: 't09-numeros' },
+          e(KpJusto, { rotulo: 'Total', cor: null, valor: C.total, rodape: 'em ' + f.data(HOJE) }),
+          e(KpJusto, { rotulo: 'Não tratados', cor: 'var(--destructive)', valor: C.nao_tratado, rodape: 'aguardam tratativa' }),
+          e(KpJusto, { rotulo: 'Em aberto', cor: 'var(--warning)', valor: C.em_aberto, rodape: 'com alguém cuidando' }),
+          e(KpJusto, { rotulo: 'Tratados', cor: 'var(--success)', valor: C.tratado, rodape: C.total ? C.pct + '% do dia' : 'nenhum no dia' })))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

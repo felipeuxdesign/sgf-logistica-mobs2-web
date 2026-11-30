@@ -1,0 +1,64 @@
+<!-- @dsCard group="Mapa" height=396 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Veiculo</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  // os ativos do Ao vivo (04-dados/mock/aovivo.json): a posição e o rumo de cada um
+  var AV = M.mock.aovivo.ativos;
+  function ativo(cod) { return AV.filter(function (a) { return a.ativo === cod; })[0]; }
+  function ponto(cod) { var a = ativo(cod); return P(a.posicao[0], a.posicao[1]); }
+
+  // um mapa pequeno centrado no veículo, sem nomes nem controles, e a legenda do estado embaixo (a .lg do Ao vivo)
+  function Quadro(p) {
+    var c = ponto(p.cod);
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0 } },
+      h(M.Mapa, {
+        camera: { cx: c[0], cy: c[1], z: 1 }, interativo: false, semNomes: true, controles: null, borda: true,
+        rotulo: 'Mapa: ' + p.legenda, estilo: { height: 96 },
+        camadas: h(p.Peca || M.Veiculo, Object.assign({ x: c[0], y: c[1] }, p.props)),
+      }),
+      h('span', { className: 'it' }, p.legenda),
+      h('span', { style: { font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, p.nota));
+  }
+
+  // o vivo: clicar prende o veículo (o anel duplo entra em --dur-base e sai em --dur-fast), como o Ao vivo
+  function Vivo() {
+    var s = React.useState(false); var preso = s[0]; var setPreso = s[1];
+    var a = ativo('V-014');
+    return h(Quadro, { cod: 'V-014', props: { estado: 'ok', direcao: a.direcao, preso: preso, alerta: a.selo_alerta,
+      aoClicar: function () { setPreso(function (v) { return !v; }); }, rotulo: 'V-014: abrir o cartão do ativo' },
+      legenda: preso ? 'Vivo: preso (clique solta)' : 'Vivo: clique e prende', nota: 'V-014 · aoClicar' });
+  }
+
+  var grade = { gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', padding: 'var(--space-4)' };
+  var cabeca = { gridColumn: '1 / -1' };
+
+  function Previa() {
+    return h('div', { className: 'lg', style: grade },
+      h('span', { className: 'gh', style: cabeca }, 'Veículo · o estado'),
+      h(Quadro, { cod: 'V-014', props: { estado: 'ok', direcao: ativo('V-014').direcao }, legenda: 'Ignição ligada', nota: 'V-014 · estado="ok"' }),
+      h(Quadro, { cod: 'V-031', props: { estado: 'alerta', direcao: ativo('V-031').direcao }, legenda: 'Ignição desligada', nota: 'V-031 · estado="alerta"' }),
+      h(Quadro, { cod: 'V-019', props: { estado: 'neutro', direcao: ativo('V-019').direcao }, legenda: 'Sem comunicação', nota: 'V-019 · estado="neutro"' }),
+      h(Quadro, { cod: 'V-019', props: { estado: 'neutro' }, legenda: 'Sem direção: só o disco', nota: 'V-019 · sem a prop direcao' }),
+      h('span', { className: 'gh', style: cabeca }, 'Veículo · o foco, o alerta e a cor'),
+      h(Quadro, { cod: 'V-014', props: { estado: 'ok', direcao: ativo('V-014').direcao, preso: true }, legenda: 'Em foco (preso)', nota: 'V-014 · preso' }),
+      h(Quadro, { cod: 'V-014', props: { estado: 'ok', direcao: ativo('V-014').direcao, alerta: true }, legenda: 'Com alerta', nota: 'V-014 · alerta' }),
+      h(Quadro, { cod: 'V-022', props: { estado: 'alerta', direcao: ativo('V-022').direcao, alerta: true, preso: true }, legenda: 'Em foco e com alerta', nota: 'V-022 · preso · alerta' }),
+      h(Quadro, { cod: 'V-017', props: { cor: 'var(--series-2)', direcao: ativo('V-017').direcao }, legenda: 'Na cor da série (Replay)', nota: 'V-017 · cor="var(--series-2)"' }),
+      h(Vivo));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

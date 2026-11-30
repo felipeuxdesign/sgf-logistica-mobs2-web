@@ -1,0 +1,75 @@
+{
+ "_sobre": "Os casos que produzem os estados de T09, T10, T11, T12 e T13. O protótipo abre cada um por ?estado=REFERENCIA; quando o estado também se alcança usando a tela, como_chegar_usando diz o caminho.",
+ "casos": [
+  {
+   "id": "dia-sem-alerta",
+   "referencia": "T09-06",
+   "descricao": "Domingo, 13/09/2026: nenhuma violação nem ocorrência na UC Operação BH.",
+   "o_que_muda": "A Data da T09 vira 2026-09-13, o dia de alertas.json sem alerta nenhum: Total, Não tratados, Em aberto e Tratados em 0, as sete barras do Por alerta em 0, o Por hora vazio e a fila no vazio. As contagens e os gráficos contam o dia da UC; a Tratativa segue em não tratado e em aberto. Como a Data mudou, a toolbar mostra Limpar.",
+   "como_chegar_usando": "Na T09, trocar a Data pra 13/09/2026."
+  },
+  {
+   "id": "filtro-zerou-a-fila",
+   "referencia": "T09-07",
+   "descricao": "17/09 com Severidade: Baixa, que o dia não teve.",
+   "o_que_muda": "Nenhum dado muda: o filtro Severidade = baixa não acha nenhum dos 8 alertas da fila (o dia só tem alta e média). As contagens e os gráficos seguem o dia (10, 5, 3, 2); a linha da fila ganha \"severidade baixa\" e a fila vira o vazio de filtro, com Limpar filtros, que traz os 8 de volta.",
+   "como_chegar_usando": "Na T09, abrir Mais filtros e marcar Severidade: Baixa."
+  },
+  {
+   "id": "violacoes-carregando",
+   "referencia": "T09-08",
+   "descricao": "17/09, 11:20: os alertas da UC Operação BH ainda carregando.",
+   "o_que_muda": "A leitura de alertas.json fica pendente: os rótulos, os tipos e o cabeçalho da tabela ficam; os números, as barras, o gráfico por hora e as linhas viram esqueleto. A toolbar fica como está.",
+   "como_chegar_usando": null
+  },
+  {
+   "id": "violacoes-erro-ao-carregar",
+   "referencia": "T09-09",
+   "descricao": "17/09, 11:20: o servidor não respondeu e o dia não carregou.",
+   "o_que_muda": "A leitura de alertas.json falha antes de mostrar qualquer número: o conteúdo inteiro vira um estado só, com Tentar de novo, e a toolbar fica. Tentar de novo lê de novo e volta pro T09-00.",
+   "como_chegar_usando": null
+  },
+  {
+   "id": "periodo-sem-registro",
+   "referencia": "T10-02",
+   "descricao": "12 e 13/09, sábado e domingo: nenhuma entrada nem saída nas áreas.",
+   "o_que_muda": "O Período da T10 vira 2026-09-12 a 2026-09-13, o período de registros.json sem registro: as cinco contagens em 0 (tempo em infração 0 min), as três áreas com nenhuma infração e a tabela com o cabeçalho e o vazio. Como o Período mudou, a toolbar mostra Limpar.",
+   "como_chegar_usando": "Na T10, trocar o Período pra 12/09 a 13/09/2026."
+  },
+  {
+   "id": "dia-antes-da-primeira-entrega",
+   "referencia": "T11-03",
+   "descricao": "17/09 às 05:50: 63 entregas previstas e nenhuma vencida ainda.",
+   "o_que_muda": "A hora do corte da T11 vira 05:50 (base.hora_nominal segue 11:20 nas outras telas): entregas_vencidas 0, então eficiência, realizadas, saída pontual e km ocioso ficam sem valor (null, meia-risca) e alertas não tratados fica 0; a Madrugada fica em andamento e Manhã, Tarde e Noite não iniciados; as quatro rotas ficam não iniciadas, com 0 feitas, sem saída realizada, sem km rodado e sem alerta (R-008, R-014 e R-022 saem às 06:00, R-031 às 12:00), e não-entregas por motivo fica vazio. O aviso diz \"O dia ainda não começou\" no lugar do \"Parcial até\".",
+   "como_chegar_usando": null
+  },
+  {
+   "id": "indicadores-carregando",
+   "referencia": "T11-04",
+   "descricao": "17/09, 11:20: os indicadores da UC Operação BH ainda carregando.",
+   "o_que_muda": "A leitura de indicadores.json fica pendente: os rótulos dos números, os turnos, os títulos dos gráficos e o cabeçalho da tabela ficam; os números, as barras e as linhas viram esqueleto, e o aviso vira um bloco do tamanho dele.",
+   "como_chegar_usando": null
+  },
+  {
+   "id": "busca-sem-resultado",
+   "referencia": "T12-03",
+   "descricao": "A busca “combustível” não acha nenhum dos 13 relatórios.",
+   "o_que_muda": "Nenhum dado muda: a busca olha o nome e o que cada relatório entrega (relatorios.json), e nenhum dos 13 tem “combustível”. A grade vira o vazio de busca, até o pé do conteúdo, com Limpar busca.",
+   "como_chegar_usando": "Na T12, digitar “combustível” na busca."
+  },
+  {
+   "id": "exportacao-nao-gerou",
+   "referencia": "T12-05",
+   "descricao": "A Quilometragem de 17/08 a 16/09/2026, CD Barreiro, em Excel, não gerou: o servidor não respondeu a tempo.",
+   "o_que_muda": "O Exportar do modal falha em vez de baixar a amostra: o modal fica aberto com o aviso em cima (relatorios.json, momento T12-05), os filtros como estavam e Tentar de novo no lugar do Exportar. Tentar de novo segue o caminho normal (T12-04 e T12-06).",
+   "como_chegar_usando": null
+  },
+  {
+   "id": "recorte-sem-alteracao",
+   "referencia": "T13-02",
+   "descricao": "Módulo Rotas e Ação Publicação em 16 e 17/09: nada; publicação é da Programação do dia.",
+   "o_que_muda": "Nenhum dado muda: das 12 alterações de log.json, nenhuma tem módulo rotas e ação publicação. A tabela fica com o cabeçalho e o vazio até o pé do conteúdo, com Limpar filtros; a toolbar mostra Limpar.",
+   "como_chegar_usando": "Na T13, marcar Módulo: Rotas e Ação: Publicação."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<!-- @dsCard group="Mapa" height=412 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Parada</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M = window.M2;
+  var P = M.geometria.P;
+  // a R-014 (04-dados/mock/rotas.json, locais) e o estado de cada parada no Ao vivo (aovivo.json, rota_marcada)
+  var R014 = M.mock.rotas.rotas.filter(function (r) { return r.codigo === 'R-014'; })[0];
+  function local(n) { return R014.locais.filter(function (l) { return l.seq === n; })[0]; }
+  function ponto(n) { var l = local(n); return P(l.ponto[0], l.ponto[1]); }
+
+  // um mapa pequeno centrado na parada, sem nomes nem controles, e a legenda do estado embaixo (a .lg do Ao vivo)
+  function Quadro(p) {
+    var c = ponto(p.n);
+    var peca = p.desenho
+      ? h(M.NoPonto, { x: c[0], y: c[1] }, h(M.DesenhoDaParada, { n: p.n, estado: p.desenho }))
+      : h(M.Parada, Object.assign({ x: c[0], y: c[1], n: p.n }, p.props));
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', minWidth: 0 } },
+      h(M.Mapa, { camera: { cx: c[0], cy: c[1], z: 1 }, interativo: false, semNomes: true, controles: null, borda: true,
+        rotulo: 'Mapa: ' + p.legenda, estilo: { height: 96 }, camadas: peca }),
+      h('span', { className: 'it' }, p.legenda),
+      h('span', { style: { font: 'var(--text-meta)', color: 'var(--muted-foreground)' } }, p.nota));
+  }
+
+  // o vivo: a parada clicável como no Replay (pendente, aoClicar e o rótulo do MapaReplay.jsx:360); o clique diz o que abriria
+  function Vivo() {
+    var s = React.useState(0); var cliques = s[0]; var setCliques = s[1];
+    var l = local(9);
+    return h(Quadro, { n: 9, props: { pendente: true, aoClicar: function () { setCliques(function (v) { return v + 1; }); }, rotulo: 'Parada 9: ' + l.cliente },
+      legenda: cliques ? 'Abriria o cartão da Parada 9' : 'Vivo: clique na parada', nota: '9 · ' + l.cliente });
+  }
+
+  var grade = { gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', padding: 'var(--space-4)' };
+  var cabeca = { gridColumn: '1 / -1' };
+
+  function Previa() {
+    return h('div', { className: 'lg', style: grade },
+      h('span', { className: 'gh', style: cabeca }, 'Parada · feita'),
+      h(Quadro, { n: 1, props: { estado: 'ok' }, legenda: 'Entregue', nota: '1 · estado="ok"' }),
+      h(Quadro, { n: 3, props: { estado: 'erro' }, legenda: 'Não entregue', nota: '3 · estado="erro"' }),
+      h('span', { className: 'gh', style: cabeca }, 'Parada · por fazer'),
+      h(Quadro, { n: 9, props: { proxima: true }, legenda: 'Próxima', nota: '9 · proxima' }),
+      h(Quadro, { n: 5, props: { pendente: true }, legenda: 'Pendente', nota: '5 · pendente' }),
+      h(Quadro, { n: 10, props: { pendente: true, estado: 'erro' }, legenda: 'Fora da janela', nota: '10 · pendente · estado="erro"' }),
+      h(Quadro, { n: 4, desenho: 'destacado', legenda: 'Destacada (Rotas)', nota: '4 · DesenhoDaParada "destacado"' }),
+      h(Vivo));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M.Provedor, null, h(Previa)));
+})();
+</script>
+</body>
+</html>

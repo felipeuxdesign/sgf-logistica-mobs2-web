@@ -1,0 +1,157 @@
+/* T06 · Replay: o mapa sangrando e o painel de 336 à direita com três seções (C-223), a barra da UC em cima.
+   As medidas são as dos quadros da T06; toda cor, espaço, raio, sombra e duração vem dos tokens. Todo seletor começa
+   pela raiz da tela (.t06), porque o CSS de uma tela fica carregado quando se vai pra outra. */
+
+/* ---------- a barra da UC e o conteúdo ---------- */
+.t06 .t06-barra { background: var(--surface); }
+.t06 .t06-conteudo { padding: 0; flex-direction: row; gap: 0; }
+.t06 .t06-mapa { position: relative; display: flex; flex: 1 1 auto; flex-shrink: 1; min-width: 0; min-height: 0; }
+/* a tela cheia (pedido do PO, 01/12): o mapa e o painel ocupam a janela, por cima da casca, da topbar e da barra da UC */
+.t06 .t06-conteudo.cheia { position: fixed; inset: 0; z-index: 90; background: var(--background); }
+.t06 .t06-mapa > .map { background: var(--map-land); }
+
+/* ---------- o painel: o do Ao vivo e o do Controle de passagem, no fundo `surface`, as seções com a linha embaixo (03/12) ---------- */
+/* o painel de 336 (01/12; o quadro mostra 320): com 16 a mais, todo ativo cabe numa linha na lista do Adicionar ativo,
+   no padrão `código | placa | modelo - ano` (direção do Felipe); com 352, em 1024 o player perderia o rótulo */
+.t06 .t06-coluna { width: 336px; flex: 0 0 336px; border-right: 0; border-left: 1px solid var(--border); }
+.t06 .t06-coluna.sem-uc { display: flex; flex-direction: column; overflow: hidden; }
+.t06 .t06-coluna-dentro { display: flex; flex-direction: column; }
+.t06 .t06-secao { display: flex; flex-direction: column; gap: 14px; padding: var(--space-4); border-bottom: 1px solid var(--border); }
+.t06 .t06-cab { display: flex; align-items: center; gap: var(--space-2); height: 28px; }
+.t06 .t06-cab-tit { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.t06 .t06-conta { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 6px; border-radius: var(--radius-full); background: var(--surface-muted); color: var(--muted-foreground); font-size: 12px; font-weight: 600; }
+.t06 .t06-horas-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+
+/* a linha de cada ativo da lista: a cor de série, o código, o km, o X, o lápis e o olho; embaixo o período */
+.t06 .t06-lista-itens { display: flex; flex-direction: column; margin: -6px calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); }
+.t06 .t06-linha { display: flex; flex-direction: column; padding: 6px calc(var(--space-4) - 6px) var(--space-2) var(--space-4); border-top: 1px solid var(--border); font-size: 13px; line-height: 20px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+/* a linha do ativo que toca: primary-soft com o traço de 2 em primary na borda da esquerda */
+.t06 .t06-linha.on { background: linear-gradient(var(--primary), var(--primary)) left / 2px 100% no-repeat, var(--primary-soft); }
+@media (hover: hover) { .t06 .t06-linha:not(.on):hover { background: var(--surface-muted); } }
+.t06 .t06-linha-1 { display: flex; align-items: center; gap: var(--space-2); height: 28px; }
+.t06 .t06-linha-nome { display: block; flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.t06 .t06-linha-2 { padding-left: 18px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.t06 .t06-linha-aviso { padding-left: 18px; font-size: 12px; line-height: 16px; color: var(--warning-fg); }
+
+/* a etiqueta da rota no campo (o T06-02): primary-soft, 22 de altura, o X no fim */
+/* com etiqueta, o campo cresce de linha em linha; a etiqueta leva só o código (01/12): três por linha no campo de 293 e
+   quatro no celular. Quatro no campo de 293 só cabiam apertando a etiqueta, e o Felipe achou pior (01/12). Sem rolagem
+   dentro do campo: ela ficava dentro da coluna, que também rola, e a barra pesava; com o limite de 20, ele vai a sete
+   linhas no máximo (direção do Felipe, 01/12) */
+.t06 .t06-campo-rota.com-etiqueta { height: auto; min-height: 32px; padding-top: var(--space-1); padding-bottom: var(--space-1); }
+.t06 .t06-etiquetas { display: flex; flex-wrap: wrap; gap: var(--space-1); min-width: 0; }
+.t06 .t06-campo-rota .t06-etiqueta { flex: 0 0 auto; }
+.t06 .t06-etiqueta { display: inline-flex; align-items: center; gap: var(--space-1); max-width: 100%; height: 22px; padding: 0 var(--space-1) 0 var(--space-2); border-radius: var(--radius-xs); background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 500; }
+.t06 .t06-etiqueta-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t06 .t06-etiqueta-x { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.t06 .t06-abre-rota { flex: 1 1 24px; min-width: 24px; align-self: stretch; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.t06 .t06-rot-rota { margin-right: 0; }
+/* no toque, os alvos pequenos da coluna chegam a 44 sem mudar o desenho: o nome da linha cresce no respiro (a margem devolve
+   o lugar). A busca da Rota e do Ativo mora na lista desde 01/12, com os 44 da busca do design system */
+@media (pointer: coarse) {
+  .t06 .t06-linha-nome { padding: 12px 0; margin: -12px 0; }
+}
+@media (pointer: coarse) { .t06 .t06-etiqueta-x::after { content: ""; position: absolute; top: -11px; bottom: -11px; left: -8px; right: -8px; } }
+
+/* ---------- por cima do mapa ---------- */
+.t06 .t06-player { position: absolute; left: var(--space-4); top: var(--space-4); }
+/* o cartão Camadas e o Mapa | Satélite são a peça comum do mapa (ds/extras.css, .camadas-mapa e .tipo-mapa); aqui, só o lugar */
+.t06 .t06-camadas { right: 62px; top: var(--space-4); }
+/* o interruptor da folha 08 é um span no quadro; aqui é botão: sem a borda e o respiro do botão do navegador */
+.t06 .sw, .t06-folha-camadas .sw { border: 0; padding: 0; }
+/* o botão é a peça comum (BotaoDoMapa, .bt-mapa no ds/extras.css, C-228): o desenho, o hover e o alvo de toque; aqui, o lugar */
+.t06 .t06-bt { position: absolute; }
+.t06 .t06-cheia { right: var(--space-4); top: var(--space-4); }
+.t06 .t06-tipo { right: 62px; bottom: var(--space-10); }
+.t06 .t06-zoom { position: absolute; right: var(--space-4); bottom: var(--space-10); }
+/* a legenda do tempo parado: uma linha de 38, como o Mapa | Satélite ao lado, com o TEMPO PARADO na frente das faixas
+   (02/12, pedido do Felipe). Sem largura pra uma linha, o TEMPO PARADO sobe e as faixas ficam embaixo dele, quebrando
+   se ainda faltar largura; ela cresce pra cima, presa no pé, e para a 20 do Mapa | Satélite (16 + 20 + 62 + 128) */
+.t06 .t06-legenda { position: absolute; left: var(--space-4); bottom: var(--space-10); display: flex; flex-wrap: wrap; align-items: center; align-content: center; column-gap: 14px; row-gap: 2px; min-height: 38px; padding: 7px 14px; font-size: 12px; line-height: 16px; white-space: nowrap; max-width: calc(100% - 226px); }
+.t06 .t06-legenda-faixas { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: var(--space-1); min-width: 0; }
+.t06 .t06-legenda-faixas > span, .t06 .t06-tempo-parado { display: inline-flex; align-items: center; gap: 6px; }
+.t06 .t06-bola { display: inline-block; width: 12px; height: 12px; flex: 0 0 12px; box-sizing: border-box; border-radius: var(--radius-full); border: 2px solid; }
+.t06 .t06-aviso { position: absolute; left: 50%; top: calc(50% - 136px); transform: translateX(-50%); width: 340px; max-width: calc(100% - 32px); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--space-5); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); pointer-events: none; }
+.t06 .t06-aviso b { font-size: 14px; line-height: 22px; font-weight: 600; }
+.t06 .t06-aviso span { font-size: 13px; line-height: 20px; color: var(--muted-foreground); }
+
+/* ---------- os popups no mapa: o do posicionamento, o do veículo, o card Parada e o da parada da rota ---------- */
+.t06 .t06-pp-tit { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.t06 .t06-meia { color: var(--muted-foreground); }
+.t06 .t06-etq { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--surface-muted); border: 1px solid var(--border); color: var(--muted-foreground); font-size: 12px; font-weight: 500; }
+.t06 .t06-etq.ok { background: var(--success-bg); border-color: var(--success-brd); color: var(--success-fg); }
+.t06 .t06-etq.erro { background: var(--destructive-bg); border-color: var(--destructive-brd); color: var(--destructive-fg); }
+.t06 .t06-num-parada { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: var(--radius-full); border: 2px solid var(--muted-foreground); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* a parada que o veículo já visitou, no desfecho (a mesma da parada no mapa) */
+.t06 .t06-num-parada.ok { background: var(--success); border-color: var(--success); color: var(--primary-foreground); }
+.t06 .t06-num-parada.erro { background: var(--destructive); border-color: var(--destructive); color: var(--primary-foreground); }
+
+/* ---------- as peças no SVG do mapa ---------- */
+.t06 .t06-anel { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+.t06 .t06-anel.on { opacity: 1; transition-duration: var(--dur-base); }
+/* o trecho que falta fica a 40% na própria peça (Realizado apagado, 01/12), por cima de uma base opaca */
+.t06 .t06-alvo-mapa { cursor: pointer; outline: none; }
+.t06 .t06-alvo-mapa:focus-visible .t06-alvo { stroke: var(--primary); stroke-width: 2; }
+/* o veículo tem o anel do foco por cima do desenho (o alvo dele fica embaixo do veículo); o código sobe pra dar lugar */
+.t06 .t06-foco { display: none; fill: none; stroke: var(--primary); stroke-width: 2; }
+.t06 .t06-alvo-mapa:focus-visible .t06-foco { display: inline; }
+.t06 .t06-alvo-mapa:focus-visible .t06-nome:not(.alto) { transform: translateY(calc(-1 * var(--space-2))); }
+.t06 .t06-rodela { transition: transform var(--dur-fast) var(--ease); }
+@media (hover: hover) { .t06 .t06-alvo-mapa:hover .t06-rodela { transform: scale(1.25); } }
+@media (pointer: coarse) { .t06 .t06-alvo { r: 22px; } }
+
+/* ---------- as listas presas nos campos ---------- */
+.t06-pop-lista .t06-lista { display: flex; flex-direction: column; gap: 2px; position: relative; margin-right: calc(-1 * var(--space-2)); max-height: 424px; }
+.t06-pop-lista .t06-lista.duas { height: 424px; }
+/* o cabeçalho do popup do ponto e do veículo (01/12): o ativo inteiro, com o código em destaque e o resto no secundário
+   (--text-meta, apagado), nos 288; se um dia não couber, corta com reticências, e o rótulo do popup diz qual é */
+.t06-cab-ativo { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t06-cab-ativo b { font-weight: 600; }
+.t06-cab-ativo small { font: var(--text-meta); color: var(--muted-foreground); }
+/* o ativo inteiro na lista (P3, 01/12): onde não cabe numa linha, quebra antes do modelo e a opção cresce, sem cortar */
+.t06-lista .opt.t06-opt-ativo { height: auto; min-height: 36px; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.t06-lista .opt.t06-opt-ativo > span:first-child { white-space: normal; line-height: 20px; }
+
+/* ---------- abaixo de 1024: o mapa em cima e o painel numa folha de baixo (responsivo.md, C-227) ---------- */
+/* a folha de baixo é a do celular (folha 17, como o painel do Ao vivo): alça, as seções uma embaixo da outra, rola por dentro.
+   A altura dela vai pra --t06-folha, e o que fica no pé do mapa (Rotas no mapa, a marca do Google) sobe junto */
+.t06.t06-compacto .t06-conteudo, .tela.dmob .t06 .t06-conteudo { position: relative; flex-direction: column; padding: 0; gap: 0; }
+/* a tela cheia também aqui: o mapa e a folha do painel ocupam a janela (a regra do celular, acima, perderia pra ela) */
+.t06.t06-compacto .t06-conteudo.cheia, .tela.dmob .t06 .t06-conteudo.cheia { position: fixed; inset: 0; z-index: 90; }
+/* o mapa vai até a borda de cima da folha (e passa 16 por baixo do canto redondo dela): o enquadre conta só o que se vê */
+.t06.t06-compacto .t06-mapa { flex: none; height: calc(100% - var(--t06-folha, 0px) + 16px); }
+.t06 .t06-folha { z-index: 20; }
+.t06 .t06-alca { flex: 0 0 auto; position: relative; width: 100%; height: 24px; padding: 0; border: 0; background: transparent; align-items: center; cursor: grab; touch-action: none; }
+.t06 .t06-alca > i { display: block; }
+@media (pointer: coarse) { .t06 .t06-alca::after { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; } }
+.t06 .t06-folha-corpo { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.t06 .t06-folha-corpo.sem-uc .sx { min-height: 240px; }
+.t06.t06-compacto .t06-player { left: var(--space-3); top: var(--space-3); }
+.t06 .t06-coluna-mapa { position: absolute; right: var(--space-3); top: var(--space-3); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+/* na coluna o botão vai no fluxo: sem o lugar da borda (o Tela cheia leva a t06-cheia, que no computador o põe no canto) */
+.t06 .t06-coluna-mapa .bt-mapa { position: relative; inset: auto; }
+.t06 .t06-coluna-bts { display: flex; flex-direction: column; gap: var(--space-2); }
+/* mapa baixo (celular deitado): Camadas e Tela cheia ficam ao lado do zoom, não embaixo */
+.t06 .t06-curto .t06-coluna-mapa { flex-direction: row-reverse; align-items: flex-start; }
+.t06 .t06-coluna-abaixo .t06-coluna-mapa { top: 68px; }
+.t06.t06-compacto .t06-mapa .mapa-atribuicao { bottom: 22px; }
+.t06.t06-compacto .t06-aviso { top: calc(50% - 8px); transform: translate(-50%, -50%); max-width: calc(100% - 124px); }
+.t06.t06-compacto .t06-legenda { display: none; }
+/* com a folha alta, o mapa quase todo fica embaixo dela: o aviso espera ela baixar */
+.t06 .t06-mapa:has(~ .t06-folha.alta) .t06-aviso { display: none; }
+@media (min-width: 768px) {
+  .t06.t06-compacto .t06-player { left: var(--space-4); top: var(--space-4); }
+  .t06 .t06-coluna-mapa { right: var(--space-4); top: var(--space-4); }
+}
+
+/* o que sobe como folha (Camadas, o popup e o card, o Editar período, a lista e o calendário dos campos): a folha mora
+   fora da tela (no #tela), por isso o conteúdo leva a raiz .t06 de novo */
+.t06-folha-camadas .t06-legenda.na-folha { position: static; flex-direction: column; align-items: stretch; gap: 2px; min-height: 0; height: auto; padding: var(--space-2) 0 0; background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; white-space: normal; max-width: none; overflow: visible; }
+.t06-folha-camadas .t06-legenda.na-folha .t06-legenda-faixas { flex-wrap: wrap; row-gap: var(--space-2); column-gap: var(--space-4); }
+.t06-folha-camadas .sw { border: 0; padding: 0; }
+.t06-folha-edicao .t06-edicao-folha { display: flex; flex-direction: column; gap: 14px; padding-bottom: var(--space-2); }
+.t06-folha-campo .t06-folha-lista { display: flex; flex-direction: column; gap: var(--space-2); }
+.t06-folha-campo .t06-busca-folha { width: 100%; }
+.t06-folha-campo .t06-lista-na-folha { width: 100%; box-shadow: none; }
+.t06-folha-campo .t06-lista-na-folha .t06-lista { max-height: none; height: auto; }
+/* o calendário do período na folha se arruma sozinho pela largura (ds/extras.css, .cal-periodo, 01/12) */

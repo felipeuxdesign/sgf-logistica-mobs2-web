@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.DS_Store
+Claude outputs/
+06-prototipo/app/testes/resultados/
+*.log
+.entrega/

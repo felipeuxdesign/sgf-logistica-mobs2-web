@@ -1,0 +1,105 @@
+<!-- @dsCard group="Camadas" height=600 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Folha de baixo</title>
+</head>
+<body>
+<div id="tela" style="position: relative; width: 390px; max-width: 100%; height: 100vh; margin: 0 auto; overflow: hidden; transform: translateZ(0); background: var(--background); border-left: 1px solid var(--border); border-right: 1px solid var(--border); box-sizing: border-box;"><div id="raiz"></div></div>
+<script>
+(function () {
+  // o #tela é a raiz da tela, como no App.jsx (src/App.jsx:68): as camadas vão pra ele, e aqui ele tem a largura de um celular
+  var e = React.createElement;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var F = M2.formatos;
+  var LOG = M2.mock.log;
+  var VOLUME = M2.mock.volume;
+  var USUARIOS = {};
+  M2.mock.base.usuarios.forEach(function (u) { USUARIOS[u.id] = u; });
+  var PESSOAS = {};
+  M2.mock.base.pessoas.forEach(function (p) { PESSOAS[p.matricula] = p; });
+  var PADRAO = { ini: LOG.periodo_padrao.inicio, fim: LOG.periodo_padrao.fim };
+
+  // os recortes do Log de alterações no celular: a UC fica na barra; o resto vai pra folha Filtros (T13.jsx:146-151)
+  function opcoesUsuario() {
+    var todas = LOG.alteracoes.concat(VOLUME.alteracoes_a_mais || []);
+    var ids = [];
+    todas.forEach(function (a) { var d = a.data_hora.slice(0, 10); if (d >= PADRAO.ini && d <= PADRAO.fim && ids.indexOf(a.usuario) < 0) ids.push(a.usuario); });
+    var web = ids.filter(function (i) { return USUARIOS[i]; }).sort(function (a, b) { return USUARIOS[a].nome.localeCompare(USUARIOS[b].nome); });
+    var app = ids.filter(function (i) { return !USUARIOS[i]; }).sort();
+    return web.concat(app).map(function (i) { return { valor: i, rotulo: USUARIOS[i] ? USUARIOS[i].nome : i + ' - ' + ((PESSOAS[i] || {}).nome || ''), tabular: !USUARIOS[i] }; });
+  }
+  var FILTROS = [
+    { id: 'periodo', rotulo: 'Período', tipo: 'periodo', padrao: PADRAO, limiteDias: LOG.periodo_padrao.limite_dias },
+    { id: 'modulo', rotulo: 'Módulo', tipo: 'multipla', opcoes: LOG.modulos.map(function (m) { return { valor: m.id, rotulo: m.nome }; }) },
+    { id: 'acao', rotulo: 'Ação', tipo: 'multipla', todos: 'Todas', opcoes: LOG.acoes.map(function (a) { return { valor: a.id, rotulo: a.nome }; }) },
+    { id: 'usuario', rotulo: 'Usuário', tipo: 'multipla', opcoes: opcoesUsuario(), buscaPlaceholder: 'Buscar nome ou matrícula' }
+  ];
+
+  // o que o campo mostra, como textoDoValor (src/ds/Filtros.jsx:42-56) faz pro período e pra múltipla
+  function textoDoValor(f, v) {
+    if (f.tipo === 'periodo') return v ? F.periodo(v.ini, v.fim) : null;
+    var arr = v || [];
+    if (!arr.length) return null;
+    if (arr.length === 1) { var o = f.opcoes.find(function (x) { return x.valor === arr[0]; }); return o ? o.rotulo : String(arr[0]); }
+    return arr.length + ' selecionados';
+  }
+  var vazioDe = function (f) { return f.tipo === 'multipla' ? [] : null; };
+  var mudou = function (f, v) { return JSON.stringify(v == null ? vazioDe(f) : v) !== JSON.stringify(f.padrao == null ? vazioDe(f) : f.padrao); };
+
+  // a folha Filtros, como src/ds/Filtros.jsx:370-406: o rascunho só filtra no Aplicar
+  function FolhaFiltros(p) {
+    var r = useState(p.valores); var rascunho = r[0]; var setRascunho = r[1];
+    var c = useState(null); var campo = c[0]; var setCampo = c[1];
+    useEffect(function () { if (p.aberta) setRascunho(p.valores); }, [p.aberta]);
+    var muda = function (id, v) { setRascunho(function (o) { var n = Object.assign({}, o); n[id] = v; return n; }); };
+    var fBase = campo ? FILTROS.find(function (f) { return f.id === campo; }) : null;
+    var fAtual = fBase ? Object.assign({}, fBase, { valor: rascunho[campo] }) : null;
+    return e(M2.FolhaDeBaixo, {
+      aberta: p.aberta, aoFechar: p.aoFechar, titulo: fAtual ? fAtual.rotulo : 'Filtros', voltar: fAtual ? function () { setCampo(null); } : null,
+      rodape: e(React.Fragment, null,
+        e('button', { type: 'button', className: 'bt g', onClick: function () {
+          if (fAtual) muda(fAtual.id, vazioDe(fAtual)); else FILTROS.forEach(function (f) { muda(f.id, f.padrao != null ? f.padrao : vazioDe(f)); });
+        } }, fAtual ? 'Limpar' : 'Limpar tudo'),
+        e('button', { type: 'button', className: 'bt p', onClick: function () { p.aoAplicar(rascunho); p.aoFechar(); } }, 'Aplicar'))
+    },
+      fAtual
+        ? e(M2.ConteudoDoFiltro, { f: fAtual, aoMudar: muda, aoFechar: function () { setCampo(null); } })
+        : e('div', { className: 'mfb' }, FILTROS.map(function (f) {
+          var txt = textoDoValor(f, rascunho[f.id]);
+          return e('div', { className: 'f', key: f.id },
+            e('span', { className: 'fh' }, f.rotulo),
+            e('button', { type: 'button', className: 'in in-bt' + (txt ? ' on' : ''), onClick: function () { setCampo(f.id); } },
+              f.tipo === 'periodo' ? e(Icone, { de: I.Calendar }) : null,
+              txt ? e('span', null, txt) : e('span', { className: 'pl' }, f.todos || 'Todos'),
+              e(Icone, { de: I.ChevronDown })));
+        }))
+    );
+  }
+
+  function Vitrine() {
+    var v = useState({ periodo: PADRAO, modulo: [], acao: [], usuario: [] }); var valores = v[0]; var setValores = v[1];
+    var s = useState(true); var aberta = s[0]; var setAberta = s[1];
+    var n = FILTROS.filter(function (f) { return mudou(f, valores[f.id]); }).length;
+    return e('div', { style: { display: 'flex', flexDirection: 'column' } },
+      e('div', { className: 'mtb', role: 'toolbar', 'aria-label': 'Filtros do Log de alterações' },
+        e('div', { className: 'row' },
+          e('button', { type: 'button', className: 'chip mfl lead' + (n ? ' on' : ''), onClick: function () { setAberta(true); }, 'aria-label': n ? 'Filtros, ' + n + ' mudados' : 'Filtros' },
+            e(Icone, { de: I.ListFilter, t: 14, tamanho: 16 }), 'Filtros', n ? e('span', { className: 'badge' }, n) : null))),
+      e('div', { style: { padding: 'var(--space-4)', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' } },
+        e('span', { className: 'gt' }, 'Folha de baixo'),
+        e('span', { className: 'gd' }, 'No celular, os filtros da barra abrem numa folha. Toque num recorte pra descer um nível; o voltar sobe.')),
+      e(FolhaFiltros, { aberta: aberta, aoFechar: function () { setAberta(false); }, valores: valores, aoAplicar: setValores })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

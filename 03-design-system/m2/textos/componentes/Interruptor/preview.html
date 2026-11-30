@@ -1,0 +1,66 @@
+<!-- @dsCard group="Campos" height=360 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Interruptor</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var P = M2.mock.parametros;
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  // a linha como as telas montam (T04 modais.jsx:237, T01 Passo3.jsx:108): .ysr com o nome e a linha de baixo, e a chave no fim
+  function Linha(props) {
+    return h('div', { className: 'ysr' },
+      h('span', { className: 'yst', style: props.apagada ? { color: 'var(--subtle-foreground)' } : undefined },
+        h('span', null, props.rotulo), h('small', { className: 'hl' }, props.sub)),
+      h(M2.Interruptor, { ligado: props.ligado, aoMudar: props.aoMudar, rotulo: props.rotulo, desligado: props.desligado, dica: props.dica }));
+  }
+
+  function Vitrine() {
+    var a = useState(true); var foto = a[0], setFoto = a[1];
+    var b = useState(false); var cliente = b[0], setCliente = b[1];
+    var c = useState(true); var ativo = c[0], setAtivo = c[1];
+    var d = useState(true); var email = d[0], setEmail = d[1];
+    var nada = function () {};
+    return h('div', { style: { padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--space-6) var(--space-5)', alignItems: 'start' } },
+      h(Exemplo, { legenda: 'Ligado e desligado, nas linhas do Novo motivo (o modal salva no botão dele)' },
+        h('div', { className: 'ysw' },
+          h(Linha, { rotulo: 'Exigir foto da situação', sub: 'O app só fecha a não-entrega com a foto.', ligado: foto, aoMudar: setFoto }),
+          h(Linha, { rotulo: 'Motivo do cliente', sub: 'Conta à parte no relatório de entregas, sem pesar no funcionário.', ligado: cliente, aoMudar: setCliente }),
+          h(Linha, { rotulo: 'Ativo no app', sub: 'Desligado, some da lista no próximo sincronismo.', ligado: ativo, aoMudar: setAtivo }))),
+      h(Exemplo, { legenda: 'Desligado: o canal que a conta ainda não tem (Nova área, passo 3)' },
+        h('div', { className: 'ysw' },
+          h(Linha, { rotulo: 'WhatsApp', sub: 'Ainda não ativado na conta. Os alertas saem por e-mail.', ligado: false, desligado: true, apagada: true, aoMudar: nada }),
+          h(Linha, { rotulo: 'E-mail', sub: 'Remetente ' + P.notificacoes.canais.email.remetente, ligado: email, aoMudar: setEmail }))),
+      h(Exemplo, { legenda: 'Desligado com a dica: a camada que fica pra próxima versão' },
+        // a linha do cartão Camadas do mapa (ControlesDoMapa.jsx:18): label.camadas-mapa-linha, o nome e a chave à direita
+        h('div', { style: { width: 224 } },
+          h('label', { className: 'camadas-mapa-linha' },
+            h('span', null, 'Trânsito'),
+            h(M2.Interruptor, { ligado: false, rotulo: 'Trânsito', desligado: true, dica: 'Disponível na próxima versão', aoMudar: nada })))),
+      h(Exemplo, { legenda: 'Os quatro desenhos, lado a lado' },
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-5)' } },
+          h(M2.Interruptor, { ligado: false, rotulo: 'Desligado', aoMudar: nada }),
+          h(M2.Interruptor, { ligado: true, rotulo: 'Ligado', aoMudar: nada }),
+          h(M2.Interruptor, { ligado: false, rotulo: 'Apagado', desligado: true, aoMudar: nada }),
+          h(M2.Interruptor, { ligado: true, rotulo: 'Apagado e ligado', desligado: true, aoMudar: nada })))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

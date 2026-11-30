@@ -1,0 +1,395 @@
+{
+ "_sobre": "As escalas da Programação do dia, por dia: 17/09 publicado (T03-00, e o fundo do T03-04 ao T03-07), 18/09 como a véspera gerou, com as pendências (T03-01 e T03-03), resolvido (T03-02 e T03-08) e com o veículo trocado (T03-09), e 21/09 ainda sem escala (T03-10). Tem também o que se faz nos modais: a resolução da R-031, a troca de veículo da R-014, a escala em execução só pra leitura, a escala avulsa e a importação de programacao-18-09.xlsx com o resultado de cada linha. A rota de cada escala está em rotas.json; pessoa e ativo, em base.json; a execução da escala publicada, em viagens.json, com o mesmo id.",
+ "_notas": [
+  "Achados e decisões: _notas/rotas-programacao.md.",
+  "Id da escala é dia/rota, como o da viagem: a escala publicada e a viagem dela têm o mesmo id. Escala de dia já publicado (17/09) não guarda status: o campo viagem aponta pra viagem, e o status vem dela, em viagens.json (uma fonte só). Dia ainda não publicado (18/09) guarda o status na escala.",
+  "inicio, fim, qtd_locais, km_previsto e custo_previsto.original são os da rota quando a escala foi gerada; mudança na rota vale da próxima escala em diante (T02-06).",
+  "custo_previsto.ajustado fica null até trocar o veículo; com valor, a linha mostra o ajustado e o original embaixo (T03-09).",
+  "Origem: rota_fixa (na véspera), dia_unico (ao salvar a rota), importada (planilha) ou avulsa.",
+  "O que a tela conta não está gravado: escalas por UO, escalas nos aparelhos, pendências na barra, motoristas e auxiliares da confirmação, válidas e com erro, livres às 13:00."
+ ],
+ "geracao_na_vespera": "18:00",
+ "dias": {
+  "2026-09-17": {
+   "gerado_em": "2026-09-16T18:00",
+   "publicacao": {
+    "em": "2026-09-16T18:36",
+    "por": "thacyo-lima"
+   },
+   "escalas": [
+    {
+     "id": "2026-09-17/R-014",
+     "rota": "R-014",
+     "origem": "rota_fixa",
+     "inicio": "06:00",
+     "fim": "12:40",
+     "qtd_locais": 10,
+     "veiculo": "V-014",
+     "motorista": "20418",
+     "auxiliar": "30112",
+     "km_previsto": 142.0,
+     "custo_previsto": {
+      "original": 411.8,
+      "ajustado": null
+     },
+     "viagem": "2026-09-17/R-014",
+     "observacao": null
+    },
+    {
+     "id": "2026-09-17/R-031",
+     "rota": "R-031",
+     "origem": "rota_fixa",
+     "inicio": "12:00",
+     "fim": "18:40",
+     "qtd_locais": 14,
+     "veiculo": "V-031",
+     "motorista": "20433",
+     "auxiliar": "30137",
+     "km_previsto": 187.0,
+     "custo_previsto": {
+      "original": 645.15,
+      "ajustado": null
+     },
+     "viagem": "2026-09-17/R-031",
+     "observacao": null
+    },
+    {
+     "id": "2026-09-17/R-008",
+     "rota": "R-008",
+     "origem": "rota_fixa",
+     "inicio": "06:00",
+     "fim": "12:40",
+     "qtd_locais": 9,
+     "veiculo": "V-008",
+     "motorista": "20445",
+     "auxiliar": "30148",
+     "km_previsto": 64.0,
+     "custo_previsto": {
+      "original": 185.6,
+      "ajustado": null
+     },
+     "viagem": "2026-09-17/R-008",
+     "observacao": null,
+     "_notas": "Gerada sem auxiliar; o 30148 entrou em 16/09 às 18:21, antes da publicação (Log). A rota foi inativada às 09:12 de hoje e esta escala segue até o fim."
+    },
+    {
+     "id": "2026-09-17/R-022",
+     "rota": "R-022",
+     "origem": "rota_fixa",
+     "inicio": "06:00",
+     "fim": "12:40",
+     "qtd_locais": 12,
+     "veiculo": "V-022",
+     "motorista": "20427",
+     "auxiliar": "30163",
+     "km_previsto": 96.0,
+     "custo_previsto": {
+      "original": 225.6,
+      "ajustado": null
+     },
+     "viagem": "2026-09-17/R-022",
+     "observacao": null,
+     "_notas": "Publicada com o auxiliar 30125; a troca pro 30163 foi pelo app às 05:54, no pátio do CD Contagem (Log e viagem). A Programação mostra a equipe de agora."
+    }
+   ]
+  },
+  "2026-09-18": {
+   "gerado_em": "2026-09-17T18:00",
+   "publicacao": null,
+   "_notas": "Como a véspera gerou (T03-01, às 18:10 de 17/09): a R-031 sem veículo e o 20418 na R-014 e na R-031. A resolução e a troca de veículo estão em edicoes; a R-008 não entra porque foi inativada às 09:12, antes da geração.",
+   "escalas": [
+    {
+     "id": "2026-09-18/R-014",
+     "rota": "R-014",
+     "origem": "rota_fixa",
+     "inicio": "06:00",
+     "fim": "12:40",
+     "qtd_locais": 10,
+     "veiculo": "V-014",
+     "motorista": "20418",
+     "auxiliar": "30112",
+     "km_previsto": 142.0,
+     "custo_previsto": {
+      "original": 411.8,
+      "ajustado": null
+     },
+     "status": "nao_iniciada",
+     "observacao": null
+    },
+    {
+     "id": "2026-09-18/R-031",
+     "rota": "R-031",
+     "origem": "rota_fixa",
+     "inicio": "12:00",
+     "fim": "18:40",
+     "qtd_locais": 14,
+     "veiculo": null,
+     "motorista": "20418",
+     "auxiliar": "30137",
+     "km_previsto": 187.0,
+     "custo_previsto": {
+      "original": 645.15,
+      "ajustado": null
+     },
+     "status": "nao_iniciada",
+     "observacao": null
+    },
+    {
+     "id": "2026-09-18/R-022",
+     "rota": "R-022",
+     "origem": "rota_fixa",
+     "inicio": "06:00",
+     "fim": "12:40",
+     "qtd_locais": 12,
+     "veiculo": "V-022",
+     "motorista": "20427",
+     "auxiliar": "30125",
+     "km_previsto": 96.0,
+     "custo_previsto": {
+      "original": 225.6,
+      "ajustado": null
+     },
+     "status": "nao_iniciada",
+     "observacao": null
+    }
+   ],
+   "pendencias": [
+    {
+     "tipo": "sem_veiculo",
+     "escala": "2026-09-18/R-031"
+    },
+    {
+     "tipo": "conflito",
+     "campo": "motorista",
+     "pessoa": "20418",
+     "escalas": [
+      "2026-09-18/R-014",
+      "2026-09-18/R-031"
+     ],
+     "faixa": [
+      "12:00",
+      "12:40"
+     ]
+    }
+   ]
+  },
+  "2026-09-21": {
+   "gerado_em": null,
+   "geracao_prevista": "2026-09-20T18:00",
+   "publicacao": null,
+   "escalas": []
+  }
+ },
+ "edicoes": [
+  {
+   "id": "resolver-r031-18-09",
+   "momentos": [
+    "T03-03",
+    "T03-02"
+   ],
+   "escala": "2026-09-18/R-031",
+   "descricao": "No T03-03 a R-031 de 18/09 está aberta com o V-057 já escolhido no campo e o 20418 em conflito com a R-014 (das 06:00 às 12:40; as duas se cruzam das 12:00 às 12:40): o erro fica no campo e o Salvar bloqueia. Com o 20433 no lugar e salvo, o dia fica pronto e o Publicar o dia abre a confirmação (T03-02).",
+   "formulario_t03_03": {
+    "inicio": "12:00",
+    "veiculo": "V-057",
+    "motorista": "20418",
+    "auxiliar": "30137",
+    "observacao": null,
+    "erro": {
+     "campo": "motorista",
+     "conflito_com": "2026-09-18/R-014"
+    }
+   },
+   "salvo": {
+    "veiculo": "V-057",
+    "motorista": "20433"
+   }
+  },
+  {
+   "id": "trocar-veiculo-r014-18-09",
+   "momentos": [
+    "T03-08",
+    "T03-09"
+   ],
+   "escala": "2026-09-18/R-014",
+   "descricao": "Com o 18/09 pronto, o V-014 vai pra revisão e a R-014 troca pro V-019 (VUC 3/4 · 2018). O custo recalcula pela linha do ativo novo (D-18) e o original fica guardado; salvo, a linha mostra os dois (T03-09), a troca vai pro Log e o dia segue pronto pra publicar.",
+   "formulario_t03_08": {
+    "inicio": "06:00",
+    "veiculo": "V-019",
+    "motorista": "20418",
+    "auxiliar": "30112",
+    "observacao": "V-014 na revisão dos 185 mil km",
+    "custo": {
+     "original": {
+      "valor": 411.8,
+      "km": 142.0,
+      "custo_km": 2.9,
+      "linha_de_parametros": "vuc-3-4-2022-urbana"
+     },
+     "ajustado": {
+      "valor": 461.5,
+      "km": 142.0,
+      "custo_km": 3.25,
+      "linha_de_parametros": "vuc-3-4-2018-urbana"
+     }
+    }
+   },
+   "salvo": {
+    "veiculo": "V-019",
+    "custo_previsto": {
+     "original": 411.8,
+     "ajustado": 461.5
+    },
+    "observacao": "V-014 na revisão dos 185 mil km"
+   },
+   "_notas": "custo_km é o da linha de Parâmetros usada no cálculo: a base do VUC 3/4 (vuc-3-4-2022-urbana) no original, a do VUC 3/4 · 2018 (vuc-3-4-2018-urbana) no ajustado, que é a do V-019. A tela escreve o modelo e o ano da linha e calcula a diferença (+R$ 49,70)."
+  }
+ ],
+ "publicar_18_09": {
+  "momento": "T03-02",
+  "depois_de": "resolver-r031-18-09",
+  "data": "2026-09-18",
+  "publicacao": {
+   "em": null,
+   "por": "thacyo-lima"
+  },
+  "_notas": "A confirmação conta 3 escalas, 3 motoristas e 3 auxiliares a partir das escalas de 18/09 com a R-031 resolvida. Quando publica não está no desenho: em fica null."
+ },
+ "so_leitura": {
+  "momento": "T03-04",
+  "escala": "2026-09-17/R-014",
+  "descricao": "Escala que já saiu abre só pra leitura: a troca de veículo, funcionário ou auxiliar é pelo app (D-20) e fica no Log da viagem. A R-014 saiu da UO às 06:42.",
+  "em_execucao_desde": {
+   "viagem": "2026-09-17/R-014",
+   "campo": "realizado.saida_uo"
+  }
+ },
+ "escala_avulsa": {
+  "momento": "T03-05",
+  "descricao": "Escala avulsa na toolbar, com o select do veículo aberto: só o tipo previsto na rota (VUC 3/4) e quem está livre às 13:00.",
+  "origem": "avulsa",
+  "formulario": {
+   "rota": "R-014",
+   "data": "2026-09-17",
+   "inicio": "13:00",
+   "fim": "19:40",
+   "veiculo": null,
+   "motorista": null,
+   "auxiliar": null,
+   "observacao": null
+  },
+  "veiculos": [
+   {
+    "ativo": "V-017",
+    "situacao": "livre_no_dia"
+   },
+   {
+    "ativo": "V-019",
+    "situacao": "livre_no_dia"
+   },
+   {
+    "ativo": "V-014",
+    "situacao": "livre_depois",
+    "a_partir_de": "12:40",
+    "escala": "2026-09-17/R-014"
+   },
+   {
+    "ativo": "V-008",
+    "situacao": "ocupado",
+    "ate": "12:40",
+    "escala": "2026-09-17/R-008"
+   }
+  ],
+  "_notas": "fim = início + a duração da rota (06:00 a 12:40). A situação de cada veículo é a do quadro; o V-008 fica ocupado mesmo acabando às 12:40 (ver as notas)."
+ },
+ "importacao": {
+  "momentos": [
+   "T03-06",
+   "T03-07"
+  ],
+  "data": "2026-09-18",
+  "colunas": [
+   "rota",
+   "inicio",
+   "veiculo_placa",
+   "motorista",
+   "auxiliar"
+  ],
+  "envio": {
+   "momento": "T03-06",
+   "arquivo": null,
+   "_notas": "Nenhum arquivo escolhido: o Validar planilha fica bloqueado. A data vale pra planilha inteira."
+  },
+  "planilha": {
+   "momento": "T03-07",
+   "arquivo": "programacao-18-09.xlsx",
+   "_notas": "linha é a da planilha (a 1 é o cabeçalho). O veículo vem pela placa no arquivo e o mock guarda o código do ativo. Linha com erro não entra; veículo de outro tipo se troca ali mesmo, com a lista só do tipo previsto (troca_por, da folha 14); o resto se corrige na planilha. As válidas entram com origem importada.",
+   "linhas": [
+    {
+     "linha": 2,
+     "rota": "R-014",
+     "inicio": "06:00",
+     "veiculo": "V-014",
+     "motorista": "20418",
+     "auxiliar": "30112",
+     "resultado": "valida"
+    },
+    {
+     "linha": 3,
+     "rota": "R-022",
+     "inicio": "06:00",
+     "veiculo": "V-019",
+     "motorista": "20427",
+     "auxiliar": null,
+     "resultado": "erro",
+     "motivo": "veiculo_de_outro_tipo",
+     "corrigivel_na_tela": true,
+     "troca_por": [
+      "V-022",
+      "V-055"
+     ]
+    },
+    {
+     "linha": 4,
+     "rota": "R-031",
+     "inicio": "12:00",
+     "veiculo": "V-057",
+     "motorista": "20433",
+     "auxiliar": "30137",
+     "resultado": "valida"
+    },
+    {
+     "linha": 5,
+     "rota": "R-008",
+     "inicio": "06:00",
+     "veiculo": "V-008",
+     "motorista": "20445",
+     "auxiliar": "30148",
+     "resultado": "erro",
+     "motivo": "rota_inativa"
+    },
+    {
+     "linha": 6,
+     "rota": "R-099",
+     "inicio": "07:30",
+     "veiculo": "V-017",
+     "motorista": "20491",
+     "auxiliar": null,
+     "resultado": "erro",
+     "motivo": "rota_nao_existe"
+    },
+    {
+     "linha": 7,
+     "rota": "R-022",
+     "inicio": "13:00",
+     "veiculo": "V-055",
+     "motorista": "20427",
+     "auxiliar": null,
+     "resultado": "erro",
+     "motivo": "motorista_repetido",
+     "linha_ref": 3
+    }
+   ]
+  }
+ }
+}

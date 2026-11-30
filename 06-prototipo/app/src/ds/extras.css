@@ -1,0 +1,415 @@
+/* O que as peças de React pedem a mais que o CSS dos quadros (pecas.css): o chip como grupo, o medidor da barra,
+   o calendário com botões, as raízes das camadas. Medidas das folhas 07, 08 e 09; cores e tempos, os tokens. */
+
+/* o chip é um grupo: o rótulo abre e o X esvazia (C-155); a área de toque do rótulo vai até a borda do chip */
+.chip { position: relative; }
+.chip-rot { display: inline-flex; align-items: center; gap: 6px; height: 100%; margin: 0 0 0 -12px; padding: 0 0 0 12px; border: 0; background: transparent; color: inherit; font: inherit; white-space: nowrap; min-width: 0; }
+.chip:not(.on) .chip-rot { margin-right: -10px; padding-right: 10px; }
+.chip-rot b { font-weight: 500; margin-left: -2px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.chip-x { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin: 0 -10px 0 0; padding: 0 10px 0 0; box-sizing: content-box; border: 0; background: transparent; color: inherit; }
+.chip.on .chip-x .i14 { color: inherit; }
+.chip:has(.chip-rot:focus-visible), .chip:has(.chip-x:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.chip-rot:focus-visible, .chip-x:focus-visible { outline: none; }
+.chip.off .chip-rot { cursor: default; }
+.chip-uc { flex: 0 1 auto; max-width: min(280px, 100%); }
+/* com o nome inteiro (Unidade de controle: …), o chip não tem o teto de 280: a barra só deixa o nome inteiro quando ele cabe (P14) */
+.chip-uc.inteiro { max-width: 100%; }
+/* a sigla da UC e da UO (P14): sem o sublinhado do navegador; o nome inteiro vem na dica e pro leitor de tela */
+abbr.sigla { text-decoration: none; }
+.ytb .chip-uc.on { min-width: 144px; }
+.mtb .chip-uc { height: 40px; }
+.chip-uc .chip-rot { overflow: hidden; }
+/* no toque, o X cresce pro alvo de 44 sem mudar o desenho: a área de toque passa da caixa, pro lado livre */
+.chip-x { position: relative; }
+@media (pointer: coarse) { .chip-x::after { content: ""; position: absolute; top: -15px; bottom: -15px; left: -10px; right: -10px; } }
+
+/* a folga no fim dos chips: o lugar do Limpar, que a barra não tem (C-143 revista); o valor escolhido cresce nela, e ela
+   cede antes de tudo. O encolhimento pesa a base vezes o fator: com o fator de 100000, a parte da UC e da busca fica abaixo
+   da menor fração que a tela desenha (1/64 de pixel), e elas só encolhem depois de a folga zerar */
+.ylugar { flex: 0 100000 68.75px; min-width: 0; }
+/* duas linhas, com a busca inteira em cima, como no celular (folha 16) */
+.ytb.duas { flex-wrap: wrap; height: auto; row-gap: var(--space-2); padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.ytb.duas > .search { flex: 1 0 100% !important; }
+/* o medidor da barra: as peças na forma como a tela abre, fora da vista */
+.ytb-medidor { position: absolute; left: -9999px; top: 0; visibility: hidden; pointer-events: none; display: flex; gap: var(--space-2); white-space: nowrap; }
+.ytb-medidor > span { display: inline-flex; }
+.ytb { position: relative; }
+
+/* o campo do Mais filtros como grupo: o rótulo abre a lista, o X esvazia */
+.in-campo { cursor: pointer; }
+/* o recorte com valor no Mais filtros e na folha de Filtros do celular fica como o chip com valor da barra: é o mesmo
+   filtro, nos dois lugares */
+.mfb .in.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.mfb .in.on .i16, .mfb .in.on .fx { color: var(--primary); }
+@media (hover: hover) {
+  .mfb .in.on:hover { border-color: var(--primary-hover); color: var(--primary-hover); }
+  .mfb .in.on:hover .i16, .mfb .in.on:hover .fx { color: var(--primary-hover); }
+}
+.in-rot { flex: 1; min-width: 0; display: flex; align-items: center; height: 100%; margin: 0 0 0 -10px; padding: 0 0 0 10px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; }
+.in-rot > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* o calendário com botões (folha 07) */
+.cal .d { border: 0; font-family: inherit; padding: 0; cursor: pointer; }
+.cal .d:not(.s):not(.r):not(.rs):not(.re) { background: transparent; }
+.cal .d.ds { color: var(--subtle-foreground); cursor: default; text-decoration: line-through; text-decoration-color: var(--border-strong); }
+/* a seta pra frente no mês de hoje, quando o período não passa de hoje */
+.mh .nav.ds { color: var(--subtle-foreground); cursor: default; }
+@media (hover: hover) { .cal .d:not(.s):not(.rs):not(.re):not(.ds):hover { background: var(--surface-muted); } }
+.cal-atalhos { width: 160px; flex: 0 0 160px; padding: 14px 10px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px; }
+.cal-atalhos .at { border: 0; background: transparent; color: var(--foreground); font-family: inherit; text-align: left; cursor: pointer; } .cal-atalhos .at.on { background: var(--primary-soft); color: var(--primary); }
+@media (hover: hover) { .cal-atalhos .at:not(.on):hover { background: var(--surface-muted); } }
+.cal-meses { flex: 1; padding: var(--space-3) var(--space-5) 14px; display: grid; grid-template-columns: 280px; justify-content: center; }
+/* o período onde os atalhos não cabem do lado do mês (a folha de baixo do celular): os atalhos viram uma linha que
+   quebra, em cima, e o mês fica no meio. A conta é da largura da própria peça, em qualquer lugar onde ela abra */
+.cal-periodo { container-type: inline-size; }
+.cal-corpo { display: flex; }
+@container (max-width: 479px) {
+  .cal-corpo { flex-direction: column; }
+  .cal-corpo .cal-atalhos { width: auto; flex: none; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--border); padding: 0 0 var(--space-3); }
+  .cal-corpo .cal-meses { grid-template-columns: minmax(0, 280px); padding: var(--space-3) 0; }
+}
+.lk-at { border: 0; padding: 0; background: transparent; color: var(--muted-foreground); font: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+@media (hover: hover) { .lk-at:hover { color: var(--foreground); } }
+
+/* a lista: o foco do teclado sobre a opção */
+.opt { cursor: pointer; }
+/* a opção apagada não acende no mouse: o clique nela só diz o porquê (P7) */
+.opt.dis { cursor: default; } @media (hover: hover) { .opt.dis:not(.sel):hover { background: transparent; } }
+.opt.kb:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+/* o vazio da busca é frase, não opção: quebra a linha em vez de cortar, na largura da lista (03/12, C-230) */
+.opt.vazio-busca { height: auto; min-height: 36px; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.opt.vazio-busca > span:first-child { white-space: normal; }
+.pop .pb { min-height: 0; flex: 1 1 auto; }
+/* a lista do chip na largura do que ela tem (03/12, C-230): da largura do menu (224) até a do popover de filtro (340); com a
+   busca, 280, pra frase da busca caber. O Ancorado mede ao abrir, com o chip como mínimo, e trava a largura enquanto aberta */
+.pop.ajusta { width: max-content; min-width: var(--popover-list-min-w); max-width: var(--popover-filter-w); }
+.pop.ajusta:has(.pb > .search) { min-width: var(--popover-list-search-min-w); }
+/* o rodapé da múltipla só aparece com o que contar (03/12, C-230); aberta pra cima, ele guarda o lugar, pra lista não subir
+   quando a primeira caixa marca (com a lista aberta, nada muda de lugar) */
+.pf.vazio { display: none; }
+.para-cima .pf.vazio { display: flex; }
+/* numa lista com altura limitada, as linhas e a busca não encolhem: a lista rola (como a lista da Empresa) */
+.pb > .opt, .pb > .search { flex-shrink: 0; }
+/* a busca em foco tem a cara do campo em foco (a borda primary e o halo --focus-glow de 3, como o .in em foco), e não o
+   anel do teclado: no campo de texto o navegador acende o focus-visible também no clique, e a busca pareceria focada pelo
+   teclado. Vale em toda busca: a da barra, a da lista e a da folha */
+.search input:focus, .search input:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-glow); }
+
+/* as raízes das camadas */
+.modal-raiz, .painel-raiz, .folha-raiz { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+.modal-veu { position: absolute; inset: 0; background: var(--veil); pointer-events: auto; }
+.modal-lugar { position: absolute; inset: 0; pointer-events: none; }
+.modal-lugar > .md { position: absolute; pointer-events: auto; }
+.modal-lugar > .md.fs { position: fixed; }
+.md.md-sm { width: 440px; }
+.md.md-md { width: 720px; }
+.md.md-lg { width: 1040px; }
+.md.fs { position: fixed; inset: 0; width: auto; max-height: none; border-radius: 0; border: 0; }
+.md-texto { margin: 0; font: var(--text-corpo-lg); color: var(--muted-foreground); }
+.painel-lado { position: absolute; top: 0; right: 0; bottom: 0; width: 400px; max-width: 100%; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-side); pointer-events: auto; display: flex; flex-direction: column; }
+.folha-raiz .msh { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: auto; max-height: calc(100% - var(--bar-h)); display: flex; flex-direction: column; }
+.folha-raiz .shb { min-height: 0; flex: 1 1 auto; }
+
+/* com modal aberto, a página de trás não rola (P11), e a barra dela fica como estava, por baixo do véu; a lista que abre
+   por cima (a do campo do modal, que mora fora da camada dele) rola, com a barra (sem rolar, o 9º motorista ficaria de fora) */
+#tela[data-com-modal] .rola:not(.camada-raiz .rola):not(.cam-pop .rola) { overflow: hidden !important; }
+
+/* o toast: 360, no canto de baixo à direita; no celular, a 15 dos lados e 16 de baixo (folha 17) */
+.toast-pilha { position: fixed; right: var(--space-6); bottom: var(--space-6); width: 360px; height: 0; z-index: 300; }
+.toast-lugar { position: absolute; right: 0; bottom: 0; width: 100%; }
+.toast-lugar .ts { width: 100%; }
+@media (max-width: 767px) { .toast-pilha { left: 15px; right: 15px; bottom: var(--space-4); width: auto; } }
+
+/* a dica: o .tt das folhas, fora do lugar do gatilho */
+.dica { max-width: 260px; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--border); border: 1px solid var(--border-strong); color: var(--foreground); font-size: 12px; line-height: 16px; font-weight: 500; box-shadow: var(--shadow-md); pointer-events: none; }
+
+/* o menu: itens como botões */
+.mn .mi { width: 100%; border: 0; text-align: left; font-family: inherit; cursor: pointer; }
+.mn .mi:not(.hv) { background: transparent; }
+@media (hover: hover) { .mn .mi:not([aria-disabled="true"]):hover { background: var(--surface-muted); } }
+.mn .mi[aria-disabled="true"] { cursor: default; }
+.lb .li { border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; }
+.lb .li.on { color: var(--primary-soft-fg); background: var(--primary-soft); font-weight: 500; }
+
+/* o cabeçalho que ordena (folha 10): o botão sem cara de botão; a seta das colunas fora da ordem aparece com o mouse */
+.cab-ordena { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.seta-livre { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+@media (hover: hover) { .tbl th:hover .seta-livre { opacity: 1; } }
+.cab-ordena:focus-visible .seta-livre { opacity: 1; }
+
+/* o cabeçalho da tabela preso no topo da página que rola (R7 das listas, C-211): o sticky conta o respiro da área,
+   então ele sobe o respiro pra colar na borda de cima, como nos quadros rolados (T13-05, T13-08) */
+.tbl.cab-preso thead th { position: sticky; top: 0; z-index: 1; }
+.tcont > .tw .tbl.cab-preso thead th { top: calc(-1 * var(--space-5)); }
+.tela.dmob .tcont > .tw .tbl.cab-preso thead th { top: calc(-1 * var(--space-4)); }
+
+/* o campo que abre (data, escolha): um botão com a cara do .in, o texto à esquerda */
+.in-bt { width: 100%; text-align: left; font-family: inherit; cursor: pointer; }
+/* o campo de digitar dentro do .in: sem a caixa do navegador */
+.in-campo-texto { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; outline: none; }
+.in-campo-texto::placeholder { color: var(--muted-foreground); }
+/* a caixa do modal recebe o foco quando ele abre pelo mouse: sem anel (o Tab leva ao primeiro campo) */
+.md:focus, .painel-lado:focus, .msh:focus { outline: none; }
+
+/* a tabela que rola de lado dentro do cartão (tablet, C-212, P8): o cabeçalho acompanha a página por translação */
+.tw.tw-de-lado { overflow-x: auto; overflow-y: hidden; }
+.tbl.cab-acompanha thead tr { position: relative; z-index: 1; }
+
+/* as abas como botões (folha 08); a faixa rola de lado quando não cabe, sem barra desenhada; o traço da aberta é uma peça
+   só, por cima da linha de baixo, que desliza até a aba nova em --dur-base (movimento.md, Abas) */
+.tabs-com-traco { position: relative; }
+.tabs-faixa { display: flex; gap: var(--space-1); flex: 0 1 auto; min-width: 0; height: 100%; }
+.tabs-faixa > .tab, .tabs > .tab { height: 100%; border: 0; background: transparent; font-family: inherit; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+.tabs-faixa.rola { scrollbar-width: none; }
+.tabs-faixa.rola::-webkit-scrollbar { display: none; }
+.tabs-com-traco .tab.on::after { display: none; }
+.tabs-traco { position: absolute; left: 0; bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: var(--primary); pointer-events: none; }
+.tabs-traco.anda { transition: transform var(--dur-base) var(--ease); }
+/* o alternador: o fundo da marcada desliza (movimento.md, Alternador: 180) */
+.sg-desliza { position: relative; }
+.sg-desliza.com-marca > button.on { background: transparent; }
+.sg-desliza > button { position: relative; z-index: 1; }
+.sg-marca { position: absolute; left: 0; border-radius: var(--radius-xs); background: var(--primary-soft); pointer-events: none; }
+.sg-marca.anda { transition: transform var(--dur-base) var(--ease); }
+/* o interruptor: o botão desliza por transform, junto com a cor do trilho (movimento.md, Interruptor: 120) */
+.sw::after { transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.sw.on::after { left: 2px; transform: translateX(14px); }
+/* a chave desligada no claro: a bolinha no cinza-arroxeado, não no preto do texto (como a chave desligada do
+   Material, a bolinha no tom do contorno). 3,5:1 no trilho. No escuro ela fica clara no trilho escuro */
+[data-tema="claro"] .sw:not(.on):not(.ds)::after { background: var(--muted-foreground); }
+/* a opção bloqueada do segmentado (o Satélite) não acende no hover: ela explica na dica, não convida o clique (P7) */
+.sg button[aria-disabled="true"] { cursor: default; }
+/* o cartão de opção (o Uso da Nova área, a Programação e a Roteirização da Nova rota) com o mouse em cima.
+   O não escolhido acende só no fundo, no cinza do hover, como a linha das listas (a borda não muda: clareada, ela
+   pareceria branca); o escolhido fica no fundo da seleção (o lima
+   a 10% no escuro, como a .escolha.on do Configurador; o roxo-claro no claro) e não muda no hover, como a linha marcada */
+button.oc { cursor: pointer; }
+/* o campo em foco, com erro ou desligado não perde a borda pro hover: o .in:hover (muted-foreground) vem depois
+   do .in.fc no pecas.css e ganharia, e o campo em foco com o mouse em cima ficaria com a borda clara no lugar da
+   cor de ação. O hover só clareia o campo em repouso */
+/* o halo do campo em foco: --focus-glow, o lima a 22% no escuro, como o foco do campo do Configurador (o M2); o
+   primary-soft (o lima a 10%, sólido) sumiria no roxo e o campo em foco pareceria só uma linha fina. Com erro, o halo
+   segue o destructive-bg (o .in.er.fc e o .in.er:focus-visible do pecas.css ganham, por serem mais específicos) */
+.in.fc, .in:focus-visible { box-shadow: 0 0 0 3px var(--focus-glow); }
+@media (hover: hover) {
+  .in.fc:hover, .in:focus-visible:hover { border-color: var(--primary); }
+  .in.er:hover { border-color: var(--destructive); }
+  .in.ds:hover { border-color: var(--border); }
+}
+@media (hover: hover) { button.oc:not(.on):hover { background: var(--surface-muted); } }
+@media (hover: hover) { .sg button[aria-disabled="true"]:hover { background: transparent; color: var(--muted-foreground); } }
+/* a mensagem de erro do campo aparece só com opacidade, sem tremer (movimento.md, Campo · erro: 120) */
+.hl.er { transition: opacity var(--dur-fast) var(--ease); }
+@starting-style { .hl.er { opacity: 0; } }
+.tab:focus-visible { outline: var(--focus-ring); outline-offset: -2px; border-radius: var(--radius-sm); }
+
+/* o mapa (src/mapa): a borda do cartão por cima dos pinos (C-217), a marca do Google e o foco do teclado */
+.mapa-borda { position: absolute; inset: 0; border: 1px solid var(--border); border-radius: inherit; pointer-events: none; z-index: 50; }
+.mapa-atribuicao { position: absolute; right: var(--space-2); bottom: 6px; font-size: 11px; line-height: 14px; color: var(--map-label); text-shadow: 0 0 3px var(--map-water); pointer-events: none; white-space: nowrap; }
+.map:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+/* o mapa é claro nos dois temas, com o que flutua nele: a letra herdada vem do claro, não da página */
+.map { color: var(--foreground); }
+/* a camada aberta de um controle do mapa tem o tema dele (Ancorado, C-228): a letra herdada também é a do claro */
+.cam-pop[data-tema="claro"] { color: var(--foreground); }
+.gz button { cursor: pointer; font-family: inherit; }
+.gz button[aria-disabled="true"] { color: var(--subtle-foreground); cursor: default; }
+/* o hover do zoom: o mesmo cinza-claro dos outros botões do mapa (o Centralizar, o Painel do CD, o Mapa | Satélite), como o
+   zoom do Google; o glass-divider (12% do texto) daria um quadrado cinza pesado no mapa claro */
+@media (hover: hover) { .gz button:not([aria-disabled="true"]):hover { background: var(--surface-muted); } }
+/* o foco do teclado no zoom vai por dentro do botão (C-228), como o do Google Maps: a coluna .gz corta o que passa dela, e o
+   anel de fora perderia os lados */
+.gz button:focus-visible { outline-offset: -3px; border-radius: var(--radius-md); }
+/* o vidro lê o desfoque do token (C-228): o pecas.css escreve o 18 à mão; o vidro é sólido, com o --glass-blur
+   em 0 e o fundo no --surface (tokens.css), como os controles do Google Maps */
+.gl { -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
+/* o botão do mapa (BotaoDoMapa, src/mapa/ControlesDoMapa.jsx; C-228): o vidro de 38 com o ícone de 16 no meio, como todo
+   controle por cima do mapa (C-21). Aceso (o que ele abre está aberto), o ícone e a borda na cor de ação; o hover é o
+   cinza do zoom. O lugar é de cada tela, que troca o position; com pointer: coarse, o alvo passa 4 de cada lado */
+.bt-mapa { position: relative; width: 38px; height: 38px; margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--foreground); font-family: inherit; cursor: pointer; }
+.bt-mapa.on { color: var(--primary); border-color: var(--primary); }
+@media (hover: hover) { .bt-mapa:not(.on):hover { background: var(--surface-muted); } }
+@media (pointer: coarse) { .bt-mapa::before { content: ""; position: absolute; inset: -4px; } }
+
+/* o alvo de toque (lei 8 do protótipo, V-toque): com pointer: coarse, todo tocável chega a 44 sem mudar o desenho. A área
+   passa da caixa por um pseudo-elemento livre da peça (o outro já é desenho), e encostar no vizinho é o limite (o lado
+   não é livre). As medidas saem da altura de cada peça: 32 cresce 6 de cada lado, 28 cresce 8, 36 cresce 4, 16 cresce 14;
+   o pseudo-elemento conta da borda pra dentro, então a peça com borda cresce a mais o que a borda come (1, ou 1,5 na caixa). */
+@media (pointer: coarse) {
+  .bt, .btn, .chip-rot, .cab-ordena, .ck, .rd, .sw, .it, .mi, .lb .li, .opt, .gz button, .sg button, .in-bt, .in-rot, .lk, .lk-at, .mfl { position: relative; }
+  .bt::before, .btn::before, .mi::before, .lb .li::before, .opt::before, .sg button::before, .in-bt::before, .mfl::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px; }
+  .bt::before, .btn::before, .in-bt::before { top: -7px; bottom: -7px; }
+  .bt.sm::before { top: -9px; bottom: -9px; }
+  .bt.io::before, .btn.io::before { left: -7px; right: -7px; }
+  .bt.sm.io::before, .bt.sm.pgn::before { left: -9px; right: -9px; }
+  .sg button::before { top: -9px; bottom: -9px; }
+  .chip-rot::after { content: ""; position: absolute; left: 0; right: 0; top: -7px; bottom: -7px; }
+  .cab-ordena::after { content: ""; position: absolute; left: -6px; right: -6px; top: -14px; bottom: -14px; }
+  /* o cabeçalho preso cola na borda de cima da área que rola, e o que passa dela não se toca: a área desce pra dentro */
+  .tbl.cab-preso .cab-ordena::after { top: -9px; bottom: -19px; }
+  .ck::before, .rd::before { content: ""; position: absolute; left: -15.5px; right: -15.5px; top: -15.5px; bottom: -15.5px; }
+  .sw::before { content: ""; position: absolute; left: -4px; right: -4px; top: -12px; bottom: -12px; }
+  .it::after { content: ""; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
+  .gz button::before { content: ""; position: absolute; left: -4px; right: -4px; top: -4px; bottom: -4px; }
+  .stp > button { position: relative; } .stp > button::before { content: ""; position: absolute; left: -6px; right: -6px; top: -7px; bottom: -7px; }
+  .lk::after, .lk-at::after, .in-rot::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -14px; }
+  /* o cartão da tabela recorta com folga de 8: o desenho não muda, e o alvo do cabeçalho e da caixa da borda passa dele */
+  .tw:not(.tw-de-lado) { overflow: clip; overflow-clip-margin: var(--space-2); }
+  /* com a folga, o recorte passa da borda redonda: o fundo das células do canto acompanha o raio de dentro do cartão */
+  .tw:not(.tw-de-lado) .tbl thead tr:first-child th:first-child { border-top-left-radius: calc(var(--radius-md) - 1px); }
+  .tw:not(.tw-de-lado) .tbl thead tr:first-child th:last-child { border-top-right-radius: calc(var(--radius-md) - 1px); }
+  .tw:not(.tw-de-lado) .tbl tbody tr:last-child td:first-child { border-bottom-left-radius: calc(var(--radius-md) - 1px); }
+  .tw:not(.tw-de-lado) .tbl tbody tr:last-child td:last-child { border-bottom-right-radius: calc(var(--radius-md) - 1px); }
+  .ttw > .tw .tbl th, .ttw > .tw .tbl td { border-radius: 0; }
+}
+
+/* a tabela entre os quadros (10-responsividade/regras.md, O que acontece quando não cabe): abaixo de 1440 o respiro da
+   célula cai de 12 pra 8 (no tablet a regra já vem do CSS dos quadros); rolando de lado, a 1ª coluna fica presa */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .tbl th, .tbl td { padding-left: var(--space-2); padding-right: var(--space-2); }
+  .tbl .cc { padding: 0 0 1px var(--space-4); }
+  .tbl .ca { padding: 0 var(--space-2) 1px; }
+}
+.tw-de-lado .tbl th:first-child, .tw-de-lado .tbl td:first-child { position: sticky; left: 0; z-index: 2; }
+.tw-de-lado .tbl tr:not(.grp) td:first-child { background: var(--surface); }
+.tw-de-lado .tbl tr.sel td:first-child { background: var(--primary-soft); }
+@media (hover: hover) { .tw-de-lado .tbl tr:hover td:first-child { background: var(--surface-muted); } }
+/* a linha marcada guarda o fundo da seleção com o mouse em cima, como o cartão de opção escolhido: o hover das
+   linhas (pecas.css) vem depois e tem o mesmo peso, e trocaria a seleção pelo cinza do hover. A linha do grupo não é
+   controle (não abre, não marca): fica sem o fundo do mouse, também presa no topo, com a lista rolando embaixo do ponteiro */
+@media (hover: hover) {
+  .tbl tr.sel:hover td, .tw-de-lado .tbl tr.sel:hover td:first-child { background: var(--primary-soft); }
+  .tbl tr.grp:hover td, .tw-de-lado .tbl tr.grp:hover td:first-child { background: var(--background); }
+}
+/* a etiqueta neutra na linha, no item e no cartão com o mouse em cima: o hover deles é o --surface-muted, o mesmo
+   fundo da etiqueta neutra, e a pílula sumiria (sobraria a palavra). Ela sobe um degrau junto com o fundo, pro --border (o
+   degrau que o balão de ajuda também usa): fica mais clara que o fundo no escuro e mais escura no claro, como parada, e o
+   texto fica com 4,8:1 no escuro e 4,6:1 no claro (V3). O .hv é o mesmo realce ligado pelo código (o item do teclado, a
+   linha que o mapa aponta, o cartão do modal aberto). A linha e o item marcados têm o fundo da seleção e ficam como estão;
+   as variantes da etiqueta têm fundo próprio */
+@media (hover: hover) {
+  :is(.tbl tr:not(.sel, .grp), .br:not(.on), .efr, .rpc, .fvr, .yar, .ydr, .mcd:not(.sel), .rc:not(.on), .opt:not(.sel), .mi, .lb .li:not(.sel, .on)):hover .tgx:not(.inf, .op, .suc, .wrn, .dst, .acc, .pri) { background: var(--border); }
+}
+:is(.tbl tr.hv:not(.sel, .grp), .br.hv:not(.on), .efr.hv, .rpc.hv, .fvr.hv, .yar.hv, .ydr.hv, .mcd.hv:not(.sel), .rc.hv:not(.on), .opt.hv:not(.sel), .mi.hv, [data-entrada="teclado"] .lb .li.hv:not(.sel, .on)) .tgx:not(.inf, .op, .suc, .wrn, .dst, .acc, .pri) { background: var(--border); }
+/* o rodapé da lista: sem largura pra navegação inteira, os números das páginas saem antes das setas */
+.tpg { container-type: inline-size; }
+@container (max-width: 400px) { .tpg .pgs { display: none; } }
+
+/* a caixa de seleção feita de botão (a tabela): sem o fundo e o respiro do botão do navegador */
+button.ck { margin: 0; padding: 0; background: transparent; font: inherit; cursor: pointer; }
+.mn .mi[aria-disabled="true"] { color: var(--subtle-foreground); }
+.mn .mi[aria-disabled="true"] .i16 { color: var(--subtle-foreground); }
+
+/* o texto cortado (TextoCortado): até N linhas, reticências, e a dica com o texto inteiro só quando cortou */
+.texto-cortado { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.texto-cortado[tabindex]:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
+
+/* a caixa marcada não perde a cor com o mouse em cima (no CSS dos quadros o :hover vem depois do .on) */
+.ck.on:hover, .ck.pt:hover { background: var(--primary); border-color: var(--primary); }
+.ck.ds:hover { border-color: var(--border); background: transparent; }
+.ck.ds.on:hover { background: var(--border); border-color: var(--border); }
+/* o interruptor feito de botão: sem a borda e o respiro do botão do navegador */
+button.sw { margin: 0; padding: 0; border: 0; font: inherit; cursor: pointer; }
+
+/* o Selecionar todos no alto da lista múltipla: a linha de opção com peso 500 e o traço
+   embaixo, separando do resto; a caixa em parte (pt), cheia com o traço do meio */
+.pb .opt-todos { font-weight: 500; cursor: pointer; position: relative; margin-bottom: var(--space-1); }
+.pb .opt-todos::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: calc(-1 * var(--space-1) / 2 - 1px); height: 1px; background: var(--border); }
+@media (hover: hover) { .pb .opt-todos:hover { background: var(--surface-muted); } }
+.pb .opt-todos:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.cb.pt { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+
+/* a rodela do posicionamento (Replay e Controle de passagem): no escuro, o disco cinza com a seta clara, como a folha 11;
+   no claro, o disco branco com o contorno e a seta no cinza do sinal neutro,
+   pra ler sobre o mapa claro */
+:root { --rodela-fundo: var(--neutral-dot); --rodela-borda: var(--surface); --rodela-seta: var(--foreground); }
+[data-tema="claro"] { --rodela-fundo: var(--surface); --rodela-borda: var(--neutral-dot); --rodela-seta: var(--neutral-dot); }
+
+/* o anel do veículo em foco (DesenhoDoVeiculo, o mesmo em todas as telas): entra em --dur-base e sai em --dur-fast */
+.vei-anel { opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+.vei-anel.on { opacity: 1; transition-duration: var(--dur-base); }
+
+/* a barra do player do mapa (BarraDoPlayer; o Replay e a Gestão de viagens), no desenho dos players grandes
+   (C-228): uma pílula de vidro de 38, como todo controle por cima do mapa (C-21: tudo do mesmo
+   tamanho), com os botões redondos de 32 a 3 da borda, concêntricos com ela. O tocar e pausar é o único cheio, na cor de
+   ação; os grupos se separam pelo fio de 16. Com a etiqueta `ao vivo` no fim, a pílula fecha a 12 dela */
+.player-mapa { display: flex; align-items: center; gap: var(--space-1); height: 38px; padding: 0 3px; border-radius: var(--radius-full); }
+.player-mapa.com-extra { padding-right: var(--space-3); }
+.player-grupo { display: flex; gap: 2px; }
+.player-mapa .bt { border-radius: var(--radius-full); }
+.player-sep { flex: none; width: 1px; height: 16px; margin: 0 2px; background: var(--glass-divider); }
+/* os sinais do player são cheios, como os do Material e de todo player: o triângulo, as barras, o quadrado e as setas */
+.player-mapa .bt.io .i16 { fill: currentColor; }
+/* o quadrado do Parar do Lucide ocupa 18 de 24 e, cheio, pesaria mais que as barras e as setas (14 de 24): a 3/4, fica do
+   tamanho delas, como o stop do Material */
+.player-parar .i16 { transform: scale(0.75); }
+/* o triângulo do tocar vai 1 pra direita: o centro de massa dele fica à esquerda do meio, e o olho vê o triângulo torto */
+.player-tocar.play .i16 { transform: translateX(1px); }
+/* o chip da velocidade: o número tabular e a seta de 14 no cinza; a lista abre embaixo dele */
+.player-vel-bt { gap: 2px; padding: 0 var(--space-2) 0 10px; font-variant-numeric: tabular-nums; }
+.player-vel-bt .i14 { color: var(--muted-foreground); }
+.player-vel .li { width: calc(100% - var(--space-2)); }
+/* no toque, o alvo dos botões vizinhos (a 2 um do outro) cresce só pra cima e pra baixo: crescendo pros lados, o do
+   Parar cobriria a borda do tocar e o toque ali pararia o player */
+@media (pointer: coarse) { .player-mapa .bt.io::before { left: -1px; right: -1px; } }
+
+/* o cartão da parada (ParadaNoCartao: o Replay e a Gestão de viagens): o número na cor do estado, a etiqueta e as linhas */
+.parada-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: var(--radius-full); border: 2px solid var(--muted-foreground); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.parada-num.ok { background: var(--success); border-color: var(--success); color: var(--primary-foreground); }
+.parada-num.erro { background: var(--destructive); border-color: var(--destructive); color: var(--primary-foreground); }
+.parada-num.proxima { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.parada-num.janela { border-color: var(--destructive); color: var(--destructive-fg); }
+.parada-tit { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.parada-etq { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--space-2); border-radius: var(--radius-full); background: var(--surface-muted); border: 1px solid var(--border); color: var(--muted-foreground); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.parada-etq.ok { background: var(--success-bg); border-color: var(--success-brd); color: var(--success-fg); }
+.parada-etq.erro, .parada-etq.janela { background: var(--destructive-bg); border-color: var(--destructive-brd); color: var(--destructive-fg); }
+.parada-etq.proxima { background: var(--primary-soft); border-color: var(--primary-soft); color: var(--primary-soft-fg); }
+/* o cartão no mapa (src/mapa/CartaoNoMapa.jsx): a casca de todo cartão preso num ponto do mapa (Replay, Gestão de viagens, Ao vivo) */
+.cartao-mapa { position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); cursor: default; }
+/* o trecho do trajeto que o veículo ainda vai fazer (o Replay, C-223): a 40%, sobre a base opaca da peça */
+.realizado-apagado { opacity: 0.4; }
+.cartao-mapa-cab { display: flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 6px 0 var(--space-3); border-bottom: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.cartao-mapa-corpo { display: flex; flex-direction: column; gap: var(--space-1); padding: 10px var(--space-3) var(--space-3); }
+.cartao-mapa-seta { position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px; background: var(--surface); transform: rotate(45deg); }
+.cartao-mapa-seta.embaixo { bottom: -6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.cartao-mapa-seta.em-cima { top: -6px; border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+.folha-mapa .folha-mapa-corpo { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--space-4)); }
+.folha-mapa .cab-na-folha { height: auto; padding: 0 var(--space-4) var(--space-3); border-bottom: 1px solid var(--border); }
+.folha-mapa .folha-mapa-corpo .cartao-mapa-corpo { padding: var(--space-3) var(--space-4) var(--space-4); }
+.cm-linha { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); font-size: 13px; line-height: 20px; }
+.cm-rot { color: var(--muted-foreground); white-space: nowrap; }
+.cm-val { text-align: right; min-width: 0; }
+.cm-meia { color: var(--muted-foreground); }
+
+
+/* os controles do mapa no modelo do M2 (src/mapa/ControlesDoMapa.jsx): o cartão Camadas com as chaves, o Mapa | Satélite e,
+   no celular, a folha de Camadas. As medidas são as do Replay (C-226); o Ao vivo usa a mesma peça.
+   Onde cada peça fica é de cada tela */
+.camadas-mapa { position: absolute; display: flex; flex-direction: column; gap: 10px; padding: var(--space-2) var(--space-3); }
+/* recolhido, o cartão tem 38 de altura, como os botões ao lado dele, e a largura do título, como a Legenda; aberto, 224, e as chaves terminam a 12 da borda */
+.camadas-mapa:has(> .camadas-mapa-linha) { width: 224px; padding-bottom: var(--space-3); }
+.camadas-mapa-tit { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: inherit; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: var(--eyebrow-tracking); text-transform: uppercase; color: var(--muted-foreground); }
+.camadas-mapa .sw, .camadas-folha .sw { border: 0; padding: 0; }
+.camadas-mapa-linha { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: 20px; font-size: 13px; line-height: 20px; cursor: pointer; }
+/* o Mapa | Satélite no vidro de 38: as opções de 32, a 3 da borda, como os botões do player e o alternador de fora do mapa
+   (C-228: um vão de 6 seria o único diferente); o raio da opção segue o do vidro: 10 menos 3 dá 7, e o token mais perto é o 6 */
+.tipo-mapa { position: absolute; padding: 2px; }
+.tipo-mapa .sg { border: 0; background: transparent; padding: 0; }
+.tipo-mapa .sg button, .tipo-mapa .sg-marca { height: 32px; border-radius: var(--radius-sm); }
+.camadas-folha { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-2); }
+.camadas-folha-tipo { display: flex; flex-direction: column; gap: 6px; }
+.camadas-folha .camadas-mapa-linha { min-height: 44px; height: auto; font-size: 14px; }
+.camadas-folha .msep { margin: 0 calc(-1 * var(--space-4)); }
+
+/* o texto longo (TextoLongo, textarea.in.ta): a letra, a cor e o placeholder do campo, como o input (pecas.css só cuida do
+   button e do input), e sem a alça de redimensionar, como a Justificativa da T08 e a Descrição da T09 */
+textarea { font: inherit; color: inherit; }
+textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
+.in.ta { resize: none; }
+
+/* o botão apagado não responde ao hover (C-228): o hover do pecas.css (.bt.p:hover, .bt.g:hover e os outros) não
+   olha o apagado, e o tocar do player sem ativo no Replay ficaria na cor de ação embaixo do mouse, como um botão que
+   funciona; o mesmo nos outros botões apagados. A dica aparece no hover mesmo assim (P7) */
+@media (hover: hover) {
+  .bt.p.ds:hover, .bt.s.ds:hover, .bt.dg.ds:hover { background: var(--surface-muted); border-color: var(--surface-muted); color: var(--subtle-foreground); }
+  .bt.g.ds:hover { background: transparent; border-color: transparent; color: var(--subtle-foreground); }
+}

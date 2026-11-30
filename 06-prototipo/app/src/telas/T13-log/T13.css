@@ -1,0 +1,40 @@
+/* T13 · Log: a página rola inteira, com o cabeçalho da tabela preso no topo (R7, C-211 e C-216).
+   O trilho de 12 fica na borda da janela; o respiro de 20 à direita vira 8 + 12 do trilho, e a tabela segue com 1168. */
+/* no toque não há trilho (P12): o respiro volta inteiro */
+.t13-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.tela.dmob .t13-pagina { padding-right: 0; }
+@media (pointer: coarse) { .t13-pagina { padding-right: var(--space-5); } .tela.dmob .t13-pagina { padding-right: var(--space-3); } }
+
+/* o cartão da tabela recorta o canto sem virar área que rola, pro cabeçalho grudar na página (overflow: clip) */
+.t13-pagina > .tw { overflow: clip; }
+
+/* o detalhe do log (01/12): em cima o que mudou, com o campo, o antes apagado e riscado, a seta e o depois em destaque
+   (o 500 da tabela, --text-corpo); embaixo a nota, apagada, no tamanho do secundário (--text-meta). As duas cabem nas
+   duas linhas da linha de 52 (C-212); o que passa corta com reticências, e a frase inteira vem na dica */
+.lg-antes, .lg-seta, .lg-nota { color: var(--muted-foreground); }
+.lg-antes { text-decoration: line-through; }
+.lg-depois { color: var(--foreground); font-weight: 500; }
+/* o antes e o depois não quebram no meio (o `matrícula - nome` inteiro): passou da linha, o valor desce inteiro */
+.lg-antes, .lg-depois { white-space: nowrap; }
+.lg-nota { font: var(--text-meta); }
+
+/* o e-mail de quem fez (02/12): na tabela, numa linha, e o que passa corta com reticências (a dica traz inteiro); no
+   cartão, quebra depois da @ quando não cabe, e no meio só se nem assim couber */
+.lg-email { white-space: normal; overflow-wrap: anywhere; }
+
+/* o detalhe em até duas linhas (C-212: a linha de 52), com o texto inteiro na dica do navegador */
+.celula-2l { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* o modal de exportar: os campos em duas colunas */
+.grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); align-items: start; }
+
+/* no celular, os campos uns embaixo dos outros (folha 17) */
+.tela.dmob .grade-2 { grid-template-columns: minmax(0, 1fr); }
+
+/* os cartões (celular, e a janela estreita fora dele): um por linha e, quando cabem dois de 320, dois (regras.md) */
+.t13-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-3); align-items: stretch; }
+.tela.dmob .t13-cartoes { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 680px) and (max-width: 767.98px) { .tela.dmob .t13-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); } }
+.t13-cartoes .mcd { min-width: 0; }
+/* o Registro com o Módulo embaixo (cinco colunas) */
+.t13-pagina .tbl td.two .texto-cortado { display: -webkit-box; }

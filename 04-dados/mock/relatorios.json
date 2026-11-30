@@ -1,0 +1,1179 @@
+{
+ "_sobre": "Os 13 relatórios da T12, na ordem dos cartões (T12-00, regra 1): o nome, o que entrega, os formatos, o limite de período, a forma no papel (folha 18), os filtros obrigatórios, o modal de exportar quando ele tem quadro, a prévia do Histórico de rastreio e o arquivo de amostra que o Exportar baixa no protótipo. Alimenta T12-00 a T12-13 nos três aparelhos, o Exportar da T07 (Passagem no local, T07-02) e o da T13 (Log de alterações, T13-01); as assinaturas do Envio de relatórios (T04-12 a T04-16) apontam o relatório pelo id, que é o nome em slug.",
+ "_notas": "Formato é \"pdf\" ou \"excel\"; a tela escreve PDF e Excel. limite.dias conta o dia inicial e o final (01/08 a 17/09 são 48 dias). periodo nos filtros obrigatórios são os quatro campos: data e hora inicial e final (folha 10: período sempre com data e hora, obrigatório). A forma no papel é a da tabela Os relatórios no papel, da folha 18 (era a 14). Modal sem quadro fica com titulo, subtitulo e campos null; formato_no_quadro é o formato marcado no quadro do modal, e null onde não tem quadro. Os filtros do Eventos de condução e do Controle de tripulações são os das abas de origem (regra 13): o campo diz a origem (T11, aba Eventos de condução; T07, aba Tripulações), e as opções saem do mock daquela tela, que é dona do dado: no Eventos de condução, as regionais, as UOs e os tipos de indicadores.json, eventos_de_conducao (opcoes_de). O local salvo da Passagem no local mora em passagem.json, locais_salvos, e aqui só se aponta pelo id (o nome do local em slug); o raio vem com o local. A prévia do Histórico de rastreio são as 6 linhas do T12-07, do V-014 em 16/09; o T12-08 mostra as duas acima de 60 km/h; no celular a prévia mostra as 2 primeiras. Na prévia a hora vai com os segundos (data_hora 2026-09-16T06:12:04 é 06:12:04 na tela) e o ponto, em [lat, lng], sai com quatro casas e ponto decimal, como no quadro (-19.9321, -43.9640). É valor de exemplo (exemplo true): não cruza com o rastro do V-014 de 16/09 em replay.json nem com a parada 1 da R-014 em rotas.json, que é o Supermercado Boa Vista, no Barreiro (divergência anotada). limite_da_via_kmh null com via_sem_limite true é a via sem limite, que a tela escreve sem limite (a 1ª linha, no pátio); não é valor que falta. O arquivo traz também hodômetro, motorista, rota e etapa em cada linha (regra 10), que a prévia não mostra (so_no_arquivo). O marcador âmbar do T12-10 (A confirmar · regional) não entra (lei P9). momentos guarda o que cada quadro do modal mostra, momento ou estado (T12-02 e T12-12 são estados). No protótipo o Exportar não gera arquivo: PDF em forma de tabela baixa sempre a amostra da Quilometragem, o Boletim baixa a amostra do boletim e todo Excel baixa a planilha de amostra, qualquer que seja o filtro (P-07).",
+ "amostras": {
+  "pdf_tabela": {
+   "arquivo": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+   "relatorio": "quilometragem",
+   "recorte": {
+    "inicio": "2026-08-17T00:00",
+    "fim": "2026-09-16T23:59",
+    "uo": "cd-barreiro"
+   },
+   "paginas": 3,
+   "pagina": "A4 deitado"
+  },
+  "pdf_boletim": {
+   "arquivo": "boletim-de-viagem_2026-09-16.pdf",
+   "relatorio": "boletim-de-viagem",
+   "recorte": {
+    "data": "2026-09-16",
+    "viagens": [
+     "2026-09-16/R-014"
+    ]
+   },
+   "paginas": 2,
+   "pagina": "A4 em pé"
+  },
+  "excel": {
+   "arquivo": "exportacao-de-viagens_2026-09-17.xlsx",
+   "relatorio": "exportacao-de-viagens",
+   "recorte": {
+    "data": "2026-09-17"
+   },
+   "paginas": null,
+   "pagina": null
+  }
+ },
+ "busca": {
+  "placeholder": "Buscar relatório",
+  "olha": [
+   "nome",
+   "entrega"
+  ]
+ },
+ "relatorios": [
+  {
+   "id": "boletim-de-viagem",
+   "nome": "Boletim de viagem",
+   "entrega": "O documento de cada viagem: equipe, horários, entregas, km e ocorrências",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 1
+   },
+   "papel": {
+    "forma": "boletim",
+    "pagina": "A4 em pé",
+    "agrupa_por": "uma viagem por vez; cada uma começa numa página",
+    "resumo": "equipe, km e custo, horários, entregas e ocorrências da viagem"
+   },
+   "filtros_obrigatorios": [
+    "data"
+   ],
+   "modal": {
+    "desenhado_em": [
+     "T12-01"
+    ],
+    "titulo": "Exportar Boletim de viagem",
+    "subtitulo": "O documento de cada viagem: equipe, horários, entregas, km e ocorrências · um dia",
+    "campos": [
+     {
+      "id": "data",
+      "rotulo": "Data",
+      "tipo": "data",
+      "obrigatorio": true,
+      "ajuda": "Um dia por boletim; cada viagem começa numa página."
+     },
+     {
+      "id": "formato",
+      "rotulo": "Formato",
+      "tipo": "alternador",
+      "obrigatorio": false,
+      "opcoes": [
+       "pdf",
+       "excel"
+      ]
+     },
+     {
+      "id": "uo",
+      "rotulo": "UO",
+      "tipo": "uo",
+      "obrigatorio": false,
+      "vazio": "Todas"
+     },
+     {
+      "id": "rota",
+      "rotulo": "Rota",
+      "tipo": "rota",
+      "obrigatorio": false,
+      "vazio": "Todas"
+     },
+     {
+      "id": "ativo",
+      "rotulo": "Ativo",
+      "tipo": "ativo",
+      "obrigatorio": false,
+      "vazio": "Todos"
+     },
+     {
+      "id": "motorista",
+      "rotulo": "Funcionário",
+      "tipo": "pessoa",
+      "obrigatorio": false,
+      "vazio": "Todos"
+     }
+    ],
+    "formato_no_quadro": "pdf"
+   },
+   "amostra": {
+    "pdf": "boletim-de-viagem_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "resultado-das-entregas",
+   "nome": "Resultado das entregas",
+   "entrega": "Cada pedido com resultado, motivo, evidência e horário contra a janela",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "rota e dia",
+    "resumo": "entregues, não entregues por motivo e fora da janela; a evidência vira a contagem com o link “Ver as fotos na Gestão de viagens”"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [],
+    "titulo": null,
+    "subtitulo": null,
+    "campos": null,
+    "formato_no_quadro": null
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "quilometragem",
+   "nome": "Quilometragem",
+   "entrega": "Km produtivo e ocioso por ativo e funcionário, previsto × realizado",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "ativo",
+    "resumo": "viagens, km previsto, rodado, a diferença, produtivo e ocioso"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [
+     "T12-02",
+     "T12-04",
+     "T12-05"
+    ],
+    "titulo": "Exportar Quilometragem",
+    "subtitulo": "Km produtivo e ocioso por ativo e funcionário, de quem estava com a viagem · até 31 dias",
+    "campos": [
+     {
+      "id": "data_inicial",
+      "rotulo": "Data inicial",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_inicial",
+      "rotulo": "Hora inicial",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "data_final",
+      "rotulo": "Data final",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_final",
+      "rotulo": "Hora final",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "uo",
+      "rotulo": "UO",
+      "tipo": "uo",
+      "obrigatorio": false,
+      "vazio": "Todas"
+     },
+     {
+      "id": "ativo",
+      "rotulo": "Ativo",
+      "tipo": "ativo",
+      "obrigatorio": false,
+      "vazio": "Todos"
+     },
+     {
+      "id": "motorista",
+      "rotulo": "Funcionário",
+      "tipo": "pessoa",
+      "obrigatorio": false,
+      "vazio": "Todos"
+     },
+     {
+      "id": "formato",
+      "rotulo": "Formato",
+      "tipo": "alternador",
+      "obrigatorio": false,
+      "opcoes": [
+       "pdf",
+       "excel"
+      ]
+     }
+    ],
+    "formato_no_quadro": "excel"
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "saida-e-retorno-a-uo",
+   "nome": "Saída e retorno à UO",
+   "entrega": "Horário pela cerca da UO, com os retornos no meio do dia",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "UO e dia",
+    "resumo": "saídas no horário e retornos no meio do dia, com o motivo"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [],
+    "titulo": null,
+    "subtitulo": null,
+    "campos": null,
+    "formato_no_quadro": null
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "alertas-e-tratativas",
+   "nome": "Alertas e tratativas",
+   "entrega": "Alertas do período com tratativa, motivo e tempo até tratar",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "tipo de alerta",
+    "resumo": "total, tratados, não tratados e o tempo até tratar"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [],
+    "titulo": null,
+    "subtitulo": null,
+    "campos": null,
+    "formato_no_quadro": null
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "registros-de-areas",
+   "nome": "Registros de áreas",
+   "entrega": "Entradas e saídas nas áreas, com a situação de cada envio",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "área",
+    "resumo": "registros, infrações e envios com falha"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [],
+    "titulo": null,
+    "subtitulo": null,
+    "campos": null,
+    "formato_no_quadro": null
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "tempo-em-parada",
+   "nome": "Tempo em parada",
+   "entrega": "Tempo em cada parada prevista e nas não previstas, por rota",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "rota",
+    "resumo": "tempo nas paradas previstas e nas não previstas"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [],
+    "titulo": null,
+    "subtitulo": null,
+    "campos": null,
+    "formato_no_quadro": null
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "passagem-no-local",
+   "nome": "Passagem no local",
+   "entrega": "Quem passou por um local salvo, com entrada, saída e permanência",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 7
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "local",
+    "resumo": "passagens e a permanência média"
+   },
+   "filtros_obrigatorios": [
+    "periodo",
+    "uo",
+    "local_salvo"
+   ],
+   "modal": {
+    "desenhado_em": [
+     "T12-09"
+    ],
+    "titulo": "Exportar Passagem no local",
+    "subtitulo": "Quem passou por um local salvo, com entrada, saída e permanência · até 7 dias",
+    "campos": [
+     {
+      "id": "data_inicial",
+      "rotulo": "Data inicial",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_inicial",
+      "rotulo": "Hora inicial",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "data_final",
+      "rotulo": "Data final",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_final",
+      "rotulo": "Hora final",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "uo",
+      "rotulo": "UO",
+      "tipo": "uo",
+      "obrigatorio": true,
+      "vazio": null,
+      "ajuda": "Os locais salvos são os da UO."
+     },
+     {
+      "id": "local_salvo",
+      "rotulo": "Local salvo",
+      "tipo": "local_salvo",
+      "obrigatorio": true,
+      "vazio": "Escolha o local",
+      "opcoes_de": "passagem.json, locais_salvos: os da UO escolhida, pelo id (o nome do local em slug), na ordem do cadastro"
+     },
+     {
+      "id": "formato",
+      "rotulo": "Formato",
+      "tipo": "alternador",
+      "obrigatorio": false,
+      "opcoes": [
+       "pdf",
+       "excel"
+      ]
+     }
+    ],
+    "formato_no_quadro": "pdf",
+    "aberto_por": "T07-02",
+    "vem_com": "o recorte da consulta (a UO, o local com o raio e o período), como o Exportar do Log (T13-01)"
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "historico-de-rastreio",
+   "nome": "Histórico de rastreio",
+   "entrega": "Cada posicionamento de um ativo, com velocidade, limite da via, ignição e endereço",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 7
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "dia; um ativo por arquivo",
+    "resumo": "posicionamentos, e quantos acima do limite da via"
+   },
+   "filtros_obrigatorios": [
+    "periodo",
+    "ativo"
+   ],
+   "modal": {
+    "desenhado_em": [
+     "T12-07",
+     "T12-08",
+     "T12-12"
+    ],
+    "titulo": "Exportar Histórico de rastreio",
+    "subtitulo": "Cada posicionamento de um ativo, com velocidade, limite da via, ignição e endereço · até 7 dias",
+    "campos": [
+     {
+      "id": "data_inicial",
+      "rotulo": "Data inicial",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_inicial",
+      "rotulo": "Hora inicial",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "data_final",
+      "rotulo": "Data final",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_final",
+      "rotulo": "Hora final",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "ativo",
+      "rotulo": "Ativo",
+      "tipo": "ativo",
+      "obrigatorio": true,
+      "vazio": "Escolha o ativo",
+      "ajuda": "Um ativo por arquivo: o histórico traz cada posicionamento recebido.",
+      "erro_vazio": "Escolha o ativo: o histórico sai um ativo por arquivo"
+     },
+     {
+      "id": "acima_de_kmh",
+      "rotulo": "Só acima de",
+      "tipo": "numero",
+      "unidade": "km/h",
+      "obrigatorio": false,
+      "vazio": "todos",
+      "dica_no_rotulo": true,
+      "ajuda": "Com valor, o arquivo vira o controle de velocidade.",
+      "ajuda_com_valor": "Só os posicionamentos acima desse valor."
+     },
+     {
+      "id": "formato",
+      "rotulo": "Formato",
+      "tipo": "alternador",
+      "obrigatorio": false,
+      "opcoes": [
+       "pdf",
+       "excel"
+      ]
+     }
+    ],
+    "formato_no_quadro": "excel"
+   },
+   "previa": {
+    "desenhada_em": [
+     "T12-07",
+     "T12-08"
+    ],
+    "aparece_com": "o ativo escolhido; sem ativo, a prévia não aparece (T12-12)",
+    "linhas_no_periodo_cerca_de": 4200,
+    "mostra": 6,
+    "mostra_no_celular": 2,
+    "destaque": "velocidade_kmh acima de limite_da_via_kmh",
+    "filtro": "com acima_de_kmh, só as linhas com velocidade_kmh acima dele (T12-08)",
+    "so_no_arquivo": [
+     "hodometro",
+     "motorista",
+     "rota",
+     "etapa"
+    ],
+    "exemplo": true,
+    "recorte": {
+     "ativo": "V-014",
+     "inicio": "2026-09-16T00:00",
+     "fim": "2026-09-16T23:59"
+    },
+    "linhas": [
+     {
+      "data_hora": "2026-09-16T06:12:04",
+      "ponto": [
+       -19.9731,
+       -44.0192
+      ],
+      "velocidade_kmh": 0,
+      "limite_da_via_kmh": null,
+      "via_sem_limite": true,
+      "ignicao": "desligada",
+      "endereco": "Pátio do CD Barreiro"
+     },
+     {
+      "data_hora": "2026-09-16T06:28:11",
+      "ponto": [
+       -19.9702,
+       -44.0105
+      ],
+      "velocidade_kmh": 38,
+      "limite_da_via_kmh": 60,
+      "ignicao": "ligada",
+      "endereco": "Av. Olinto Meireles, 1800"
+     },
+     {
+      "data_hora": "2026-09-16T06:41:35",
+      "ponto": [
+       -19.9488,
+       -43.9877
+      ],
+      "velocidade_kmh": 62,
+      "limite_da_via_kmh": 60,
+      "ignicao": "ligada",
+      "endereco": "Av. Amazonas, 4200"
+     },
+     {
+      "data_hora": "2026-09-16T06:52:50",
+      "ponto": [
+       -19.9321,
+       -43.964
+      ],
+      "velocidade_kmh": 78,
+      "limite_da_via_kmh": 60,
+      "ignicao": "ligada",
+      "endereco": "Av. Amazonas, 980"
+     },
+     {
+      "data_hora": "2026-09-16T07:05:02",
+      "ponto": [
+       -19.924,
+       -43.9398
+      ],
+      "velocidade_kmh": 44,
+      "limite_da_via_kmh": 50,
+      "ignicao": "ligada",
+      "endereco": "R. Pernambuco, 1200"
+     },
+     {
+      "data_hora": "2026-09-16T07:11:19",
+      "ponto": [
+       -19.9238,
+       -43.9395
+      ],
+      "velocidade_kmh": 0,
+      "limite_da_via_kmh": 50,
+      "ignicao": "ligada",
+      "endereco": "Parada 1 · cliente Savassi"
+     }
+    ]
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "eventos-de-conducao",
+   "nome": "Eventos de condução",
+   "entrega": "Velocidade, aceleração e frenagem brusca por regional, UO, veículo e funcionário, com EPK",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "regional e UO",
+    "resumo": "eventos por tipo, km e EPK"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [
+     "T12-10"
+    ],
+    "titulo": "Exportar Eventos de condução",
+    "subtitulo": "Velocidade, aceleração e frenagem brusca por regional, UO, veículo e funcionário, com EPK · até 31 dias",
+    "campos": [
+     {
+      "id": "data_inicial",
+      "rotulo": "Data inicial",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_inicial",
+      "rotulo": "Hora inicial",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "data_final",
+      "rotulo": "Data final",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_final",
+      "rotulo": "Hora final",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "regional",
+      "rotulo": "Regional",
+      "tipo": "regional",
+      "obrigatorio": false,
+      "vazio": "Todas",
+      "origem": {
+       "tela": "T11",
+       "aba": "Eventos de condução",
+       "filtro": "Regional"
+      },
+      "opcoes_de": "indicadores.json, eventos_de_conducao.regionais"
+     },
+     {
+      "id": "uo",
+      "rotulo": "UO",
+      "tipo": "uo",
+      "obrigatorio": false,
+      "vazio": "Todas",
+      "origem": {
+       "tela": "T11",
+       "aba": "Eventos de condução",
+       "filtro": "UO"
+      },
+      "opcoes_de": "indicadores.json, eventos_de_conducao.uos"
+     },
+     {
+      "id": "tipo_de_evento",
+      "rotulo": "Tipo de evento",
+      "tipo": "tipo_de_evento",
+      "obrigatorio": false,
+      "vazio": "Todos",
+      "ajuda": "Velocidade, aceleração brusca e frenagem brusca.",
+      "origem": {
+       "tela": "T11",
+       "aba": "Eventos de condução",
+       "filtro": "Tipo de evento"
+      },
+      "opcoes_de": "indicadores.json, eventos_de_conducao.tipos"
+     },
+     {
+      "id": "motorista",
+      "rotulo": "Funcionário",
+      "tipo": "pessoa",
+      "obrigatorio": false,
+      "vazio": "Todos",
+      "origem": {
+       "tela": "T11",
+       "aba": "Eventos de condução",
+       "filtro": "Funcionário"
+      }
+     },
+     {
+      "id": "formato",
+      "rotulo": "Formato",
+      "tipo": "alternador",
+      "obrigatorio": false,
+      "opcoes": [
+       "pdf",
+       "excel"
+      ]
+     }
+    ],
+    "formato_no_quadro": "pdf"
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "controle-de-tripulacoes",
+   "nome": "Controle de tripulações",
+   "entrega": "Por UO, ativo e tripulação: residências, desvios de rota, devoluções e motor ocioso",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "UO",
+    "resumo": "paradas em residência, desvios, devoluções e motor ocioso em litros e reais; a residência sai mascarada pra quem não tem a permissão"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [
+     "T12-11"
+    ],
+    "titulo": "Exportar Controle de tripulações",
+    "subtitulo": "Por UO, ativo e tripulação: residências, desvios de rota, devoluções e motor ocioso · até 31 dias",
+    "campos": [
+     {
+      "id": "data_inicial",
+      "rotulo": "Data inicial",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_inicial",
+      "rotulo": "Hora inicial",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "data_final",
+      "rotulo": "Data final",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_final",
+      "rotulo": "Hora final",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "uo",
+      "rotulo": "UO",
+      "tipo": "uo",
+      "obrigatorio": false,
+      "vazio": "Todas",
+      "origem": {
+       "tela": "T07",
+       "aba": "Tripulações",
+       "filtro": "UO"
+      }
+     },
+     {
+      "id": "ativo",
+      "rotulo": "Ativo",
+      "tipo": "ativo",
+      "obrigatorio": false,
+      "vazio": "Todos",
+      "origem": {
+       "tela": "T07",
+       "aba": "Tripulações",
+       "filtro": "Ativo"
+      }
+     },
+     {
+      "id": "motorista",
+      "rotulo": "Funcionário",
+      "tipo": "pessoa",
+      "obrigatorio": false,
+      "vazio": "Todos",
+      "origem": {
+       "tela": "T07",
+       "aba": "Tripulações",
+       "filtro": "Funcionário"
+      }
+     },
+     {
+      "id": "formato",
+      "rotulo": "Formato",
+      "tipo": "alternador",
+      "obrigatorio": false,
+      "opcoes": [
+       "pdf",
+       "excel"
+      ]
+     }
+    ],
+    "aviso": {
+     "titulo": "Residência de colaborador é dado pessoal",
+     "texto": "O arquivo só traz o endereço pra quem tem a permissão de tripulações. Pros outros perfis, sai mascarado."
+    },
+    "formato_no_quadro": "excel"
+   },
+   "endereco_de_residencia": "sai só pra quem tem a permissão de tripulações; pros outros perfis, mascarado (regra 13)",
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "log-de-alteracoes",
+   "nome": "Log de alterações",
+   "entrega": "Quem alterou cadastro, programação ou viagem, o quê e quando",
+   "formatos": [
+    "pdf",
+    "excel"
+   ],
+   "limite": {
+    "dias": 90
+   },
+   "papel": {
+    "forma": "tabela",
+    "pagina": "A4 deitado",
+    "agrupa_por": "dia",
+    "resumo": "alterações por módulo"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [
+     "T13-01"
+    ],
+    "titulo": "Exportar Log de alterações",
+    "subtitulo": null,
+    "subtitulo_vindo_do_log": "Vem com o recorte da tela · até 90 dias",
+    "aberto_por": "T13-01",
+    "campos": [
+     {
+      "id": "data_inicial",
+      "rotulo": "Data inicial",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_inicial",
+      "rotulo": "Hora inicial",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "data_final",
+      "rotulo": "Data final",
+      "tipo": "data",
+      "obrigatorio": true
+     },
+     {
+      "id": "hora_final",
+      "rotulo": "Hora final",
+      "tipo": "hora",
+      "obrigatorio": true
+     },
+     {
+      "id": "modulo",
+      "rotulo": "Módulo",
+      "tipo": "modulo",
+      "obrigatorio": false,
+      "vazio": "Todos"
+     },
+     {
+      "id": "acao",
+      "rotulo": "Ação",
+      "tipo": "acao",
+      "obrigatorio": false,
+      "vazio": "Todas"
+     },
+     {
+      "id": "usuario",
+      "rotulo": "Usuário",
+      "tipo": "usuario",
+      "obrigatorio": false,
+      "vazio": "Todos"
+     },
+     {
+      "id": "formato",
+      "rotulo": "Formato",
+      "tipo": "alternador",
+      "obrigatorio": false,
+      "opcoes": [
+       "pdf",
+       "excel"
+      ]
+     }
+    ],
+    "formato_no_quadro": "excel"
+   },
+   "amostra": {
+    "pdf": "quilometragem_cd-barreiro_2026-08-17_a_2026-09-16.pdf",
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  },
+  {
+   "id": "exportacao-de-viagens",
+   "nome": "Exportação de viagens",
+   "entrega": "Todas as viagens do período em planilha, uma linha por viagem",
+   "formatos": [
+    "excel"
+   ],
+   "limite": {
+    "dias": 31
+   },
+   "papel": {
+    "forma": null,
+    "pagina": null,
+    "agrupa_por": null,
+    "resumo": "uma linha por viagem, sem PDF"
+   },
+   "filtros_obrigatorios": [
+    "periodo"
+   ],
+   "modal": {
+    "desenhado_em": [],
+    "titulo": null,
+    "subtitulo": null,
+    "campos": null,
+    "formato_no_quadro": "excel"
+   },
+   "amostra": {
+    "pdf": null,
+    "excel": "exportacao-de-viagens_2026-09-17.xlsx"
+   }
+  }
+ ],
+ "momentos": [
+  {
+   "referencia": "T12-01",
+   "relatorio": "boletim-de-viagem",
+   "valores": {
+    "data": "2026-09-16",
+    "formato": "pdf",
+    "uo": null,
+    "rota": null,
+    "ativo": null,
+    "motorista": null
+   }
+  },
+  {
+   "referencia": "T12-02",
+   "relatorio": "quilometragem",
+   "valores": {
+    "inicio": "2026-08-01T00:00",
+    "fim": "2026-09-17T23:59",
+    "uo": "cd-barreiro",
+    "ativo": null,
+    "motorista": null,
+    "formato": "excel"
+   },
+   "dias": 48,
+   "acima_do_limite": true,
+   "erro_do_campo": "Período máximo de 31 dias",
+   "bloqueio": "Período acima de 31 dias"
+  },
+  {
+   "referencia": "T12-04",
+   "relatorio": "quilometragem",
+   "valores": {
+    "inicio": "2026-08-17T00:00",
+    "fim": "2026-09-16T23:59",
+    "uo": "cd-barreiro",
+    "ativo": null,
+    "motorista": null,
+    "formato": "excel"
+   },
+   "dias": 31,
+   "gerando": "Gerando o Excel"
+  },
+  {
+   "referencia": "T12-05",
+   "relatorio": "quilometragem",
+   "valores": {
+    "inicio": "2026-08-17T00:00",
+    "fim": "2026-09-16T23:59",
+    "uo": "cd-barreiro",
+    "ativo": null,
+    "motorista": null,
+    "formato": "excel"
+   },
+   "dias": 31,
+   "aviso": {
+    "titulo": "Não deu pra gerar a Quilometragem",
+    "texto": "O servidor não respondeu a tempo. Os filtros continuam aqui; é só tentar de novo."
+   },
+   "botao": "Tentar de novo"
+  },
+  {
+   "referencia": "T12-06",
+   "relatorio": "quilometragem",
+   "valores": {
+    "inicio": "2026-08-17T00:00",
+    "fim": "2026-09-16T23:59",
+    "uo": "cd-barreiro",
+    "ativo": null,
+    "motorista": null,
+    "formato": "excel"
+   },
+   "dias": 31,
+   "arquivo": "exportacao-de-viagens_2026-09-17.xlsx",
+   "toast": {
+    "titulo": "Quilometragem baixada",
+    "detalhe": "17/08 a 16/09/2026 · CD Barreiro · Excel",
+    "some_em_s": 4
+   },
+   "cartao_em_hover": "quilometragem"
+  },
+  {
+   "referencia": "T12-07",
+   "relatorio": "historico-de-rastreio",
+   "valores": {
+    "inicio": "2026-09-16T00:00",
+    "fim": "2026-09-16T23:59",
+    "ativo": "V-014",
+    "acima_de_kmh": null,
+    "formato": "excel"
+   },
+   "dias": 1,
+   "previa_mostra": 6
+  },
+  {
+   "referencia": "T12-08",
+   "relatorio": "historico-de-rastreio",
+   "valores": {
+    "inicio": "2026-09-16T00:00",
+    "fim": "2026-09-16T23:59",
+    "ativo": "V-014",
+    "acima_de_kmh": 60,
+    "formato": "excel"
+   },
+   "dias": 1,
+   "previa_mostra": 2
+  },
+  {
+   "referencia": "T12-09",
+   "relatorio": "passagem-no-local",
+   "valores": {
+    "inicio": "2026-09-10T00:00",
+    "fim": "2026-09-16T23:59",
+    "uo": "cd-barreiro",
+    "local_salvo": null,
+    "formato": "pdf"
+   },
+   "dias": 7,
+   "lista_aberta": "local_salvo",
+   "locais_na_lista": [
+    "portaria-cd-barreiro",
+    "balanca-anel-rodoviario",
+    "residencia-20418-anderson-ribeiro",
+    "residencia-30112-tiago-silva"
+   ],
+   "local_em_hover": "portaria-cd-barreiro",
+   "rodape_da_lista": "4 locais salvos do CD Barreiro · os mesmos do Controle de passagem",
+   "bloqueio": "Falta o local"
+  },
+  {
+   "referencia": "T12-10",
+   "relatorio": "eventos-de-conducao",
+   "valores": {
+    "inicio": "2026-08-17T00:00",
+    "fim": "2026-09-16T23:59",
+    "regional": null,
+    "uo": null,
+    "tipo_de_evento": null,
+    "motorista": null,
+    "formato": "pdf"
+   },
+   "dias": 31
+  },
+  {
+   "referencia": "T12-11",
+   "relatorio": "controle-de-tripulacoes",
+   "valores": {
+    "inicio": "2026-08-17T00:00",
+    "fim": "2026-09-16T23:59",
+    "uo": null,
+    "ativo": null,
+    "motorista": null,
+    "formato": "excel"
+   },
+   "dias": 31
+  },
+  {
+   "referencia": "T12-12",
+   "relatorio": "historico-de-rastreio",
+   "valores": {
+    "inicio": "2026-09-16T00:00",
+    "fim": "2026-09-16T23:59",
+    "ativo": null,
+    "acima_de_kmh": null,
+    "formato": "excel"
+   },
+   "dias": 1,
+   "erro_do_campo": "Escolha o ativo: o histórico sai um ativo por arquivo",
+   "bloqueio": "Falta o ativo",
+   "previa_mostra": null
+  }
+ ]
+}

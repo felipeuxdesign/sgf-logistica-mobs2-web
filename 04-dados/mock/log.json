@@ -1,0 +1,561 @@
+{
+ "_sobre": "O Log: as alterações de 10/09 a 17/09 (até 11:20), 27, a mais recente em cima, inclusive as trocas feitas no app. O período padrão é ontem e hoje (16 e 17/09): 12 alterações, numa página só (T13-00 a T13-04; T13-02 é o recorte sem alteração, e T13-03 e T13-04, o filtro que falta, não mudam o dado). semana é a semana de 10/09 a 17/09, com as 27 em duas páginas de 20 (T13-05 e T13-06; no celular, os 20 primeiros e o Mostrar mais). O Log de 90 dias (T13-07 e T13-08) soma as 166 de volume.json, caso log-de-90-dias. O Exportar (T13-01) abre o modal do Log de alterações de relatorios.json com o recorte da tela.",
+ "_notas": "usuario é o slug quando origem é \"web\" (base.usuarios) e a matrícula quando origem é \"app\" (base.pessoas). A coluna Usuário escreve o usuário da web pelo e-mail (base.usuarios), que não se repete, porque o nome pode repetir (direção do Felipe, 02/12), e o do app como matrícula - nome (C-15). detalhe é a frase da coluna Detalhe, exatamente como o quadro mostra (é a mensagem gravada no Log); mudanca guarda o antes e o depois crus, pra conferir e filtrar. registro aponta pro que mudou: alerta (alertas.json), pedido e viagem (viagens.json), rota (rotas.json), escala e programação (programacao.json), área (areas.json), linha de modelo (parametros.json, modelos_de_ativo.linhas) e motivo (parametros.json, motivos.itens). A coluna Registro se escreve pelo tipo: alerta pelo código OC-, pedido pelo código, rota e área por \"código · nome\", viagem e escala por \"rota · dd/mm\", programação por \"dd/mm/aaaa\", linha de modelo por \"modelo · ano · operação\", motivo pelo nome. O Log é registro e cita o que o mock não monta: a viagem da R-008 de 16/09 e, nas 15 de 10/09 a 15/09 (conferidas no T13-05 e no T13-06), os alertas OC-2193, OC-2178 e OC-2164, o pedido PED-87931 e a viagem dele (R-014 de 15/09), as viagens da R-014 de 14/09 e de 10/09 e da R-008 de 10/09, a escala da R-031 de 15/09 e as programações de 11, 12, 13, 15 e 16/09. A coluna Registro só escreve o código, sem nada pra abrir. Tolerância em segundos (15 → 10 min = 900 → 600). Com mudança, o detalhe é sempre `Campo: antes → depois · nota`, com a nota opcional e a unidade dos dois lados (01/12): a tela mostra o campo, o antes riscado e o depois em destaque em cima, e a nota embaixo; sem mudança, a frase segue corrida.",
+ "periodo_padrao": {
+  "inicio": "2026-09-16",
+  "fim": "2026-09-17",
+  "limite_dias": 90
+ },
+ "semana": {
+  "referencias": [
+   "T13-05",
+   "T13-06"
+  ],
+  "periodo": {
+   "inicio": "2026-09-10",
+   "fim": "2026-09-17"
+  },
+  "_notas": "A semana em que a paginação aparece de verdade: as 27 alterações de 10/09 a 17/09, a mais nova em cima. No computador e no tablet, duas páginas de 20: T13-05 é a 1ª, rolada até o fim (1–20 de 27 registros), e T13-06 é a 2ª (21–27 de 27 registros). No celular, T13-05 são os 20 primeiros, com o Mostrar mais, e T13-06 é depois dele, com os 27 e só o total. O total, a faixa e as páginas a tela conta."
+ },
+ "ordem": "data_hora_desc",
+ "modulos": [
+  {
+   "id": "areas",
+   "nome": "Áreas"
+  },
+  {
+   "id": "rotas",
+   "nome": "Rotas"
+  },
+  {
+   "id": "programacao-do-dia",
+   "nome": "Programação do dia"
+  },
+  {
+   "id": "parametros",
+   "nome": "Parâmetros"
+  },
+  {
+   "id": "app-do-motorista",
+   "nome": "App do funcionário"
+  },
+  {
+   "id": "gestao-de-viagens",
+   "nome": "Gestão de viagens"
+  },
+  {
+   "id": "violacoes-e-ocorrencias",
+   "nome": "Violações e ocorrências"
+  }
+ ],
+ "acoes": [
+  {
+   "id": "criacao",
+   "nome": "Criação"
+  },
+  {
+   "id": "alteracao",
+   "nome": "Alteração"
+  },
+  {
+   "id": "inativacao",
+   "nome": "Inativação"
+  },
+  {
+   "id": "publicacao",
+   "nome": "Publicação"
+  },
+  {
+   "id": "troca",
+   "nome": "Troca"
+  },
+  {
+   "id": "correcao",
+   "nome": "Correção"
+  },
+  {
+   "id": "justificativa",
+   "nome": "Justificativa"
+  },
+  {
+   "id": "tratativa",
+   "nome": "Tratativa"
+  },
+  {
+   "id": "cancelamento",
+   "nome": "Cancelamento"
+  }
+ ],
+ "alteracoes": [
+  {
+   "id": "2026-09-17T10:40",
+   "data_hora": "2026-09-17T10:40",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "violacoes-e-ocorrencias",
+   "registro": {
+    "tipo": "alerta",
+    "id": "OC-2216"
+   },
+   "acao": "tratativa",
+   "detalhe": "Justificada pela operação · entrega autorizada pela prefeitura, com protocolo da torre",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-17T09:48",
+   "data_hora": "2026-09-17T09:48",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "gestao-de-viagens",
+   "registro": {
+    "tipo": "pedido",
+    "id": "PED-88207",
+    "viagem": "2026-09-17/R-014",
+    "parada": 3
+   },
+   "acao": "justificativa",
+   "detalhe": "Não-entrega justificada · Cliente ausente · R-014, parada 3",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-17T09:12",
+   "data_hora": "2026-09-17T09:12",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "rotas",
+   "registro": {
+    "tipo": "rota",
+    "id": "R-008"
+   },
+   "acao": "inativacao",
+   "detalhe": "Status: Ativa → Inativa · a escala de hoje segue até o fim",
+   "mudanca": {
+    "campo": "status",
+    "antes": "ativa",
+    "depois": "inativa"
+   }
+  },
+  {
+   "id": "2026-09-17T07:44",
+   "data_hora": "2026-09-17T07:44",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "violacoes-e-ocorrencias",
+   "registro": {
+    "tipo": "alerta",
+    "id": "OC-2207"
+   },
+   "acao": "tratativa",
+   "detalhe": "Justificada pela operação · abastecimento fora do polo, registrado no app",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-17T05:54",
+   "data_hora": "2026-09-17T05:54",
+   "usuario": "20427",
+   "origem": "app",
+   "modulo": "app-do-motorista",
+   "registro": {
+    "tipo": "viagem",
+    "id": "2026-09-17/R-022"
+   },
+   "acao": "troca",
+   "detalhe": "Auxiliar: 30125 - Bruno Costa → 30163 - Wesley Dias · no pátio do CD Contagem, antes da saída",
+   "mudanca": {
+    "campo": "auxiliar",
+    "antes": "30125",
+    "depois": "30163"
+   }
+  },
+  {
+   "id": "2026-09-16T18:36",
+   "data_hora": "2026-09-16T18:36",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "programacao",
+    "id": "2026-09-17"
+   },
+   "acao": "publicacao",
+   "detalhe": "4 escalas publicadas pros aparelhos",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-16T18:21",
+   "data_hora": "2026-09-16T18:21",
+   "usuario": "bruno-oliveira",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "escala",
+    "id": "2026-09-17/R-008"
+   },
+   "acao": "alteracao",
+   "detalhe": "Auxiliar: sem auxiliar → 30148 - Paulo Mendes",
+   "mudanca": {
+    "campo": "auxiliar",
+    "antes": null,
+    "depois": "30148"
+   }
+  },
+  {
+   "id": "2026-09-16T17:42",
+   "data_hora": "2026-09-16T17:42",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "gestao-de-viagens",
+   "registro": {
+    "tipo": "viagem",
+    "id": "2026-09-16/R-008"
+   },
+   "acao": "correcao",
+   "detalhe": "Km realizado: 71,0 km → 66,4 km · trecho sem sinal na BR-381; a telemetria segue no histórico",
+   "mudanca": {
+    "campo": "km_realizado",
+    "antes": 71.0,
+    "depois": 66.4
+   }
+  },
+  {
+   "id": "2026-09-16T15:30",
+   "data_hora": "2026-09-16T15:30",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "areas",
+   "registro": {
+    "tipo": "area",
+    "id": "A-01"
+   },
+   "acao": "alteracao",
+   "detalhe": "Tolerância: 15 min → 10 min · lote 2 · Sábado",
+   "mudanca": {
+    "campo": "tolerancia",
+    "lote": 2,
+    "antes": 900,
+    "depois": 600
+   }
+  },
+  {
+   "id": "2026-09-16T14:05",
+   "data_hora": "2026-09-16T14:05",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "parametros",
+   "registro": {
+    "tipo": "linha_de_modelo",
+    "id": "vuc-3-4-2022-urbana"
+   },
+   "acao": "alteracao",
+   "detalhe": "Custo por km: R$ 2,85 → R$ 2,90 · vale pras escalas geradas depois",
+   "mudanca": {
+    "campo": "custo_por_km",
+    "antes": 2.85,
+    "depois": 2.9
+   }
+  },
+  {
+   "id": "2026-09-16T11:12",
+   "data_hora": "2026-09-16T11:12",
+   "usuario": "bruno-oliveira",
+   "origem": "web",
+   "modulo": "rotas",
+   "registro": {
+    "tipo": "rota",
+    "id": "R-022"
+   },
+   "acao": "alteracao",
+   "detalhe": "Dias: seg, qua e sex → seg a sex · vale da escala de 17/09 em diante",
+   "mudanca": {
+    "campo": "dias",
+    "antes": [
+     "seg",
+     "qua",
+     "sex"
+    ],
+    "depois": [
+     "seg",
+     "ter",
+     "qua",
+     "qui",
+     "sex"
+    ],
+    "vale_desde": "2026-09-17"
+   }
+  },
+  {
+   "id": "2026-09-16T09:40",
+   "data_hora": "2026-09-16T09:40",
+   "usuario": "bruno-oliveira",
+   "origem": "web",
+   "modulo": "rotas",
+   "registro": {
+    "tipo": "rota",
+    "id": "R-031"
+   },
+   "acao": "alteracao",
+   "detalhe": "Horário: 07:00–13:40 → 12:00–18:40 · vale da escala de 17/09 em diante",
+   "mudanca": {
+    "campo": "horario",
+    "antes": [
+     "07:00",
+     "13:40"
+    ],
+    "depois": [
+     "12:00",
+     "18:40"
+    ],
+    "vale_desde": "2026-09-17"
+   }
+  },
+  {
+   "id": "2026-09-15T18:33",
+   "data_hora": "2026-09-15T18:33",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "programacao",
+    "id": "2026-09-16"
+   },
+   "acao": "publicacao",
+   "detalhe": "4 escalas publicadas pros aparelhos",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-15T16:12",
+   "data_hora": "2026-09-15T16:12",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "violacoes-e-ocorrencias",
+   "registro": {
+    "tipo": "alerta",
+    "id": "OC-2193"
+   },
+   "acao": "tratativa",
+   "detalhe": "Justificada pela operação · parada fora do previsto pra descarga, combinada com o cliente",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-15T10:47",
+   "data_hora": "2026-09-15T10:47",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "gestao-de-viagens",
+   "registro": {
+    "tipo": "pedido",
+    "id": "PED-87931",
+    "viagem": "2026-09-15/R-014",
+    "parada": 5
+   },
+   "acao": "justificativa",
+   "detalhe": "Não-entrega justificada · Estabelecimento fechado · R-014, parada 5",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-14T18:41",
+   "data_hora": "2026-09-14T18:41",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "programacao",
+    "id": "2026-09-15"
+   },
+   "acao": "publicacao",
+   "detalhe": "3 escalas publicadas pros aparelhos",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-14T16:20",
+   "data_hora": "2026-09-14T16:20",
+   "usuario": "bruno-oliveira",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "escala",
+    "id": "2026-09-15/R-031"
+   },
+   "acao": "alteracao",
+   "detalhe": "Funcionário: 20433 - Douglas Pinto → 20461 - Josué Martins",
+   "mudanca": {
+    "campo": "motorista",
+    "antes": "20433",
+    "depois": "20461"
+   }
+  },
+  {
+   "id": "2026-09-14T05:49",
+   "data_hora": "2026-09-14T05:49",
+   "usuario": "20418",
+   "origem": "app",
+   "modulo": "app-do-motorista",
+   "registro": {
+    "tipo": "viagem",
+    "id": "2026-09-14/R-014"
+   },
+   "acao": "troca",
+   "detalhe": "Auxiliar: 30112 - Tiago Silva → 30163 - Wesley Dias · no pátio do CD Barreiro, antes da saída",
+   "mudanca": {
+    "campo": "auxiliar",
+    "antes": "30112",
+    "depois": "30163"
+   }
+  },
+  {
+   "id": "2026-09-12T17:55",
+   "data_hora": "2026-09-12T17:55",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "programacao",
+    "id": "2026-09-13"
+   },
+   "acao": "publicacao",
+   "detalhe": "1 escala publicada pros aparelhos",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-12T09:26",
+   "data_hora": "2026-09-12T09:26",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "violacoes-e-ocorrencias",
+   "registro": {
+    "tipo": "alerta",
+    "id": "OC-2178"
+   },
+   "acao": "tratativa",
+   "detalhe": "Justificada pela operação · retorno à UO pra trocar o pneu, com a ocorrência aberta no app",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-11T18:35",
+   "data_hora": "2026-09-11T18:35",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "programacao",
+    "id": "2026-09-12"
+   },
+   "acao": "publicacao",
+   "detalhe": "2 escalas publicadas pros aparelhos",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-11T14:08",
+   "data_hora": "2026-09-11T14:08",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "parametros",
+   "registro": {
+    "tipo": "motivo",
+    "id": "veiculo-quebrou"
+   },
+   "acao": "alteracao",
+   "detalhe": "Foto da situação: obrigatória → não pede",
+   "mudanca": {
+    "campo": "foto",
+    "antes": "obrigatoria",
+    "depois": "nao_pede"
+   }
+  },
+  {
+   "id": "2026-09-11T09:58",
+   "data_hora": "2026-09-11T09:58",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "gestao-de-viagens",
+   "registro": {
+    "tipo": "viagem",
+    "id": "2026-09-10/R-014"
+   },
+   "acao": "correcao",
+   "detalhe": "Km realizado: 148,3 km → 142,9 km · trecho sem sinal no Anel Rodoviário; a telemetria segue no histórico",
+   "mudanca": {
+    "campo": "km_realizado",
+    "antes": 148.3,
+    "depois": 142.9
+   }
+  },
+  {
+   "id": "2026-09-10T18:30",
+   "data_hora": "2026-09-10T18:30",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "programacao-do-dia",
+   "registro": {
+    "tipo": "programacao",
+    "id": "2026-09-11"
+   },
+   "acao": "publicacao",
+   "detalhe": "4 escalas publicadas pros aparelhos",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-10T16:05",
+   "data_hora": "2026-09-10T16:05",
+   "usuario": "thacyo-lima",
+   "origem": "web",
+   "modulo": "violacoes-e-ocorrencias",
+   "registro": {
+    "tipo": "alerta",
+    "id": "OC-2164"
+   },
+   "acao": "tratativa",
+   "detalhe": "Justificada pela operação · entrega fora da janela a pedido do cliente",
+   "mudanca": null
+  },
+  {
+   "id": "2026-09-10T11:34",
+   "data_hora": "2026-09-10T11:34",
+   "usuario": "bruno-oliveira",
+   "origem": "web",
+   "modulo": "rotas",
+   "registro": {
+    "tipo": "rota",
+    "id": "R-014"
+   },
+   "acao": "alteracao",
+   "detalhe": "Locais: 9 → 10 · entrou a Conveniência Barro Preto · vale da escala de 11/09 em diante",
+   "mudanca": {
+    "campo": "locais",
+    "antes": 9,
+    "depois": 10,
+    "vale_desde": "2026-09-11"
+   }
+  },
+  {
+   "id": "2026-09-10T05:52",
+   "data_hora": "2026-09-10T05:52",
+   "usuario": "20445",
+   "origem": "app",
+   "modulo": "app-do-motorista",
+   "registro": {
+    "tipo": "viagem",
+    "id": "2026-09-10/R-008"
+   },
+   "acao": "troca",
+   "detalhe": "Auxiliar: sem auxiliar → 30148 - Paulo Mendes · no pátio do CD Contagem, antes da saída",
+   "mudanca": {
+    "campo": "auxiliar",
+    "antes": null,
+    "depois": "30148"
+   }
+  }
+ ],
+ "exportar": {
+  "referencia": "T13-01",
+  "relatorio": "log-de-alteracoes",
+  "valores": {
+   "inicio": "2026-09-16T00:00",
+   "fim": "2026-09-17T23:59",
+   "modulo": null,
+   "acao": null,
+   "usuario": null,
+   "formato": "excel"
+  }
+ }
+}

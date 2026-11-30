@@ -1,0 +1,151 @@
+/* O que o app acrescenta às peças (pecas.css): a página, a área que rola, as transições das peças e as camadas.
+   Todo tempo, curva, cor e sombra vem dos tokens (03-design-system/tokens.css e movimento.md). */
+
+html, body, #app { height: 100%; }
+html { background: var(--background); }
+body { overflow: hidden; }
+#app { position: relative; }
+button { cursor: pointer; }
+button[aria-disabled="true"], button:disabled { cursor: default; }
+img, svg { display: block; }
+.ocultar-leitor { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* o foco do teclado: anel de 2 com folga de 2 (V3), só no teclado */
+:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+:focus:not(:focus-visible) { outline: none; }
+
+/* trocar de tema desliga as transições por um quadro (movimento.md, No código, 7) */
+.sem-transicao *, .sem-transicao *::before, .sem-transicao *::after { transition: none !important; }
+
+/* ---------- a área que rola: uma classe só (C-211, C-216) ---------- */
+/* a barra do navegador, pintada: trilho de 12, polegar de 8 a 2 da borda, mínimo de 32; input no repouso, muted com o mouse */
+.rola {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+/* no Chromium e no Safari a barra é a do ::-webkit-scrollbar (o scrollbar-color desligaria ela e voltaria aos 15 do sistema);
+   onde não há o pseudo-elemento, a cor e a largura padrão fazem o papel */
+@supports not selector(::-webkit-scrollbar) {
+  .rola { scrollbar-width: auto; scrollbar-color: var(--input) transparent; }
+}
+.rola.so-y { overflow-x: hidden; overflow-y: auto; }
+.rola.so-x { overflow-x: auto; overflow-y: hidden; }
+.rola.com-respiro { scrollbar-gutter: stable; }
+.rola::-webkit-scrollbar { width: var(--space-3); height: var(--space-3); background: transparent; }
+.rola::-webkit-scrollbar-track { background: transparent; }
+.rola::-webkit-scrollbar-thumb {
+  min-height: var(--space-8);
+  min-width: var(--space-8);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  background-color: var(--input);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.rola::-webkit-scrollbar-thumb:hover, .rola::-webkit-scrollbar-thumb:active { background-color: var(--muted-foreground); }
+.rola::-webkit-scrollbar-corner { background: transparent; }
+/* no toque, nenhuma barra desenhada: a do sistema aparece no gesto (P12) */
+@media (pointer: coarse) {
+  .rola { scrollbar-width: none; }
+  .rola::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- as transições das peças (movimento.md, Peça por peça · Controles e Listas) ---------- */
+.bt, .btn, .chip, .it, .tab, .mi, .opt, .li, .in, .ck, .rd, .sw, .sw::after, .sg button, .stp button, .pgn, .pgv,
+.tbl tbody tr td, .trow, .tgrp, .lr, .crd, .rc, .oc {
+  transition-property: background-color, border-color, color, transform, opacity, box-shadow;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease);
+}
+/* o foco não espera (Campo · foco: 0) */
+.in:focus-within, .in:focus { transition-duration: 0s; }
+
+/* ---------- as camadas: o mecanismo de presença (ds/presenca.js) põe data-estado ---------- */
+/* entrada com a duração dela, saída com a de baixo (M3); só opacidade e posição (M5) */
+
+/* popover, menu, lista de escolha, calendário, Mais filtros, cartão no mapa, popup: 4 na direção em que abre, 180; sai em 120, só apagando */
+.cam-pop { transition-property: opacity, transform; transition-timing-function: var(--ease); }
+.cam-pop[data-estado="fechado"] { opacity: 0; transform: translateY(calc(-1 * var(--space-1))); }
+.cam-pop.para-cima[data-estado="fechado"] { transform: translateY(var(--space-1)); }
+.cam-pop.para-esquerda[data-estado="fechado"] { transform: translateX(var(--space-1)); }
+.cam-pop.para-direita[data-estado="fechado"] { transform: translateX(calc(-1 * var(--space-1))); }
+.cam-pop[data-estado="aberto"] { opacity: 1; transform: none; transition-duration: var(--dur-base); }
+.cam-pop[data-estado="saindo"] { opacity: 0; transform: none; transition-duration: var(--dur-fast); pointer-events: none; }
+
+/* dica: só opacidade, 120 pra entrar (depois da espera de 300) e 120 pra sair */
+.cam-dica { transition-property: opacity; transition-timing-function: var(--ease); }
+.cam-dica[data-estado="fechado"] { opacity: 0; }
+.cam-dica[data-estado="aberto"] { opacity: 1; transition-duration: var(--dur-fast); }
+.cam-dica[data-estado="saindo"] { opacity: 0; transition-duration: var(--dur-fast); }
+
+/* toast: sobe 8 e aparece em 180; sai em 120, só apagando */
+.cam-toast { transition-property: opacity, transform; transition-timing-function: var(--ease); }
+.cam-toast[data-estado="fechado"] { opacity: 0; transform: translateY(var(--space-2)); }
+.cam-toast[data-estado="aberto"] { opacity: 1; transform: none; transition-duration: var(--dur-base); }
+.cam-toast[data-estado="saindo"] { opacity: 0; transform: none; transition-duration: var(--dur-fast); pointer-events: none; }
+/* os de cima sobem em 180 quando entra outro */
+.toast-pilha > * { transition: transform var(--dur-base) var(--ease); }
+
+/* modal: o véu e a caixa juntos; a caixa sobe 8; 220 pra entrar, 180 pra sair, só apagando */
+.cam-veu { transition-property: opacity; transition-timing-function: var(--ease); }
+.cam-veu[data-estado="fechado"] { opacity: 0; }
+.cam-veu[data-estado="aberto"] { opacity: 1; transition-duration: var(--dur-slow); }
+.cam-veu[data-estado="saindo"] { opacity: 0; transition-duration: var(--dur-base); pointer-events: none; }
+.cam-modal { transition-property: opacity, transform; transition-timing-function: var(--ease); }
+.cam-modal[data-estado="fechado"] { opacity: 0; transform: translateY(var(--space-2)); }
+.cam-modal[data-estado="aberto"] { opacity: 1; transform: none; transition-duration: var(--dur-slow); }
+.cam-modal[data-estado="saindo"] { opacity: 0; transform: none; transition-duration: var(--dur-base); pointer-events: none; }
+
+/* painel lateral: vem inteiro da borda da direita em 220 e volta pra ela em 180 */
+.cam-lado { transition-property: transform; transition-timing-function: var(--ease); }
+.cam-lado[data-estado="fechado"] { transform: translateX(100%); }
+.cam-lado[data-estado="aberto"] { transform: none; transition-duration: var(--dur-slow); }
+.cam-lado[data-estado="saindo"] { transform: translateX(100%); transition-duration: var(--dur-base); }
+
+/* sidebar por cima, no tablet e no celular: vem da borda da esquerda */
+.cam-gaveta { transition-property: transform; transition-timing-function: var(--ease); }
+.cam-gaveta[data-estado="fechado"] { transform: translateX(-100%); }
+.cam-gaveta[data-estado="aberto"] { transform: none; transition-duration: var(--dur-slow); }
+.cam-gaveta[data-estado="saindo"] { transform: translateX(-100%); transition-duration: var(--dur-base); }
+
+/* folha de baixo, no celular: sobe da borda de baixo */
+.cam-folha { transition-property: transform; transition-timing-function: var(--ease); }
+.cam-folha[data-estado="fechado"] { transform: translateY(100%); }
+.cam-folha[data-estado="aberto"] { transform: none; transition-duration: var(--dur-slow); }
+.cam-folha[data-estado="saindo"] { transform: translateY(100%); transition-duration: var(--dur-base); }
+
+/* painel de detalhe que empurra a lista (Áreas): o conteúdo aparece e anda 16 da direita em 220; some em 180 */
+.cam-empurra { transition-property: opacity, transform; transition-timing-function: var(--ease); }
+.cam-empurra[data-estado="fechado"] { opacity: 0; transform: translateX(var(--space-4)); }
+.cam-empurra[data-estado="aberto"] { opacity: 1; transform: none; transition-duration: var(--dur-slow); }
+.cam-empurra[data-estado="saindo"] { opacity: 0; transform: none; transition-duration: var(--dur-base); }
+
+/* o que liga no mapa aparece em 180 e some em 120 (camadas, halo) */
+.cam-mapa { transition-property: opacity; transition-timing-function: var(--ease); }
+.cam-mapa[data-estado="fechado"] { opacity: 0; }
+.cam-mapa[data-estado="aberto"] { opacity: 1; transition-duration: var(--dur-base); }
+.cam-mapa[data-estado="saindo"] { opacity: 0; transition-duration: var(--dur-fast); }
+
+/* barra de lote: aparece no lugar da barra, 180 entra e 120 sai */
+.cam-lote { transition-property: opacity; transition-timing-function: var(--ease); }
+.cam-lote[data-estado="fechado"] { opacity: 0; }
+.cam-lote[data-estado="aberto"] { opacity: 1; transition-duration: var(--dur-base); }
+.cam-lote[data-estado="saindo"] { opacity: 0; transition-duration: var(--dur-fast); }
+
+/* conteúdo que troca no lugar (aba, passo do assistente, o dado que chega no lugar do esqueleto): 120 de opacidade */
+.troca-no-lugar { animation: none; }
+.cam-troca { transition-property: opacity; transition-timing-function: var(--ease); }
+.cam-troca[data-estado="fechado"] { opacity: 0; }
+.cam-troca[data-estado="aberto"] { opacity: 1; transition-duration: var(--dur-fast); }
+.cam-troca[data-estado="saindo"] { opacity: 0; transition-duration: 0s; }
+
+/* grupo que recolhe: a grade de 0fr a 1fr, 180 abrindo, 120 recolhendo; a seta gira 90 graus */
+.recolhe { display: grid; grid-template-rows: 1fr; transition-property: grid-template-rows, opacity; transition-timing-function: var(--ease); transition-duration: var(--dur-base); }
+.recolhe > * { min-height: 0; overflow: hidden; }
+.recolhe.fechado { grid-template-rows: 0fr; opacity: 0; transition-duration: var(--dur-fast); }
+.seta-recolhe { transition: transform var(--dur-base) var(--ease); }
+.seta-recolhe.fechado { transform: rotate(-90deg); transition-duration: var(--dur-fast); }
+
+/* o spinner: o único que gira (M6), 800 por volta, linear; continua com reduzir movimento (M9) */
+@keyframes gira { to { transform: rotate(360deg); } }
+.spinner { animation: gira var(--dur-spin) linear infinite; }

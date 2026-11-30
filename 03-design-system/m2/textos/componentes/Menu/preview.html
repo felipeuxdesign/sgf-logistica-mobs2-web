@@ -1,0 +1,102 @@
+<!-- @dsCard group="Ações" height=404 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Menu de ações</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var useState = React.useState;
+  var useRef = React.useRef;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+
+  // as setas andam entre os itens que valem, dando a volta; Home e End vão pras pontas (MenuDaArea, src/telas/T01-areas/pecas/MenuDaArea.jsx:15-22)
+  function anda(ev) {
+    var itens = Array.prototype.slice.call(ev.currentTarget.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])'));
+    if (!itens.length) return;
+    var i = itens.indexOf(document.activeElement);
+    var j = null;
+    if (ev.key === 'ArrowDown') j = (i + 1) % itens.length;
+    if (ev.key === 'ArrowUp') j = (i - 1 + itens.length) % itens.length;
+    if (ev.key === 'Home') j = 0;
+    if (ev.key === 'End') j = itens.length - 1;
+    if (j != null) { ev.preventDefault(); itens[j].focus(); }
+  }
+
+  // o item que não vale: apagado, o motivo curto à direita e a frase inteira na dica (src/telas/T08-gestao-de-viagens/pecas/Menu.jsx:19-31)
+  function ItemQueNaoVale(p) {
+    var dica = M2.useDica(p.dica);
+    return e('button', Object.assign({ type: 'button', role: 'menuitem', className: 'mi ds', 'aria-disabled': 'true' }, dica),
+      e(Icone, { de: p.icone }), p.rotulo, e('kbd', null, p.motivo));
+  }
+
+  // o ⋯ da viagem em andamento (R-014): Corrigir km espera a viagem concluir; Cancelar viagem vale, depois da linha, em vermelho
+  function MaisAcoesDaViagem(p) {
+    var ref = useRef(null);
+    var a = useState(false); var aberto = a[0]; var setAberto = a[1];
+    var escolhe = function (rot) { return function () { setAberto(false); p.aoEscolher(rot); }; };
+    return e(React.Fragment, null,
+      e('button', { ref: ref, type: 'button', className: 'bt g io sm', 'aria-label': 'Mais ações · R-014', 'aria-haspopup': 'menu', 'aria-expanded': aberto,
+        onClick: function (ev) { ev.stopPropagation(); setAberto(!aberto); } }, e(Icone, { de: I.Ellipsis })),
+      e(M2.Ancorado, { alvo: ref, aberto: aberto, aoFechar: function () { setAberto(false); }, className: 'mn', role: 'menu', alinha: 'fim', rotulo: 'Ações da viagem' },
+        e('div', { onKeyDown: anda, style: { display: 'contents' } },
+          e(ItemQueNaoVale, { icone: I.Pencil, rotulo: 'Corrigir km', motivo: 'ao concluir', dica: 'Corrigir km espera a viagem concluir.' }),
+          e('div', { className: 'msep', role: 'separator' }),
+          e('button', { type: 'button', role: 'menuitem', className: 'mi dng', onClick: escolhe('Cancelar viagem') }, e(Icone, { de: I.TicketX }), 'Cancelar viagem'))));
+  }
+
+  // um menu parado, pra ler as partes (o .mn no fluxo, sem o Ancorado)
+  function MenuParado(p) {
+    return e('div', { className: 'mn', role: 'menu', 'aria-label': p.rotulo, style: { position: 'static' } }, p.children);
+  }
+  function item(icone, rotulo, cls) {
+    return e('button', { type: 'button', role: 'menuitem', className: ('mi ' + (cls || '')).trim(), tabIndex: -1 }, e(Icone, { de: icone }), rotulo);
+  }
+
+  function Coluna(p) {
+    return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', minWidth: 0 } },
+      e('span', { className: 'gd' }, p.titulo), p.children);
+  }
+
+  function Vitrine() {
+    var u = useState(null); var ultima = u[0]; var setUltima = u[1];
+    return e('div', { style: { minHeight: '100vh', boxSizing: 'border-box', padding: 'var(--space-6)', background: 'var(--background)', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+        e('span', { className: 'gt' }, 'Menu de ações'),
+        e('span', { className: 'gd' }, 'As ações de uma linha ou da barra que não cabem à vista, num menu de 224 ancorado no ⋯. Escolher fecha e faz; Esc e clique fora fecham.')),
+      e('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', columnGap: 'var(--space-10)', alignItems: 'start' } },
+        e(Coluna, { titulo: 'O item da vez, o separador e o destrutivo por último' },
+          e(MenuParado, { rotulo: 'Ações de A-01' },
+            item(I.Pencil, 'Editar área', 'hv'), item(I.MapPinned, 'Ver registros'),
+            e('div', { className: 'msep', role: 'separator' }),
+            item(I.CircleOff, 'Inativar', 'dng'))),
+        e(Coluna, { titulo: 'O que não vale fica, apagado, com o motivo' },
+          e(MenuParado, { rotulo: 'Ações da escala R-014' },
+            e('button', { type: 'button', role: 'menuitem', className: 'mi ds', 'aria-disabled': 'true', tabIndex: -1 }, e(Icone, { de: I.Pencil }), 'Editar escala', e('kbd', null, 'já saiu')),
+            item(I.Truck, 'Ver viagem'))),
+        e(Coluna, { titulo: 'Depois de inativar, o oposto no lugar' },
+          e(MenuParado, { rotulo: 'Ações de A-01, inativa' },
+            item(I.Pencil, 'Editar área'), item(I.MapPinned, 'Ver registros'),
+            e('div', { className: 'msep', role: 'separator' }),
+            item(I.Power, 'Ativar')))),
+      e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' } },
+        e('span', { className: 'gd' }, 'Ao vivo: o ⋯ da viagem R-014, em andamento. O item que não vale diz o porquê na dica.'),
+        e('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-3)', maxWidth: '560px', padding: 'var(--space-2) var(--space-2) var(--space-2) var(--space-4)', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)' } },
+          e('span', { className: 'sts' }, e('i', { style: { background: 'var(--info)' } }), 'Em andamento'),
+          e('span', { style: { flex: 1, minWidth: 0, font: 'var(--text-corpo)' } }, 'R-014 · BH Sul · carteira A'),
+          e(MaisAcoesDaViagem, { aoEscolher: setUltima })),
+        ultima ? e('span', { className: 'gd' }, 'Escolhido: ' + ultima) : null)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

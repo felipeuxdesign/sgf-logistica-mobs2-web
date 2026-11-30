@@ -1,0 +1,56 @@
+<!-- @dsCard group="Campos" height=508 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>CampoData</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var h = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  // o recorte padrão do Log de alterações: 16/09 a 17/09/2026 (log.json)
+  var PERIODO = M2.mock.log.periodo_padrao;
+  var HOJE = M2.relogio.HOJE;
+  var ONTEM = M2.relogio.ONTEM;
+
+  function Exemplo(props) {
+    return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', minWidth: 0 } },
+      h('span', { className: 'hl' }, props.legenda),
+      props.children);
+  }
+
+  function Vitrine() {
+    var a = useState(PERIODO.inicio); var di = a[0], setDi = a[1];
+    var b = useState(null); var df = b[0], setDf = b[1];
+    var c = useState('2026-09-15'); var dfErro = c[0], setDfErro = c[1];
+    var d = useState(ONTEM); var noCal = d[0], setNoCal = d[1];
+    var e = useState(HOJE); var semFuturo = e[0], setSemFuturo = e[1];
+    var invertido = di && dfErro && dfErro < di;
+    return h('div', { style: { padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' } },
+      h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 'var(--space-5)', alignItems: 'start' } },
+        h(Exemplo, { legenda: 'Preenchido (o clique abre)' },
+          h(M2.CampoData, { rotulo: 'Data inicial', obrigatorio: true, valor: di, aoMudar: setDi })),
+        h(Exemplo, { legenda: 'Vazio' },
+          h(M2.CampoData, { rotulo: 'Data final', obrigatorio: true, valor: df, aoMudar: setDf })),
+        h(Exemplo, { legenda: 'Erro de comparação (da tela)' },
+          h(M2.CampoData, { rotulo: 'Data final', obrigatorio: true, valor: dfErro, aoMudar: setDfErro,
+            erro: invertido ? 'A data final vem depois da inicial' : null }))),
+      h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-5)', alignItems: 'flex-start' } },
+        h(Exemplo, { legenda: 'CalendarioDia: aceita o futuro' },
+          h('div', { className: 'pop', role: 'dialog', 'aria-label': 'Data' },
+            h(M2.CalendarioDia, { valor: noCal, aoMudar: setNoCal }))),
+        h(Exemplo, { legenda: 'aceitaFuturo={false}: até hoje' },
+          h('div', { className: 'pop', role: 'dialog', 'aria-label': 'Data inicial' },
+            h(M2.CalendarioDia, { valor: semFuturo, aoMudar: setSemFuturo, aceitaFuturo: false }))))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(h(M2.Provedor, null, h(Vitrine)));
+})();
+</script>
+</body>
+</html>

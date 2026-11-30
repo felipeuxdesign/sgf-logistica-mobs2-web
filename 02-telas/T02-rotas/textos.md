@@ -1,0 +1,1203 @@
+# Textos · T02 Rotas
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado). Na das pilotos 39 a 41, os dias da semana começam no domingo. Na da piloto 42 (02/12), o rodapé da lista do Funcionário previsto só conta, sem a dica do teclado (P15), e conta os 9 funcionários do mock (`base.json`), como `04-dados/divergencias.md` já resolvia.
+
+## T02-00 · tela · as rotas da UC, por UO de saída
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Criar, importar e editar rotas ficam no computador
+- Modelo
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+
+## T02-01 · momento · Nova rota · passo 1, vazio
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Nova rota
+- Locais importados, sequência a partir da unidade organizacional de saída
+- 1
+- Locais e sequência
+- 2
+- Recorrência
+- 3
+- Previsão
+- Nome da rota *
+- Ex.: BH Sul · carteira B
+- UO de saída *
+- CD Barreiro
+- Início *
+- 06:00
+- Sequência
+- nenhum local
+- Roteirização
+- Sai da UO e volta à UO · VUC 3/4 · menor distância
+- Arraste a planilha de locais ou clique pra escolher
+- CSV ou XLSX · cliente, pedido, volumes e latitude e longitude ou endereço
+- Baixar modelo
+- A sequência sai pronta, a partir da UO de saída. Também dá pra incluir local a local, no mapa.
+- Incluir local no mapa
+- Dados do mapa ©2026 Google
+- Cancelar
+- Dê um nome e inclua ao menos um local
+- Continuar
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Criar rota fica no computador. No celular, Rotas é consulta.
+
+## T02-02 · momento · Nova rota · planilha importada
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Nova rota
+- locais_carteira_b.xlsx · 10 locais importados
+- 1
+- Locais e sequência
+- 2
+- Recorrência
+- 3
+- Previsão
+- Nome da rota *
+- BH Sul · carteira B
+- UO de saída *
+- CD Barreiro
+- Início *
+- 06:00
+- 5 locais entraram pelo endereço
+- Sem latitude e longitude na planilha: foram geocodificados. Confira os 5 no mapa antes de salvar a rota.
+- Ver no mapa
+- Sequência
+- 10 locais
+- Roteirização
+- Sai da UO e volta à UO · VUC 3/4 · menor distância
+- 1
+- Supermercado Boa Vista
+- R. Boa Vista, 120 · Barreiro
+- 06:20
+- espera 10 min
+- 2
+- Açougue Prado
+- Av. Silva Lobo, 350 · Prado
+- 07:02
+- janela 06:30–11:30
+- 3
+- Hortifruti Gutierrez
+- R. Mato Grosso, 99 · Gutierrez
+- 07:35
+- pelo endereço
+- 4
+- Padaria Pão de Minas
+- R. Alagoas, 880 · Savassi
+- 08:08
+- janela 07:00–11:00
+- 5
+- Loja Savassi
+- R. Paraíba, 1000 · Savassi
+- 08:40
+- pelo endereço
+- 6
+- Bar do Léo
+- R. Aimorés, 77 · Funcionários
+- 09:15
+- janela 09:00–12:00
+- 7
+- Empório Serra
+- R. do Ouro, 1200 · Serra
+- 09:50
+- pelo endereço
+- 8
+- Mercado Santa Efigênia
+- Av. Brasil, 410 · Santa Efigênia
+- 10:25
+- pelo endereço
+- 9
+- Drogaria Centro Sul
+- Av. Afonso Pena, 1500 · Centro
+- 11:25
+- janela 08:00–12:00
+- 142,0 km
+- · 06:00 a 11:55
+- 1 espera
+- Otimizar de novo
+- Incluir local no mapa
+- Dados do mapa ©2026 Google
+- Cancelar
+- Continuar
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Planilha importada
+- Importar locais fica no computador.
+
+## T02-03 · momento · Nova rota · roteirização
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Nova rota
+- locais_carteira_b.xlsx · 10 locais importados
+- 1
+- Locais e sequência
+- 2
+- Recorrência
+- 3
+- Previsão
+- Nome da rota *
+- BH Sul · carteira B
+- UO de saída *
+- CD Barreiro
+- Início *
+- 06:00
+- Sequência
+- 10 locais
+- Roteirização
+- Sai da UO e volta à UO · VUC 3/4 · menor distância
+- 1
+- Supermercado Boa Vista
+- R. Boa Vista, 120 · Barreiro
+- 06:20
+- espera 10 min
+- 2
+- Açougue Prado
+- Av. Silva Lobo, 350 · Prado
+- 07:02
+- janela 06:30–11:30
+- 3
+- Hortifruti Gutierrez
+- R. Mato Grosso, 99 · Gutierrez
+- 07:35
+- pelo endereço
+- 4
+- Padaria Pão de Minas
+- R. Alagoas, 880 · Savassi
+- 08:08
+- janela 07:00–11:00
+- 5
+- Loja Savassi
+- R. Paraíba, 1000 · Savassi
+- 08:40
+- pelo endereço
+- 6
+- Bar do Léo
+- R. Aimorés, 77 · Funcionários
+- 09:15
+- janela 09:00–12:00
+- 7
+- Empório Serra
+- R. do Ouro, 1200 · Serra
+- 09:50
+- pelo endereço
+- 8
+- Mercado Santa Efigênia
+- Av. Brasil, 410 · Santa Efigênia
+- 10:25
+- pelo endereço
+- 9
+- Drogaria Centro Sul
+- Av. Afonso Pena, 1500 · Centro
+- 11:25
+- janela 08:00–12:00
+- 142,0 km
+- · 06:00 a 11:55
+- 1 espera
+- Otimizar de novo
+- Incluir local no mapa
+- Dados do mapa ©2026 Google
+- Cancelar
+- Continuar
+- Roteirização
+- Partida
+- UO de saída
+- CD Barreiro
+- Residência
+- do funcionário
+- Residência serve pra quem leva o veículo pra casa e sai direto pra 1ª entrega.
+- Fim da rota
+- Volta à UO
+- padrão
+- Último local
+- sem retorno
+- Residência
+- do funcionário
+- Modelo do ativo
+- VUC 3/4
+- 3,2 m alt · 2,2 m larg · 6,4 m comp · 6 t PBT · CNH C
+- Evita a A-01 · Hipercentro BH, proibida pros VUC.
+- Objetivo
+- Menor distância
+- Também: menor tempo, ou cumprir as janelas primeiro.
+- Roteirizar
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Roteirizar fica no computador.
+
+## T02-04 · momento · Editar R-014 · arrastando e incluindo local
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Editar R-014
+- BH Sul · carteira A · CD Barreiro · Fixa, seg a sex
+- 1
+- Locais e sequência
+- 2
+- Recorrência
+- 3
+- Previsão
+- Nome da rota *
+- BH Sul · carteira A
+- UO de saída *
+- CD Barreiro
+- Início *
+- 06:00
+- Sequência
+- 10 locais
+- Roteirização
+- Sai da UO e volta à UO · VUC 3/4 · menor distância
+- 1
+- Supermercado Boa Vista
+- R. Boa Vista, 120 · Barreiro
+- 06:20
+- espera 10 min
+- 2
+- Açougue Prado
+- Av. Silva Lobo, 350 · Prado
+- 07:02
+- janela 06:30–11:30
+- 3
+- Hortifruti Gutierrez
+- R. Mato Grosso, 99 · Gutierrez
+- 07:35
+- janela 07:00–12:00
+- 4
+- Padaria Pão de Minas
+- R. Alagoas, 880 · Savassi
+- 08:08
+- janela 07:00–11:00
+- 6
+- Bar do Léo
+- R. Aimorés, 77 · Funcionários
+- 09:15
+- janela 09:00–12:00
+- 7
+- Empório Serra
+- R. do Ouro, 1200 · Serra
+- 09:50
+- janela 08:00–14:00
+- 8
+- Mercado Santa Efigênia
+- Av. Brasil, 410 · Santa Efigênia
+- 10:25
+- janela 09:00–13:00
+- 9
+- Drogaria Centro Sul
+- Av. Afonso Pena, 1500 · Centro
+- 11:25
+- janela 08:00–12:00
+- 10
+- Conveniência Barro Preto
+- R. Araguari, 600 · Barro Preto
+- 11:55
+- janela 08:00–12:00
+- 5
+- Loja Savassi
+- R. Paraíba, 1000 · Savassi
+- 08:40
+- janela 08:00–12:30
+- 142,0 km
+- · 06:00 a 11:55
+- 1 espera
+- Otimizar de novo
+- Incluir local no mapa
+- Clique no mapa onde fica o local
+- Novo local
+- Nome *
+- Padaria São Jorge
+- Pedido
+- PED-88219
+- Volumes
+- 2
+- Janela
+- 08:00
+- até
+- 12:00
+- Cancelar
+- Incluir na rota
+- Dados do mapa ©2026 Google
+- Cancelar
+- Continuar
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Arrastar e incluir local
+- Editar a sequência fica no computador.
+
+## T02-05 · momento · Editar R-014 · solto, km e horários refeitos
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Editar R-014
+- BH Sul · carteira A · CD Barreiro · Fixa, seg a sex
+- 1
+- Locais e sequência
+- 2
+- Recorrência
+- 3
+- Previsão
+- Nome da rota *
+- BH Sul · carteira A
+- UO de saída *
+- CD Barreiro
+- Início *
+- 06:00
+- Sequência
+- 10 locais
+- Roteirização
+- Sai da UO e volta à UO · VUC 3/4 · menor distância
+- 1
+- Supermercado Boa Vista
+- R. Boa Vista, 120 · Barreiro
+- 06:20
+- espera 10 min
+- 2
+- Açougue Prado
+- Av. Silva Lobo, 350 · Prado
+- 07:02
+- janela 06:30–11:30
+- 3
+- Hortifruti Gutierrez
+- R. Mato Grosso, 99 · Gutierrez
+- 07:35
+- janela 07:00–12:00
+- 4
+- Padaria Pão de Minas
+- R. Alagoas, 880 · Savassi
+- 08:08
+- janela 07:00–11:00
+- 5
+- Bar do Léo
+- R. Aimorés, 77 · Funcionários
+- 08:43
+- antes 09:15
+- 6
+- Empório Serra
+- R. do Ouro, 1200 · Serra
+- 09:18
+- antes 09:50
+- 7
+- Mercado Santa Efigênia
+- Av. Brasil, 410 · Santa Efigênia
+- 09:53
+- antes 10:25
+- 8
+- Loja Savassi
+- R. Paraíba, 1000 · Savassi
+- 10:28
+- antes 08:40
+- 9
+- Drogaria Centro Sul
+- Av. Afonso Pena, 1500 · Centro
+- 11:25
+- janela 08:00–12:00
+- 10
+- Conveniência Barro Preto
+- R. Araguari, 600 · Barro Preto
+- 11:55
+- janela 08:00–12:00
+- 144,8 km
+- · 06:00 a 11:55
+- 1 espera
+- antes 142,0 km · 4 horários refeitos · nada salvo ainda
+- Desfazer
+- Otimizar de novo
+- Incluir local no mapa
+- Dados do mapa ©2026 Google
+- Cancelar
+- Continuar
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Soltar e recalcular
+- Editar a sequência fica no computador.
+
+## T02-06 · momento · Editar R-014 · passo 2, recorrência
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Editar R-014
+- BH Sul · carteira A · CD Barreiro · Fixa, seg a sex
+- Locais e sequência
+- 2
+- Recorrência
+- 3
+- Previsão
+- Programação *
+- Dia único
+- Padrão de rota nova. Vira escala da data ao salvar.
+- Fixa
+- Gera a escala nos dias marcados, na véspera às 18h.
+- Dias da semana *
+- Dom
+- Seg
+- Ter
+- Qua
+- Qui
+- Sex
+- Sáb
+- Vigente a partir de *
+- 01/02/2026
+- Até
+- Sem data de fim
+- Início *
+- 06:00
+- Saída da unidade organizacional. Os horários dos locais partem daqui.
+- Fim *
+- 12:40
+- Retorno limite à unidade organizacional.
+- O que muda na Programação do dia
+- Próxima escala
+- sexta, 18/09 · gerada hoje às 18:00
+- Escalas por semana
+- 5
+- Último local
+- 10 · Conveniência Barro Preto, às 11:55
+- Mudança vale da próxima escala em diante
+- A escala de hoje, já publicada, segue como está. A de amanhã sai na véspera com a recorrência nova.
+- Cancelar
+- Voltar
+- Continuar
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Editar rota fica no computador.
+
+## T02-07 · momento · Editar R-014 · passo 3, previsão e funcionário
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Editar R-014
+- BH Sul · carteira A · CD Barreiro · Fixa, seg a sex
+- Locais e sequência
+- Recorrência
+- 3
+- Previsão
+- Modelo do ativo
+- VUC 3/4
+- Escolhido na roteirização · custo por km da linha base: R$ 2,90.
+- Funcionário previsto *
+- Escolha ou busque o funcionário
+- Sugeridos pra R-014
+- 20486 - Marcos Leal
+- mora a 4,6 km da partida · CNH D · livre no horário
+- 20461 - Josué Martins
+- mora a 5,4 km da partida · CNH D · livre no horário
+- 20474 - Priscila Rocha
+- mora a 5,8 km da partida · CNH C · livre no horário
+- 20418 - Anderson Ribeiro
+- mora a 6,5 km da partida · CNH D · livre no horário
+- Não servem pra esta rota
+- 20427 - Carla Menezes
+- já na R-022, de 06:00 a 12:40
+- 20433 - Douglas Pinto
+- CNH B; o VUC 3/4 pede C
+- 4 sugeridos de 9 funcionários
+- Km previsto *
+- calculado
+- 144,8
+- km
+- Calculado pelo motor. Digitar outro valor troca pra informado, que passa a valer.
+- Custo previsto
+- R$ 419,92
+- Km previsto vezes o custo/km do tipo.
+- Auxiliar previsto
+- 30112 - Tiago Silva
+- Cancelar
+- Voltar
+- Salvar rota
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Previsão e funcionário
+- Editar rota fica no computador.
+
+## T02-08 · estado · nenhuma rota na UC
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- Nenhuma rota cadastrada
+- Crie a primeira rota; os locais entram nela, um a um ou por planilha.
+- Nova rota
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- UC: BH
+- Filtros
+- Criar, importar e editar rotas ficam no computador
+- Quando tiver rota na unidade de controle, ela aparece aqui pra consulta.
+
+## T02-09 · estado · Nova rota · endereço não encontrado
+
+- Rotas
+- UC: Operação Belo Horizonte
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Rota
+- Modelo
+- Programação
+- Início–fim
+- Locais
+- Km previsto
+- Custo previsto
+- Status
+- CD Barreiro · 2 rotas
+- R-014
+- BH Sul · carteira A
+- VUC 3/4
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 10
+- 142,0
+- R$ 411,80
+- Ativa
+- R-031
+- Grande BH · norte
+- Toco
+- Fixa
+- todos os dias
+- 12:00–18:40
+- 14
+- informado
+- 187,0
+- R$ 645,15
+- Ativa
+- CD Contagem · 2 rotas
+- R-008
+- Betim industrial
+- VUC 3/4
+- Fixa
+- seg a sáb
+- 06:00–12:40
+- 9
+- 64,0
+- R$ 185,60
+- Inativa
+- R-022
+- Eixo Contagem
+- Van
+- Fixa
+- seg a sex
+- 06:00–12:40
+- 12
+- 96,0
+- R$ 225,60
+- Ativa
+- 4
+- rotas
+- Nova rota
+- locais_carteira_b.xlsx · 10 locais importados
+- 1
+- Locais e sequência
+- 2
+- Recorrência
+- 3
+- Previsão
+- Nome da rota *
+- BH Sul · carteira B
+- UO de saída *
+- CD Barreiro
+- Início *
+- 06:00
+- 1 endereço não foi encontrado
+- O Empório Serra (R. do Ouro, 1200) entrou sem ponto. Marque no mapa onde ele fica e a rota recalcula; os 4 que entraram pelo endereço seguem pra conferir.
+- Marcar no mapa
+- Sequência
+- 10 locais
+- Roteirização
+- Sai da UO e volta à UO · VUC 3/4 · menor distância
+- 1
+- Supermercado Boa Vista
+- R. Boa Vista, 120 · Barreiro
+- 06:20
+- espera 10 min
+- 2
+- Açougue Prado
+- Av. Silva Lobo, 350 · Prado
+- 07:02
+- janela 06:30–11:30
+- 3
+- Hortifruti Gutierrez
+- R. Mato Grosso, 99 · Gutierrez
+- 07:35
+- pelo endereço
+- 4
+- Padaria Pão de Minas
+- R. Alagoas, 880 · Savassi
+- 08:08
+- janela 07:00–11:00
+- 5
+- Loja Savassi
+- R. Paraíba, 1000 · Savassi
+- 08:40
+- pelo endereço
+- 6
+- Bar do Léo
+- R. Aimorés, 77 · Funcionários
+- 09:15
+- janela 09:00–12:00
+- 7
+- Empório Serra
+- R. do Ouro, 1200 · Serra
+- –
+- endereço não encontrado
+- 8
+- Mercado Santa Efigênia
+- Av. Brasil, 410 · Santa Efigênia
+- 10:25
+- pelo endereço
+- 9
+- Drogaria Centro Sul
+- Av. Afonso Pena, 1500 · Centro
+- 11:25
+- janela 08:00–12:00
+- km e horários sem a 7
+- 1 espera
+- Otimizar de novo
+- Incluir local no mapa
+- Dados do mapa ©2026 Google
+- Cancelar
+- Marque o Empório Serra no mapa
+- Continuar
+
+Campos: `Buscar código ou nome`
+
+No celular:
+
+- Endereço não encontrado
+- Criar e editar rota ficam no computador, com o Marcar no mapa.
+
+## T02-10 · estado · sem UC · a tela pede a UC
+
+- Rotas
+- UC
+- UO de saída
+- Programação
+- Mais filtros
+- Nova rota
+- Escolha a unidade de controle
+- A lista mostra as rotas da unidade de controle escolhida.
+- Escolher a unidade de controle
+
+Campos: `Buscar código ou nome`

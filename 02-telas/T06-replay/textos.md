@@ -1,0 +1,541 @@
+# Textos · T06 Replay
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. Camadas e Tempo parado aparecem em caixa alta pelo estilo; o texto é o que está aqui. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC, o funcionário e o ativo foram postos como os quadros novos mostram, e saíram a chave Raio (entrou nos Pontos de parada) e o painel Rotas no mapa. Na das pilotos 39 a 41, o Replay ficou como os quadros novos: o campo fechado diz `Escolha a rota · opcional` e `Escolha o ativo`, a busca fica no alto da lista, a etiqueta da rota leva só o código e o popup tem o ativo no cabeçalho e a ignição numa linha. Em 02/12, na piloto 44, a chave `Pontos de parada` virou `Paradas da rota`, como no Ao vivo. Ainda em 02/12 (C-228), o player ficou no desenho dos players grandes: `Velocidade`, nas listas abaixo, deixou de ser o rótulo ao lado do `1×` e é a dica do chip; o Parar com o player no início apaga, com a dica `Já está no início`.
+
+## T06-00 · tela · vazio, período de hoje
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Nada pra reproduzir ainda
+- Adicione ativos no painel pra ver o trajeto no período. As rotas são opcionais e desenham o previsto por cima.
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 17/09/2026 a 17/09/2026
+- Hora inicial *
+- 06:00
+- Hora final *
+- 11:20
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 0
+- Limpar
+- Nenhum ativo selecionado
+
+## T06-01 · momento · dois ativos no mapa, o terceiro oculto
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 08:00
+- Hora final *
+- 11:00
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+
+## T06-02 · momento · com a R-014: rota prevista, pontos de parada e raio
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- R-014
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 06:00
+- Hora final *
+- 12:40
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 14,0 km
+- 16/09 · 06:00 a 12:40
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+
+## T06-03 · momento · ativo repetido · aviso
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- V-014, V-008
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 08:00
+- Hora final *
+- 11:00
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar 1 ativo
+- O V-014 já está no replay com esse período e não entra de novo. Mude o período pra comparar outro dia.
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+
+## T06-04 · momento · ponto do ativo parado · card Parada
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Tempo parado
+- 1 a 3 min
+- 3 a 5 min
+- 5 a 10 min
+- 10 a 20 min
+- 20 min ou mais
+- V-022 | MOB-7A08 | Van - 2023
+- Início
+- 16/09/2026 09:07:00
+- Fim
+- 16/09/2026 09:21:00
+- Tempo parado
+- 14 min
+- Coordenadas
+- -19,93616; -43,99226
+- Endereço
+- Via Expressa · Gameleira
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 08:00
+- Hora final *
+- 11:00
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+
+## T06-05 · momento · posicionamento do V-014 · popup
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Data e hora
+- 16/09/2026 08:25:36
+- Ignição
+- Ligada
+- Velocidade
+- 31 km/h
+- Funcionário
+- 20418 - Anderson Ribeiro
+- Rota
+- R-014 · entre a 3 e a 4
+- Km no intervalo
+- 2,7 km
+- Endereço
+- Av. do Contorno, 8120
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 08:00
+- Hora final *
+- 11:00
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+
+## T06-06 · momento · editar o período do V-014
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Editar período · V-014
+- Ativo
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 06:00
+- Hora final *
+- 11:00
+- Até 7 dias. Muda só o V-014; os outros seguem com o período deles.
+- Cancelar
+- Salvar período
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00 · editando
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+
+## T06-07 · momento · Ativo aberto · caixa no fim e contador
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- V-008
+- Ativos
+- 4 de 20
+- Buscar ativo, placa ou funcionário
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- V-017 | MOB-3D90 | VUC 3/4 - 2022
+- V-022 | MOB-7A08 | Van - 2023
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- V-031 | MOB-2E55 | Toco - 2021
+- V-044 | MOB-5F77 | Truck - 2020
+- V-019 | MOB-2G67 | VUC 3/4 - 2018
+- V-055 | MOB-1J30 | Van - 2023
+- V-057 | MOB-8K44 | Toco - 2021
+- V-059 | MOB-4P19 | Truck - 2016
+- 1 selecionado
+- Limpar
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 08:00
+- Hora final *
+- 11:00
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar 1 ativo
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+
+## T06-08 · estado · ativo sem posição no período
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 17/09/2026 a 17/09/2026
+- Hora inicial *
+- 09:00
+- Hora final *
+- 11:00
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 4
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00
+- V-019 MOB-2G67
+- –
+- 17/09 · 09:00 a 11:00
+- sem posição no período · último sinal às 08:20
+
+## T06-09 · momento · aberto pelo cartão do Ao vivo
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- R-014
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 17/09/2026 a 17/09/2026
+- Hora inicial *
+- 06:00
+- Hora final *
+- 11:20
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 1
+- Limpar
+- V-014 MOB-4C21
+- 128,4 km
+- 17/09 · 06:00 a 11:20
+
+## T06-10 · estado · sem UC · os cartões pedem a UC
+
+- Replay
+- Unidade de controle
+- Nada pra reproduzir ainda
+- Escolha a unidade de controle no painel pra adicionar os ativos dela.
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- Dados do mapa ©2026 Google
+- Escolha a unidade de controle
+- Os ativos e as rotas do replay vêm da unidade de controle escolhida.
+- Escolher a unidade de controle
+
+## T06-11 · momento · veículo clicado · o popup do ponto, embaixo dele
+
+- Replay
+- Unidade de controle:
+- Operação Belo Horizonte
+- Velocidade
+- 1×
+- Camadas
+- Rota prevista
+- Paradas da rota
+- Posicionamento
+- Pontos do ativo parado
+- Mapa
+- Satélite
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- Data e hora
+- 16/09/2026 09:42:00
+- Ignição
+- Ligada
+- Velocidade
+- 32 km/h
+- Funcionário
+- 20418 - Anderson Ribeiro
+- Rota
+- R-014 · entre a 5 e a 6
+- Km no intervalo
+- 6,2 km
+- Endereço
+- Av. do Contorno · Savassi
+- Dados do mapa ©2026 Google
+- Adicionar rota
+- Rota
+- Escolha a rota · opcional
+- Adicionar ativo
+- Ativo *
+- Escolha o ativo
+- Período *
+- 16/09/2026 a 16/09/2026
+- Hora inicial *
+- 08:00
+- Hora final *
+- 11:00
+- Até 7 dias. Cada ativo entra com o seu período.
+- Adicionar
+- Ativos selecionados
+- 3
+- Limpar
+- V-014 MOB-4C21
+- 6,2 km
+- 16/09 · 08:00 a 11:00
+- V-022 MOB-7A08
+- 2,9 km
+- 16/09 · 08:00 a 11:00
+- V-017 MOB-3D90
+- 2,4 km
+- 16/09 · 08:00 a 11:00

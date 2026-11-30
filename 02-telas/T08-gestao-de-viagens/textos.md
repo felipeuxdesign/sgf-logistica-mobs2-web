@@ -1,0 +1,1139 @@
+# Textos · T08 Gestão de viagens
+
+Os textos exatos de cada quadro, na ordem em que aparecem (de cima pra baixo, da esquerda pra direita), tirados do quadro do computador. A sidebar é a mesma em toda tela e está em `../textos-da-casca.md`. Texto de mapa (nome de via e de bairro, número de parada no pino, nome do veículo) não entra: sai da base e do mock. "Campos" é o valor ou o placeholder de cada campo, na ordem.
+
+No tablet e no celular vêm só os textos que não estão no quadro do computador (o que muda de lugar não se repete). Os estados que só têm quadro no computador (o filtro que falta e os casos de volume) valem pela regra nos outros aparelhos (folha 17, seção 5).
+
+Fonte: `textos.json` do canvas v493, conferido no png de cada quadro. Em 01/12/2026, na promoção das pilotos 34 a 38, o chip da UC e da UO, as frases da UC e da UO, o funcionário e o ativo foram postos como os quadros novos mostram (os quadros viraram o protótipo fotografado). Em 02/12 (C-228), o zoom do mapa da viagem ganhou a mira, com a dica `Centralizar`; o chip da velocidade leva a dica `Velocidade`; e o Parar com o player no início apaga, com a dica `Já está no início`.
+
+## T08-00 · tela · R-014 em andamento
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Não iniciada
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022 · 20418 - Anderson Ribeiro
+- Em andamento
+- 11:20
+- ao vivo
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:42
+- prevista 06:00
+- Km
+- 128,4 km
+- previsto 142,0 km
+- Entregas
+- 14 de 18
+- 3 a fazer
+- Pontualidade
+- 6 min atrasado
+- na próxima parada
+- Custo
+- R$ 372,36
+- previsto R$ 411,80
+- Km ocioso
+- 9,2 km
+- da UO à 1ª entrega
+- Paradas
+- Eventos
+- Fotos das entregas
+- Parada
+- Previsto
+- Realizado
+- Paradas 1 a 5 · 1 não entregue, na 3
+- Ver
+- 6
+- Bar do Léo
+- 09:15
+- 09:31
+- 7
+- Empório Serra
+- 09:50
+- 10:02
+- 8
+- Mercado Santa Efigênia
+- 10:25
+- 10:33
+- 9
+- Drogaria Centro Sul
+- 11:25
+- 11:31
+- 10
+- Conveniência Barro Preto
+- 11:55
+- pendente
+- 11:31 é estimativa; com esse atraso, a 10 passa da janela.
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1 em andamento · 1 concluída · 1 não iniciada · 1 estourou
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Veículo
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 -
+- Douglas Pinto
+- Km previsto
+- Km realizado
+- Veículo
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- Funcionário
+- 20445 -
+- Rafael Souza
+- Entregas
+- Km previsto
+- Km realizado
+- Veículo
+- V-022 | MOB-7A08 -
+- Van - 2023
+- Funcionário
+- 20427 -
+- Carla Menezes
+- Entregas
+- Km previsto
+- Km realizado
+
+## T08-01 · momento · R-022 concluída
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Não iniciada
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-022
+- V-022 | MOB-7A08 | Van - 2023 · 20427 - Carla Menezes
+- Concluída
+- 11:14
+- fim
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:05
+- prevista 06:00
+- Km
+- 103,7 km
+- previsto 96,0 km
+- Entregas
+- 11 de 12
+- 1 não entregue, na 7
+- Chegada na UO
+- 11:12
+- dentro da janela
+- Custo
+- R$ 243,70
+- previsto R$ 225,60
+- Km ocioso
+- 7,4 km
+- ida à 1ª entrega e volta
+- Paradas
+- Eventos
+- Fotos das entregas
+- 05:54
+- Troca de auxiliar pelo app
+- 30125 - Bruno Costa
+- →
+- 30163 - Wesley Dias
+- · pátio do CD Contagem
+- 06:05
+- Saída da UO
+- cerca da portaria do CD Contagem
+- 10:48
+- Ocorrência aberta
+- pneu furado na Via Expressa
+- 11:12
+- Chegada na UO
+- viagem encerrada às 11:14
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- R-022 · 17/09
+
+## T08-02 · momento · fotos das entregas
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Não iniciada
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022 · 20418 - Anderson Ribeiro
+- Em andamento
+- 11:20
+- ao vivo
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:42
+- prevista 06:00
+- Km
+- 128,4 km
+- previsto 142,0 km
+- Entregas
+- 14 de 18
+- 3 a fazer
+- Pontualidade
+- 6 min atrasado
+- na próxima parada
+- Custo
+- R$ 372,36
+- previsto R$ 411,80
+- Km ocioso
+- 9,2 km
+- da UO à 1ª entrega
+- Paradas
+- Eventos
+- Fotos das entregas
+- Parada
+- Previsto
+- Realizado
+- Paradas 1 a 5 · 1 não entregue, na 3
+- Ver
+- 6
+- Bar do Léo
+- 09:15
+- 09:31
+- 7
+- Empório Serra
+- 09:50
+- 10:02
+- 8
+- Mercado Santa Efigênia
+- 10:25
+- 10:33
+- 9
+- Drogaria Centro Sul
+- 11:25
+- 11:31
+- 10
+- Conveniência Barro Preto
+- 11:55
+- pendente
+- 11:31 é estimativa; com esse atraso, a 10 passa da janela.
+- Fotos · R-014 · 6 fotos
+- 17/09 · V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 1 de 6
+- P4 · 08:31
+- P4 · 08:31
+- P5 · 08:52
+- P3 · 08:09
+- P3 · 08:09
+- P6 · 09:14
+- Tipo
+- Canhoto assinado
+- Parada
+- 4 · Padaria Pão de Minas
+- Pedido
+- PED-88214
+- Registro
+- 17/09/2026 08:31
+- Posição
+- -19.9381, -43.9352
+- Funcionário
+- 20418 - Anderson Ribeiro
+- Hora e posição gravadas pelo app na captura; não dá pra editar.
+- ← → passam as fotos
+- Baixar foto
+- Fechar
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- R-014 · 17/09
+- 20418 -
+- Anderson Ribeiro
+- Deslize pra passar as fotos
+
+## T08-03 · momento · corrigir km realizado
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Não iniciada
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-022
+- V-022 | MOB-7A08 | Van - 2023 · 20427 - Carla Menezes
+- Concluída
+- 11:14
+- fim
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:05
+- prevista 06:00
+- Km
+- 103,7 km
+- previsto 96,0 km
+- Entregas
+- 11 de 12
+- 1 não entregue, na 7
+- Chegada na UO
+- 11:12
+- dentro da janela
+- Custo
+- R$ 243,70
+- previsto R$ 225,60
+- Km ocioso
+- 7,4 km
+- ida à 1ª entrega e volta
+- Paradas
+- Eventos
+- Fotos das entregas
+- 05:54
+- Troca de auxiliar pelo app
+- 30125 - Bruno Costa
+- →
+- 30163 - Wesley Dias
+- · pátio do CD Contagem
+- 06:05
+- Saída da UO
+- cerca da portaria do CD Contagem
+- 10:48
+- Ocorrência aberta
+- pneu furado na Via Expressa
+- 11:12
+- Chegada na UO
+- viagem encerrada às 11:14
+- Corrigir km realizado
+- R-022 · 17/09 · V-022 | MOB-7A08 | Van - 2023
+- Ação de exceção: pede permissão própria e guarda quem corrigiu, quando e o valor anterior.
+- Km realizado *
+- 98,6
+- km
+- Telemetria: 103,7 km. Previsto: 96,0 km.
+- Justificativa *
+- Telemetria somou o desvio pela Via Expressa duas vezes, entre 10:42 e 10:58; km conferido no tacógrafo.
+- Aparece no histórico da viagem e no Log.
+- * obrigatório
+- Cancelar
+- Salvar correção
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- R-022 · 17/09
+
+## T08-04 · momento · justificar não-entrega
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Não iniciada
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-022
+- V-022 | MOB-7A08 | Van - 2023 · 20427 - Carla Menezes
+- Concluída
+- 11:14
+- fim
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:05
+- prevista 06:00
+- Km
+- 103,7 km
+- previsto 96,0 km
+- Entregas
+- 11 de 12
+- 1 não entregue, na 7
+- Chegada na UO
+- 11:12
+- dentro da janela
+- Custo
+- R$ 243,70
+- previsto R$ 225,60
+- Km ocioso
+- 7,4 km
+- ida à 1ª entrega e volta
+- Paradas
+- Eventos
+- Fotos das entregas
+- 05:54
+- Troca de auxiliar pelo app
+- 30125 - Bruno Costa
+- →
+- 30163 - Wesley Dias
+- · pátio do CD Contagem
+- 06:05
+- Saída da UO
+- cerca da portaria do CD Contagem
+- 10:48
+- Ocorrência aberta
+- pneu furado na Via Expressa
+- 11:12
+- Chegada na UO
+- viagem encerrada às 11:14
+- Justificar não-entrega
+- R-022 · 17/09 · parada 7 · Padaria Eldorado
+- Ação de exceção: pede permissão própria e guarda quem justificou, quando e o motivo que o funcionário escolheu.
+- Pedido
+- PED-88731 · 2 volumes
+- Motivo do funcionário
+- Estabelecimento fechado · 07:48
+- Ver foto da fachada
+- Motivo *
+- Estabelecimento fechado
+- Do grupo Não-entrega, em Parâmetros → Motivos. Trocar o motivo também fica no Log.
+- Justificativa *
+- Cliente avisou pela central que abre só às 09:00; reentrega na escala de 18/09.
+- Aparece no histórico da viagem, no relatório Resultado das entregas e no Log.
+- * obrigatório
+- Cancelar
+- Salvar justificativa
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- R-022 · 17/09
+
+## T08-05 · momento · ações da viagem não iniciada
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Não iniciada
+- Corrigir km
+- ao concluir
+- Cancelar viagem
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022 · 20418 - Anderson Ribeiro
+- Em andamento
+- 11:20
+- ao vivo
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:42
+- prevista 06:00
+- Km
+- 128,4 km
+- previsto 142,0 km
+- Entregas
+- 14 de 18
+- 3 a fazer
+- Pontualidade
+- 6 min atrasado
+- na próxima parada
+- Custo
+- R$ 372,36
+- previsto R$ 411,80
+- Km ocioso
+- 9,2 km
+- da UO à 1ª entrega
+- Paradas
+- Eventos
+- Fotos das entregas
+- Parada
+- Previsto
+- Realizado
+- Paradas 1 a 5 · 1 não entregue, na 3
+- Ver
+- 6
+- Bar do Léo
+- 09:15
+- 09:31
+- 7
+- Empório Serra
+- 09:50
+- 10:02
+- 8
+- Mercado Santa Efigênia
+- 10:25
+- 10:33
+- 9
+- Drogaria Centro Sul
+- 11:25
+- 11:31
+- 10
+- Conveniência Barro Preto
+- 11:55
+- pendente
+- 11:31 é estimativa; com esse atraso, a 10 passa da janela.
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1 em andamento · 1 concluída · 1 não iniciada · 1 estourou
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Veículo
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 -
+- Douglas Pinto
+- Km previsto
+- Km realizado
+- Veículo
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- Funcionário
+- 20445 -
+- Rafael Souza
+- Entregas
+- Km previsto
+- Km realizado
+- Veículo
+- V-022 | MOB-7A08 -
+- Van - 2023
+- Funcionário
+- 20427 -
+- Carla Menezes
+- Entregas
+- Km previsto
+- Km realizado
+- Mais ações · R-031
+
+## T08-06 · momento · cancelar viagem
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Não iniciada
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022 · 20418 - Anderson Ribeiro
+- Em andamento
+- 11:20
+- ao vivo
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:42
+- prevista 06:00
+- Km
+- 128,4 km
+- previsto 142,0 km
+- Entregas
+- 14 de 18
+- 3 a fazer
+- Pontualidade
+- 6 min atrasado
+- na próxima parada
+- Custo
+- R$ 372,36
+- previsto R$ 411,80
+- Km ocioso
+- 9,2 km
+- da UO à 1ª entrega
+- Paradas
+- Eventos
+- Fotos das entregas
+- Parada
+- Previsto
+- Realizado
+- Paradas 1 a 5 · 1 não entregue, na 3
+- Ver
+- 6
+- Bar do Léo
+- 09:15
+- 09:31
+- 7
+- Empório Serra
+- 09:50
+- 10:02
+- 8
+- Mercado Santa Efigênia
+- 10:25
+- 10:33
+- 9
+- Drogaria Centro Sul
+- 11:25
+- 11:31
+- 10
+- Conveniência Barro Preto
+- 11:55
+- pendente
+- 11:31 é estimativa; com esse atraso, a 10 passa da janela.
+- Cancelar viagem
+- R-031 · 17/09 · V-031 | MOB-2E55 | Toco - 2021 · 20433 - Douglas Pinto
+- Não dá pra desfazer.
+- As 24 entregas fecham como não entregue, com o motivo Rota cancelada pela torre, e o app do funcionário recebe a viagem cancelada.
+- Saída prevista
+- 12:00 · CD Barreiro
+- Entregas
+- 24 pendentes · nenhuma feita
+- Motivo
+- Rota cancelada pela torre
+- · de Parâmetros → Motivos, só a torre usa
+- Justificativa *
+- Interdição da MG-010 pela Defesa Civil desde as 10:30; sem caminho pros locais do norte hoje. As entregas voltam na R-031 de 18/09.
+- Aparece no histórico da viagem, no relatório Resultado das entregas e no Log.
+- * obrigatório
+- Voltar
+- Cancelar viagem
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1 em andamento · 1 concluída · 1 não iniciada · 1 estourou
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Veículo
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 -
+- Douglas Pinto
+- Km previsto
+- Km realizado
+- Veículo
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- Funcionário
+- 20445 -
+- Rafael Souza
+- Km previsto
+- Km realizado
+- Veículo
+- V-022 | MOB-7A08 -
+- Van - 2023
+- Funcionário
+- 20427 -
+- Carla Menezes
+- Entregas
+- Km previsto
+- Km realizado
+- Entregas
+
+## T08-07 · momento · R-031 cancelada
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- 1
+- 1
+- 1
+- 1
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- CD Barreiro · 2 viagens
+- R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022
+- 20418 - Anderson Ribeiro
+- 14 de 18
+- 142,0
+- 128,4
+- Em andamento
+- R-031
+- V-031 | MOB-2E55 | Toco - 2021
+- 20433 - Douglas Pinto
+- 0 de 24
+- 187,0
+- –
+- Cancelada
+- CD Contagem · 2 viagens
+- R-008
+- V-008 | MOB-9B13 | VUC 3/4 - 2022
+- 20445 - Rafael Souza
+- 7 de 9
+- 64,0
+- 71,9
+- Estourou horário
+- R-022
+- V-022 | MOB-7A08 | Van - 2023
+- 20427 - Carla Menezes
+- 11 de 12
+- 96,0
+- 103,7
+- Concluída
+- Execução da R-014
+- V-014 | MOB-4C21 | VUC 3/4 - 2022 · 20418 - Anderson Ribeiro
+- Em andamento
+- 11:20
+- ao vivo
+- Dados do mapa ©2026 Google
+- Previsto × realizado
+- Saída da UO
+- 06:42
+- prevista 06:00
+- Km
+- 128,4 km
+- previsto 142,0 km
+- Entregas
+- 14 de 18
+- 3 a fazer
+- Pontualidade
+- 6 min atrasado
+- na próxima parada
+- Custo
+- R$ 372,36
+- previsto R$ 411,80
+- Km ocioso
+- 9,2 km
+- da UO à 1ª entrega
+- Paradas
+- Eventos
+- Fotos das entregas
+- Parada
+- Previsto
+- Realizado
+- Paradas 1 a 5 · 1 não entregue, na 3
+- Ver
+- 6
+- Bar do Léo
+- 09:15
+- 09:31
+- 7
+- Empório Serra
+- 09:50
+- 10:02
+- 8
+- Mercado Santa Efigênia
+- 10:25
+- 10:33
+- 9
+- Drogaria Centro Sul
+- 11:25
+- 11:31
+- 10
+- Conveniência Barro Preto
+- 11:55
+- pendente
+- 11:31 é estimativa; com esse atraso, a 10 passa da janela.
+- R-031 cancelada
+- 24 entregas fecharam como não entregue. Ficou no Log.
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1 em andamento · 1 concluída · 1 cancelada · 1 estourou
+- V-014 | MOB-4C21 -
+- VUC 3/4 - 2022
+- 20418 -
+- Anderson Ribeiro
+- Veículo
+- V-031 | MOB-2E55 -
+- Toco - 2021
+- 20433 -
+- Douglas Pinto
+- Km previsto
+- Km realizado
+- Veículo
+- V-008 | MOB-9B13 -
+- VUC 3/4 - 2022
+- Funcionário
+- 20445 -
+- Rafael Souza
+- Entregas
+- Km previsto
+- Km realizado
+- Veículo
+- V-022 | MOB-7A08 -
+- Van - 2023
+- Funcionário
+- 20427 -
+- Carla Menezes
+- Entregas
+- Km previsto
+- Km realizado
+
+## T08-08 · estado · dia sem viagem
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data: 21/09/2026
+- Rota
+- Status
+- Funcionário
+- Rota
+- Veículo
+- Funcionário
+- Entregas
+- Km previsto
+- Km realizado
+- Status
+- Nenhuma viagem em 21/09
+- As viagens saem da escala do dia, que as rotas fixas geram na véspera, às 18:00.
+- Abrir a Programação do dia
+
+No tablet:
+
+- Mais filtros
+
+No celular:
+
+- UC: BH
+- Filtros
+- 1
+
+## T08-09 · estado · sem UC · a tela pede a UC
+
+- Gestão de viagens
+- Unidade de controle
+- Unidade organizacional
+- Data: 17/09/2026
+- Rota
+- Status
+- Funcionário
+- Escolha a unidade de controle
+- A lista mostra as viagens da unidade de controle no dia.
+- Escolher a unidade de controle
+
+## T08-10 · estado · sem data · a tela pede o dia
+
+- Gestão de viagens
+- UC: Operação Belo Horizonte
+- UO
+- Data
+- Rota
+- Status
+- Funcionário
+- Escolha a data
+- A lista mostra as viagens do dia escolhido.
+- Escolher a data

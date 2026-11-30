@@ -1,0 +1,109 @@
+/* T09 · Violações e ocorrências. As medidas são as dos quadros (02-telas/T09-violacoes-e-ocorrencias/quadros);
+   cor, espaço, raio e tempo, os tokens. O modal mora fora da tela (no #tela), então o CSS dele leva a classe t09-detalhe. */
+
+.t09-tela { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+/* no celular o título da topbar ocupa a largura toda (flex 1, como o quadro): o vão que a topbar comum põe depois dele
+   dividia a sobra e cortava o nome (contorno local; a mudança comum está no relatório) */
+
+/* a página rola inteira, com o cabeçalho da tabela preso (C-211, C-216): o trilho de 12 na borda da janela, e o respiro
+   de 20 à direita vira 8 + 12 do trilho; no toque não há trilho, e o respiro volta inteiro (como a T13) */
+.t09 .t09-pagina { padding-right: calc(var(--space-5) - var(--space-3)); }
+.tela.dmob .t09 .t09-pagina { padding-right: 0; }
+@media (pointer: coarse) { .t09 .t09-pagina { padding-right: var(--space-5); } .tela.dmob .t09 .t09-pagina { padding-right: var(--space-3); } }
+.t09 .t09-pagina > .tw { overflow: clip; }
+/* o teto (10-responsividade/regras.md): a partir de 2560 a tabela para de crescer e fica à esquerda */
+.t09 .t09-pagina > * { max-width: 2288px; }
+
+/* os números e os gráficos: em 1440, numa linha de 252 (os números 2 x 2 em 400, o Por alerta em 380, o Por hora em 356);
+   no tablet e no computador apertado, os números numa linha e os dois gráficos lado a lado; no celular, dois por linha */
+.t09 .t09-topo-largo { display: flex; gap: var(--space-4); height: 252px; }
+/* acima de 1440 a faixa acompanha a tabela até a borda: cada peça cresce na proporção do quadro (400 : 380 : 356), e em
+   1440 (1168 úteis) as três ficam exatamente no tamanho do quadro */
+.t09 .t09-topo-largo .t09-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 400 1 400px; min-width: 0; }
+.t09 .t09-topo-largo .t09-chart-alerta { flex: 380 1 380px; }
+.t09 .t09-topo-largo .t09-chart-hora { flex: 356 1 356px; }
+.t09 .t09-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.t09 .t09-graficos { display: flex; gap: var(--space-4); height: 252px; }
+.t09 .t09-graficos > .chart { flex: 1 1 0; min-width: 0; }
+.t09 .t09-chart-alerta { padding-bottom: 10px; }
+.tela.dmob .t09 .t09-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); width: 100%; }
+.tela.dmob .t09 .t09-graficos { flex-direction: column; gap: var(--space-2); height: auto; }
+.tela.dmob .t09 .t09-graficos > .chart { flex: 0 0 auto; width: 100%; }
+
+/* o Por alerta: cada barra é um botão (clique filtra a fila); a linha de 28 com o nome, a barra de 80 e o número */
+.t09 .t09-br { height: 28px; grid-template-columns: minmax(0, 1fr) 80px 24px; width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; }
+button.t09-br { cursor: pointer; }
+@media (hover: hover) { .t09 button.t09-br:hover { background: var(--surface-muted); } }
+.t09 .t09-br.zr { color: var(--subtle-foreground); }
+.t09 .t09-br.on { background: var(--primary-soft); color: var(--primary); font-weight: 500; }
+.t09 .t09-br.on .bn2 { color: var(--primary); }
+.t09 .t09-br:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+/* no toque, a linha de 28 chega a 44 por cima e por baixo, sem mudar o desenho */
+@media (pointer: coarse) { .t09 button.t09-br { position: relative; } .t09 button.t09-br::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; } }
+
+/* entre 1200 e 1365 a fila não cabe com o texto inteiro (em 1366 cabe, P8): o nome do alerta e o ativo e o motorista
+   encurtam com reticências, com o texto inteiro na dica (P4), na medida da largura; a tabela não rola de lado */
+.t09 .t09-corta-alerta { min-width: 0; }
+.t09 .t09-corta-ativo { display: block; }
+@media (min-width: 1200px) and (max-width: 1365.98px) {
+  .t09 .t09-corta-alerta { max-width: calc(140px + (100vw - 1200px) * 0.5); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .t09 .t09-corta-ativo { max-width: calc(166px + (100vw - 1200px) * 0.5); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* a linha de cima da fila */
+.t09 .t09-cima { display: flex; align-items: baseline; gap: var(--space-3); }
+.t09 .t09-cima-mob { display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) var(--space-1) 0; }
+
+/* a caixa da linha e a do cabeçalho: o desenho do .ck dos quadros num botão, sem o fundo do navegador */
+.t09 .t09-ck { padding: 0; }
+.t09 .t09-ck:not(.on):not(.pt) { background: transparent; }
+@media (hover: hover) { .t09 .t09-ck:not(.on):not(.pt):not(.ds):hover { background: var(--surface-muted); border-color: var(--muted-foreground); } }
+.t09 .t09-ck.ds { cursor: default; }
+
+/* no tablet, o degradê da borda passa por cima do cabeçalho que acompanha a página, como no quadro */
+.t09 .t09-ttw > .fade { z-index: 3; }
+/* o alvo de toque da caixa e do Início no cabeçalho passa 8 da borda do cartão: a área que rola de lado começa 8 acima
+   (sem fundo; o cartão recorta com folga de 8), e o desenho não muda */
+.t09 .t09-ttw { overflow: clip; overflow-clip-margin: var(--space-2); }
+.t09 .t09-ttw > .tw-de-lado { padding-top: var(--space-2); margin-top: calc(-1 * var(--space-2)); background: transparent; }
+/* a barra de lote fica por cima dessa faixa, e só os botões dela pegam o toque (o resto deixa passar pro cabeçalho) */
+.t09 .t09-ttw > .bb { position: relative; z-index: 2; pointer-events: none; }
+.t09 .t09-ttw > .bb > * { pointer-events: auto; }
+/* os botões de 28 da barra ficam em meio pixel (o respiro de 1 em cima da barra de 48): o alvo ganha 1 de folga */
+@media (pointer: coarse) { .t09 .bb .bt.sm::before { top: -9px; bottom: -9px; } }
+
+/* a linha que abre o detalhe: o foco por dentro do cartão */
+.t09 .tbl tbody tr.clicavel { cursor: pointer; }
+.t09 .tbl tbody tr.clicavel:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.t09 .t09-mcd { cursor: pointer; }
+
+/* o vazio da fila (R6, R7): o cabeçalho fica, e o estado ocupa o resto do cartão até o fim da página; com a lista curta
+   (tablet), ele guarda 212 e a página rola até ele; no celular, a caixa de 240 (280 com o botão) */
+.t09 .t09-pagina > .t09-vazio { flex: 1 0 auto; display: flex; flex-direction: column; }
+.t09 .t09-ttw.t09-vazio > .tw { flex: 1 0 auto; display: flex; flex-direction: column; }
+.t09 .t09-area-vazia { flex: 1 0 212px; display: flex; flex-direction: column; }
+.t09 .t09-caixa-vazia { flex: 0 0 240px; display: flex; flex-direction: column; }
+.t09 .t09-caixa-vazia.com-acao { flex-basis: 280px; }
+.t09 .t09-cartoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+/* de 480 a 767, dois cartões por linha quando cabem dois de 320 (10-responsividade/regras.md) */
+@media (min-width: 672px) and (max-width: 767.98px) { .t09 .t09-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* o erro ao carregar: o ícone na cor do erro (T09-09) */
+.t09 .t09-erro .si { background: var(--destructive-bg); color: var(--destructive); }
+
+/* ---------- o detalhe (modal lg) e o lote (modal md): moram no #tela ---------- */
+.md.t09-detalhe > .mdb { flex-direction: column; }
+.md.t09-detalhe.t09-lado > .mdb { flex-direction: row; gap: var(--space-6); align-items: flex-start; }
+.md.fs.t09-detalhe > .mdb { gap: var(--space-4); }
+/* o corpo que rola: o trilho de 12 fica no respiro da direita (24 = 12 + 12), e a coluna não estreita quando a barra
+   aparece (o T09-05 passa 11 da altura do modal no computador); no toque não há trilho, e o respiro volta inteiro */
+.md.t09-detalhe:not(.fs) > .mdb { scrollbar-gutter: stable; padding-right: calc(var(--space-6) - var(--space-3)); }
+@media (pointer: coarse) { .md.t09-detalhe:not(.fs) > .mdb { padding-right: var(--space-6); } }
+/* no tablet o modal ocupa a altura da janela menos 48 (24 em cima e embaixo), como o quadro; o corpo rola por dentro */
+.tela.dtab .md.t09-detalhe { max-height: calc(100vh - 48px) !important; }
+/* a descrição: o texto longo, com a fonte do campo, sem a alça do navegador; o foco é o do campo (folha 08) */
+.t09-ta { display: block; width: 100%; resize: none; font-family: inherit; font-size: 13px; line-height: 20px; color: var(--foreground); overflow-y: auto; }
+.t09-ta::placeholder { color: var(--muted-foreground); opacity: 1; }
+/* no toque, o link do Onde se configura chega a 44 de altura */
+@media (pointer: coarse) { .md.t09-detalhe .lk { position: relative; } .md.t09-detalhe .lk::after { top: -14px; bottom: -14px; } }
+.t09-ta:focus-visible { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-glow); }

@@ -1,0 +1,80 @@
+<!-- @dsCard group="Dados" height=456 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Etiqueta</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var I = M2.Icones;
+  var Icone = M2.Icone;
+  var mock = M2.mock;
+
+  // os mapas de cor do código (T09, T10, T11 e T05), com o texto do mock
+  var CLASSE_TRATATIVA = { nao_tratado: 'dst', em_aberto: 'wrn', tratado: 'suc' };
+  var CLASSE_SEVERIDADE = { alta: 'dst', media: 'wrn', baixa: 'inf' };
+  var CLASSE_SITUACAO = { infracao_em_curso: 'dst', infracao_encerrada: 'wrn', abaixo_da_tolerancia: '' };
+  var CLASSE_NIVEL = { critica: 'dst', atencao: 'wrn', adequada: 'suc' };
+  var CLASSE_TIPO = { velocidade: 'dst', aceleracao_brusca: 'wrn', frenagem_brusca: 'inf' };
+
+  function tg(classe, filhos, chave) {
+    return e('span', { key: chave, className: ('tgx ' + (classe || '')).trim() }, filhos);
+  }
+  var bola = function () { return e('i'); };
+
+  function linha(rotulo, itens) {
+    return [
+      e('span', { key: rotulo, className: 'lab' }, rotulo),
+      e('span', { key: rotulo + '-v', style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', alignItems: 'center' } }, itens)
+    ];
+  }
+
+  function Vitrine() {
+    var A = mock.alertas;
+    var linhas = [];
+    linhas = linhas.concat(linha('Tratativa', A.tratativas.map(function (t) { return tg(CLASSE_TRATATIVA[t.id], [bola(), t.nome], t.id); })));
+    linhas = linhas.concat(linha('Severidade', A.severidades.map(function (s) { return tg(CLASSE_SEVERIDADE[s.id], [bola(), s.nome], s.id); })));
+    linhas = linhas.concat(linha('Situação do registro', mock.registros.situacoes.map(function (s) {
+      return tg(CLASSE_SITUACAO[s.id], CLASSE_SITUACAO[s.id] ? [bola(), s.nome] : s.nome, s.id);
+    })));
+    var op = mock.areas.areas.find(function (a) { return a.uso === 'operacao'; });
+    var pr = mock.areas.areas.find(function (a) { return a.uso === 'proibida'; });
+    linhas = linhas.concat(linha('Uso da área', [
+      tg('op', [e(Icone, { key: 'i', de: I.Target, t: 14 }), 'Área de operação'], 'op'), tg('', op.codigo, 'opc'),
+      tg('dst', [e(Icone, { key: 'i', de: I.Ban, t: 14 }), 'Área proibida'], 'pr'), tg('', pr.codigo, 'prc')
+    ]));
+    linhas = linhas.concat(linha('Nível de eficiência', mock.indicadores.niveis.map(function (n) { return tg(CLASSE_NIVEL[n.id], [bola(), n.nome], n.id); })));
+    linhas = linhas.concat(linha('Evento de condução', mock.indicadores.eventos_de_conducao.tipos.map(function (t) { return tg(CLASSE_TIPO[t.id], t.nome, t.id); })));
+    var H = {}; mock.parametros.envio_de_relatorios.situacoes_do_historico.forEach(function (s) { H[s.id] = s.nome; });
+    linhas = linhas.concat(linha('Envio do relatório', [
+      tg('suc', [bola(), H.entregue], 'en'),
+      tg('dst', [e(Icone, { key: 'i', de: I.CircleX, t: 14 }), H.falhou], 'fa'),
+      tg('wrn', [e(Icone, { key: 'i', de: I.Ban, t: 14 }), H.bloqueado], 'bl'),
+      tg('inf', [e(Icone, { key: 'i', de: I.LoaderCircle, t: 14 }), 'Reenviando'], 're')
+    ]));
+    var ORIGEM = { rota_fixa: 'Rota fixa', dia_unico: 'Dia único', importada: 'Importada', avulsa: 'Avulsa' };
+    linhas = linhas.concat(linha('Origem da escala', Object.keys(ORIGEM).map(function (k) { return tg('', ORIGEM[k], k); })));
+    linhas = linhas.concat(linha('Ação do Log', mock.log.acoes.slice(0, 5).map(function (a) { return tg('', a.nome, a.id); })));
+    // o km previsto da rota (T02): informado (digitado) em .inf, calculado na neutra; a foto obrigatória do motivo (T04) em .pri
+    linhas = linhas.concat(linha('Junto do número', [
+      e('span', { key: 'inf', style: { display: 'inline-flex', gap: 'var(--space-2)', alignItems: 'center' } }, tg('inf', 'informado'), e('span', { className: 'tab-num', style: { font: 'var(--text-corpo)' } }, M2.formatos.numero(mock.rotas.rotas.find(function (r) { return r.km_origem === 'informado'; }).km_previsto, 1))),
+      tg('', 'calculado', 'calc'), tg('pri', 'obrigatória', 'obr'), tg('suc', [bola(), 'ao vivo'], 'av')
+    ]));
+    linhas = linhas.concat(linha('Importação', [tg('suc', [bola(), '2 válidas'], 'v'), tg('dst', [bola(), '4 com erro'], 'x')]));
+
+    return e('div', { style: { padding: 'var(--space-6)', background: 'var(--background)', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' } },
+      e('span', { className: 'gt' }, 'Etiqueta .tgx'),
+      e('div', { style: { display: 'grid', gridTemplateColumns: '152px 1fr', columnGap: 'var(--space-4)', rowGap: 'var(--space-3)', alignItems: 'center' } }, linhas)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>

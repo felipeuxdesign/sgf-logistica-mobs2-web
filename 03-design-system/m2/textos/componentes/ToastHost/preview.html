@@ -1,0 +1,61 @@
+<!-- @dsCard group="Retorno" height=360 -->
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<title>Toast</title>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+(function () {
+  var e = React.createElement;
+  var M2 = window.M2;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+  var A01 = M2.mock.areas.areas.find(function (a) { return a.codigo === 'A-01'; });
+  var R014 = M2.mock.rotas.rotas.find(function (r) { return r.codigo === 'R-014'; });
+
+  // os botões disparam os toasts das telas, com os textos delas, pelo toast() do estado global
+  function Vitrine() {
+    var g = M2.useGlobal();
+    var s = useState('ativa'); var status = s[0]; var setStatus = s[1];
+    var nome = A01.codigo + ' · ' + A01.nome;
+    var inativar = function () {
+      setStatus('inativa');
+      g.toast({ titulo: 'Área inativada', texto: nome, info: true, desfazer: function () { setStatus('ativa'); } });
+    };
+    var ativar = function () {
+      setStatus('ativa');
+      g.toast({ titulo: 'Área ativada', texto: nome, desfazer: function () { setStatus('inativa'); } });
+    };
+    // ao abrir, a pilha como fica depois de três ações: o sucesso, a informação com o Desfazer e o erro, que fica até fechar
+    useEffect(function () {
+      g.toast({ titulo: 'Rota salva', texto: R014.codigo + ' · ' + R014.nome });
+      g.toast({ titulo: 'Área inativada', texto: nome, info: true, desfazer: function () { setStatus('ativa'); } });
+      setStatus('inativa');
+      g.toast({ titulo: 'Arquivo não baixou', erro: true });
+    }, []);
+    var linha = function (legenda, filho) {
+      return e('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', alignItems: 'flex-start' } }, e('span', { className: 'fh' }, legenda), filho);
+    };
+    return e('div', { style: { padding: 'var(--space-4)', width: 360, maxWidth: '100%', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' } },
+      linha('A área, com o Desfazer (info na inativação)',
+        e('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-3)' } },
+          e('span', { className: 'sts' }, e('i', { style: { background: status === 'ativa' ? 'var(--success)' : 'var(--neutral-dot)' } }), nome + ' · ' + (status === 'ativa' ? 'Ativa' : 'Inativa')),
+          status === 'ativa'
+            ? e('button', { type: 'button', className: 'bt s sm', onClick: inativar }, 'Inativar área')
+            : e('button', { type: 'button', className: 'bt s sm', onClick: ativar }, 'Ativar'))),
+      linha('Sucesso, 4 s (o tempo para com o mouse em cima)',
+        e('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' } },
+          e('button', { type: 'button', className: 'bt s sm', onClick: function () { g.toast({ titulo: 'Dia publicado', texto: 'A grade foi pros aparelhos dos funcionários.' }); } }, 'Publicar o dia'),
+          e('button', { type: 'button', className: 'bt s sm', onClick: function () { g.toast({ titulo: 'Log de alterações baixado', texto: '16/09 a 17/09/2026 · Excel' }); } }, 'Exportar'))),
+      linha('Erro: fica até fechar',
+        e('button', { type: 'button', className: 'bt s sm', onClick: function () { g.toast({ titulo: 'Arquivo não baixou', erro: true }); } }, 'Arquivo não baixou')));
+  }
+
+  ReactDOM.createRoot(document.getElementById('raiz')).render(e(M2.Provedor, null, e(Vitrine)));
+})();
+</script>
+</body>
+</html>
